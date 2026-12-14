@@ -1,0 +1,22 @@
+                          acc  unanimous_wrong  unanimous
+role       mode                                          
+endogenous actual    0.776978         0.040315   0.531803
+           merge     0.762998         0.039714   0.515668
+           separate  0.780648         0.040211   0.537020
+           shuffle   0.777811         0.039702   0.531138
+pool       actual    0.771930         0.039643   0.518095
+           merge     0.752314         0.038692   0.493024
+           separate  0.779096         0.039274   0.529733
+           shuffle   0.769856         0.039701   0.516410
+redraw     actual    0.766344         0.039230   0.509020
+           merge     0.748966         0.037884   0.478675
+           separate  0.775489         0.039060   0.522641
+           shuffle   0.764930         0.038507   0.503804
+actual redraw diff pp 1.0633843537414962 change 0.0 interval [0. 0.]
+actual pool diff pp 0.5048129251700673 change 0.0 interval [0. 0.]
+shuffle redraw diff pp 1.2880612244897933 change 0.22467687074829712 interval [0.03086224 0.42215179]
+shuffle pool diff pp 0.7955102040816311 change 0.2906972789115638 interval [0.10047321 0.49629294]
+separate redraw diff pp 0.5159353741496612 change -0.547448979591835 interval [-0.79857185 -0.33464158]
+separate pool diff pp 0.15523809523809717 change -0.3495748299319701 interval [-0.67391497 -0.08369048]
+merge redraw diff pp 1.4032312925170034 change 0.3398469387755073 interval [-0.31411692  0.85310332]
+merge pool diff pp 1.0684353741496575 change 0.5636224489795901 interval [0.18717304 0.93410162]

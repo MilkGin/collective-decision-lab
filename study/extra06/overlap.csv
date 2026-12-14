@@ -1,0 +1,4 @@
+task,mmlu_pro_all,mmlu_pro_distinct_stems,external_distinct,exact_match,shingle_jaccard_ge_0.8
+ARC,12032,11629,1168,0,0
+WG,12032,11629,1267,0,0
+HS,12032,11629,9997,0,0

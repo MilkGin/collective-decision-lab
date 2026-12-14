@@ -1,0 +1,10 @@
+graph,summary,lower,upper,confirmed_bits,automatic,larger_clique,feasible,no_coloring,unclassified_classes
+0,r1,4,5,5,910,0,14,1,0
+2,r1D,1,2,2,2617,1,51,0,0
+4,r1,4,5,5,554,2,37,0,0
+5,r1D,1,2,1,2942,0,32,0,0
+6,r1D,1,2,1,1905,0,21,0,0
+14,r1,5,6,5,267,0,32,0,0
+14,r1D,1,2,2,2776,1,186,0,0
+15,r1,4,5,5,890,2,14,0,0
+57,r1,4,5,4,1065,0,7,0,0

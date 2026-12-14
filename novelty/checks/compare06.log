@@ -1,0 +1,32 @@
+                accuracy  member_accuracy  unanimity  unanimous_wrong
+rule                                                                 
+draw            0.735752         0.650406   0.389425         0.031804
+endogenous      0.776978         0.717940   0.531803         0.040315
+frozen_voter    0.764396         0.702531   0.506046         0.039087
+item_gold       0.779248         0.718586   0.528804         0.039182
+once            0.763378         0.701303   0.504599         0.039136
+opposite_start  0.777361         0.718188   0.532213         0.040408
+own_excluded    0.774934         0.715001   0.526201         0.040005
+pool_voter      0.771930         0.710658   0.518095         0.039643
+random_voter    0.766344         0.704104   0.509020         0.039230
+incumbent minus draw mean pp 4.122585034013604 positive 14 of 14 resampled subjects [3.26400553 5.01000128]
+incumbent minus endogenous mean pp 0.0 positive 0 of 14 resampled subjects [0. 0.]
+incumbent minus frozen_voter mean pp 1.2581292517006777 positive 14 of 14 resampled subjects [0.72979379 1.8781994 ]
+incumbent minus item_gold mean pp -0.2270578231292532 positive 3 of 14 resampled subjects [-0.43154847 -0.06482908]
+incumbent minus once mean pp 1.3599999999999985 positive 14 of 14 resampled subjects [0.82809226 1.97084226]
+incumbent minus opposite_start mean pp -0.038282312925170495 positive 5 of 14 resampled subjects [-0.09131165 -0.00018707]
+incumbent minus own_excluded mean pp 0.20438775510204155 positive 11 of 14 resampled subjects [0.07345238 0.34964498]
+incumbent minus pool_voter mean pp 0.5048129251700673 positive 12 of 14 resampled subjects [0.22886054 0.81272577]
+incumbent minus random_voter mean pp 1.0633843537414962 positive 14 of 14 resampled subjects [0.6270102  1.56539456]
+        rep   overlap  random_overlap
+round                                
+0      14.5  0.000000        5.000000
+1      14.5  3.211905        2.566667
+2      14.5  4.157143        2.571429
+3      14.5  4.530952        2.671429
+4      14.5  4.740476        2.466667
+5      14.5  4.866667        2.700000
+6      14.5  4.916667        2.495238
+7      14.5  4.950000        2.602381
+8      14.5  4.969048        2.576190
+9      14.5  4.978571        2.602381

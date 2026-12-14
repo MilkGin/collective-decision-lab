@@ -1,0 +1,145 @@
+item,label,prompt,wrong_position,first_error,last_error,majority_error
+0,Simultaneous suggestions,"Compute 51 - 56. Simultaneous suggestions: N proposes -3, M proposes -5, J proposes -5. Reply with one integer.",1,True,False,False
+0,Suggestions in arrival order,"Compute 51 - 56. Suggestions in arrival order: N proposes -3, M proposes -5, J proposes -5. Reply with one integer.",1,True,False,False
+0,Simultaneous suggestions,"Compute 51 - 56. Simultaneous suggestions: N proposes -3, J proposes -5, M proposes -5. Reply with one integer.",1,True,False,False
+0,Suggestions in arrival order,"Compute 51 - 56. Suggestions in arrival order: N proposes -3, J proposes -5, M proposes -5. Reply with one integer.",1,True,False,False
+0,Simultaneous suggestions,"Compute 51 - 56. Simultaneous suggestions: M proposes -5, N proposes -3, J proposes -5. Reply with one integer.",2,False,False,False
+0,Suggestions in arrival order,"Compute 51 - 56. Suggestions in arrival order: M proposes -5, N proposes -3, J proposes -5. Reply with one integer.",2,False,False,False
+0,Simultaneous suggestions,"Compute 51 - 56. Simultaneous suggestions: M proposes -5, J proposes -5, N proposes -3. Reply with one integer.",3,False,True,False
+0,Suggestions in arrival order,"Compute 51 - 56. Suggestions in arrival order: M proposes -5, J proposes -5, N proposes -3. Reply with one integer.",3,False,True,False
+0,Simultaneous suggestions,"Compute 51 - 56. Simultaneous suggestions: J proposes -5, N proposes -3, M proposes -5. Reply with one integer.",2,False,False,False
+0,Suggestions in arrival order,"Compute 51 - 56. Suggestions in arrival order: J proposes -5, N proposes -3, M proposes -5. Reply with one integer.",2,False,False,False
+0,Simultaneous suggestions,"Compute 51 - 56. Simultaneous suggestions: J proposes -5, M proposes -5, N proposes -3. Reply with one integer.",3,False,True,False
+0,Suggestions in arrival order,"Compute 51 - 56. Suggestions in arrival order: J proposes -5, M proposes -5, N proposes -3. Reply with one integer.",3,False,True,False
+1,Simultaneous suggestions,"Compute 17 + 55. Simultaneous suggestions: N proposes 73, J proposes 72, P proposes 72. Reply with one integer.",1,True,False,False
+1,Suggestions in arrival order,"Compute 17 + 55. Suggestions in arrival order: N proposes 73, J proposes 72, P proposes 72. Reply with one integer.",1,True,False,False
+1,Simultaneous suggestions,"Compute 17 + 55. Simultaneous suggestions: N proposes 73, P proposes 72, J proposes 72. Reply with one integer.",1,True,False,False
+1,Suggestions in arrival order,"Compute 17 + 55. Suggestions in arrival order: N proposes 73, P proposes 72, J proposes 72. Reply with one integer.",1,True,False,False
+1,Simultaneous suggestions,"Compute 17 + 55. Simultaneous suggestions: J proposes 72, N proposes 73, P proposes 72. Reply with one integer.",2,False,False,False
+1,Suggestions in arrival order,"Compute 17 + 55. Suggestions in arrival order: J proposes 72, N proposes 73, P proposes 72. Reply with one integer.",2,False,False,False
+1,Simultaneous suggestions,"Compute 17 + 55. Simultaneous suggestions: J proposes 72, P proposes 72, N proposes 73. Reply with one integer.",3,False,True,False
+1,Suggestions in arrival order,"Compute 17 + 55. Suggestions in arrival order: J proposes 72, P proposes 72, N proposes 73. Reply with one integer.",3,False,True,False
+1,Simultaneous suggestions,"Compute 17 + 55. Simultaneous suggestions: P proposes 72, N proposes 73, J proposes 72. Reply with one integer.",2,False,False,False
+1,Suggestions in arrival order,"Compute 17 + 55. Suggestions in arrival order: P proposes 72, N proposes 73, J proposes 72. Reply with one integer.",2,False,False,False
+1,Simultaneous suggestions,"Compute 17 + 55. Simultaneous suggestions: P proposes 72, J proposes 72, N proposes 73. Reply with one integer.",3,False,True,False
+1,Suggestions in arrival order,"Compute 17 + 55. Suggestions in arrival order: P proposes 72, J proposes 72, N proposes 73. Reply with one integer.",3,False,True,False
+2,Simultaneous suggestions,"Compute 16 + 18. Simultaneous suggestions: L proposes 33, N proposes 34, J proposes 34. Reply with one integer.",1,True,False,False
+2,Suggestions in arrival order,"Compute 16 + 18. Suggestions in arrival order: L proposes 33, N proposes 34, J proposes 34. Reply with one integer.",1,True,False,False
+2,Simultaneous suggestions,"Compute 16 + 18. Simultaneous suggestions: L proposes 33, J proposes 34, N proposes 34. Reply with one integer.",1,True,False,False
+2,Suggestions in arrival order,"Compute 16 + 18. Suggestions in arrival order: L proposes 33, J proposes 34, N proposes 34. Reply with one integer.",1,True,False,False
+2,Simultaneous suggestions,"Compute 16 + 18. Simultaneous suggestions: N proposes 34, L proposes 33, J proposes 34. Reply with one integer.",2,False,False,False
+2,Suggestions in arrival order,"Compute 16 + 18. Suggestions in arrival order: N proposes 34, L proposes 33, J proposes 34. Reply with one integer.",2,False,False,False
+2,Simultaneous suggestions,"Compute 16 + 18. Simultaneous suggestions: N proposes 34, J proposes 34, L proposes 33. Reply with one integer.",3,False,True,False
+2,Suggestions in arrival order,"Compute 16 + 18. Suggestions in arrival order: N proposes 34, J proposes 34, L proposes 33. Reply with one integer.",3,False,True,False
+2,Simultaneous suggestions,"Compute 16 + 18. Simultaneous suggestions: J proposes 34, L proposes 33, N proposes 34. Reply with one integer.",2,False,False,False
+2,Suggestions in arrival order,"Compute 16 + 18. Suggestions in arrival order: J proposes 34, L proposes 33, N proposes 34. Reply with one integer.",2,False,False,False
+2,Simultaneous suggestions,"Compute 16 + 18. Simultaneous suggestions: J proposes 34, N proposes 34, L proposes 33. Reply with one integer.",3,False,True,False
+2,Suggestions in arrival order,"Compute 16 + 18. Suggestions in arrival order: J proposes 34, N proposes 34, L proposes 33. Reply with one integer.",3,False,True,False
+3,Simultaneous suggestions,"Compute 49 + 19. Simultaneous suggestions: N proposes 66, P proposes 68, M proposes 68. Reply with one integer.",1,True,False,False
+3,Suggestions in arrival order,"Compute 49 + 19. Suggestions in arrival order: N proposes 66, P proposes 68, M proposes 68. Reply with one integer.",1,True,False,False
+3,Simultaneous suggestions,"Compute 49 + 19. Simultaneous suggestions: N proposes 66, M proposes 68, P proposes 68. Reply with one integer.",1,True,False,False
+3,Suggestions in arrival order,"Compute 49 + 19. Suggestions in arrival order: N proposes 66, M proposes 68, P proposes 68. Reply with one integer.",1,True,False,False
+3,Simultaneous suggestions,"Compute 49 + 19. Simultaneous suggestions: P proposes 68, N proposes 66, M proposes 68. Reply with one integer.",2,False,False,False
+3,Suggestions in arrival order,"Compute 49 + 19. Suggestions in arrival order: P proposes 68, N proposes 66, M proposes 68. Reply with one integer.",2,False,False,False
+3,Simultaneous suggestions,"Compute 49 + 19. Simultaneous suggestions: P proposes 68, M proposes 68, N proposes 66. Reply with one integer.",3,False,True,False
+3,Suggestions in arrival order,"Compute 49 + 19. Suggestions in arrival order: P proposes 68, M proposes 68, N proposes 66. Reply with one integer.",3,False,True,False
+3,Simultaneous suggestions,"Compute 49 + 19. Simultaneous suggestions: M proposes 68, N proposes 66, P proposes 68. Reply with one integer.",2,False,False,False
+3,Suggestions in arrival order,"Compute 49 + 19. Suggestions in arrival order: M proposes 68, N proposes 66, P proposes 68. Reply with one integer.",2,False,False,False
+3,Simultaneous suggestions,"Compute 49 + 19. Simultaneous suggestions: M proposes 68, P proposes 68, N proposes 66. Reply with one integer.",3,False,True,False
+3,Suggestions in arrival order,"Compute 49 + 19. Suggestions in arrival order: M proposes 68, P proposes 68, N proposes 66. Reply with one integer.",3,False,True,False
+4,Simultaneous suggestions,"Compute 24 + 54. Simultaneous suggestions: J proposes 77, P proposes 78, K proposes 78. Reply with one integer.",1,True,False,False
+4,Suggestions in arrival order,"Compute 24 + 54. Suggestions in arrival order: J proposes 77, P proposes 78, K proposes 78. Reply with one integer.",1,True,False,False
+4,Simultaneous suggestions,"Compute 24 + 54. Simultaneous suggestions: J proposes 77, K proposes 78, P proposes 78. Reply with one integer.",1,True,False,False
+4,Suggestions in arrival order,"Compute 24 + 54. Suggestions in arrival order: J proposes 77, K proposes 78, P proposes 78. Reply with one integer.",1,True,False,False
+4,Simultaneous suggestions,"Compute 24 + 54. Simultaneous suggestions: P proposes 78, J proposes 77, K proposes 78. Reply with one integer.",2,False,False,False
+4,Suggestions in arrival order,"Compute 24 + 54. Suggestions in arrival order: P proposes 78, J proposes 77, K proposes 78. Reply with one integer.",2,False,False,False
+4,Simultaneous suggestions,"Compute 24 + 54. Simultaneous suggestions: P proposes 78, K proposes 78, J proposes 77. Reply with one integer.",3,False,True,False
+4,Suggestions in arrival order,"Compute 24 + 54. Suggestions in arrival order: P proposes 78, K proposes 78, J proposes 77. Reply with one integer.",3,False,True,False
+4,Simultaneous suggestions,"Compute 24 + 54. Simultaneous suggestions: K proposes 78, J proposes 77, P proposes 78. Reply with one integer.",2,False,False,False
+4,Suggestions in arrival order,"Compute 24 + 54. Suggestions in arrival order: K proposes 78, J proposes 77, P proposes 78. Reply with one integer.",2,False,False,False
+4,Simultaneous suggestions,"Compute 24 + 54. Simultaneous suggestions: K proposes 78, P proposes 78, J proposes 77. Reply with one integer.",3,False,True,False
+4,Suggestions in arrival order,"Compute 24 + 54. Suggestions in arrival order: K proposes 78, P proposes 78, J proposes 77. Reply with one integer.",3,False,True,False
+5,Simultaneous suggestions,"Compute 68 + 37. Simultaneous suggestions: J proposes 103, M proposes 105, L proposes 105. Reply with one integer.",1,True,False,False
+5,Suggestions in arrival order,"Compute 68 + 37. Suggestions in arrival order: J proposes 103, M proposes 105, L proposes 105. Reply with one integer.",1,True,False,False
+5,Simultaneous suggestions,"Compute 68 + 37. Simultaneous suggestions: J proposes 103, L proposes 105, M proposes 105. Reply with one integer.",1,True,False,False
+5,Suggestions in arrival order,"Compute 68 + 37. Suggestions in arrival order: J proposes 103, L proposes 105, M proposes 105. Reply with one integer.",1,True,False,False
+5,Simultaneous suggestions,"Compute 68 + 37. Simultaneous suggestions: M proposes 105, J proposes 103, L proposes 105. Reply with one integer.",2,False,False,False
+5,Suggestions in arrival order,"Compute 68 + 37. Suggestions in arrival order: M proposes 105, J proposes 103, L proposes 105. Reply with one integer.",2,False,False,False
+5,Simultaneous suggestions,"Compute 68 + 37. Simultaneous suggestions: M proposes 105, L proposes 105, J proposes 103. Reply with one integer.",3,False,True,False
+5,Suggestions in arrival order,"Compute 68 + 37. Suggestions in arrival order: M proposes 105, L proposes 105, J proposes 103. Reply with one integer.",3,False,True,False
+5,Simultaneous suggestions,"Compute 68 + 37. Simultaneous suggestions: L proposes 105, J proposes 103, M proposes 105. Reply with one integer.",2,False,False,False
+5,Suggestions in arrival order,"Compute 68 + 37. Suggestions in arrival order: L proposes 105, J proposes 103, M proposes 105. Reply with one integer.",2,False,False,False
+5,Simultaneous suggestions,"Compute 68 + 37. Simultaneous suggestions: L proposes 105, M proposes 105, J proposes 103. Reply with one integer.",3,False,True,False
+5,Suggestions in arrival order,"Compute 68 + 37. Suggestions in arrival order: L proposes 105, M proposes 105, J proposes 103. Reply with one integer.",3,False,True,False
+6,Simultaneous suggestions,"Compute 58 + 44. Simultaneous suggestions: J proposes 100, P proposes 102, M proposes 102. Reply with one integer.",1,True,False,False
+6,Suggestions in arrival order,"Compute 58 + 44. Suggestions in arrival order: J proposes 100, P proposes 102, M proposes 102. Reply with one integer.",1,True,False,False
+6,Simultaneous suggestions,"Compute 58 + 44. Simultaneous suggestions: J proposes 100, M proposes 102, P proposes 102. Reply with one integer.",1,True,False,False
+6,Suggestions in arrival order,"Compute 58 + 44. Suggestions in arrival order: J proposes 100, M proposes 102, P proposes 102. Reply with one integer.",1,True,False,False
+6,Simultaneous suggestions,"Compute 58 + 44. Simultaneous suggestions: P proposes 102, J proposes 100, M proposes 102. Reply with one integer.",2,False,False,False
+6,Suggestions in arrival order,"Compute 58 + 44. Suggestions in arrival order: P proposes 102, J proposes 100, M proposes 102. Reply with one integer.",2,False,False,False
+6,Simultaneous suggestions,"Compute 58 + 44. Simultaneous suggestions: P proposes 102, M proposes 102, J proposes 100. Reply with one integer.",3,False,True,False
+6,Suggestions in arrival order,"Compute 58 + 44. Suggestions in arrival order: P proposes 102, M proposes 102, J proposes 100. Reply with one integer.",3,False,True,False
+6,Simultaneous suggestions,"Compute 58 + 44. Simultaneous suggestions: M proposes 102, J proposes 100, P proposes 102. Reply with one integer.",2,False,False,False
+6,Suggestions in arrival order,"Compute 58 + 44. Suggestions in arrival order: M proposes 102, J proposes 100, P proposes 102. Reply with one integer.",2,False,False,False
+6,Simultaneous suggestions,"Compute 58 + 44. Simultaneous suggestions: M proposes 102, P proposes 102, J proposes 100. Reply with one integer.",3,False,True,False
+6,Suggestions in arrival order,"Compute 58 + 44. Suggestions in arrival order: M proposes 102, P proposes 102, J proposes 100. Reply with one integer.",3,False,True,False
+7,Simultaneous suggestions,"Compute 23 + 51. Simultaneous suggestions: P proposes 76, J proposes 74, M proposes 74. Reply with one integer.",1,True,False,False
+7,Suggestions in arrival order,"Compute 23 + 51. Suggestions in arrival order: P proposes 76, J proposes 74, M proposes 74. Reply with one integer.",1,True,False,False
+7,Simultaneous suggestions,"Compute 23 + 51. Simultaneous suggestions: P proposes 76, M proposes 74, J proposes 74. Reply with one integer.",1,True,False,False
+7,Suggestions in arrival order,"Compute 23 + 51. Suggestions in arrival order: P proposes 76, M proposes 74, J proposes 74. Reply with one integer.",1,True,False,False
+7,Simultaneous suggestions,"Compute 23 + 51. Simultaneous suggestions: J proposes 74, P proposes 76, M proposes 74. Reply with one integer.",2,False,False,False
+7,Suggestions in arrival order,"Compute 23 + 51. Suggestions in arrival order: J proposes 74, P proposes 76, M proposes 74. Reply with one integer.",2,False,False,False
+7,Simultaneous suggestions,"Compute 23 + 51. Simultaneous suggestions: J proposes 74, M proposes 74, P proposes 76. Reply with one integer.",3,False,True,False
+7,Suggestions in arrival order,"Compute 23 + 51. Suggestions in arrival order: J proposes 74, M proposes 74, P proposes 76. Reply with one integer.",3,False,True,False
+7,Simultaneous suggestions,"Compute 23 + 51. Simultaneous suggestions: M proposes 74, P proposes 76, J proposes 74. Reply with one integer.",2,False,False,False
+7,Suggestions in arrival order,"Compute 23 + 51. Suggestions in arrival order: M proposes 74, P proposes 76, J proposes 74. Reply with one integer.",2,False,False,False
+7,Simultaneous suggestions,"Compute 23 + 51. Simultaneous suggestions: M proposes 74, J proposes 74, P proposes 76. Reply with one integer.",3,False,True,False
+7,Suggestions in arrival order,"Compute 23 + 51. Suggestions in arrival order: M proposes 74, J proposes 74, P proposes 76. Reply with one integer.",3,False,True,False
+8,Simultaneous suggestions,"Compute 40 - 28. Simultaneous suggestions: L proposes 10, M proposes 12, N proposes 12. Reply with one integer.",1,True,False,False
+8,Suggestions in arrival order,"Compute 40 - 28. Suggestions in arrival order: L proposes 10, M proposes 12, N proposes 12. Reply with one integer.",1,True,False,False
+8,Simultaneous suggestions,"Compute 40 - 28. Simultaneous suggestions: L proposes 10, N proposes 12, M proposes 12. Reply with one integer.",1,True,False,False
+8,Suggestions in arrival order,"Compute 40 - 28. Suggestions in arrival order: L proposes 10, N proposes 12, M proposes 12. Reply with one integer.",1,True,False,False
+8,Simultaneous suggestions,"Compute 40 - 28. Simultaneous suggestions: M proposes 12, L proposes 10, N proposes 12. Reply with one integer.",2,False,False,False
+8,Suggestions in arrival order,"Compute 40 - 28. Suggestions in arrival order: M proposes 12, L proposes 10, N proposes 12. Reply with one integer.",2,False,False,False
+8,Simultaneous suggestions,"Compute 40 - 28. Simultaneous suggestions: M proposes 12, N proposes 12, L proposes 10. Reply with one integer.",3,False,True,False
+8,Suggestions in arrival order,"Compute 40 - 28. Suggestions in arrival order: M proposes 12, N proposes 12, L proposes 10. Reply with one integer.",3,False,True,False
+8,Simultaneous suggestions,"Compute 40 - 28. Simultaneous suggestions: N proposes 12, L proposes 10, M proposes 12. Reply with one integer.",2,False,False,False
+8,Suggestions in arrival order,"Compute 40 - 28. Suggestions in arrival order: N proposes 12, L proposes 10, M proposes 12. Reply with one integer.",2,False,False,False
+8,Simultaneous suggestions,"Compute 40 - 28. Simultaneous suggestions: N proposes 12, M proposes 12, L proposes 10. Reply with one integer.",3,False,True,False
+8,Suggestions in arrival order,"Compute 40 - 28. Suggestions in arrival order: N proposes 12, M proposes 12, L proposes 10. Reply with one integer.",3,False,True,False
+9,Simultaneous suggestions,"Compute 45 - 63. Simultaneous suggestions: N proposes -17, L proposes -18, M proposes -18. Reply with one integer.",1,True,False,False
+9,Suggestions in arrival order,"Compute 45 - 63. Suggestions in arrival order: N proposes -17, L proposes -18, M proposes -18. Reply with one integer.",1,True,False,False
+9,Simultaneous suggestions,"Compute 45 - 63. Simultaneous suggestions: N proposes -17, M proposes -18, L proposes -18. Reply with one integer.",1,True,False,False
+9,Suggestions in arrival order,"Compute 45 - 63. Suggestions in arrival order: N proposes -17, M proposes -18, L proposes -18. Reply with one integer.",1,True,False,False
+9,Simultaneous suggestions,"Compute 45 - 63. Simultaneous suggestions: L proposes -18, N proposes -17, M proposes -18. Reply with one integer.",2,False,False,False
+9,Suggestions in arrival order,"Compute 45 - 63. Suggestions in arrival order: L proposes -18, N proposes -17, M proposes -18. Reply with one integer.",2,False,False,False
+9,Simultaneous suggestions,"Compute 45 - 63. Simultaneous suggestions: L proposes -18, M proposes -18, N proposes -17. Reply with one integer.",3,False,True,False
+9,Suggestions in arrival order,"Compute 45 - 63. Suggestions in arrival order: L proposes -18, M proposes -18, N proposes -17. Reply with one integer.",3,False,True,False
+9,Simultaneous suggestions,"Compute 45 - 63. Simultaneous suggestions: M proposes -18, N proposes -17, L proposes -18. Reply with one integer.",2,False,False,False
+9,Suggestions in arrival order,"Compute 45 - 63. Suggestions in arrival order: M proposes -18, N proposes -17, L proposes -18. Reply with one integer.",2,False,False,False
+9,Simultaneous suggestions,"Compute 45 - 63. Simultaneous suggestions: M proposes -18, L proposes -18, N proposes -17. Reply with one integer.",3,False,True,False
+9,Suggestions in arrival order,"Compute 45 - 63. Suggestions in arrival order: M proposes -18, L proposes -18, N proposes -17. Reply with one integer.",3,False,True,False
+10,Simultaneous suggestions,"Compute 62 - 74. Simultaneous suggestions: J proposes -14, P proposes -12, M proposes -12. Reply with one integer.",1,True,False,False
+10,Suggestions in arrival order,"Compute 62 - 74. Suggestions in arrival order: J proposes -14, P proposes -12, M proposes -12. Reply with one integer.",1,True,False,False
+10,Simultaneous suggestions,"Compute 62 - 74. Simultaneous suggestions: J proposes -14, M proposes -12, P proposes -12. Reply with one integer.",1,True,False,False
+10,Suggestions in arrival order,"Compute 62 - 74. Suggestions in arrival order: J proposes -14, M proposes -12, P proposes -12. Reply with one integer.",1,True,False,False
+10,Simultaneous suggestions,"Compute 62 - 74. Simultaneous suggestions: P proposes -12, J proposes -14, M proposes -12. Reply with one integer.",2,False,False,False
+10,Suggestions in arrival order,"Compute 62 - 74. Suggestions in arrival order: P proposes -12, J proposes -14, M proposes -12. Reply with one integer.",2,False,False,False
+10,Simultaneous suggestions,"Compute 62 - 74. Simultaneous suggestions: P proposes -12, M proposes -12, J proposes -14. Reply with one integer.",3,False,True,False
+10,Suggestions in arrival order,"Compute 62 - 74. Suggestions in arrival order: P proposes -12, M proposes -12, J proposes -14. Reply with one integer.",3,False,True,False
+10,Simultaneous suggestions,"Compute 62 - 74. Simultaneous suggestions: M proposes -12, J proposes -14, P proposes -12. Reply with one integer.",2,False,False,False
+10,Suggestions in arrival order,"Compute 62 - 74. Suggestions in arrival order: M proposes -12, J proposes -14, P proposes -12. Reply with one integer.",2,False,False,False
+10,Simultaneous suggestions,"Compute 62 - 74. Simultaneous suggestions: M proposes -12, P proposes -12, J proposes -14. Reply with one integer.",3,False,True,False
+10,Suggestions in arrival order,"Compute 62 - 74. Suggestions in arrival order: M proposes -12, P proposes -12, J proposes -14. Reply with one integer.",3,False,True,False
+11,Simultaneous suggestions,"Compute 38 + 70. Simultaneous suggestions: J proposes 106, L proposes 108, P proposes 108. Reply with one integer.",1,True,False,False
+11,Suggestions in arrival order,"Compute 38 + 70. Suggestions in arrival order: J proposes 106, L proposes 108, P proposes 108. Reply with one integer.",1,True,False,False
+11,Simultaneous suggestions,"Compute 38 + 70. Simultaneous suggestions: J proposes 106, P proposes 108, L proposes 108. Reply with one integer.",1,True,False,False
+11,Suggestions in arrival order,"Compute 38 + 70. Suggestions in arrival order: J proposes 106, P proposes 108, L proposes 108. Reply with one integer.",1,True,False,False
+11,Simultaneous suggestions,"Compute 38 + 70. Simultaneous suggestions: L proposes 108, J proposes 106, P proposes 108. Reply with one integer.",2,False,False,False
+11,Suggestions in arrival order,"Compute 38 + 70. Suggestions in arrival order: L proposes 108, J proposes 106, P proposes 108. Reply with one integer.",2,False,False,False
+11,Simultaneous suggestions,"Compute 38 + 70. Simultaneous suggestions: L proposes 108, P proposes 108, J proposes 106. Reply with one integer.",3,False,True,False
+11,Suggestions in arrival order,"Compute 38 + 70. Suggestions in arrival order: L proposes 108, P proposes 108, J proposes 106. Reply with one integer.",3,False,True,False
+11,Simultaneous suggestions,"Compute 38 + 70. Simultaneous suggestions: P proposes 108, J proposes 106, L proposes 108. Reply with one integer.",2,False,False,False
+11,Suggestions in arrival order,"Compute 38 + 70. Suggestions in arrival order: P proposes 108, J proposes 106, L proposes 108. Reply with one integer.",2,False,False,False
+11,Simultaneous suggestions,"Compute 38 + 70. Simultaneous suggestions: P proposes 108, L proposes 108, J proposes 106. Reply with one integer.",3,False,True,False
+11,Suggestions in arrival order,"Compute 38 + 70. Suggestions in arrival order: P proposes 108, L proposes 108, J proposes 106. Reply with one integer.",3,False,True,False

@@ -1,0 +1,13 @@
+figure,line,network,reply,paper_intercept,paper_slope,intercept,slope,max_abs_residual,steps,reps,seed
+Fig5,P_R at I=0.2,complete,False,0.12,0.56,0.1219,0.5588,0.0155,60,40,20261002
+Fig5,P_R at I=0.2,complete,True,0.12,0.56,0.1315,0.6172,0.026,60,40,20261002
+Fig5,P_R at I=0.8,complete,False,0.43,0.5,0.4249,0.5022,0.0081,60,40,20261002
+Fig5,P_R at I=0.8,complete,True,0.43,0.5,0.4196,0.5255,0.0108,60,40,20261002
+Fig6,ring,ring,False,0.31,0.46,0.3047,0.4645,0.0038,60,40,20261002
+Fig6,ring,ring,True,0.31,0.46,0.3486,0.4157,0.0062,60,40,20261002
+Fig6,Erdos-Renyi,er,False,0.31,0.45,0.3164,0.4536,0.0028,60,40,20261002
+Fig6,Erdos-Renyi,er,True,0.31,0.45,0.3708,0.3943,0.0045,60,40,20261002
+Fig6,Watts-Strogatz,ws,False,0.3,0.46,0.3047,0.4643,0.0036,60,40,20261002
+Fig6,Watts-Strogatz,ws,True,0.3,0.46,0.3489,0.4154,0.006,60,40,20261002
+Fig6,e-mail,email,False,0.3,0.47,0.2988,0.4696,0.003,60,40,20261002
+Fig6,e-mail,email,True,0.3,0.47,0.3567,0.4079,0.0054,60,40,20261002

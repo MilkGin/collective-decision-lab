@@ -1,0 +1,5 @@
+# Python 3.12, research runs only. No packages needed for run or verify.
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+-r study/field13/requirements.txt

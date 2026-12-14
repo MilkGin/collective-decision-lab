@@ -1,0 +1,10 @@
+all-weak bifurcation 873/9373 0.09313986983889896
+rho 0.0 redraw P(weak) 0.0 redraw expected next acc 0.84375
+rho 0.1 redraw P(weak) 0.05 redraw expected next acc 0.83713375
+0 acc 0.84375 W-S -0.06875 gold* 0.0
+1 acc 0.80625 W-S -0.027125 gold* 0.0
+2 acc 0.741 W-S 0.0428 gold* 0.29971988795518206
+3 acc 0.7046 W-S 0.05008 gold* 0.3336886993603412
+rho 0.2 redraw P(weak) 0.5 redraw expected next acc 0.774175
+rho 0.5 redraw P(weak) 0.95 redraw expected next acc 0.69210625
+rho 1.0 redraw P(weak) 0.95 redraw expected next acc 0.6596875

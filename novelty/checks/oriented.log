@@ -1,0 +1,8 @@
+                                  mean         se      lower      upper
+layout                                                                 
+HHHHHLLLLLNNNNNHHHHNNNNLLLL 0.00941290 0.00009921 0.00910995 0.00971584
+HHHHHLLLLNNNNNLLLLLHHHHNNNN 0.00780875 0.00009567 0.00751659 0.00810090
+HHHHHNNNNLLLLLLHHHHLLLNNNNN 0.00996161 0.00009503 0.00967143 0.01025180
+HHHHHLLLNNNNNLLLLLLHHHHNNNN 0.00813087 0.00009640 0.00783651 0.00842523
+pair 1 same oriented k-words for [1, 2, 3, 4, 5] at .009 lower margin: 0.00010995417502673334
+pair 2 same oriented k-words for [1, 2, 3, 4, 5] at .009 lower margin: 0.0005747684781491486

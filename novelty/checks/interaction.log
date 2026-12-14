@@ -1,0 +1,21 @@
+                  recent  history  interaction
+subject                                       
+biology            0.252   -0.022        0.273
+business           0.195   -0.090        0.285
+chemistry          0.347   -0.098        0.445
+computer science   0.413    0.122        0.292
+economics          0.592   -0.117        0.708
+engineering        2.035   -0.095        2.130
+health             1.290   -0.170        1.460
+history            1.406    0.467        0.939
+law                3.372   -0.698        4.070
+math               0.393   -0.248        0.642
+other              0.635   -0.073        0.708
+philosophy         2.257    0.120        2.137
+physics            1.375    0.040        1.335
+psychology         0.327    0.205        0.122
+recent         1.063384
+history       -0.047024
+interaction    1.110408
+dtype: float64
+paired percentile interval (subjects) [0.62714243 1.6986284 ]

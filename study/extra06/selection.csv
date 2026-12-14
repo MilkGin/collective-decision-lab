@@ -1,0 +1,41 @@
+candidate_id,repo,column,hf_api_status,decision,logged_revision
+1,meta-llama/Meta-Llama-3-8B,M01,200,included,db0a9a321c769ebd745b28f3509a6f14ee9a3eb5
+2,mistralai/Mistral-7B-v0.1,M02,200,included,7b4f5b61de1f8f11f143aa59f90349d79b8d16e5
+3,Qwen/Qwen1.5-7B,M03,200,included,9145a4e6fa848d313020cb90818aebe53c8af54e
+4,google/gemma-7b,M04,200,included,7564338502c91c9291ecb04ea4718d75d3cd1043
+5,01-ai/Yi-6B,M05,200,included,d7774e4e16ec1c907ad05ae5a44897c30bfeba71
+6,tiiuae/falcon-7b,M06,200,included,1bc1a643e57ba5b96fc8cce4e9ade85e04f82d5e
+7,deepseek-ai/deepseek-llm-7b-base,,401,no public details obtained from this endpoint,
+8,internlm/internlm2-7b,,401,no public details obtained from this endpoint,
+9,baichuan-inc/Baichuan2-7B-Base,,401,no public details obtained from this endpoint,
+10,microsoft/phi-2,M07,200,included,ffbee054726981feed0f91879cd7e023a868cb58
+11,EleutherAI/pythia-6.9b,,401,no public details obtained from this endpoint,
+12,facebook/opt-6.7b,M08,200,included,cd1f7c1edebe7e5ef0d1c6a8376e74158d0eea76
+13,mosaicml/mpt-7b,M09,200,included,6298d5368d34454950e54dea552c7708f7403c89
+14,stabilityai/stablelm-base-alpha-7b,M10,200,included,00b0f8190adcdc2835ffd61c48e916760bc8a9c7
+15,openlm-research/open_llama_7b_v2,M11,200,included,36577818194dc76e08a24c53ace5416d554c3b34
+16,bigscience/bloom-7b1,M12,200,included,b942710bb6cfb060186be06495b4fd82e86eb2d1
+17,Deci/DeciLM-7B,M13,200,included,77251b39a4d5b7e0027a2c70921b9fef30d20947
+18,upstage/SOLAR-10.7B-v1.0,M14,200,included,3ff7c52c50ee7ca1157bb2b09b4d701e564a160e
+19,togethercomputer/RedPajama-INCITE-7B-Base,M15,200,included,e8767070bebef1c494f2d3fd1b16df52e73753a3
+20,AI-Sweden-Models/gpt-sw3-6.7b-v2,M16,200,included,ee05a30502dc85c0a3dbbd199f907b43b953b5a2
+21,EleutherAI/gpt-j-6b,M17,200,included,d7a94c6a73652919b68f419984d49681aec3ce82
+22,meta-llama/Llama-2-7b-hf,,200,latest ARC and HS each have only 10 records,297e285fda3d6fb174210a88a941e99e98056f34
+23,stabilityai/stablelm-2-1_6b,M18,200,included,7b0fe7a1b42a62961cded6f41af1a8125d0df0a0
+24,allenai/OLMo-7B,,401,no public details obtained from this endpoint,
+25,Qwen/Qwen-7B,M19,200,included,8ba996bd4d66022c1cec7c1deedd92afb656bdc5
+26,google/gemma-2b,M20,200,included,169ea8a9c3528d61acdb2c164d0d51b76aca712e
+27,lmsys/vicuna-7b-v1.5,,200,not needed,dc88a320c9a5981812b204910aaf20e99ece677e
+28,EleutherAI/gpt-neox-20b,,200,not needed,009fb4a387b94a9a5bb13af3b4b8e19e1693b8a1
+29,mistralai/Mistral-7B-v0.3,,200,not needed,89a6bde6fc6dd12197789bd26d9c32c0cafd6c02
+30,microsoft/Phi-3-mini-4k-instruct,,200,not needed,1ab1a9435c2db6363526943e372bfac24a36ce34
+31,meta-llama/Llama-2-13b-hf,,200,not needed,0335fc4acc9a8eda4d616f93d53dee577bff076f
+32,meta-llama/Llama-2-70b-hf,,200,not needed,101de062efac85539ad6d289c96ec763d61e4787
+33,01-ai/Yi-34B,,200,not needed,7ed6744a3c59fb5e2fd3cd84c65b824c3249caad
+34,mistralai/Mixtral-8x7B-v0.1,,200,not needed,16af2ad182b956e94b1beefbfef1c3bf6084dce2
+35,Qwen/Qwen1.5-72B,,200,not needed,956be9d0f8a9dd9f6a0b87f619a6796533d8e6ef
+36,Qwen/Qwen1.5-14B,,200,not needed,92ec2971754541c4405faa836cb6c4955025db50
+37,google/gemma-2-9b,,401,not needed,
+38,google/gemma-2-27b,,401,not needed,
+39,internlm/internlm2-20b,,401,not needed,
+40,baichuan-inc/Baichuan2-13B-Base,,401,not needed,

@@ -1,0 +1,6 @@
+Integrated benefit 8.075634368956303e-05 MSE reduction 0.7814219802480136
+equal columns wedge_ 18
+equal columns hist_ 45
+HHHHHNNNNLLLLLLHHHHLLLNNNNN Counter({'HH': 12, 'NN': 12, 'LL': 12, 'HN': 6, 'LN': 6, 'HL': 6})
+HHHHHLLLNNNNNLLLLLLHHHHNNNN Counter({'HH': 12, 'LL': 12, 'NN': 12, 'HL': 6, 'LN': 6, 'HN': 6})
+selected pair margin lower bound 0.0005747684781491989
