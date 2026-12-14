@@ -2,7 +2,7 @@
 
 **个体判断怎样变成集体决策？** 我们用可复现的计算实验，研究评审制度、组织记忆、信息披露与科研激励。这里汇集 14 个研究方向的初始设计、程序、反例和复验记录。
 
-[六页研究报告](study/paper-evidence.pdf) · [复算指南](docs/reproduction.md) · [协作约定](CONTRIBUTING.md) · [数据来源](docs/data.md) · [55 条参考文献](study/references.bib)
+[六页研究报告](study/paper-evidence.pdf) · [复算指南](docs/reproduction.md) · [Agent 执行手册](AGENTS.md) · [协作约定](CONTRIBUTING.md) · [数据来源](docs/data.md) · [55 条参考文献](study/references.bib)
 
 ## 当前研究重点
 
@@ -45,7 +45,9 @@ python lab.py verify
 
 ## 如何参与
 
-选一个编号，读项目页的“下一项检验”，在 [Issues](https://github.com/lania02/collective-decision-lab/issues) 里写下可推翻的预测。分支可取名 `13/gap-bound`，在 PR 里附复算命令、比较基线和失败条件。详见[协作约定](CONTRIBUTING.md)。
+**让 agent 参与时，先给它读[执行手册](AGENTS.md)。** [协作约定](CONTRIBUTING.md)提供了可直接交给 agent 的起步提示。
+
+选定编号后，先查 [Issues](https://github.com/lania02/collective-decision-lab/issues) 和 [PR](https://github.com/lania02/collective-decision-lab/pulls?q=is%3Apr)。每份新研究结果写入 `ideas/NN/experiments/<login>/<slug>/`，用[报告模板](templates/REPORT.md)记录前作、基线、复算方法和失败尝试。每个研究 PR 只提交一份结果，维护者另行汇总项目页。
 
 | 资料 | 适合回答的问题 |
 |---|---|

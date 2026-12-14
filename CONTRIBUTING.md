@@ -1,29 +1,44 @@
 # 一起做研究
 
-先在[项目索引](README.md)找到两位编号，再看该页的下一项检验。每个方向都沿用同一个编号，方便跨实验引用。
+[方向索引](README.md) · [合作方 Agent 执行手册](AGENTS.md) · [研究报告模板](templates/REPORT.md) · [复算指南](docs/reproduction.md)
 
-## 从一个可检验的问题开始
+## 给合作方的起步提示
 
-1. 在 Issues 中选「研究计划」或「复现差异」，检索同编号的未完成任务，注明计划承担的工作和希望同事复核的环节。无需先为每个小改动写长方案。
-2. 以 `main` 为起点，建立 `13/gap-bound` 或 `06/independent-raters` 等短分支。保留原始 `design.md`、历史协议及其哈希。新增实验可放在 `ideas/NN/experiments/<简短名称>/`，附上入口、参数和所需输入。
-3. 做确认性研究时，在看结果前记录主指标、独立样本单位、比较基线、排除规则、阈值或区间以及会推翻假设的情况。提交这份方案后再运行。后加的检验明确标成探索性，记录改变原因。Git 记录便于审计，不等同于正式预注册。
-4. 结果写入独立目录。把必要的汇总表、生成方法与结论边界放进 PR，更新对应项目页。若优先级改变，同步更新首页。也欢迎提交可靠的反例、负结果和复现失败记录。
+将下面这段交给你的 agent，替换方向、任务和授权范围即可。若只需要复核已有 PR，请给出 PR 号及要查的关键主张。
 
-## 评审时看什么
+> 先读仓库根目录 AGENTS.md。我负责 13 号，请独立核对小规模路径图的最少位数。查已有 Issue、PR 和结果，列出与前作不同的检验。保留原始方案和参考表，给我可复算的证据、失败尝试、自检结果及 PR 草稿。本次只在本地工作。
 
-- 估计对象、分母与单位是否清楚？例如 06 的交互量是两种准确率优势之差，13 的超限布局占比与实际误判率含义不同。
-- 同一题库的重复排列、同一张图下的不同布局有没有被误算为独立样本？训练、校准和复测数据有无交叉？
-- 是否记录了输入版本、环境、随机种子、运行命令、异常和成本？原始答卷及带身份的记录按[数据说明](docs/data.md)处理。
-- 新增文献请附 DOI、作者稿或原始项目链接，写一句它对假设或新颖性有何影响。合并书目使用唯一 BibTeX key。
-- 优先让另一位同事用干净检出复跑最小例子。附上对比表或数值误差，并说明尚未核对的范围。
+## 从认领到合并
+
+| 阶段 | 谁负责 | 完成条件 |
+|---|---|---|
+| 认领 | 研究负责人 | 查重后在已有 Issue 续接，或按[研究计划](.github/ISSUE_TEMPLATE/research.md)记录子问题、范围、依赖和分工。有复现问题可用[差异模板](.github/ISSUE_TEMPLATE/reproduction.md) |
+| 执行 | 作者及受托 agent | 先复现相应基线。确认性研究先提交计划，随后提交结果。负结果和反例同样保留 |
+| 提交 | 每组一位整合者 | 一个研究 PR 只新增一个实验目录，按[PR 模板](.github/pull_request_template.md)写清前作、变化和证据。同一任务的修订推回原分支 |
+| 复核 | 另一位同事或独立 agent | 记录核查的提交 SHA，在隔离环境复跑最小例子或检查关键证明，区分数值吻合、假设成立与可推广性 |
+| 收录 | 维护者 | 按最新主线与 PR 内容决定合并。单独汇总到项目页和书目，保留旧判断的依据与失败条件 |
+
+研究分支采用 `NN/<login>/<slug>`，新增目录为 `ideas/NN/experiments/<login>/<slug>/`。例如，分支 `13/octocat/path-gap` 对应 `ideas/13/experiments/octocat/path-gap/REPORT.md`。题号沿用 01–14。后续改进另建目录，报告的 `builds_on` 指向前一份证据。共享脚本、协作规则、索引或存档纠错走单独的维护 PR。
 
 ## 提交前
 
+从根目录运行。研究结果 PR 在暂存本次文件后，额外运行 `python -m tools.check_submission --base origin/main`。若主仓库远端名为 `upstream`，改用 `upstream/main`。
+
 ```bash
+git status --short --branch
+git diff --cached --check
+git diff --cached --name-status origin/main
 python lab.py verify
 python -m unittest discover -s tests -v
-git status --short
-git diff --cached --stat
 ```
 
-CI 在主分支推送和 PR 时运行离线检查。重模拟、原始数据下载与模型调用不由 CI 触发。新增代码尽量把可复用逻辑与批量运行入口分开。历史脚本中有按源码文本生成变体的步骤，修改 `screening/screen.py` 或 `screening/simulate.cpp` 后尤其要核对生成结果。
+目录检查只核对新增范围、报告存在性及部分敏感文件名。作者和复核者仍需检查内容、逐项复算、确认输入权利和独立样本单位。CI 自动运行离线测试，不会下载答卷、替你运行所有深入实验或决定是否合并。
+
+## 维护时注意
+
+- 保护事前协议、哈希、原始 `design.md` 及冻结数据。项目页保留与设计页相同的首行和 `python lab.py run NN` 入口。修订已有结论时给出版本、证据与影响范围。
+- 新增文献附 DOI、作者稿或原始项目链接，说明对假设或新颖性的影响。合并书目用唯一 BibTeX key。
+- 入口与批量计算分离。新增输入依赖时检查 `tools/replay.py` 的复制范围。部分历史变体从源码文本生成，修改 `screening/screen.py` 或 `screening/simulate.cpp` 后核对生成结果。不要批量转换 CSV 换行。
+- 按[数据说明](docs/data.md)处理答卷、日志和盲测。若复核者无法取得必要输入，请标出实际核查的范围。
+
+协作方式参考 Few Shots 的 [PR #62](https://github.com/few-shots/few-shots/pull/62) 与 [PR #64](https://github.com/few-shots/few-shots/pull/64)。两次提交分别保留证据，后者标明前作。本仓库采用可追溯的研究记录与人工合并，允许贡献未达预期的结果。
