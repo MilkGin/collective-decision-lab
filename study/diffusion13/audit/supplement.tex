@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor,tikz,fancyhdr}
+\definecolor{navy}{HTML}{182F46}
+\definecolor{sea}{HTML}{006B61}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A54520}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Critical tolerance and column recovery in diffusion codes},pdfauthor={Internal review draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Critical tolerance and column recovery in diffusion codes}
+\fancyhead[R]{\small\sffamily\color{sea}Problem 13}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}14 December 2026 \quad / \quad Proof audit \quad / \quad Draft for review}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.6pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newtheoremstyle{main}{9pt}{7pt}{\itshape}{}{\bfseries\color{navy}}{.}{.55em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\B}{\mathsf B}
+\newcommand{\samp}[1]{\texttt{#1}}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{sea}COLLECTIVE DECISION LAB \hfill PROOF AUDIT \ \ / \ \ 14 DEC 2026\par}
+\vspace{4pt}\hrule\vspace{14pt}
+{\noindent\color{navy}\LARGE\bfseries Critical tolerance and column recovery\\[2pt] in diffusion codes\par}
+\vspace{7pt}
+\noindent{\large\color{muted}A supplement to \emph{The bit complexity of diffusion curves on trees}}\par
+\vspace{14pt}
+\noindent\textbf{Summary.}
+We examine two steps in the draft at revision \samp{e7d23a8}. At regret tolerance $p/2$, we determine the worst extra communication to within a bounded additive term for connected graphs with up to $N$ excess edges. The result locates the first obstruction to the zero-bit conclusion of Theorem~9 at cycle rank of order $\log N$. We also extend the two-version identity of Lemma~13 to every data column, and construct a real open probability at which the first differing increment of one version cancels exactly. Neither example contradicts the corresponding statement in that draft.
+
+\section{Protocol and main result}
+A connected simple graph $G$ on $N$ vertices is public. Edges are independently open with fixed probability $p\in(0,1)$, once and for all. Write $F_t$ for the expected fraction within open distance $t$ of the private seed set $S$, and $F_\infty=F_{N-1}$. The public multiset of anonymous marked rooted induced balls has fixed radius $r\ge1$. In particular it determines $F_1$.
+
+A deterministic fixed-length message must serve every later choice of deadline $1\le t<N$ and cost in $[0,1]$. Accepting yields coverage minus cost, rejecting yields zero. Within one public class, two coverage values differing by more than $2\eps$ force distinct messages by querying their midpoint. Conversely, any group of curves with diameter at most $2\eps$ at each deadline can share one message by thresholding at the midpoint of its extrema.
+
+Let $\B(N,q)$ be the worst minimum number of extra bits at $\eps=p/2$ over classes on graphs of cycle rank $|E|-N+1\le q$, with no degree restriction. Logarithms without subscripts are natural.
+\begin{theorem}\label{thm:critical}
+For fixed $p,r$, uniformly for integers $0\le q\le N$ and sufficiently large $N$,
+\begin{equation}\label{eq:boundary}
+ \B(N,q)=\log_2\!\left(1+\frac{q}{\log N}\right)+O_{p,r}(1).
+\end{equation}
+There are constants $c_p,C_{p,r}>0$ such that $\B(N,q)=0$ for $q\le c_p\log N$ and $\B(N,q)\ge1$ for $q\ge C_{p,r}\log N$ in this range.
+\end{theorem}
+\noindent The zero-bit and positive-bit assertions need their own proofs. An additive constant in \eqref{eq:boundary} alone cannot certify zero bits. This supplement makes no claim about optimal constants in the cutoff or about priority.
+\newpage
+
+\section{A lower bound with redundant links}\label{sec:lower}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1.19cm,y=.83cm, every node/.style={font=\small},line cap=round]
+\foreach \j in {0,1,2,3,4,5,6,7,8}{
+ \foreach \a in {-.36,0,.36}{
+  \draw[muted] (\j,0)--(\j+.5,\a)--(\j+1,0);
+  \fill[muted] (\j+.5,\a) circle(1.65pt);
+ }
+}
+\foreach \j in {0,...,9}{
+ \fill[navy] (\j,0) circle(2.5pt);
+ \node[navy,above] at (\j,.38) {$h_{\j}$};
+}
+\foreach \j in {3,5,7}{
+ \draw[sea,line width=1.3pt] (\j,0) circle(4.8pt);
+}
+\foreach \x in {-1.12,-.75,-.38}{
+ \draw[rust] (0,0)--(\x,-1.1);
+ \fill[rust] (\x,-1.1) circle(2.0pt);
+}
+\foreach \x in {.1,.5,.9}{
+ \draw[rust] (0,0)--(\x,-1.6)--(1,0);
+ \fill[rust] (\x,-1.6) circle(2.0pt);
+}
+\node[anchor=east,rust,font=\footnotesize] at (-.06,-1.85) {single};
+\node[anchor=west,rust,font=\footnotesize] at (.3,-1.85) {shared};
+\node[sea] at (5,-1.17) {one seed at a circled hub};
+\node[muted,font=\footnotesize] at (5,-1.85) {Each link uses $m$ disjoint paths of two edges.};
+\end{tikzpicture}
+\caption{Schematic of the chain. All orange targets are additional vertices. The proof places the eligible seed sites away from both ends.}
+\end{figure}
+Let $\kappa=-\log(1-p^2)$, $m=\ceil{3\log N/\kappa}$ and $s=\floor{c q/m}$ for a sufficiently small $c=c(p)>0$. It suffices to work when $q/\log N$ is larger than a constant depending on $p,r$. Use hubs $h_0,\ldots,h_s$. For each consecutive pair insert $m$ distinct degree-two vertices adjacent to that pair. This gives $V_0=1+s(m+1)$ vertices. Of the $P=N-V_0$ remaining vertices, connect all to $h_0$ and also connect $J=\floor{q/4}$ of them to $h_1$. These are the targets. For small $c$ and large $N$, $P\ge J$ and the cycle rank is exactly
+\[
+ s(m-1)+J\le q.
+\]
+The link between $h_0$ and $h_1$ already contains $m$ two-edge paths before any targets are added.
+
+Use a single seed at $h_d$ for $d=r+2,r+4,\ldots$ up to $s-r-1$. All eligible sites have identical unmarked radius-$2r$ balls. Placing a mark changes the types only at roots within radius $r$, so every layout has the same public multiset. There are $\Omega_{p,r}(q/\log N)$ choices, at least two above a suitable constant threshold.
+
+For two distinct choices $d<d'$, observe at $2d+1$. No target can yet have been reached from $h_{d'}$, even via $h_1$. With probability at least $1-s(1-p^2)^m\ge1-N^{-2}$, all links have an open two-edge path using only the $m$ intermediate vertices. This event is independent of the target edges. The early layout then has reached $h_0,h_1$ in time to try both available routes to a shared target. The coverage gap is at least
+\begin{equation}\label{eq:gain}
+ \frac{pP+p(1-p)J-N^{-1}-V_0}{N}>p .
+\end{equation}
+Indeed $V_0\le1+2cq$, so it suffices to take $2(1+p)c<p(1-p)/4$ with strict slack. This proves the lower estimates of Theorem~\ref{thm:critical}.
+
+\section{Controlling the last useful deadline}\label{sec:upper}
+For an individual layout let $d$ be the number of edges crossing from seeds to nonseeds. In every open graph, assign to each vertex first reached after time one its last edge in an open shortest-path forest. These edges are distinct and have two nonseed endpoints. A crossing edge must be open for any such arrival. Thus
+\begin{equation}\label{eq:mass}
+ F_\infty-F_1\le p\frac{N-1+q-d}{N}\bigl(1-(1-p)^d\bigr).
+\end{equation}
+For $d\ge q-1$ this is at most $p$. For $d<q-1$ and $q\le \log N/(2|\log(1-p)|)$, the last factor is at most $1-N^{-1/2}$, so the same conclusion holds for large $N$. This proves the zero-bit assertion.
+
+We may assign one message to all layouts with $F_\infty-F_1\le p$. Call every remaining layout high. For high layouts $d<q-1$, and $F_\infty-F_1\le 2p$ as $q\le N$. We will encode their nondecreasing bin indices in the two bins $[0,p]$ and $(p,2p]$ for $F_t-F_1$ up to time $T+1$, where
+\[
+ A=\tfrac18\log N,\quad
+ K_p=\sup_{\ell\ge1}\ell\big[-\log(1-p^\ell)\big]<\infty,\qquad
+ T=\ceil{4 K_p(6q+1)/A}+1 .
+\]
+It remains to control later deadlines. We prove the needed passage-time estimates without assuming that paths with common segments are independent.
+
+\subsection{Reducing to independent links}
+In a high layout identify all seeds as one source. This preserves the distance to the nearest seed. Delete loops and keep parallel edges. The contracted graph has cycle rank at most $q+d-1\le2q$. Indeed each component of the induced seed graph has a crossing edge, so deleting its internal edges when identifying all seeds increases the cycle rank by at most $d-1$. Our terminal is either a nonseed vertex or a pair of adjacent nonseeds. In the latter case contract their edge and discard loops, so passage time is the earlier of their two arrivals. This additional contraction does not increase the cycle rank.
+
+Discard edges on no simple source-to-terminal path, keeping the union of those paths. Suppress internal degree-two vertices, giving each resulting link its original length $\ell$. Distinct link interiors are disjoint, so these links independently transmit with probability $p^\ell$, taking time $\ell$ if successful. A link has to open end to end to be used by a simple path. No internal vertex has degree less than three now. If $M$ is the number of links and $v$ the number of vertices, then $2M\ge3(v-2)+2$ and $M-v+1\le2q$. Hence
+\[
+ M\le 6q+1.
+\]
+The reduction is performed separately for each terminal. No independence between estimates for different terminals is required.
+
+\subsection{Revealing a link only at completion}
+Use integer times starting at zero. On reaching the first endpoint of a link at time $t$, schedule a test at $t+\ell$. Settle all arrivals at a given time together. If the other endpoint is reached before the test, discard the pending test. A failed link is never retried. Tests with the same completion time can be revealed together. This computes the ordinary open weighted distance $D$ to the terminal. In particular no information about a pending test is needed in order to discard it.
+
+After the arrivals and scheduling at time $t$, let $\mathcal A_t$ be the pending links that still have one unreached endpoint. Conditional on the revealed history, their states are independent with their original probabilities. Until the terminal is reached, the probability that all these tests fail is
+\[
+ e^{-C_t},\qquad C_t=\sum_{e\in\mathcal A_t}-\log(1-p^{\ell_e}).
+\]
+On this event the exploration cannot reach any new vertex. The formula includes an empty frontier, of capacity zero. Each link is pending at most $\ell_e$ times, giving the deterministic bound
+\begin{equation}\label{eq:capacity}
+ \sum_{t\ge0} C_t\le K_p M<TA/4 .
+\end{equation}
+We put $C_t=0$ after stopping. Call a time cheap when $C_t\le A$.
+
+\begin{lemma}\label{lem:late}
+For every such terminal,
+\begin{align}
+ \Prb(D>T)&\le N^{1/8}\Prb(D=\infty),\label{eq:short}\\
+ \Prb(T<D<\infty)&=o(1)\qquad(q\ge\sqrt N),\label{eq:long}
+\end{align}
+where the second estimate tends to zero uniformly in the indicated parameters.
+\end{lemma}
+\begin{proof}
+If $D>T$, a cheap time occurs before $T$ by \eqref{eq:capacity}. Stop at the first cheap time before $T$ with the terminal unreached, if any. This is a rule based only on revealed tests. On every history at this stopping time the conditional probability of never reaching the terminal is at least $e^{-A}=N^{-1/8}$. Summing over the stopping histories proves \eqref{eq:short}. In particular the argument does not condition on the future event $D>T$.
+
+For \eqref{eq:long}, temporarily remove links longer than $L=\ceil{4\log N/\log(1/p)}$. The probability any removed link was open is at most $(6q+1)N^{-4}$. The remaining exploration still satisfies \eqref{eq:capacity}. At a cheap time, with probability at least $N^{-1/8}$ all pending tests fail. In that case the exploration is exhausted within the next $L$ time steps.
+
+Select the first cheap time before $T$ with the search live and the terminal unreached, then the next such time at least $L$ steps later, and so on. On an eventual delivery strictly after $T$, more than half of the times $0,\ldots,T-1$ are cheap and live, so the greedy rule selects at least $J=\floor{T/(2L)}$ observations. To make a further selection the search must avoid complete failure at the current one. To deliver after the last observation it must also avoid failure there. By iterated conditioning, the probability of this event is at most
+\[
+ (1-N^{-1/8})^J.
+\]
+Indeed, the probability of reaching the next observation is at most $1-N^{-1/8}$ times the probability of reaching the current one, since the next selection requires survival for at least $L$ steps. For $q\ge\sqrt N$, $J\gtrsim_p \sqrt N/(\log N)^2$ and the displayed bound tends to zero. Adding back the probability of an open removed link proves the claim.
+\end{proof}
+
+\subsection{The two ranges of cycle rank}
+When $q\ge\sqrt N$, average \eqref{eq:long} over target vertices to obtain $F_\infty-F_T\le p/2$ for large $N$. Add a width-$p/2$ bin for $F_T$ to the message. Two layouts sharing that bin differ by at most $p$ at each later time.
+
+Suppose next that $q<\sqrt N$ and the layout is high. Write $E'$ for the nonseed edges, with $m'=|E'|$. For $e=uv$ in $E'$ let $D_e$ be the first arrival at either endpoint, $\delta_e=\Prb(D_e=\infty)$. The variable $D_e$ is independent of the state of $e$ itself, since an earliest path to either endpoint never needs $e$. The assignment preceding \eqref{eq:mass} uses only open edges with $D_e<\infty$. Thus
+\[
+ pN<N(F_\infty-F_1)\le p\sum_{e\in E'}(1-\delta_e),\qquad
+ m'>N,\qquad\sum_{e\in E'}\delta_e\le q.
+\]
+A spanning forest of the nonseed graph has at least $m'-q$ edges. Root each component and associate each forest edge to its child, giving distinct vertices. Each child is reached by $T+1$ whenever its edge is open and $D_e\le T$. By \eqref{eq:short},
+\[
+ F_{T+1}\ge \frac pN\big(m'-q-N^{1/8}q\big).
+\]
+The forest also shows that $|S|\le q$, and $F_1\le (|S|+d)/N\le2q/N$. Consequently $F_{T+1}-F_1\ge p-o(1)$ uniformly, while $F_\infty-F_1\le p(1+q/N)$. All the high layouts in a public class thus have diameter at most $p$ after $T+1$ for large $N$.
+
+In both ranges the extra field, if used, has bounded size. A nondecreasing two-bin sequence up to $T+1$ has at most $T+2$ choices. Including the low layouts, the number of messages is $O_p(1+q/\log N)$. This proves the upper bound and completes Theorem~\ref{thm:critical}. \hfill$\square$
+
+\newpage
+\section{Two attacks on fixed-tolerance arguments}\label{sec:witness}
+
+\subsection{A graph where the zero-bit conclusion fails}
+Take $r=1$, $p=1/2$ and $\eps=1/4$. Start with $u,v,a,b,w$ and the edge $wa$. Add 8 disjoint two-edge paths from $u$ to each of $a,b$, 16 from $v$ to $w$, and 128 from $a$ to $b$. All internal vertices are new. The graph has $165$ vertices, $321$ edges and cycle rank $157$. It is triangle-free. Both $u$ and $v$ have degree 16 with only degree-two neighbors, so their single-seed marked one-ball histograms coincide.
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=1cm,every node/.style={font=\small}]
+\foreach \x/\y/\z in {0/0/u,2/1/a,2/-1/b,4/1/w,6/1/v}{
+ \node[draw=navy,fill=white,circle,inner sep=2pt,minimum size=5.6mm] (\z) at (\x,\y) {$\z$};
+}
+\draw[very thick,sea] (u) -- node[above,sloped]{8 paths} (a);
+\draw[very thick,sea] (u) -- node[below,sloped]{8 paths} (b);
+\draw[very thick,sea] (a) -- node[right]{128 paths} (b);
+\draw[navy] (a) -- node[above]{one edge} (w);
+\draw[very thick,sea] (w) -- node[above]{16 paths} (v);
+\node[anchor=west,muted,font=\footnotesize] at (3.8,-.4) {Each teal path has two edges.};
+\end{tikzpicture}
+\end{center}
+
+Set $h_j=1-(1-p^2)^j$ and $A_j=j[p+(1-p)p h_{j-1}]$. If the starting endpoint of a bundle is seeded, $A_j$ counts its expected active intermediate vertices by step three. A direct edge works, or it fails and the other endpoint is reached through another intermediate vertex. Hence
+\begin{align*}
+ 165 F_3(\{u\})&=1+2A_8+(2+p)h_8+128[1-(1-p h_8)^2],\\
+ 165 F_3(\{v\})&=1+A_{16}+(1+p)h_{16}.
+\end{align*}
+The difference is $153856586695/283467841536>1/2$. At cost $339071475423/944892805120$ a common action exceeds the allowed loss on one layout. This is a finite example, with no claim that the graph is smallest.
+
+\subsection{The terminal field cannot simply be deleted}
+Consider the specific early-bin code of Theorem~9 in the original draft. A tail bound at a given horizon need not make the coarse bin list alone sufficient. Use $p=1/2$, $\eps=1/8$ and $r=1$. Join three hubs in a chain with links of length 12. At each hub grow 128 arms of length 24. Add $400000,200000,400000$ target leaves at the respective hubs. There are $V=9241$ nontargets and $N=1009241$ vertices.
+
+Place one seed on every arm, using distances $(3,4,18)$ in one layout and $(18,18,18)$ in the other. The one-ball histograms agree. Write $f(d)=p[1-(1-p^d)^{128}]$. Through time four both coverages are at most $(400000p+V)/N<1/4$, so all coarse bins for $F_t-F_1$ agree. For either layout the tail after step four is at most
+\[
+ \frac{200000p+10^6(f(18)+2p^{12})+V}{N}<1/8.
+\]
+The second early group is charged in full at rate $p$, any contribution across hubs requires an entire joining link, and the first early group has already delivered every possible local target arrival. Yet at time five the gap is at least $[400000f(3)+200000f(4)-V]/N>1/4$. The original proof retains a finer field for $F_T$. This example tests the sufficiency of the pairwise tail condition alone, without claiming any particular universal truncation horizon is optimal.
+
+\section{Reading any data column of the comb}\label{sec:column}
+
+We use the array of the original Lemma~13. Here are all the parameters needed for the identity. Fix $\alpha=1-p$, $w\ge2r+4$ with $p^w\le\alpha/4$, and positive integers $g,h,b,m$ with $gh\le2m$, $b2^h\le m$. A row is a comb interval of spine length $R=20wm$ edges, with its two endpoints seeded. Intervals in the full comb share only their seeded boundary site and the leaf attached there. Neither has late arrivals. The row index $j$ in each group $a=1,\ldots,g$ runs from 0 to $2^h-1$ with binary digits $j_\ell$, least significant first. Version $e=0,1$ has leaf labels at
+\[
+ X_{a\ell}+j_\ell+e,\qquad
+ X_{a\ell}=w((2(g-a)+1)h-\ell+1),\qquad 1\le\ell\le h .
+\]
+In addition, each row has $b$ leaf marks among the columns $i_c=5wm+wc$, $1\le c\le b2^h$, one per successive batch of $2^h$ columns. In each group, the assignment of rows to columns in each batch is a permutation. Consequently all marks are on separated, locally identical pieces of the spine, away from the fixed seeds. Moving the leaf marks preserves every radius-$r$ histogram.
+
+Let $I_e(A,t)$ denote the expected count of new activations at time $t$ for array $A$ in version $e$. For a column $c$, set $i=i_c$, $t=R-i+1$, and $\Delta_e=I_e(A,t)-I_e(B,t)$. Let $\delta_{a\ell}$ be digit $\ell$ of the row assigned to that column by $A$ in group $a$, minus the corresponding digit under $B$.
+
+\begin{proposition}\label{prop:all}
+For \emph{every} column, regardless of the other columns,
+\begin{equation}\label{eq:diff}
+ \Delta_1-\Delta_0=
+ \sum_{a=1}^{g}\sum_{\ell=1}^{h}\delta_{a\ell}\,
+ p^{R-X_{a\ell}}\alpha^{b+\ell+1}.
+\end{equation}
+It vanishes precisely when the chosen column agrees across all groups.
+\end{proposition}
+\begin{proof}
+Fix a single row, and let $J_e$ count its expected new arrivals at $t$. Let $x=1$ if there is a data mark at $i$, and $x=0$ otherwise. We claim
+\begin{equation}\label{eq:row}
+ J_1-J_0=-[2+(2-x)p]\sum_{\ell=1}^h
+       p^{R-X_{a\ell}-j_\ell}\alpha^{b+\ell}.
+\end{equation}
+To prove this, write $z=X_{a\ell}+j_\ell+e$ for a label, with exactly $b+\ell-1$ leaf marks to its right. Put $w_\ell=\alpha^{b+\ell-1}$. The step $t\ge14wm+1$ is much larger than the range of all leaf marks, which lie within coordinates $2$ through $6wm$. Arrivals from the right endpoint occur on the left and arrivals from the other sources on the right. Distinct left sources cannot tie on any one late target, since their spine coordinates are distinct and there is no label at 1.
+
+The two possible late targets of label $z$ are spine site $z+t-1$ and the leaf at $z+t-2$. In each case its route must open, every leaf seed farther right must fail on its pendant edge and the route from the right endpoint must fail. The total contribution is
+\[
+ p^t w_\ell[2-(1+p)p^{i-z}].
+\]
+The right endpoint can newly reach spine site $i-1$ and, if $x=0$, the leaf at $i$. To compute the blockage by labels, consider the first open seed pendant edge when scanning the left candidates from right to left. If this candidate cannot connect along the spine, no candidate farther left can connect either. Data marks on the path from the right endpoint must also fail on their pendant edges. Thus label $z$ subtracts
+\[
+ p^t w_\ell[p^{i-z}+(1-x)p^{i+1-z}]
+\]
+from the contribution of those two targets. In the second term the target is unmarked. In both terms $w_\ell$ counts every required failure to the right of $z$, and $p^{i-z}$ or $p^{i+1-z}$ includes the pendant edge at $z$. Every connection on this side is strictly earlier than $t$.
+
+The remaining terms are unaffected by the shift. A route from the left endpoint toward the right requires all label pendant edges to fail. A data source traveling right has no closer label on that route. A data source blocking the right endpoint has no label to its right. If every pendant edge fails, the left endpoint is fixed. Subtracting the two versions therefore gives \eqref{eq:row}, since $t+i=R+1$.
+
+Now sum over rows and subtract arrays. Terms independent of $x$ cancel even for completely different earlier columns. In each group just one row is marked in the chosen column. Using $p^{-j_\ell}=1+(p^{-1}-1)j_\ell$ proves \eqref{eq:diff}. The successive positive weights in lexicographic order have ratios $\alpha p^w$ within a group and $\alpha^{1-h}p^{(h+1)w}$ across groups. Both are at most $1/4$. The first nonzero signed digit cannot be canceled by the rest.
+\end{proof}
+The original identity is the special case of a first differing column, using $p^{t+i+1}(p^{-1}-1)^2=p^R\alpha^2$. The two-message counting argument and its factor of two are unchanged.
+
+\subsection{An exact cancellation in one version}
+Take $r=1$, $(g,h,b,m,w)=(17,2,2,17,6)$. Then $R=2040$ and the full spine has $138721$ sites. Each permutation below lists the row assigned to each column, with row numbers starting at zero. Use the same first batch in both arrays, $(2,3,0,1)$ in group one and $(2,1,0,3)$ in every other group. In every group take second batches $(1,0,2,3)$ for $A$ and $(0,1,2,3)$ for $B$. The first differing column is the fifth, at $i=540$, $t=1501$.
+\begin{proposition}\label{prop:cancel}
+For some $p_*\in(3/5,13/20)$ satisfying $p_*^6<(1-p_*)/4$, the version-zero increment difference at the first differing column is exactly zero, while $\Delta_1-\Delta_0>0$.
+\end{proposition}
+\begin{proof}
+The same-position test for a changed row can be calculated directly. Compare putting its second data mark at $i$ to putting it later. A new arrival at the leaf at $R-1$ contributes $p^t\alpha$ in the former case. In the latter the right endpoint reaches leaf $i$ with probability $p^t\alpha(1-P)$, where $P$ is the probability of connection to $i$ from the left. Other terms agree. If $y$ is the first data position, then
+\[
+ P=p^{i-y+1}+\sum_{\ell=1}^2\alpha^\ell p^{i-X_{a\ell}-j_\ell+1}
+       +\alpha^3 p^i
+\]
+in version zero. Subtracting row zero from row one in each group and multiplying by $p^t\alpha$ yields
+\[
+ \Delta_0=p^{1508}(1-p)\left[
+  (1-p^6)(1-16p^6)+(1-p)^2\sum_{a=0}^{16}p^{137+24a}\right].
+\]
+Indeed the first group compares earlier positions four and three, the other sixteen compare two and three, and only the low digit changes. The bracket is positive at $3/5$. At $13/20$ the first product is below $-1/10$ and the sum term is bounded by $17(13/20)^{137}<1/10$. Continuity gives a root. The spacing condition holds throughout this interval. In \eqref{eq:diff} every changing digit is positive, proving the last assertion.
+\end{proof}
+The cancellation is specific to the proposed single-increment readout. It gives no collision of the entire curve and no counterexample to the two-version lemma.
+
+\section{Finite evidence and limitations}
+From the study directory, run \samp{python -B audit/run.py}. The scripts use the Python standard library to recompute the finite checks below and compare their results with the file \samp{audit/certificate.json}.
+
+\paragraph{Fixed tolerance.}
+The program enumerates all 771 connected labelled simple graphs of orders two through five and all 23,940 seed layouts. With $p=1/2$, it computes the full curves using a subset transform over open edges. It tests the cut inequality and the binned encoding on the classes meeting its premise. It independently evaluates the 165-vertex example by Boolean conditioning on unions of all simple paths of length at most three. The code also constructs nine rescaled chains and verifies the local isomorphisms, terminal distances and rational separation bounds.
+
+\paragraph{Adaptive exploration.}
+On 696 link networks, 118,514 expanded edge states give 15,500 compressed states, including parallel links. Distances are compared with direct graph search. We check the conditional probability of complete failure in 3,799 live histories, the pending-time budget per link and the survival bounds at failure threshold $1/4$. A separate test of all connected labelled simple graphs of orders two through four compares multi-source distances before and after both contractions and link reduction. It checks 25,768 edge states across 1,543 instances, including 441 with an adjacent pair as terminal. The large-$N$ estimates rely on the argument of Section~\ref{sec:upper}.
+
+\paragraph{Independent comb calculation.}
+For each target $v$ the inclusion-exclusion contribution of a nonempty subset $U$ of seeds to an increment at time $t$ is
+\[
+ (-1)^{|U|+1}\,\mathbf1_{\{\max_{z\in U}d(v,z)=t\}}\,
+ p^{|\bigcup_{z\in U} E([v,z])|}.
+\]
+The exponent is the number of distinct edges in the union of tree paths. This computes the entire polynomial with integer coefficients, including tied arrivals. Open-component enumeration cross-checks 286 tiny increments. The program verifies 1,728 row polynomials and 2,768 array-column differences against a reference. Of the latter, 1,991 follow an earlier disagreement and 146 of those agree in the current column. The reference comparisons imply 672,216 pair-column identities by subtraction. The program also verifies the cancellation polynomial coefficient by coefficient.
+
+\paragraph{Shared edges in the original Lemma~8.}
+For two length-six routes sharing exactly their first edge at $p=1/2$, the true union probability is $63/2048$, while independence would give $127/4096$. Direct inclusion-exclusion checks the hub inequality and the target-level comparison on 56,700 pairs in two small examples. These examples check the algebra of the argument. The full scale conditions of the construction are asymptotic.
+
+\paragraph{Scope.}
+The preceding results concern one deterministic message, a public graph and marked local histogram, fixed edge probability, and all future thresholds applied to expected coverage. The new upper bound at critical tolerance uses $q\le N$ and no degree restriction. Its proof is a candidate for independent scrutiny, in particular the nonanticipating exposure of links and the use of a different contracted graph for each terminal. There has been no external peer review.
+\end{document}

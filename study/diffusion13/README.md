@@ -4,6 +4,8 @@
 
 [英文论文 PDF](paper/Diffusion-Tree-Bounds.pdf) · [LaTeX 源稿](paper/main.tex) · [三页中文导读](notes/Problem-13-Guide.pdf) · [复审清单](notes/Review.md) · [项目页](../../ideas/13/README.md)
 
+**后续复核**　[审计与三个反例](audit/README.md) · [8 页英文补充稿](audit/supplement.pdf) · [精确计算结果](audit/certificate.json)。补充稿将定理 9 的临界容差分析扩展至增长的环秩，并把引理 13 的双差推广到任意列。原稿与复算数据保留不变。
+
 ## 建议阅读顺序
 
 1. 在浏览器中打开 `notes/Guide-zh.html`。另附的三页中文 PDF 采用同一份正文。
