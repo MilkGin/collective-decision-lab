@@ -1,0 +1,288 @@
+\section{Extremal networks at a fixed rank density}\label{sec:density}
+
+Recall the rooted optimization in~\cite{frontiers}. There are $m\ge1$
+nonroot vertices in a finite connected graph with no loops. Parallel
+edges are allowed only at the root. Every edge opens independently
+with probability $p$. Write $M_p(\rho)$ for the supremum of the
+expected fraction of nonroots connected to the root under the constraint
+$|E|\le (1+\rho)m$. The fixed-density disclosure coefficient for the
+original simple graphs is $\lceil M_p(\rho)/(2\eps)\rceil-1$ at fixed
+$\rho,\eps>0$, by the earlier reduction~\cite{frontiers}.
+
+\begin{theorem}[A certified density interval]\label{thm:density}
+At edge probability $1/2$ and rank density one,
+\[
+ 0.85500772 < M_{1/2}(1) \le 0.85520750 .
+\]
+The lower bound uses bipartite graphs of degrees three and six with
+a vanishing fraction of added root edges and a dilution step. It
+exceeds the limit superior for any sequence with maximum internal
+degree four and $o(m)$ root edges. The upper bound applies to every
+finite admissible graph and uses the integer certificate
+\texttt{density\_check.py}.
+\end{theorem}
+For instance $2\eps=0.855$ gives coefficient one, whereas a design
+restricted to the indicated degree-four sequences would miss that
+threshold. The interval does not identify the exact maximizer.
+
+\subsection{A computable approximation by local distributions}\label{sec:density-lp}
+
+We first give a general approximation with a finite stopping rule for
+rational inputs. The size of the linear program grows very quickly.
+We will only need one feasible local distribution for the numerical
+lower bound, and a separate inequality for the upper bound.
+
+Write $M=M_p$. We use $0\le M(y)-M(x)\le p(y-x)$ for $0\le x<y$.
+Indeed $M(y)\le p(1+y)$ by charging each arrival to a distinct open
+edge, and $M(0)=p$ by stars. At positive $x$, take many copies of a
+graph admissible at $y$, identify their roots, and add root leaves
+to take the number of nonroots from $m'$ to $\lceil ym'/x\rceil$.
+Thus $M(x)\ge(x/y)M(y)+(1-x/y)p$, which implies the claimed bound.
+
+Fix integers $D\ge2$, $T\ge1$ and $0<\theta<1$. At a nonroot let $a$
+be its number of root edges and $b$ its number of internal neighbors.
+Require $1\le a+b\le D$, and when $a+b=1$ require $a=1$.
+An internal step costs one unit of depth. A vertex is served locally
+if an incident root edge is open, or if an independent extra root
+edge, installed with probability $\theta$, is present and open.
+The local failure probability is $(1-p)^a(1-\theta p)$.
+
+Use the following finite list of rooted tree records. In a directed
+internal edge, a depth-zero message is the sender's pair $(a,b)$.
+A message of depth $j\ge1$ records that pair and the multiset of
+the $b-1$ incoming depth-$(j-1)$ messages from the other neighbors.
+A vertex record is its pair and the $b$ incoming depth-$(T-1)$ messages.
+An outgoing message at this depth is determined by the record,
+by omitting the recipient and truncating the other messages when
+$T>1$. Each internal incidence thus has an ordered pair of outgoing
+and incoming messages. Truncations always keep the sender's pair.
+
+Use a probability vector on these records. Impose equality of the
+mean counts of each ordered pair and its reversal, and
+$\mathbb E(a+b/2)\le1+x$. The objective at each record is the
+probability of reaching a locally served vertex in at most $T$
+internal steps on its displayed tree, using independent states for
+all occurrences. To compute failure at a vertex multiply its local
+failure probability by $1-p+pF$ for each child of failure probability
+$F$, starting at depth $T$. Denote the maximum mean success probability
+by $P_{D,T,\theta}(x)$.
+
+\begin{proposition}\label{prop:density-lp}
+For rational $\rho\ge0$, set $x=\rho+2(1+\rho)/D$. Then
+\begin{align*}
+ P_{D,T,\theta}(x)-p\big(x-\rho+\theta+1/T\big)
+ \ \le\ M_p(\rho)
+ \ \le\ P_{D,T,\theta}(x)+(1-p)(x-\rho)+(1-p\theta)^{T+1}.
+\end{align*}
+For rational $p,\theta$ this is a finite rational linear program.
+Taking $D,T\to\infty$, $\theta\to0$ and $T\theta\to\infty$
+makes the width vanish.
+\end{proposition}
+
+\begin{proof}
+For the upper bound identify all vertices of degree above $D$
+with the root and discard loops. Add one root leaf per identified
+vertex. This costs at most $2(1+\rho)m/D$ extra edges. The retained
+vertices can only gain, while the lost mean from replaced vertices
+is at most $(1-p)(x-\rho)$.
+Repeatedly detach a nonroot leaf of internal degree one and connect
+it directly to the root. Each such move can only improve the mean,
+preserves the edge count and decreases the internal edge count.
+The resulting pairs satisfy the degree rules.
+
+Record the actual directed messages up to depth $T-1$. The empirical
+frequencies are feasible. Install the random extra edges. Conditional
+on the original states, if an original connection needs more than
+$T$ internal steps then a shortest such route contains $T+1$ distinct
+nonroots within these steps. The chance that none of them receives
+an open extra edge is $(1-p\theta)^{T+1}$. Thus the original mean is at
+most the augmented depth-$T$ mean plus this error.
+
+The tree calculation upper bounds actual success through depth $T$.
+To see this, delete the current vertex when testing a continuation
+through a neighbor. Require local failure and, for each remaining
+neighbor, a closed edge or failure from that neighbor with depth
+decreased by one. These are decreasing events under independent states,
+so their intersection probability is at least the product. This
+positive association follows by induction on the number of independent
+bits, conditioning on the last one and using the nonnegative covariance
+of two functions monotone in the same direction on a bit. At each
+subsequent step deleting previously visited vertices only removes
+continuations. Induction therefore lower bounds actual failure by
+the displayed tree recursion, which excludes only the immediately
+preceding edge. This proves the upper estimate.
+
+For the lower estimate take rational maximizing frequencies, available
+at a vertex of the rational feasible polytope. Make $m$ copies of
+records in these proportions, taking increasing even multiples of a
+common denominator. Match internal incidences uniformly to reversed
+pairs of messages, using a random perfect matching within each
+self-reversed class. Every nonempty class has size proportional to
+$m$. At fixed $D,T$ a bounded exploration of an internal neighborhood
+therefore has probability $O(1/m)$ of encountering a repeated vertex.
+This follows by exposing one matching partner at a time, since only
+boundedly many possible partners lie at already seen vertices.
+Consequently there are realizations in which all but $o(m)$ vertices
+have a tree neighborhood through depth $T$. Explore one extra layer
+to include all edges on its boundary. On these neighborhoods the
+messages describe the actual tree by induction from the depth-zero
+pairs and the matching condition.
+
+Replace loops and excess copies of parallel internal edges by root
+edges at one of their endpoints. This changes the bounded-depth
+neighborhoods of only $o(m)$ vertices. Each component affected by
+the replacement is now joined to the root. Any component still
+disconnected has minimum degree two, and contains either a bad
+vertex or more than $T$ vertices. Connect each by one root edge at
+a cost of at most $m/T+o(m)$ edges. These additions can only improve
+the objective. The augmented mean, averaged over extra-edge
+installations, is at least $P_{D,T,\theta}(x)-o(1)$, since the good
+neighborhoods already realize the depth-$T$ probabilities. With
+probability tending to one there are at most $\theta m+m^{2/3}$
+installations by the variance bound. The objective is bounded by one,
+so a deterministic choice within that budget realizes the same
+lower bound up to $o(1)$. Now use the Lipschitz estimate for $M$
+at rank density at most $x+1/T+\theta+o(1)$.
+\end{proof}
+
+\subsection{A bipartite lower construction}
+
+At $p=1/2$ take two thirds of the records with internal degree three
+and one third with internal degree six. All have $a=0$ and the
+degrees alternate throughout their trees. This is feasible at $x=1$
+by matching the equal numbers of incidences from either side.
+For fixed $\theta>0$, let $T$ tend to infinity and $D$ tend to infinity
+in the proposition. The two limiting incoming failure factors for
+degrees three and six satisfy
+\[
+ X=\tfrac12+\tfrac12(1-\theta/2)Y^5,
+ \qquad Y=\tfrac12+\tfrac12(1-\theta/2)X^2 .
+\]
+Indeed the finite recursion starts with factors one, then decreases
+to a fixed point. Substitution gives an increasing convex map in $X$
+that lies strictly below one at one and above zero at zero. It has a
+unique fixed point in $[0,1]$ by convexity. A rational supersolution,
+even when the factors $1-\theta/2$ are replaced by one, is
+\[
+ x_0=56150763/10^8,\qquad y_0=65764541/10^8 .
+\]
+Thus $X\le x_0$, $Y\le y_0$. The mean failure on the limiting
+records is $(1-\theta/2)(2X^3+Y^6)/3$. Letting $\theta$ decrease to
+zero gives $M_{1/2}(1)\ge 1-(2x_0^3+y_0^6)/3>0.85500772$.
+
+In contrast, for maximum internal degree four and $o(m)$ root
+edges, all but $o(m)$ vertices are farther than any fixed internal
+distance $T$ from a root incidence. To connect they must have an
+open simple path of length $T$. The preceding tree upper bound with
+success forced at depth $T$ gives probability at most $1-z_T^4$,
+where $z_0=0$ and $z_{j+1}=(1+z_j^3)/2$.
+Letting $T$ increase gives $1-((\sqrt5-1)/2)^4<0.855$ as an upper
+bound on the limit superior.
+
+\subsection{A universal upper certificate from edge messages}
+
+In any admissible finite graph at $p=1/2$, send the value $1/2$
+out of the root on every incident edge. At other vertices send
+$1/2$ plus half the product of the incoming values excluding the
+recipient edge. Initialize at $1/2$ and iterate simultaneously.
+The values increase weakly and converge. This is the same tree
+upper bound as above with boundary success forced, so at a nonroot
+$v$ the product $f_v$ of all limiting incoming values is a lower
+bound on the actual failure probability. Indeed take depth larger
+than the order of the finite graph to include every simple path,
+then take the limit. Set $f_{\rm root}=0$.
+
+Write $x,y$ for the opposing limiting messages on one edge, with
+$x$ incoming to $v$ and $y$ incoming to $u$. The fixed point gives
+$f=f_v=x(2y-1)$ and $g=f_u=y(2x-1)$, also on root edges. Take
+$c=0.82$, $\ell(s)=-\ln s$ and
+\[
+ h(s)=\frac{(c-s)_+}{\ell(s)}\quad(0<s<1),\qquad h(0)=h(1)=0,
+ \qquad Q(x,y)=h(f)\ell(x)+h(g)\ell(y).
+\]
+At every nonroot, summing its own term over incident edges gives
+$(c-f_v)_+$, since $\ell(f_v)$ is the sum of incoming logarithms.
+The root contributes zero. Hence the mean success probability is
+at most $1-c+m^{-1}\sum_{e} Q(x_e,y_e)$.
+
+\begin{lemma}[Computer-assisted edge inequality]\label{lem:edge}
+Throughout $1/2\le x\le y\le1$,
+\[
+ Q(x,y)\le0.337604 .
+\]
+Unless all three conditions
+\begin{equation}\label{eq:special}
+ f>0.13>g,\qquad x^4<f<x^3,\qquad y^6<g<y^5
+\end{equation}
+hold, the upper bound improves to $0.337603$.
+\end{lemma}
+
+Before giving the certificate, observe that no nonroot can have all
+incident edges satisfying~\eqref{eq:special} after ordering each pair.
+Its own $f_v$ would put it consistently on one side of $0.13$.
+On the high side, every incoming value $z$ would satisfy
+$z^4<f_v<z^3$. Multiplying over its degree $d$ gives
+$f_v^4<f_v^d<f_v^3$, impossible for an integer $d$. The low side
+similarly requires $5<d<6$. Thus at least $m/2$ distinct edges
+have the improved bound. With at most $2m$ edges the mean success
+is at most
+\[
+ 1-0.82+2(0.337604)-\tfrac12(0.000001)=0.85520750 .
+\]
+This proves Theorem~\ref{thm:density} subject to the lemma.
+
+\subsection{Verification of Lemma~\ref{lem:edge}}
+
+The accompanying integer program subdivides $[1/2,1]^2$ into dyadic
+squares and omits squares below the ordered half by reflection.
+It uses the larger bound only on squares certified entirely within
+\eqref{eq:special}. For example $x^4<f<x^3$ is tested by comparing
+$x^3$ and $x^2$ to $2y-1$ at adverse endpoints. On each square let
+$x_-,x_+$ be the range of $x$, with analogous notation for $f$.
+A coarse upper bound for the first summand is
+\[
+ (c-f_-)_+\min\{1,\ell(x_-)/\ell(f_+)\}
+\]
+with the factor one used when $f_+\ge c$. This follows from $f\le x$
+and monotonicity of $\ell$. Apply the transposed bound to the second
+summand.
+
+When $0<f_-\le f_+<c$ and likewise for $g$, a sharper bound uses
+bilinear interpolation. For $H=h(f)\ell(x)$ the pure second derivatives
+are
+\[
+ H_{xx}=\frac{h''(f)f^2\ell(x)-2fh'(f)+h(f)}{x^2},
+ \qquad H_{yy}=4x^2h''(f)\ell(x).
+\]
+Put $l=\ell(f_+)$, $u=\ell(f_-)$,
+$A=[(c+f_+)u-2(c-f_+)]_+$ and $B=[c-f_- -f_-l]_+$.
+Differentiating gives
+$-h''(f)=[(c+f)\ell(f)-2(c-f)]/(f^2\ell(f)^3)$ and
+$f h'(f)=[c-f-f\ell(f)]/\ell(f)^2$.
+The sum of separate upper bounds for $-H_{xx}$ and $-H_{yy}$ is thus
+\[
+ R=\frac{\ell(x_-)A}{l^3}
+       \left(\frac{1}{x_-^2}+\frac{4x_+^2}{f_-^2}\right)
+    +\frac{2B}{x_-^2l^2}.
+\]
+For side length $b$, the corner maximum of $Q$ plus
+$b^2(R+R^{\rm transpose})/8$ is an upper bound on the square.
+Indeed a function with second derivative bounded below by $-K$
+lies at most $Kb^2/8$ above linear interpolation by convexity after
+adding a quadratic. Apply this in each direction successively.
+
+All arguments of logarithms use integer scale $P=10^6\cdot2^{40}$.
+After doubling into $[1/2,1]$ use
+$2\sum_{j=1,3,\ldots,43} t^j/j$ with $t=(1-s)/(1+s)\le1/3$,
+and the same series for $\ell(1/2)$. The omitted tail is bounded by
+$9/(4\cdot45\cdot3^{45})<1/P$.
+Rounding down in scale $P$ costs at most one unit for $t$, two for
+$t^2$, and three for each successive odd power by induction
+($3/9+2/3+1<3$). Each divided term loses at most four units.
+The series error is therefore under 200 units. Fewer than 49
+doublings make 10000 units sufficient for the total error.
+Every subsequent division is rounded outwards.
+The executable certificate covers 253 squares by the coarse test
+and 1305 by interpolation, with maximum subdivision depth 11.
+The total area after reflection is checked exactly. This proves
+Lemma~\ref{lem:edge}. \hfill$\square$

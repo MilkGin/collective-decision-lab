@@ -1,0 +1,527 @@
+\section{The largest gap on a tree at each deadline}\label{sec:tree}
+
+Throughout this section the edges of a tree on $N$ vertices open
+independently with probability $1/2$. For a seed set $X$, let $D_X(v)$
+be the distance to its nearest seed along open edges, with value
+$\infty$ if none is accessible. Write
+\[
+ F_t(X)=N^{-1}\sum_v\Pr(D_X(v)\le t),\qquad F_\infty(X)=F_{N-1}(X).
+\]
+An infinite deadline always means eventual connection. The public
+radius-one histogram on a tree is exactly the multiset of triples
+giving the mark of a vertex, its degree and its number of marked
+neighbors. In particular it determines $F_0$ and $F_1$.
+
+Maximize over all such trees and all ordered pairs $A,B$ of seed sets
+on the same tree with equal histograms. Define
+\[
+ M_N(t)=\max [F_t(A)-F_t(B)],\qquad
+ \widehat M_N(t)=\max [F_\infty(A)-F_t(B)],\qquad
+ M_N=\max_t M_N(t).
+\]
+We allow seeds at internal vertices and allow $A$ and $B$ to overlap.
+Put $K=2/\ln(8/5)$ and $H=1/(2\ln 2)$.
+
+\begin{theorem}[Uniform tree asymptotics]\label{thm:tree}
+For $3\le t\le\infty$, uniformly over integer deadlines and the
+infinite deadline,
+\begin{equation}\label{eq:tree-time}
+ N\big(1/2-M_N(t)\big)
+  = K\ln N+H\ln\ln N+\tfrac12\min\{t,\log_2 N\}+O(1).
+\end{equation}
+The same formula holds for $\widehat M_N(t)$. In particular
+\begin{equation}\label{eq:tree-all}
+ N(1/2-M_N)=K\ln N+H\ln\ln N+O(1).
+\end{equation}
+The construction uses only leaf seeds and already attains
+\eqref{eq:tree-all} to bounded error at deadline three.
+\end{theorem}
+
+The three terms have separate origins. A large number of pendant
+leaves require a very reliable parent in $A$. The histogram forces
+the same supply of marked branches in $B$, and their location must
+also receive coverage in $A$. Finally, these $B$ seeds must stay far
+enough from the pendant leaves. We give a direct tree proof. The
+argument for \eqref{eq:tree-all} also works on its own by omitting
+the path estimate below and using $\widehat M_N(3)$.
+
+\subsection{A construction with two hubs}
+
+Join vertices $h,u$ by a path of length
+$d_0=\min\{t,\lceil\log_2 N\rceil\}$. At each hub put $m$ branches,
+each consisting of one neighbor with two private leaf tips. Give $u$
+another $l$ leaves, where
+\[
+ m=\left\lceil\frac{\ln N}{\ln(8/5)}\right\rceil,\qquad
+ l=\lceil\log_2 m\rceil .
+\]
+Seed the tips at $h$ in $A$ and the tips at $u$ in $B$. Seed the
+$l$ extra leaves in both layouts. Fill to $N$ with unmarked leaves
+at $h$. Only the tips and their parents change their triples, and
+the changes match between the hubs.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,nt/.style={circle,inner sep=0pt,
+ minimum size=4.5pt,draw=navy,fill=white}, every path/.style={draw=muted},
+ tag/.style={font=\footnotesize\sffamily,text=navy,align=center}]
+\foreach \x/\hub/\sign/\ink in {0/h/-1/sea,5/u/1/rust}{
+ \node[nt,minimum size=6.5pt,fill=navy] (\hub) at (\x,0) {};
+ \node[tag,above] at (\x,.07) {$\hub$};
+ \foreach \y in {-.65,.65}{
+   \draw (\x,0)--({\x+1.12*\sign},\y);
+   \foreach \dy in {-.27,.27}{
+     \draw ({\x+1.12*\sign},\y)--({\x+2*\sign},{\y+\dy}) node[nt,fill=\ink,draw=\ink]{};
+   }
+   \node[nt] at ({\x+1.12*\sign},\y){};
+ }
+}
+\draw (h)--(1.2,0) node[nt]{}; \draw[densely dashed] (1.2,0)--(3.8,0);
+\draw (u)--(3.8,0) node[nt]{};
+\node[tag] at (2.5,.32) {$d_0$ edges};
+\foreach \dx in {-.28,.28}{
+ \draw (h)--(\dx,-.95) node[nt]{};
+ \draw (u)--({5+\dx},-.95) node[nt,fill=navy]{};
+}
+\node[tag] at (0,-1.33) {padding};
+\node[tag] at (5,-1.33) {common seeds};
+\node[tag,text=sea] at (-2,1.26) {seeded in $A$};
+\node[tag,text=rust] at (7,1.26) {seeded in $B$};
+\end{tikzpicture}
+
+{\footnotesize\color{muted}Each hub has $m$ two-tip branches. Two are shown on each side.\par}
+\end{center}
+
+In $A$, the probability that $h$ is unreached by time two is at most
+$(5/8)^m\le1/N$. Vertex $u$ is unreached by time one with probability
+at most $2^{-l}\le1/m$. In either layout a branch with seeded tips
+contributes $2+7/8+O(1/m)$ in expected counts by any deadline
+$t\ge3$. Indeed three closed incident edges isolate its parent, and
+the other $m-1$ branches reach the hub by time two except with
+probability at most $(5/8)^{m-1}$, independently of those edges.
+Each unmarked branch at $u$ in $A$ contributes at least
+$(1-2^{-l})(1/2+2/4)=1-O(1/m)$.
+In $B$ the expected number reached on the $h$ side, including $h$
+and its padding, is $O(1)$. When $d_0=t$ there is no time to arrive
+there, and otherwise the entire path must be open, with probability
+at most $1/N$.
+
+The $6m$ branch vertices therefore contribute at most $2m+O(1)$ to
+the deficit from half the vertex count. The common leaves cost $l/2$.
+The padding loses only $O(1)$ since $h$ is reached so early in $A$.
+The path costs at most $d_0/2+O(1)$, since the $B$ probabilities on
+it sum to at most $\sum_{i\ge0}2^{-i}$. Adding gives the required
+upper bound on the deficit, uniformly in $t$.
+
+\subsection{Short deadlines and the location of the hub}
+
+At deadline two we have the bounds
+\[
+ 3/28-o(1)\le M_N(2)\le 3/16 .
+\]
+For the upper bound, write $j_v,d'_v$ for each nonseed's numbers of
+seeded and unseeded neighbors, $\pi_v=1-2^{-j_v}$ for its activation
+probability by step one and $\nu_v={\bf1}_{j_v>0}-\pi_v$.
+The histogram determines
+\[
+ b_0=\sum_v j_v,\quad U=\tfrac12\sum_v\pi_v d'_v,\quad
+ V_0=\sum_v \nu_v d'_v,\quad P_0=\sum_v'\pi_v,\quad
+ W_0=\sum_v'\big[\pi_v/2+(\pi_v-1/2)_+\big],
+\]
+where all sums run over nonseeds and primes require $d'_v>0$.
+Let $R$ be the expected number newly reached at step two.
+Counting candidate transmissions in both directions on every
+nonseed edge gives $R\le U$. Requiring the receiver to be inactive
+at step one gives the sharper inequality
+\[
+ 2R-U\le\sum_{uv}\big[(\pi_u+\pi_v)/2-2\pi_u\pi_v\big]
+ \le (N-1-b_0-V_0)/2 .
+\]
+Indeed the step-one events at the two nonseeds are independent,
+and $4\pi_u\pi_v\ge1$ if both are positive. Thus each summand is
+at most $(1-\nu_u-\nu_v)/2$.
+
+Orient the forest of nonseeds away from arbitrary component roots.
+Counting only arrivals from parent $u$ to child $v$ gives a lower
+bound on $R$, since each child is counted once. On each edge its
+contribution is $\pi_u(1-\pi_v)/2$. Subtracting this once or twice
+from $(\pi_u+\pi_v)/2$ and using $\pi_u\le1$ gives
+$U-R\le P_0$ and $U-2R\le W_0$. Further,
+$b_0+V_0-2W_0\ge 4P_0/3$, since for $j\ge1$ one has
+$j+2\ge(16/3)(1-2^{-j})$, directly for $j\le3$ and trivially
+thereafter. As $F_1$ agrees, $\Delta=N(F_2(A)-F_2(B))=R_A-R_B$.
+Combining $\Delta\le P_0$ with
+\[
+ 2\Delta=(2R_A-U)+(U-2R_B)\le(N-1-4P_0/3)/2
+\]
+gives the upper bound.
+
+For the lower bound join two hubs by an edge. At the first put $m$
+neighbors each with two private leaf tips, and at the second put
+the same branches with the edge into each branch subdivided once.
+Seed the tips on the subdivided side in $A$ and on the other side
+in $B$. Add $\lceil\log_2 N\rceil$ leaves seeded in both layouts at
+the first hub. Take $m$ maximal and pad with at most six unseeded
+leaves there. The triples agree as before. The first hub is active
+at step one except with probability at most $1/N$. Thus in $A$ each
+unmarked branch parent contributes $1/2+O(1/N)$ new arrivals at
+step two and each subdivision vertex contributes $3/8$. In $B$
+these contributions are $1/8+O(1/N)$ and zero, respectively.
+All other step-two differences sum to $O(1)$. This gives a gap
+of $(3m/4+O(1))/N$.
+
+Now fix $t\ge3$ and take an extremizer of $\widehat M_N(t)$. Write
+\[
+ \mathcal D=N\{1/2-F_\infty(A)+F_t(B)\}.
+\]
+The construction gives $\mathcal D=O(\ln N)$ from above. For
+each edge $e$ with both endpoints outside $A$, let $q_e$ be the
+probability that neither endpoint ever connects to $A$. This event
+is independent of the state of $e$, since the first endpoint reached
+does not use $e$. With $E'$ the set of such edges, charging each
+arrival after step one to a distinct last edge gives
+\[
+ N/2-O(\ln N)\le N(F_\infty(A)-F_1(A))
+ \le\tfrac12\sum_{e\in E'}(1-q_e).
+\]
+Here $F_1(A)=F_1(B)\le F_t(B)$. It follows that
+$|E\setminus E'|+\sum_{e\in E'}q_e=O(\ln N)$, hence
+$|A|=O(\ln N)$. Counting all arrivals after time zero by open
+edges gives $NF_\infty(A)\le |A|+(N-1)/2$ and $NF_t(B)=O(\ln N)$.
+
+Let $R$ now denote the minimal subtree containing $A$. It has
+$O(\ln N)$ edges. Indeed its leaves are seeds, so the branching
+vertices and seeds together have total degree $O(\ln N)$ in $R$.
+For every remaining edge, closing the two outer edges of its
+degree-two endpoints in $R$ prevents either from being reached,
+giving $q_e\ge1/4$. Outside $R$, every edge not incident to $R$
+has $q_e\ge1/2$ by closing the preceding edge towards $R$. Hence all
+but $O(\ln N)$ vertices are unseeded pendant leaves attached to $R$.
+
+The vertices of $R$ with at least $\sqrt N$ such leaves account for
+$N-o(N)$ leaves. None of these parents is seeded in $A$, by the
+bound on $|E\setminus E'|$. Each has failure probability
+$O(\ln N/\sqrt N)$ by summing $q_e$ over its leaf edges.
+Closing all its incident edges in $R$ forces failure, so each has
+degree $\Omega(\ln N)$ there. There are only boundedly many such
+parents. Choose one, $h$, with $P=\Omega(N)$ pendant leaves and put
+\[
+ L=-\ln\Pr(D_A(h)=\infty),\qquad d=\operatorname{dist}(B,h),
+\]
+where $\operatorname{dist}$ uses all edges. We have
+$L\ge\ln N-O(\ln\ln N)$ and $d\ge3$. In fact any $B$ seed within
+two steps of $h$ would give expected coverage of order $N$ by
+step three. Similarly $h$ has no neighbor in $A$. Otherwise its
+triple would force a vertex of the same degree with a seeded
+neighbor in $B$, again giving order $N$ coverage.
+
+\subsection{An accounting identity for the two layouts}
+
+Root the tree at $h$. For $v\ne h$ let $c$ count its children,
+$a$ indicate that its parent belongs to $A$, $b$ count its children
+in $A$, and $k$ count its neighbors in $B$. These letters are local
+to $v$. Put $f(j)=1-2^{-j}$ and define two weights determined by
+degree and marked-neighbor count,
+\[
+ \phi_c(j)=
+ \begin{cases}
+ 1/2&j=1\le c,\\
+ 5/8&2\le j\le c,\\
+ 1/4&j=c+1,\ c\ge1,\\
+ 0&\text{otherwise},
+ \end{cases}
+ \qquad
+ \beta_c(j)=
+ \begin{cases}
+ 2^{-j-1}&j=c\ge1,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Denote by $\phi_c^0$ the same weight with the third case set to
+zero. Adding $1/4$ at $j=c+1$ for $c\ge1$ will help pay for a
+path vertex whose neighbors all belong to $A$. It leaves the upper
+bound \eqref{eq:tree-G} below unchanged, and the ordinary lower
+bounds at nonseeds proved with $\phi^0$ continue to hold.
+
+\paragraph{Coverage in $B$.}
+Each nonseed has probability $f(k)$ of activation by step one.
+Call it a terminal if $k=c\ge1$, so it has a unique nonseed
+neighbor. We can add $\beta_c(k)$ for every terminal in the total
+step-three count, subject to a deduction $2^{-k-j}$ for each pair
+of adjacent terminals with $k,j$ seed neighbors.
+Indeed each member of such a pair gains at least
+$2^{-k-1} f(j)$ or $2^{-j-1} f(k)$ by step two.
+
+Group all other terminals by their unique nonseed neighbor $u$.
+It is neither a terminal nor $h$, since $d\ge3$. Let $d_u$ count
+its seed neighbors, $k_i$ the seed counts at the grouped terminals,
+$p_i=f(k_i)/2$ and $P_u=\prod_i(1-p_i)$. Beyond step one the
+gain at $u$ is at least $2^{-d_u}(1-P_u)$. At terminal $i$ the
+gain by step three is at least
+\[
+ 2^{-k_i-1}\left(1-2^{-d_u}P_u/(1-p_i)\right).
+\]
+These bounds use independent branches. The gain at $u$ covers the
+shortfalls since $2^{-k_i-1}\le p_i$ and
+$\sum_i p_i P_u/(1-p_i)\le1-P_u$ by counting exactly one successful
+branch. The charged vertices are disjoint between groups.
+The $P$ pendant leaves of $h$ occur in none of these groups and
+have zero step-one probability. Thus they contribute at least
+$P2^{-d-1}{\bf1}_{d<t}$ in addition, along a shortest route.
+
+\paragraph{Coverage in $A$.}
+Force $h$ to be active and use eventual connection. This increases
+the count at the $P$ leaves by $P e^{-L}/2$ and can only increase
+the other counts. Let $u_v$ be the probability of connection to an
+$A$ seed inside the subtree rooted at $v$. Let $y_v$ be the probability
+that its parent connects to an $A$ seed or to $h$ outside that subtree.
+For $v\notin A$ write $w_i$ for the $u$ values at its nonseed
+children. Then
+\[
+ u_v=1-2^{-b}\prod_i(1-w_i/2),\qquad
+ \tfrac12-\Pr(v\text{ active with }h\text{ forced})
+ =-u_v/2+(1-u_v)(1-y_v)/2.
+\]
+Group the last terms at their parents. They vanish for children of
+$h$ or of seeds. At any other parent $v$ they sum to $(2-y_v)W_v$,
+where
+\[
+ W_v=\tfrac14\,2^{-b}\sum_i(1-w_i)\prod_{j\ne i}(1-w_j/2).
+\]
+For child $i$, failure at $v$ from outside its subtree has
+probability $(1-y_v/2)2^{-b}\prod_{j\ne i}(1-w_j/2)$.
+Set $W_v=0$ on seeds.
+
+\paragraph{Transfers towards the root.}
+Write $g(u)=-K\ln(1-u/2)$. Give each nonroot vertex an outgoing
+amount $\tau_v$, using the first applicable case,
+\[
+ \tau_v=
+ \begin{cases}
+ 0 & v\in A,\\
+ 1/2 & a=1,\\
+ g(u_v)& v\text{ is a child of }h,\\
+ 3u_v/2&\text{otherwise}.
+ \end{cases}
+\]
+The amounts reaching $h$ sum to $KL$ by independence. Define
+\[
+ J_v^0=
+ \begin{cases}
+ c/2 & v\in A,\\
+ b/2+f(b+a)+\phi_c(b+a)-u_v/2+W_v
+        +3\sum_i w_i/2-\tau_v & v\notin A .
+ \end{cases}
+\]
+To account for the pairs in $B$, the upper terminal in each pair
+has a parent in $B$. Charge the deduction to this parent if it has
+one child. Write $P_2$ for the total remaining deductions, those
+with a parent having at least two children. Set
+\[
+ \eta_v=
+ \begin{cases}
+ \phi_c(k)-\beta_c(k)&v\notin B,\\
+ \text{deduction charged to }v &v\in B
+ \end{cases}
+ \qquad\text{and}\qquad J_v=J_v^0-\eta_v ,
+\]
+using zero if no deduction is charged. For every $v$,
+\begin{equation}\label{eq:tree-G}
+ \eta_v\le G_c,\qquad
+ (G_0,G_1,G_2)=(0,1/4,1/2),\qquad G_c=5/8\quad(c\ge3).
+\end{equation}
+Indeed a parent with one child is charged at most $1/4$.
+
+Combining the bounds yields
+\begin{equation}\label{eq:tree-ledger}
+ \mathcal D\ge KL+\tfrac P2(e^{-L}+2^{-d}{\bf1}_{d<t})
+ -\tfrac12-P_2+\sum_{v\ne h}\big[J_v+(1-y_v)W_v\big].
+\end{equation}
+Here the root itself costs at worst $-1/2$. The two seed counts
+agree, so the $B$ seeds contributing one and the $A$ seeds
+contributing $-1/2$ leave half per $A$ seed. Moving this to its
+parent gives $b/2$. The histogram permits replacing the sum of
+$f(k)+\phi_c(k)$ over $B$ nonseeds by the sum of $f(b+a)+\phi_c(b+a)$
+over $A$ nonseeds, since $c$ is degree minus one and $h$ has no
+seeded neighbor in either layout. The remaining $B$ term is
+$-\eta_v$ with the stated pair charges. Finally each vertex receives
+the outgoing amounts of its children and pays $\tau_v$. At an $A$
+seed, receipts together with $b/2$ equal $c/2$. The transfers cancel
+except for the $KL$ sent to $h$.
+
+\subsection{Local inequalities and the distance to the other seeds}
+
+\begin{lemma}\label{lem:tree-local}
+At an $A$ seed, $J_v\ge c/4$. At every nonseed of $A$, $J_v\ge0$.
+For a nonseed below depth one with $c\ge1$, the balance is at least
+$1/8$ if $b+a>0$, and otherwise at least
+$(1-\prod_i(1-w_i))/8$. For a child of $h$,
+\begin{equation}\label{eq:tree-root-slack}
+ J_v\ge W_v+\delta\sum_i w_i+\psi(b),\qquad
+ \psi(b)=b/2+f(b)/2+\phi_c(b)-g(f(b)),
+\end{equation}
+where $\delta>0$ is absolute, $\psi(0)=\psi(2)=0$, and
+$\psi(b)\ge\delta b$ for $b\ne0,2$.
+\end{lemma}
+\begin{proof}
+The seed case follows from \eqref{eq:tree-G}. At a nonseed below
+depth one $J_v^0$ is affine separately in each $w_i$. It is the
+average over independent zero-one choices with means $w_i$.
+At such a corner let $z$ count the ones and put $m=b+z$. Then
+$u_v=f(m)$ and $W_v=(c-m)2^{-m}/4$. For $a=0$ substitution gives
+\[
+ J_v^0=
+ b/2+f(b)+\phi_c(b)+3z/2+(c-m)2^{-m}/4-2f(m).
+\]
+For $m=0,1$ this is $c/4,\,1/2+(c-1)/8$, respectively.
+For $m=2$ it is at least $7/8$, with the minimum at $b=2,c=2$.
+For $m\ge3$ the first four terms sum to at least three, giving
+$J_v^0\ge1$. For $a=1$ the value at $c=0$ is zero. At $c\ge1$
+it is $1/2+c/4$ if $m=0$, and $3/4$ if $b=c=1$.
+In all other cases with $m\ge1$ it is at least one. Indeed
+$z\ge1$ supplies $3/2$ in receipts, and for $z=0$ use
+$f(b+1)+\phi_c(b+1)\ge 11/8$ when $b=1,c\ge2$ and at least
+$9/8$ when $b\ge2$. Subtracting $G_c$ proves the assertions
+at corners and averaging gives the quantitative bounds.
+
+At depth one, $a=k=0$ and $\eta_v=0$. The inequality
+$(1+xy)/2\ge (1+x)(1+y)/4$ for $x,y\in[0,1]$ gives by iteration
+$g(u_v)\le g(f(b))+\sum_i g(w_i/2)$.
+Also $g(w_i/2)\le w_i g(1/2)$ by convexity and
+$u_v-f(b)\le\sum_i w_i/2$. This proves \eqref{eq:tree-root-slack}
+with coefficient $5/4-g(1/2)>0$ on the sum. In detail,
+$\psi(0)=\psi(2)=0$, and positivity at $b=1,3$ reduces to
+$(4/3)^8<(8/5)^5$ and $(16/9)^{32}<(8/5)^{41}$, respectively.
+For $b\ge4$ the first three terms of $\psi$ sum to at least
+$99/32>K\ln 2$ and grow at least linearly. Decrease $\delta$ if
+necessary.
+\end{proof}
+
+Let $V$ be the sum of $c$ over $A$ seeds with $c\ge2$. By the
+histogram it equals the corresponding sum for $B$. Each pair
+contributing to $P_2$ uses a different child incidence of such a
+$B$ seed, so $P_2\le V/4$. Reserve $c/4$ at each of these $A$
+seeds, and write $J'_v$ for the remaining $J_v$ there and for $J_v$
+elsewhere. All $J'_v$ are nonnegative.
+
+On a shortest path from $h$ to $B$ let $\mathcal P$ consist of the
+vertices at depths $2,\ldots,d-3$, an empty set if $d<5$. Each has
+$c\ge1$, is outside $B$, and has no neighbor in $B$. Consequently
+$\eta_v=0$. For a proof confined to \eqref{eq:tree-all}, one can
+take $\mathcal P=\varnothing$ throughout and skip the next lemma.
+
+\begin{lemma}[Cost along the path]\label{lem:tree-path}
+For each $v\in\mathcal P$ let $x$ be its next child on the path
+and write $\widetilde y_v=(1-a)y_v$, with the analogous definition
+at $x$. Then
+\begin{equation}\label{eq:tree-path-local}
+ J'_v+(1-y_v)W_v\ge
+ \tfrac12+\tfrac12(\widetilde y_x-\widetilde y_v).
+\end{equation}
+In particular the sum on $\mathcal P$ is at least $d/2-O(1)$.
+\end{lemma}
+\begin{proof}
+If $v\in A$ the left side is at least $1/2$ and
+$\widetilde y_x=0$. Otherwise
+\[
+ \widetilde y_x=1-(1-y_v/2)\prod_{j\ne x}(1-u_j/2)
+\]
+over the children of $v$, including seeded children with $u_j=1$.
+Both sides are affine separately in the $w_i$ and $y_v$.
+Use the corners from Lemma~\ref{lem:tree-local}. Let $m'$ count
+the $m$ unit child values outside $x$, so $m'\le m$, and $m'=0$
+if $c=1$.
+
+When $a=0,y_v=1$ the right side is at most $1/2$, or $1/4$ if
+$c=1$. This is covered by $J_v^0\ge G_c$. When $a=0,y_v=0$
+the right side is $1-2^{-m'-1}$. For $m=0,1$ the left side is
+$c/2,\,1/2+(c-1)/4$, respectively. For $m=2$ use $7/8$ and for
+$m\ge3$ use one. Finally $a=1$ forces $y_v=1$. The right side
+is $1-2^{-m'-2}$, at most $3/4$ if $m=0$ or $c=1$. The bounds
+for $a=1$ in the previous proof suffice. Summing telescopes.
+\end{proof}
+
+\subsection{The cost of making a second vertex reliable}
+
+Set
+\[
+ S=V/4-P_2+
+ \sum_{v\ne h,\ v\notin\mathcal P}\big[J'_v+(1-y_v)W_v\big].
+\]
+All displayed contributions are nonnegative. We prove
+\begin{equation}\label{eq:tree-second}
+ S\ge H\ln L-O(1).
+\end{equation}
+
+\paragraph{How many seeds can have children?}
+The only pairs charged to $P_2$ costing more than $1/8$ have two
+terminals with one seed neighbor each. Each such pair contributes
+at least $1/8$ elsewhere in $S$. Indeed the lower terminal $v$
+has $c=1$ and is off the path. If $v\in A$, it retains at least
+$1/4$. For $v\notin A$ with $a+b>0$ use Lemma~\ref{lem:tree-local}.
+Otherwise its parent is outside $A$ and has only this child, so
+$y_v\le1/2$. Writing $w$ for the sole child value gives
+$J'_v=w/4$ and $W_v=(1-w)/4$, as required.
+Hence $P_2\le V/8+O(S)$ and $V=O(S)$. Off the path there are also
+only $O(S)$ seeds of $A$ with one child, since each retains $1/4$.
+
+\paragraph{Locating the matching branches.}
+By \eqref{eq:tree-root-slack} the sum of the $w_i$ at depth one
+is $O(S)$, as is the sum of $b$ there over vertices with $b\ne2$.
+There are only $O(S)$ children of $h$ with $b=2,c>2$. Indeed if
+$\sum w_i\le1/2$, any nonseed child supplies a term bounded below
+in $W_v$, since $\prod_i(1-w_i/2)\ge1-\sum_i w_i/2$.
+Otherwise charge the sum of the $w_i$. Using
+$-\ln(1-u_v/2)\le u_v\ln2$ and $u_v\le f(b)+\sum_i w_i/2$,
+we conclude that at least $c_0L-O(S)$ children of $h$ have
+$c=b=2$, for an absolute $c_0>0$.
+
+The histogram gives at least this many nonseeds in $B$ with
+$c=k=2$. Their depth is at least $d-1$, so neither these vertices
+nor their parents belong to $\mathcal P$. Discard those in $A$ or
+with parent in $A$. This costs $O(S)$ by the bounds on seeds with
+children. Also discard those with $b>0$ or $\sum_i w_i>1/2$.
+These cost $O(S)$ by Lemma~\ref{lem:tree-local} and
+$1-\prod_i(1-w_i)\ge1-\exp(-\sum_i w_i)$. Every remaining vertex
+$v$ has $W_v\ge1/4$, by substitution with $w_1+w_2\le1/2$.
+
+\paragraph{Reliability costs.}
+Let $X$ be the largest $J'_u$ at a nonroot outside $A$ and
+$\mathcal P$, or zero if none exist. At the parent $u$ of any
+retained vertex $v$,
+\[
+ X\ge J'_u\ge b/2+3\sum_i w_i/2-5,
+\]
+using the parameters at $u$, since $\tau_u\le K\ln2<3$ and
+$\eta_u\le5/8$. To prevent activation at $u$ from outside the
+subtree at $v$, close the edge into $u$ from above and require all
+child branches to fail, even the omitted one. Thus
+\[
+ 1-y_v\ge 2^{-1-b}\prod_i(1-w_i/2)
+ \ge 2^{-1-b-\sum_i w_i}\ge 2^{-11-2X},
+\]
+using concavity of $\ln(1-w/2)$ on $[0,1]$.
+If $S$ exceeds a sufficiently small fixed multiple of $L$,
+\eqref{eq:tree-second} holds immediately. Otherwise at least a
+positive multiple of $L$ vertices were retained. The maximum
+$J'_u$ and the terms $(1-y_v)W_v$ are separate summands, so
+\[
+ S\ge X+c_1L2^{-2X}\ge \frac{\ln L}{2\ln2}-O(1)
+\]
+by minimizing over real $X$, proving \eqref{eq:tree-second}.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:tree}]
+Combining \eqref{eq:tree-ledger}, Lemma~\ref{lem:tree-path}
+and \eqref{eq:tree-second} gives, for an absolute $c_2>0$,
+\[
+ \mathcal D\ge KL+c_2N e^{-L}+H\ln L
+ +d/2+c_2 N2^{-d}{\bf1}_{d<t}-O(1).
+\]
+The first two terms are at least $K\ln N-O(1)$ by minimization
+and $\ln L\ge\ln\ln N-O(1)$ by the choice of $h$.
+If $d\ge t$ the distance term alone gives $t/2$. Otherwise
+$d/2+c_2N2^{-d}\ge(\log_2 N)/2-O(1)$ by minimization.
+This proves the lower bound on the deficit even for
+$\widehat M_N(t)$. The two-hub construction matches it for
+$M_N(t)$. The bound at deadline two and equality at deadlines zero
+and one give \eqref{eq:tree-all}.
+\end{proof}

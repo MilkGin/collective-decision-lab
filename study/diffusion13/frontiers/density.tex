@@ -1,0 +1,100 @@
+\section{A fixed number of excess edges per vertex}\label{sec:density}
+
+The window law covers a restricted range of ranks. We can treat any
+fixed positive ratio of excess edges to vertices at fixed tolerance by a
+different optimization. Its objective is the expected fraction eventually
+reached from a single source.
+
+For $x\ge0$ let $M_p(x)$ be the supremum over finite connected rooted
+graphs with $m\ge1$ nonroot vertices and cycle rank at most $xm$, of
+the expected number of nonroots connected to the root divided by $m$.
+Allow parallel edges only at the root, and no loops. Each edge has an
+independent state. The public graphs in the communication problem
+remain simple.
+
+\begin{theorem}\label{thm:density}
+Fix $p,r$, $\rho>0$ and $w=2\eps>0$. For rank at most
+$q=\lfloor\rho N\rfloor$ and unrestricted degrees, put
+$J=\lceil M_p(\rho)/w\rceil-1$. If $J=0$ then $\B=0$.
+Otherwise
+\[
+ \B=J\log_2(N/\ln N)+O_{p,r,\rho,w}(1).
+\]
+\end{theorem}
+
+\begin{proof}
+Last-edge charging from the root gives
+$p\le M_p(x)\le\min(1,p(1+x))$ with the lower bound attained by stars
+at zero rank. For $0<x<y$, repeat a graph allowed at $y$ many times
+at a shared root and dilute with root leaves until its rank per nonroot
+is at most $x$. We may pad to $\lceil y m'/x\rceil$ nonroots if the
+copies have $m'$ nonroots before padding. Taking the limit and then
+the supremum,
+\[
+ 0\le M_p(y)-M_p(x)\le(1-x/y)(M_p(y)-p)\le p(y-x).
+\]
+The endpoint $x=0$ follows directly.
+
+Given an input with $k\ge1$ seeds, identify them to a single root and
+discard loops. This preserves every distance to the nearest seed.
+Add $k$ new leaves at the root. The resulting graph has $N$ nonroots
+and rank at most $q+k-1$. Hence
+\[
+ N(F_\infty-F_0)+pk\le NM_p(\rho+(k-1)/N)
+                    \le NM_p(\rho)+p(k-1).
+\]
+The empty seed set is immediate. Since $F_0$ is public, $J+1$ bins
+of width at most $w$ suffice, including at exact integer ratios.
+For $J=0$ we are done. Otherwise Lemma~\ref{lem:general} with
+$\eta=w/2$ and the additional terminal field of Section~\ref{sec:window}
+give the upper bound, since $V=O_\rho(N/\ln N)$.
+
+For the lower bound choose $\rho'<\rho$ and a fixed finite rooted graph
+of rank at most $\rho'm$ with mean $a>Jw$. This is possible by continuity
+and the strict inequality $Jw<M_p(\rho)$. We use $J$ groups of chains
+as in Section~\ref{sec:window}. Each chain has $u=\lfloor cN/\ln N\rfloor$
+links, with $\lceil 3\ln N/\kappa_2\rceil$ two-edge paths per link,
+$\kappa_2=-\ln(1-p^2)$. Join the initial hubs by long paths as before.
+At each initial hub build a fixed number of auxiliary hubs, one for
+each multiplicity index beyond the first among edges from the root
+to the same nonroot. Connect each auxiliary hub to the initial hub
+by a fresh bundle of the same size.
+
+Distribute as many copies of the chosen rooted graph as fit, equally
+among the groups up to one copy. Use separate nonroots in every copy.
+Replace every root incidence by an edge to the hub for its multiplicity
+index, starting with the initial hub. This produces a simple graph.
+Each copy adds exactly $m$ vertices and its original rank in excess
+edges. Attach any leftover vertices (fewer than $m$) as leaves at the first initial hub. The
+chains, joining paths and auxiliary hubs use $O_{p,J}(cN)+o(N)$
+vertices and excess edges, so $c>0$ can be chosen small enough for
+the rank budget and the strict slack $a/J-w$.
+
+In each group place a single seed at a chain position in
+$[\lceil u/2\rceil,u-r-1]$. Space choices by $m+3$ before splitting them into $J$ ordered
+windows. The same local argument gives
+one histogram. For two layouts use the earlier index $i$ at their
+first differing group. By time $2i+2$, with probability $1-o(1)$
+every hub of that group's copies has been reached, using only bundle
+edges. Conditional on this event the copies' own edges have their
+original laws. By time $2i+2+m$, every nonroot reachable in a copy
+from its original root is reached, since a simple root path takes at
+most $m$ edges. In the later layout no copy in that group is yet
+reached. Subsequent groups are also too late, and earlier groups agree.
+No joining path can have been crossed. Even charging all noncopy
+vertices adversely, the gap is at least
+$a/J-O_{p,J}(c)-o(1)>w$ for small enough $c$. This gives
+$\Omega_{p,r,\rho,w}((N/\ln N)^J)$ distinct messages.
+\end{proof}
+
+\paragraph{Parallel stars can underestimate the coefficient.}
+At $p=1/2$ and $\rho=1$, assigning two independent root edges per
+nonroot gives $3/4$, optimal among bundles at the root alone by
+concavity. Instead use a root adjacent to $u$ and to 12 other vertices,
+each also adjacent to $u$. There are 13 nonroots and rank 12.
+The probability for $u$ is $1-\frac12(3/4)^{12}$. For each of the other
+vertices the probability is $3/4-\frac18(3/4)^{11}$, by deleting it
+before testing the alternative path via $u$. Their mean is above
+$0.76$. At $w=0.76$ the bundle calculation would predict zero bits,
+while Theorem~\ref{thm:density} gives coefficient one since $M_p(1)\le1$.
+This example does not determine the supremum.

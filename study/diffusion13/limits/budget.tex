@@ -1,0 +1,263 @@
+\section{When the spine and the leaf budget both contribute}\label{sec:budget}
+
+We now allow the number of leaf seeds to grow much faster than
+$L/\ln L$. The goal is an additive leading formula even when both
+parts are of the same order. Use the conventions of Section~\ref{sec:path},
+and put
+\[
+ n_*=\min(n,\lfloor e^L\rfloor),\quad
+ H=\ln P_T(n_*)-\frac{(\ln n_*)^2}{2\lambda},\qquad
+ D_*=\min(L,n/k).
+\]
+Take $D_*=L$ when $k=0$. Set $\alpha=1-p$, choose an integer
+$w\ge2$ with $p^w\le\alpha/4$, and put
+$\kappa=\ln 2/(32w\lambda^2)$.
+
+\begin{theorem}[Simultaneous contribution]\label{thm:budget}
+For fixed $p,r,c>0$ with $p<1$ and $r$ an integer, let
+$n,L\to\infty$, $n\ge cL^2$, and $D_*\to\infty$. If
+\begin{equation}\label{eq:sparse-cap}
+ \big(k\ln D_*-\kappa s^2\big)_+=o(L^2),\qquad s=(L-\ln n)_+,
+\end{equation}
+then on the comb
+\[
+ \mathcal E_k=(1+o(1))\big(H+k\ln D_*\big).
+\]
+\end{theorem}
+
+The coefficient $\kappa$ is a sufficient range for this construction.
+We make no optimality claim about it. The theorem covers $k\ln D_*=o(L^2)$
+and, in particular, $n$ of order $L^2$ with every $k=o(n)$.
+For $p=1/2$ we can take $w=3$ and $\kappa=1/(96\ln 2)$.
+At $\eps=n^{-2}$ and $k\sim a(\ln n)^2/\ln\ln n$ with
+$0<a\le\kappa$, the cost in nats is
+$(3/(2\ln 2)+a+o(1))(\ln n)^2$.
+
+\subsection{The spine scale}
+
+We first check that $\mathcal E_0\sim H$ throughout this range.
+For $z\ge c'L^2$ with $c'>0$ fixed,
+\begin{equation}\label{eq:partition-two}
+ \ln P_T(z)=T\ln(z/T^2)+O_{p,c'}(T).
+\end{equation}
+The upper bound follows from \eqref{eq:short-count} with $m=T$.
+Independently allowing $c_\ell\le\lfloor z/(T\ell)\rfloor$ proves
+the lower bound. If $n/L^2\to\infty$,
+\eqref{eq:partition-two} at $z=n_*$ gives the right side of
+\eqref{eq:path-large} for $H$ as well, with an $O_{p,c}(L)$ error.
+Here $H/L\to\infty$. Indeed when $\ln n_*$ is of order $L$ the
+leading expression has order $L^2$. When $\ln n_*=o(L)$,
+$(\ln n_*)^2=o(T\ln(n_*/T^2))$, by writing
+$\ln n_*=2\ln T+\ln(n_*/T^2)$. In the remaining case of bounded
+$n/L^2$, $\ln P_T(n)$ has order $L$, using binary choices on the
+first sufficiently small positive multiple of $T$ parts.
+Then \eqref{eq:path-small} suffices. These comparisons, and the
+case splits below, can always be applied to further subsequences.
+
+We shall also use the stability
+\begin{equation}\label{eq:partition-stability}
+ \ln P_T(n')\ge \ln P_T(n)-o(H)
+ \quad\text{if }n'=n-o(n)\le n\le e^L.
+\end{equation}
+For unbounded $n/L^2$ tending to infinity use
+\eqref{eq:partition-two}, since $L=o(H)$. For bounded $n/L^2$
+remove parts until the sum is at most $n'$. The removed multiset
+has sum at most $n-n'+T=o(L^2)$. The number of partitions of
+sum at most $b$ has log $O(\sqrt{b+1})$, by the same generating
+function bound as \eqref{eq:short-count}, now taking
+$u=1/\sqrt{b+1}$ and bounding the log product by
+$\sum_{j\ge1}1/[j(e^{uj}-1)]\le u^{-1}\sum_{j\ge1}j^{-2}$.
+Thus forgetting the removed parts costs $o(L)$ nats.
+
+\subsection{Encoding the correction}
+
+Use a spine code of cost $\mathcal E_0+o(H)$ giving an approximation
+through $D$ as in Section~\ref{sec:path}, with $D=T+O_p(1)$.
+The upper codes of Section~\ref{sec:path} need just the spine seed
+count from the public histogram. In particular no assumption about
+recognizing leaf marks at the boundary of a ball is needed. Compute the correction through $D$ interval by
+interval, using the same tail allowance. Record the number of seeded
+leaves with a seeded parent separately. Their correction is additive
+and independent of position.
+
+In each interval of unseeded sites containing $m\ge1$ leaf seeds
+record the $m+1$ distances between its two borders and its successive
+marks. A missing border is represented by the position just outside
+that end of the spine. Cap the distances at $M=2D+1$. These
+clipped intervals determine the correction, by the locality argument
+of Section~\ref{sec:path}. Only their sum of corrections is needed,
+so the intervals can be reordered.
+
+Sort the records by the sum of their capped distances modulo $M$.
+The multiset of residues uses at most $\ln\binom{k+M}M$ nats.
+The border flags, each $m$ and the quotient of that sum by $M$
+use $O(k)$ in total, since the quotient is at most $m+1$.
+Now transmit just the first $m$ capped distances in each record,
+recovering the last by subtraction. These transmitted entries have
+total count at most $k$ and total sum at most $n+1$.
+Use the better of an alphabet of size $M$ and a joint encoding
+as positive integers with sum at most $n+1$. For $l$ entries the latter
+has $\binom{n+1}l$ possibilities by partial sums. Since $k=o(n)$,
+the distance cost is at most $k\ln D_*+O_p(k)$.
+
+For $k\ge L$ the residue cost is $O_p(k)$. For
+$L/(\ln L)^2\le k<L$ it is $O_p(k\ln\ln L)$ and $D_*\gtrsim_c L$.
+For still smaller $k$ the full correction costs $o(L)$.
+This proves the desired upper bound and also covers the lower bound
+when $k<L/(\ln L)^2$ by using no leaf seeds.
+
+\subsection{Superimposing columns on the partition signal}
+
+Consider first a regime with $s\ge c_0 L$ for fixed $c_0>0$ and
+$k\ln D_*\le\kappa' s^2$ for a fixed $0<\kappa'<\kappa$.
+Take $k\ge L/(\ln L)^2$. Choose a small fixed $\eta>0$ with
+$\kappa'<(1-\eta)^2\kappa$. Define integer parameters
+\[
+ \begin{gathered} R=\left\lfloor (1-\eta)s/\lambda\right\rfloor,\quad
+ m=\lfloor R/4\rfloor,\quad
+ h=\left\lfloor\log_2\!\left(\frac{D_*}{(\ln D_*)^4}\right)\right\rfloor,
+ \\ u=2^h,\quad
+ g=\lceil k/m\rceil,\quad b=\lfloor k/(gu)\rfloor-h.\end{gathered}
+\]
+Use $g$ groups of $u$ rows of length $R$ edges, each row bounded
+by seeded spine endpoints shared with neighboring rows. Every row
+has $h$ label marks and $b$ data marks, all on leaves.
+With $K=b+h$, the total leaf count $guK$ is at most $k$.
+We record the fitting estimates
+\begin{align*}
+ guR&=O\big((k+L)D_*/(\ln D_*)^4\big)=o(n),\\
+ gu(h+1)/k&=O\big((L^{-1}+k^{-1})D_*/(\ln D_*)^3\big)=o(1),\\
+ K&\le m/u=o(L),\qquad bu\le m,\qquad gbu\sim k.
+\end{align*}
+For the first line use $kD_*\le n$ and $LD_*\le L^2$. For the
+second, the function $x/(\ln x)^3$ is eventually increasing and
+$D_*\le L$. In particular $b>0$ for large parameters.
+Moreover
+\[
+ 2wgh\le\frac{2w k\ln D_*}{m\ln2}+2wh
+ \le \left(\frac{\kappa'}{(1-\eta)^2\kappa}+o(1)\right)R/4 .
+\]
+
+Measure inward from the left endpoint of each row. In group
+$a=1,\ldots,g$, label $\ell=1,\ldots,h$ sits at
+$wj+\xi$, $j=2h(a-1)+\ell$, with a separate independent fair
+bit $\xi$ for every row and label. Place the $bu$ data columns at
+consecutive positions starting at $2wgh+2$. Their last position is
+at most $\lfloor(R-4)/2\rfloor$ by the strict slack above.
+Divide them into $b$ batches of $u$ columns. In each group and
+batch a permutation assigns the $u$ rows to the columns, one mark
+per column and one per row. This gives $(u!)^{gb}$ arrays $X$.
+The label positions will be fixed before coding.
+
+On the remaining $n'=n-1-guR$ spine edges use a partition into
+gaps with seeded boundaries. For $3\le t\le T$ the number of
+gaps of length $t$ is any multiple of
+\[
+ H_t=1+\left\lfloor\frac{4n\eps}{\alpha p^t}\right\rfloor
+\]
+subject to total length at most $n'$. Pad with unit gaps.
+The resulting family $\mathcal P$ has
+\[
+ \ln|\mathcal P|\ge \ln P_T(n')-2\ln(n+1)-\sum_{t=3}^T\ln H_t
+                  \ge H-o(H).
+\]
+Indeed discard parts 1 and 2 and round each other multiplicity
+down to a multiple of $H_t$. Each rounded multiplicity has at most
+$H_t$ preimages. Further, $H_t=1$ for $\lambda t<s-\ln(4/\alpha)$,
+and otherwise $\ln H_t\le(\lambda t-s)_++O_p(1)$.
+There are $O_p(1+\ln n)$ remaining indices and the sum of these
+positive linear terms is at most $(\ln n)^2/(2\lambda)+O_p(1+\ln n)$
+by integration. Use \eqref{eq:partition-stability} and $\ln n=o(H)$.
+
+Read times $t=T,T-1,\ldots,3$ in that order. At time $t$ the new
+partition digit is its length-$t$ multiplicity divided by $H_t$.
+If $i=R-t+1$ is a data column, read its vector of assigned rows
+at the same time. All columns are covered in increasing order.
+Condition on the earlier digits and columns. The change in the
+expected count increment from changing the partition digit by $d$
+is exactly $2\alpha p^t H_t d$. Longer gaps agree, and shorter gaps
+have stopped. The two leaves attached to the first and last interior
+sites give the factor two.
+
+For a row with earlier marks $z_1<\cdots<z_\beta<i$, the change
+from a zero to a one at $i$, keeping $K$ fixed, is
+\begin{equation}\label{eq:single-sided}
+ p^t W,\qquad
+ W=\alpha^K p^i+\sum_{\ell=1}^{\beta}\alpha^{K-\ell}p^{i-z_\ell+1}
+ \in[0,1].
+\end{equation}
+This is the one-sided instance of the two-sided increment identity
+of~\cite{frontiers}. To see it directly, the probability of connecting
+from the left prefix to site $i$ is $P=\alpha^{\beta-K}W$, by taking
+the nearest open seed pendant, or the endpoint if all fail.
+A mark at $i$ can newly reach the opposite penultimate leaf with
+probability $p^t\alpha^{K-\beta}$. In its absence the opposite
+endpoint newly reaches leaf $i$ with probability
+$p^t\alpha^{K-\beta}(1-P)$. All earlier sources other than the
+endpoints have their late targets strictly past the possible later
+marks, so their routes require the same number of pendant failures.
+The remaining endpoint targets are unchanged, and no later mark
+can first arrive this late. This proves \eqref{eq:single-sided}
+and shows that equal bits with equal prefixes give equal increments.
+
+There is also no row ambiguity at times without a data column.
+After reading the last data column all marks are known. Before the
+first, the same prefix argument applies for $i\ge2$ since labels
+are fixed. At $t=R$ only the two leaves adjacent to the ends can
+receive a first arrival, giving $2p^R\alpha^{K+1}$ per row. In each
+case all $K$ marked pendants and the near endpoint's spine edge must
+fail. No row contributes at $t>R$.
+
+In a group whose selected row changes, the total change is a
+difference of two such values, thus at most $p^t$ in absolute value.
+The simultaneous partition offset is critical here. Two layouts
+with the same histogram and message must have increment difference
+at most $8n\eps$ in counts. Since $2\alpha p^t H_t>8n\eps$, at most
+$O_p(g+1)$ integer offsets $d$ can be compatible with the bound
+$gp^t$ on the row difference. If no group changes then $d=0$.
+
+Fix an array, a column alternative changing $a$ groups, and a
+particular offset. Condition on all labels except those in the
+originally selected row of each changed group. The remaining $ha$
+independent bits enter the increment difference affinely, by
+\eqref{eq:single-sided}. A switch has magnitude
+$\alpha^{K-\ell+1}p^{R+1-wj}$ for a label of rank $\ell$ in slot $j$.
+The ratio of an earlier weight to the next is $\alpha p^w$ within
+a group and at most $\alpha^{1-h}p^{w(h+1)}$ between groups.
+Both are at most $1/4$. The largest differing weight dominates the
+rest, giving spacing at least $\tfrac23\alpha^K p^{R+1}>16n\eps$,
+since $\lambda R\le(1-\eta)s$, $K=o(L)$ and $s\ge c_0 L$.
+Thus a given alternative and offset is within $8n\eps$ with
+probability at most $2^{-ha}$.
+
+Let $Z_t$ count all possible current symbol alternatives within that
+distance, including the actual symbol, at fixed preceding symbols.
+Future choices can be ignored in both increment identities.
+At a column, summing over offsets and alternatives gives
+\[
+ \mathbb E_\xi Z_t\le 1+O_p(g+1)
+        \sum_{a=1}^g\binom ga(u-1)^a2^{-ha}
+        \le 1+O_p(g+1)2^g .
+\]
+At other times $Z_t=1$. Choose an independent uniform partition
+and array. Jensen's inequality and averaging yield a fixed label
+design with $\sum_t\mathbb E\ln Z_t=O_p(gbu)=O_p(k)$.
+Given the public histogram, the message and the preceding symbols,
+the support of the current symbol has size at most $Z_t$ at each
+input in the conditional class. The entropy chain rule therefore
+bounds the remaining uncertainty in the partition and array by
+$O_p(k)$. The histogram itself costs $O_r(\ln n)$ nats. Consequently
+\[
+ \mathcal E_k\ge \ln|\mathcal P|+gb\ln(u!)-O_{p,r}(k+\ln n).
+\]
+Since $\ln u\sim\ln D_*$ and $gbu\sim k$, this is the claimed lower bound.
+
+Finally, along subsequences with $s/L\to0$, condition
+\eqref{eq:sparse-cap} gives $k\ln D_*=o(L^2)=o(H)$, so the
+spine result suffices. Otherwise pass to $s\ge c_0L$.
+For any fixed $0<\delta<1$, replace $k$ by
+$\lfloor(1-\delta)k\rfloor$ if needed. When $k$ diverges the new
+$\ln D_*$ changes by at most $O_\delta(1)$ and the strict slack
+condition holds with $\kappa'=(1-\delta/2)\kappa$ eventually.
+Monotonicity in $k$ and sending $\delta$ to zero finish the proof.
+\hfill$\square$

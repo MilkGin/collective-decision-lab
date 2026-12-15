@@ -1,0 +1,144 @@
+\section{Isolating one deadline on a comb}\label{sec:pulse}
+
+For leaf budget $k$, write $b_p=\mathcal E_k$, $\alpha=1-p$ and
+\[
+ E_p(L)=\frac{L^2}{2\lambda}-\frac{2L\ln L}{\lambda},
+ \qquad T=\lfloor (L-2\ln L)/\lambda\rfloor .
+\]
+This shorter $T$ is used throughout the arithmetic arguments. Write
+$I_j=2nF_j$ for expected counts, including seeds. Our main device
+changes a single coordinate of the \emph{cumulative} curve through
+$T$, with all the other coordinates fixed. It allows fine adjustments
+of exponential precision without a comparable number of leaf marks.
+
+\begin{lemma}[One deadline]\label{lem:pulse}
+For $4\le t\le T$, $t\le\ell\le 2t-4$ and $1\le K\le\ell-2$,
+two layouts of equal length and equal seed counts have difference
+\[
+ I_j^+-I_j^-=p^{\ell+3}\alpha^K{\bf1}_{j=t},\qquad 0\le j\le T .
+\]
+They occupy $4(\ell+2T+2)$ spine edges each and use $4(K+1)$
+marked leaves. Each is bounded by seeded spine endpoints.
+\end{lemma}
+\begin{proof}
+A row has seeded spine endpoints at $-G,\ell+G$ with $G=T+1$.
+There are no other spine seeds. The leaves at $0,\ell$ have seed flags
+$a,b$ and there are $K$ seeded interior leaves. Of these, $K-1$
+positions are fixed in $\{1,\ldots,\ell-1\}\setminus\{z,y\}$,
+where $z=t-2$ and $y=t-1$. Place the last mark at $w=z$ or $w=y$.
+For each $j$ take the mixed difference
+\[
+ M_j(w)=I_j(1,1,w)+I_j(0,0,w)-I_j(1,0,w)-I_j(0,1,w).
+\]
+The positive and negative terms of $M_j(z)-M_j(y)$ specify four
+rows each. Concatenate by identifying seeded endpoints. A route
+coming from outside a row can be shortened to start at the boundary
+seed, so contributions add after correcting for the common endpoints
+and their leaves. Those corrections cancel.
+
+Fix an edge realization. At each target the mixed difference is
+$-1$ exactly when both candidate sources reach the target by $j$
+and none of the other seeds do. Otherwise it is zero. Both routes
+force the entire spine from $0$ to $\ell$ open. For any target other
+than the two switched leaves, the effect of changing $w$ cancels in expectation.
+Indeed either the target is already a common seed, or either switched
+source can reach it along these same open routes by $j$ if its own
+pendant is open. That pendant is independent of all the other routes.
+This also holds for targets outside the interval and at its endpoints.
+
+At a switched leaf the mixed difference vanishes when marked.
+When unmarked, the two candidate routes require $\ell+3$ distinct
+open edges. Every one of the $K$ interior source pendants must fail,
+and the boundary seeds are too far away through $T$. For the target
+at $z$ the longer route has length $2+\max(z,\ell-z)=t$.
+At $y$ it has length $t+1$. Thus $M_j(z)-M_j(y)$ gives the stated
+positive difference for precisely one deadline in the window.
+\end{proof}
+
+The time restriction matters. With $(t,\ell,K)=(4,4,1)$ and $G=7$,
+the same construction has a further difference $p^{14}(1-p)$ at
+$j=9$. The unmarked target at $y$ can now be reached from the right
+boundary, one step before the target at $z$. The program
+\texttt{pulse\_check.py} retains this case. No code below reads past
+its protected window for the packing argument.
+
+\subsection{Combining integer counts and fine adjustments}\label{sec:combine}
+
+Put $m=t-4$. Taking $\ell=t+i$, $K=1+j$ makes available the weights
+\[
+ p^{t+3}\alpha\,p^i\alpha^j,\quad
+ (i,j)\in D_m=\{0\le i\le m,\quad 0\le j\le m+i\}\cap\mathbb Z^2 .
+\]
+For each weight, reserve as many copies as the range of its integer
+coefficient. Switching from the negative to the positive layout
+implements the coefficient up to a translation common to all words.
+This handles signed coefficients too. Each copy uses $O(T)$ edges
+and $O(T)$ leaf marks.
+
+Suppose for each $t$ outside an initial fixed number of deadlines
+we have at least $c_p e^{A_t}$ values of
+$x_t=\sum b_{ij}p^i\alpha^j$, bounded by $C_p$ and separated by
+$c_p e^{-A_t}$, with $A_t\ge0$. Suppose their joint reservation
+costs at most $(n-1)/2$ edges and $k$ leaf marks. Greedily keep values
+whose count differences $p^{t+3}\alpha|\Delta x_t|$ are strictly
+larger than $4n\eps$. Each selection deletes at most
+$1+O_p(n\eps p^{-t}e^{A_t})$ values on its right, including itself.
+Keeping at least one gives log cardinality at least
+\[
+ \min\{A_t,(L-\lambda t-\ln n)_+\}-O_p(1).
+\]
+
+Independently, allow rows of $t\ge4$ edges, seeded at the spine endpoints
+only, in multiplicities from zero to $\lfloor(n-1)/(4T^2)\rfloor$
+in steps of $H_t=\lceil C(1+n\eps p^{-t})\rceil$.
+Fill remaining edges with consecutive seeded spine sites. These counts
+contribute log cardinality at least
+$\min(\ln n,L-\lambda t)-2\ln L-O_p(1)$ per deadline.
+At the largest differing multiplicity index $t$, the increment
+$I_t-I_{t-1}$ differs from the coarse rows alone by at least
+$2\alpha p^t H_t$. Indeed the last arrivals in that row are the
+two leaves next to the endpoints, reached from the farther endpoint
+when the nearer spine edge fails. Shorter rows are finished and
+longer ones cancel. The fine adjustments at $t,t-1$ change this
+difference by at most $O_p(p^t)$. Choose $C$ sufficiently large that
+the resulting increment difference exceeds $8n\eps$ in absolute value.
+One of the two cumulative counts then differs by more than $4n\eps$.
+If all multiplicities agree, use a differing fine coordinate directly.
+
+Throughout this packing argument take $n<e^L$. Restriction to a single
+public histogram costs $O_r(\ln n)=O_r(L)$ nats, since bounded degree
+and fixed radius give only finitely many ball types. Summing the two
+independent contributions and using the diameter criterion gives
+\begin{equation}\label{eq:combined}
+ b_p\ \ge\ E_p(L)
+       -\sum_{t=1}^T(L-\lambda t-\ln n-A_t)_+-O_{p,r}(L).
+\end{equation}
+A bounded number of missing indices costs $O_p(L)$. Here
+$\sum_{t\le T}(L-\lambda t-2\ln L)=E_p(L)+O_p(L)$.
+For $n\ge e^L$ Theorem~\ref{thm:path} gives the full lower bound
+already with $k=0$.
+
+\subsection{Rational probabilities}
+
+\begin{theorem}\label{thm:rational}
+For fixed $p=u/v\in(0,1)$ in lowest terms, $r\ge1$ fixed and
+$n\ge k\ge C_p L^3$ with $C_p$ sufficiently large,
+\begin{equation}\label{eq:rational}
+ b_p=E_p(L)-\frac{(L-\ln n)_+^2}{2(\lambda+3\ln v)}
+                  +O_{p,r}(L).
+\end{equation}
+The upper bound holds for all $0\le k\le n$.
+\end{theorem}
+\begin{proof}[Proof of the lower bound]
+For each total degree $1\le h\le3m$ use a single pair
+$(i,j)\in D_m$, $i+j=h$, with a digit from $0$ to $v-1$.
+Such a pair exists, for example $i=\min(h,m)$. Taking the highest
+differing degree $h$ and multiplying the difference by $v^h$ leaves
+a nonzero residue modulo $v$, since $u$ and $v-u$ are units modulo
+$v$. The $v^{3m}$ sums are distinct with spacing at least $v^{-3m}$,
+and bounded by $(v-1)\sum_{i,j\ge0}p^i\alpha^j$.
+The reservation costs $O_p(T^3)$ edges and marks. Apply
+\eqref{eq:combined} with $A_t=3(t-4)\ln v$ for $t\ge4$.
+The positive parts sum to $(L-\ln n)_+^2/(2(\lambda+3\ln v))+O_p(L)$
+by comparison with the integral of the decreasing linear profile.
+\end{proof}

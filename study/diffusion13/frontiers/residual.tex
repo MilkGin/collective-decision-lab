@@ -1,0 +1,197 @@
+\section{A second term uniform in the leaf budget}\label{sec:residual}
+
+\begin{theorem}\label{thm:residual}
+Fix $0<p<1$, an integer $r\ge1$ and $a>0$. Write $L=\ln(1/\eps)$ and
+$\lambda=\ln(1/p)$. As $\eps\downarrow0$, uniformly for $n\ge\exp(L-a\sqrt L)$
+and every $0\le k\le n$,
+\[
+ (\ln 2)\,\B_{\eps}(C_n,r;k)
+ =\frac{L^2}{2\lambda}-\frac{2L\ln L}{\lambda}+O_{p,r,a}(L).
+\]
+\end{theorem}
+The internal second-order analysis~\cite{second} establishes this expansion
+when only spine vertices can be seeds and $n\eps$ is bounded away from zero.
+We extend the weighted bound to arbitrary leaf seeds and quantify the
+rounding loss in the spine-only packing as $n\eps$ decreases.
+
+\subsection{Conditioning on the seeded leaves}
+
+Let $U$ be the set of spine sites whose attached leaves are seeds.
+Reveal the pendant edges at $U$ only. Each spine seed is a source at
+time zero. Each site in $U$ with a revealed open edge and no spine seed
+is an additional source at time one. Neither type can be reached
+strictly earlier from another source. Thus in the remaining random
+spine, the nearest such sources on the two sides suffice to compute
+the arrival time at any intervening site.
+
+Given the revealed edges, let $B_t$ be the expected number of active
+spine sites and $A_t$ the expected number of active spine sites in $U$.
+Extend all counts by zero at negative times. The full expected coverage
+fraction satisfies, for $t\ge0$,
+\begin{equation}\label{eq:pendant-conditioning}
+ 2nF_t=|U|+\mathbb E\big[B_t+pB_{t-1}-pA_{t-1}\big].
+\end{equation}
+Indeed, only the leaves outside $U$ need a transmission from the spine,
+and their unrevealed edges are independent of all spine arrivals.
+
+For such sequences put
+\[
+ C_t(H)=H_t-(1+p)H_{t-1}+pH_{t-2},\qquad
+ V(H)=\sum_{t\ge0}(t+1)p^{-t}|C_t(H)|.
+\]
+A unit step at $d\ge0$ costs $(2d+3)p^{-d}$ in $V$, since its two
+nonzero residuals are $1$ and $-p$. Delaying a sequence one step
+and multiplying by $p$ increases $V$ by at most a factor of two.
+
+Consider an interval of $g\ge1$ non-source sites between consecutive
+sources, let $\ell=g+1$, and let the left and right source times be
+$u,v\in\{0,1\}$. At site $1\le x\le g$, independence of the two routes
+gives the conditional activation probability
+\[
+ p^x{\bf1}_{t\ge x+u}+p^{\ell-x}{\bf1}_{t\ge\ell-x+v}
+ -p^\ell{\bf1}_{t\ge\max(x+u,\ell-x+v)}.
+\]
+For $B$ the first term summed over $x$ has increments
+$p^{t-u}$ on $u+1\le t\le u+g$ and zero elsewhere.
+Only the start and the step after the end survive in $C_t$, costing
+$O_p(g)$ in $V$. The second term has the same bound. The overlap step
+occurs at each possible time $d\le\ell$ for at most two sites, so its
+total cost is at most
+$2\sum_{d=0}^{\ell}(2d+3)p^{\ell-d}=O_p(g)$.
+An end interval has only one of the two geometric sums. The sources
+themselves cost $O_p(1)$ each. With no source, $A=B=0$.
+In particular $V(B)=O_p(n)$ for every revelation.
+
+For $A$ we sum over just the $m$ sites of $U$ inside this interval.
+The step bound applied separately to all three terms costs $O_p(gm)$,
+also valid on the ends. To average this quantity, charge $m$ to
+each non-source site of the interval. From any fixed site scan left
+(including itself) and right (excluding itself) until a source or
+the end of the spine. The charge, set to zero at a source, is bounded
+by the total number of failed marked pendant edges before the first
+success in each scan, even if the scans ignore spine seeds. In either
+direction the probability of at least $j$ such failures is at most
+$(1-p)^j$. Consequently
+\[
+ \mathbb E\sum_{\text{intervals}}gm\le \frac{2n(1-p)}{p}.
+\]
+Adding the source terms gives $\mathbb E V(A)=O_p(n)$.
+By the triangle inequality in~\eqref{eq:pendant-conditioning},
+\begin{equation}\label{eq:residual-weight}
+ V(F)\le C_p^*
+\end{equation}
+for a constant depending only on $p$, regardless of the number or
+positions of seeded leaves.
+
+\subsection{Counting residuals and a matching packing}
+
+At most four vertices lie at any fixed positive distance from a given
+vertex of the comb. Hence $0\le F_t-F_{t-1}\le4p^t$ for $t\ge1$.
+Take
+\[
+ D=\left\lceil (L+\ln(8/(1-p)))/\lambda\right\rceil,\qquad
+ d=\left\lfloor (L-2\ln L)/\lambda\right\rfloor .
+\]
+Round $F_t/\eps$ to $q_t$ through $D$ with a fixed tie rule, then
+use $\eps q_D$ at all later deadlines. The rounding and the remaining
+tail each cost at most $\eps/2$. Send $q_0,q_1$ in $O(L)$ bits, followed
+by the integer residuals
+\[
+ w_t=q_t-\operatorname{round}\big((1+p)q_{t-1}-p q_{t-2}\big),
+ \qquad 2\le t\le D.
+\]
+These recover all $q_t$ recursively, and $|w_t-C_t(F)/\eps|\le3$.
+With $a_t=(t+1)p^{-t}$ we have
+$\sum_{t=2}^d a_t\le(d+1)p^{-d}/(1-p)=O_p(1/\eps)$.
+By~\eqref{eq:residual-weight}, disjoint unit cubes up to their boundaries
+centered at the possible vectors $(w_2,\ldots,w_d)$ lie in the weighted
+ball $\sum_{t=2}^d a_t|x_t|\le C'_p/\eps$. Its volume, obtained by
+scaling a simplex in each orthant, bounds the number of vectors by
+\[
+ \frac{(2C'_p/\eps)^{d-1}}
+ {(d-1)!\prod_{t=2}^d (t+1)p^{-t}} .
+\]
+Taking natural logs gives
+$(d-1)L-\lambda\sum_{t=2}^d t-\ln((d-1)!(d+1)!/2)+O_p(d)$,
+which by Stirling's formula has the stated two terms.
+For $d<t\le D$, $|w_t|\le3+C_p^* p^t/((t+1)\eps)=O_p(L^2)$,
+so the remaining $O_p(\ln L)$ coordinates cost $O_p((\ln L)^2)$ bits.
+
+For completeness, use the gap exchanges of~\cite{second}. With
+$J=\{2r+2,\ldots,d\}$ and $b=|J|$, start with a spine seed. For
+each $j\in J$ append $M_j=\lfloor(n-1)/(2jb)\rfloor$ pairs of
+unseeded gaps, placing a seed after each gap. A pair is either
+$(j-2,j)$ or $(j-1,j-1)$. Fill the unused spine with seeds.
+Every moving seed stays more than $2r$ from its two fixed neighbors,
+so the marked ball histogram is common. Use no leaf seeds.
+Let the number of first-type pairs at $j$ vary in multiples of
+\[
+ H_j=1+\left\lfloor\frac{4n\eps}{(1-p)^2p^j}\right\rfloor
+\]
+up to $M_j$. At the largest differing $j$ the spine coverage increments
+differ by at least $2p^j(1-p)H_j/n$, from the two possible final
+arrivals in a gap of $j$ sites. Thus the spine curves differ in supremum
+norm by at least $p^j(1-p)H_j/n$. The comb map
+$f_t\mapsto(f_t+pf_{t-1})/2$ preserves at least $(1-p)/2$ of this
+distance, giving strict separation above $2\eps$.
+For small enough $\eps$ we have $M_j\ge n/(8jb)$.
+Write $s=(L-\ln n)_+$, where $x_+=\max(x,0)$.
+The unit term in $H_j$ matters when $n\eps p^{-j}$ is small. In detail,
+\[
+ H_j\le \left(1+\frac4{(1-p)^2}\right)n\eps p^{-j}
+       \exp((s-\lambda j)_+),\qquad
+ \sum_{j\ge1}(s-\lambda j)_+\le \frac{s^2}{2\lambda}.
+\]
+The latter estimate integrates a decreasing function from zero.
+The natural log of the packing size is therefore at least
+\[
+ \sum_{j\in J}\ln(M_j/H_j)
+ \ge bL-\lambda\sum_{j\in J}j-b\ln b-\sum_{j\in J}\ln j
+       -\frac{s^2}{2\lambda}-O_p(b).
+\]
+Using $b=d-O_r(1)$ and $s^2\le a^2L$ gives the matching expansion and proves
+Theorem~\ref{thm:residual}. \hfill$\square$
+
+\subsection{A converse for rational open probabilities}
+
+Suppose $p=u/v$ in lowest terms. For arbitrary $n\ge1$ and all
+$0\le k\le n$, the same $s=(L-\ln n)_+$ gives
+\begin{equation}\label{eq:rational-window}
+ (\ln 2)\,\B_\eps(C_n,r;k)
+ \le \frac{L^2}{2\lambda}-\frac{2L\ln L}{\lambda}
+      -\frac{s^2}{8\ln v}+O_p(L+s\ln L).
+\end{equation}
+Thus if $s/\sqrt L\to\infty$, the deficit from the first two terms
+exceeds every constant multiple of $L$, even with all leaves available.
+This locates the range of the $O(L)$ remainder for rational $p$.
+
+Indeed, set $m=\lfloor s/(4\ln v)\rfloor$. Since $\lambda\le\ln v$,
+$m<d$ for large $L$. Each radius-$t$ ball, $t\ge1$, contains at most
+$2t$ spine edges and $2t$ pendant edges. Whether a given vertex is
+active by $t$ depends only on the edges in this ball. Enumerating their
+states shows that $2nF_t$ lies in $v^{-4t}\mathbb Z$. The same lattice
+contains $2nF_{t-1}$. These facts hold also for $t$ beyond the diameter,
+where we extend the curve constantly. All such extra increments vanish.
+
+The common histogram gives $F_0$ by counting marked roots. Send the first
+$m$ increments exactly. Each nonnegative integer
+$2nv^{4t}(F_t-F_{t-1})$ is at most $8nv^{4t}p^t$, so the natural log of
+the number of possible prefixes is at most
+\[
+ \sum_{t=1}^m\big[\ln n+(4\ln v-\lambda)t\big]+O(m).
+\]
+The decoder can now round every prefix value to the same $q_t$ as the
+encoder. Keep the previous binning and recursive code for later times,
+including $q_1$ separately if $m=0$. The weighted ball now needs only
+the coordinates $\max(2,m+1),\ldots,d$. Relative to the preceding
+volume bound this removes
+$\sum_{t=1}^m(L-\lambda t)+O_p(L+m\ln L)$
+from its logarithm, since deleting $m-1$ factors from either factorial
+changes its log by $O_p(m\ln L)$ for $m\ge1$. The tail costs are unchanged.
+Subtracting the exact prefix cost saves, up to the same error,
+\[
+ m s-4(\ln v)\sum_{t=1}^m t
+ =\frac{s^2}{8\ln v}+O_p(1+s).
+\]
+This proves~\eqref{eq:rational-window}. No arithmetic restriction on $p$
+was used in Theorem~\ref{thm:residual}.

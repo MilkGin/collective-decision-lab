@@ -1,0 +1,823 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor,tikz,fancyhdr}
+\usetikzlibrary{calc,arrows.meta,positioning,decorations.pathreplacing}
+\definecolor{navy}{HTML}{182F46}
+\definecolor{sea}{HTML}{006B61}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A54520}
+\definecolor{pale}{HTML}{EFF6F5}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={The bit complexity of diffusion curves on trees},pdfauthor={Research draft for internal review}}
+\usepackage[font=small,labelfont={bf,color=navy},labelsep=period]{caption}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}The bit complexity of diffusion curves on trees}
+\fancyhead[R]{\small\sffamily\color{sea}Research draft}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}14 December 2026 \quad / \quad Internal review}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2.2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheoremstyle{main}{9pt}{7pt}{\itshape}{}{\bfseries\color{navy}}{.}{.55em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\bits}{\mathsf B}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\Top}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\power}{\mathcal H}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\plog}{\log_+}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\secbar}[1]{{\small\sffamily\bfseries\color{sea}#1}}
+\begin{document}
+\thispagestyle{plain}
+\noindent\secbar{COLLECTIVE DECISION LAB \hfill RESEARCH DRAFT \ \ / \ \ 14 DEC 2026}
+\par\vspace{2pt}\hrule\vspace{15pt}
+{\noindent\color{navy}\LARGE\bfseries The bit complexity of diffusion curves on trees\par}
+\vspace{5pt}
+\noindent{\large\color{muted}Anonymous local data, hidden seeds and decisions at arbitrary deadlines}\par
+\vspace{12pt}
+\noindent\textbf{Abstract.}
+Suppose the topology of a tree and a histogram of its marked local neighborhoods are public, but the locations of the marks are private. A sender who knows the marks must provide enough information, before a deadline or a cost is announced, to decide whether expected coverage in a bond-percolation process justifies that cost. We derive matching worst-case bounds for a single deterministic message. For fixed open probability in $(0,1)$, fixed observation radius and fixed maximum degree at least three, the answer on $N$ vertices is of order $\min\{N,\log^2(1/\eps)\}$ for sufficiently small positive regret tolerance $\eps$. An array of paths with marked side branches attains this bound within a single histogram class. We also give a uniform law for growing degree. On unrestricted trees the leading coefficient of $\log_2\log N$ at any fixed positive tolerance is $\ceil{p/(2\eps)}-1$. At and above $p/2$ no message is needed. We determine the local radius that eliminates the need for a message, and extend the bounds to graphs of bounded cycle rank. On a comb with $n$ spine sites, allowing up to $k$ marked leaves changes the exact cost to order $\sqrt n+k\log(1+n/k)$. A two-version permutation construction gives matching bounds for every leaf budget at positive tolerance as well.
+
+\section{Introduction}
+A public account of a diffusion experiment might count how often each kind of marked neighborhood occurs. A later decision maker may care about one entry of a curve that was never published. Is expected participation by Friday high enough to pay for a program? Would the answer change with a later deadline? Publishing a single decision before the question is known can be inadequate, while publishing the entire seed set can be expensive.
+
+We study the number of additional bits required for all such decisions. On a path with no error allowed, a histogram of gap lengths together with two end lengths suffices, and an integer partition controls the message length. Allowing just one additional incident edge per vertex changes the worst case. We build trees of maximum degree three on which a linear number of bits is necessary, even after the local histogram has been supplied. This obstruction persists at tolerance $\exp(-\Theta(\sqrt N))$. It comes from information stored at many different last possible arrival times.
+
+At the other extreme, every fixed positive tolerance admits a size-independent upper bound for trees of bounded degree. The key estimate averages the probability of a long open path over its starting vertex. A pointwise branching-process bound would lose this conclusion at large open probabilities.
+
+The amount of late growth also has a sharp constraint. On a tree, each new vertex needs its own open edge, so the increase in expected coverage can never exceed $p$. We use this budget to count the number of distinct arrival times that can carry information at a given tolerance. A construction with many arms realizes the resulting integer coefficient, including its behavior at the discontinuities.
+\vfill
+\noindent\rule{\linewidth}{.35pt}\par
+{\footnotesize\color{muted}\noindent
+AI-generated mathematical draft for independent review. No author list or priority claim is implied. The starting problem and earlier results are credited in Section~\ref{sec:related}. The proofs below are self-contained apart from standard elementary estimates.\par}
+\newpage
+\section{Protocol and results}\label{sec:model}
+Let $G=(V,E)$ be a known finite connected simple graph with $N=|V|$.
+Each edge is retained independently with probability $p\in(0,1)$, once and for all. In the resulting graph $G_p$, a seed set $S\subseteq V$ is active at time zero. The expected coverage fraction at time $t$ is
+\begin{equation}\label{e:F}
+ F_t(S)=\frac{1}{N}\sum_{v\in V}\PP\{\dist_{G_p}(v,S)\le t\}.
+\end{equation}
+Distance is infinite when there is no open path. Write $F_\infty=F_{N-1}$ and extend the curve constantly beyond $N-1$.
+
+The public information $\sigma_r(S)$ is the multiset, over all roots $v$, of isomorphism classes of radius-$r$ rooted induced balls in $G$, marked by membership in $S$. Vertex identities are erased. Edges leaving the ball are invisible. The sender and receiver know $G,p,r$, the public multiset, and any restriction on admissible seed sets. The sender knows $S$, and sends a single fixed-length message before learning an integer deadline $1\le t\le N-1$ or a cost $c\in[0,1]$. The receiver deterministically accepts for payoff $F_t(S)-c$ or rejects for payoff zero. Regret is the loss compared with the better action.
+
+Let $\bits_\eps(G,r)$ be the maximum, over public multisets, of the minimum number of bits sufficient to guarantee regret at most $\eps$ on every compatible input and query. Codes may depend on the public multiset. We charge neither its description nor computation. For integers $q\ge0$ and $2\le\Delta\le N-1$, put
+\begin{align*}
+ \Top_q(N,\Delta)&=\{G: |V|=N,\ \Delta(G)\le\Delta,\ |E|-N+1\le q\},\\
+ B_{q,r}(N,\Delta,\eps)&=\max_{G\in\Top_q(N,\Delta)}\bits_\eps(G,r).
+\end{align*}
+In particular, $\Top_0$ consists of trees. All seeds are allowed unless specified.
+
+\paragraph{Notation.} Use natural logarithms except for $\log_2$, and put $\plog x=\max(0,\log x)$. For $0<\eps<1/e$, define
+\[
+ K=1/\eps,\qquad L=\log K,\qquad W=\log N,\qquad D=\log\Delta .
+\]
+For $x,y>0$ let
+\begin{equation}\label{e:entropy}
+ \power(x,y)=x\log(1+y/x)+y\log(1+x/y).
+\end{equation}
+This increasing homogeneous function is comparable to the log of a binomial coefficient. It is useful when the number of time steps and the number of distinguishable coverage levels differ greatly.
+
+\begin{theorem}[Uniform law]\label{t:main}
+Fix $p\in(0,1)$ and integers $r\ge1$, $q\ge0$. Uniformly for all sufficiently large $N$, all $3\le\Delta\le N-1$, and all sufficiently small $\eps>0$,
+\begin{align}
+ T&=\min\{W+L,\ D(1+\plog(K/D))\},\nonumber\\
+ B_{q,r}(N,\Delta,\eps)&\asymp_{p,r,q}\min\{N,\power(T,K)\}.\label{e:main}
+\end{align}
+At $\eps=0$ the answer is $\asymp_{p,r,q}N$. All lower bounds already hold for trees, with one public multiset on one graph for each choice of parameters.
+\end{theorem}
+Thresholds implicit in these bounds depend only on the fixed parameters. A particular tree may admit a shorter description.
+
+
+\begin{corollary}[Three regimes]\label{c:regimes}
+For fixed $\Delta\ge3$, the order in \eqref{e:main} is $\min\{N,L^2\}$. For fixed sufficiently small $\eps$, as $\Delta$ grows it is $\Theta_{p,r,q,\eps}(\log\log\Delta)$. When $\Delta=N-1$ and $\eps=N^{-\beta}$ with fixed $\beta>0$, the order is $(\log N)^2$.
+\end{corollary}
+\begin{proof}
+For fixed $\Delta$, $T\asymp L$ and $K=e^L$. For fixed $K$ and $D\to\infty$, $T=D$ and $\power(D,K)\asymp K(1+\log(D/K))$. In the last regime, $L=\beta W$ and $T\asymp W$.
+\end{proof}
+
+\paragraph{How local is local enough?}
+Let $\RR_q(N,\Delta,\eps)$ be the least integer $r\ge1$ for which $B_{q,r}(N,\Delta,\eps)=0$. This is well defined because a larger rooted ball determines all its smaller concentric balls, and radius $N-1$ reveals the entire marked graph up to isomorphism.
+\begin{theorem}[Observation radius]\label{t:radius}
+For fixed $p,q$, sufficiently large $N$, $3\le\Delta\le N-1$, and sufficiently small $\eps>0$,
+\[
+ \RR_q(N,\Delta,\eps)\asymp_{p,q}
+ \min\{N,\ W+L,\ D L\}.
+\]
+At zero tolerance the order is $N$.
+\end{theorem}
+For example, a tree of arbitrary degree may require local information out to order $\log N$ at fixed small tolerance, whereas a message of order $\log\log N$ bits always suffices. Theorem~\ref{t:fixed} gives the leading bit coefficient for every fixed positive tolerance.
+
+\paragraph{Path and comb.}
+Write $P_n$ for a path on $n$ vertices, and $C_n$ for the tree with $n$ spine vertices in a path and a single leaf attached at each spine vertex. We use $\bits_\eps(C_n,r;k)$ when the spine may contain any seeds but at most $k$ leaves may be seeds.
+\begin{theorem}[Two thin trees]\label{t:thin}
+Fix $p,r$. For $n$ sufficiently large, $0<\eps$ sufficiently small and $x=\min\{L,\sqrt n\}$,
+\begin{align}
+ \bits_\eps(P_n,r)&\asymp_{p,r} x\min\{L,\ 1+\log(n/x^2)\},\label{e:path}\\
+ \bits_0(P_n,r)&\asymp_r\sqrt n.\nonumber
+\end{align}
+For every integer $0\le k\le n$,
+\begin{equation}\label{e:comb}
+ \bits_0(C_n,r;k)\asymp_r \sqrt n+k\log(1+n/k).
+\end{equation}
+For positive tolerance put $A=x\min\{L,1+\log(n/x^2)\}$. Then
+\begin{equation}\label{e:positivecomb}
+ \bits_\eps(C_n,r;k)\asymp_{p,r}
+ A+\min\big\{x^2,\ k\log(1+\min\{n/k,x\})\big\}.
+\end{equation}
+Terms multiplied by $k$ are taken to be zero for $k=0$.
+\end{theorem}
+For $L=\sqrt N$, the path needs only order $\sqrt N$ bits, while the worst subcubic tree needs order $N$. On combs at zero tolerance, the leaf term overtakes the path term at a budget of order $\sqrt n/\log n$.
+
+\section{Relation to previous work}\label{sec:related}
+The starting point is the internal Collective Decision Lab problem on disclosure for future decisions~\cite{lab}. That project gives the diameter criterion below, exact and asymptotic results on cycles, paths and combs with unmarked leaves, the paired-gap construction and a more precise expansion in certain accuracy regimes. In particular it already establishes the logarithm-squared order at polynomial accuracy on paths. We include the path argument to obtain uniform order bounds down to arbitrarily small tolerances and to make the comparison with branching explicit. The new targets here are the full degree-dependent worst case, the vanishing-message radius, and the interpolation with marked leaves.
+
+Distance-based influence oracles preprocess random networks to handle later seed-set queries~\cite{cohen,sketch}. Deadline-dependent influence and tree recursions are studied in~\cite{chen,burkholz}. Gleeson et al.\ analyze expected cascade size over time from one seed~\cite{gleeson}. Algorithms using local observations can predict epidemic outcomes under graph-sequence assumptions~\cite{alimohammadi}. Our graph is public and the unknown object is the placement of seeds. A code must work simultaneously for all threshold queries on that placement. We allow adversarial seeds and do not assume a graph distribution.
+
+Maximal-distortion functional compression has a general formulation via compatible subsets~\cite{basu}. Exponential decay also leads to logarithm-squared metric entropy for infinite-dimensional ellipsoids~\cite{allard}. Here the admissible curves come from integer layouts on a fixed graph. The harder direction is to realize sufficiently many separated curves with identical public data. On paths the histogram constraint is related to factor-count equivalence of words~\cite{abelian}, with reversal and boundary conventions determined by rooted balls.
+
+\section{Coding and upper bounds}\label{sec:upper}
+\begin{lemma}[Threshold queries]\label{l:diam}
+Within one public class, a group of inputs can share a message exactly when its coverage curves have diameter at most $2\eps$ in the supremum norm over deadlines.
+\end{lemma}
+\begin{proof}
+If two values differ by more than $2\eps$, asking at the midpoint cost forces excess loss for at least one input. Conversely, at each deadline, accept precisely when cost is at most the midpoint of the group extrema. A wrong choice then costs at most half their difference. Thus the number of messages is the external covering number by closed $\ell_\infty$ balls of radius $\eps$, and the bit count is the ceiling of its binary logarithm.
+\end{proof}
+
+\begin{lemma}[Mean tail]\label{l:tail}
+There are constants $C,c>0$ depending only on $p,q$ such that for $G\in\Top_q(N,\Delta)$ and every $S$,
+\begin{equation}\label{e:tail}
+ 0\le F_\infty-F_t \le
+ C\min\{N p^t,\ \exp(-ct/\log\Delta)\}\qquad(t\ge 1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start at a uniformly chosen vertex $v$. Late activation requires an open simple path of length $t$ from $v$. For fixed endpoints there are at most $2^q$ simple paths. Indeed, the symmetric difference with a reference path is an even subgraph, determined by which non-tree edges it contains, since a forest has no nonempty even subgraph. The union bound gives $2^qNp^t$.
+
+First consider paths lying in a fixed rooted spanning tree. A path ascends $j$ edges before descending $t-j$. For any integer $0\le a\le t$, paths with $j\ge a$ require the unique first $a$ parent edges to be open. For $j<a$, fix the final vertex. Its ancestor at distance $t-j$ is determined, and at most $\Delta^j$ starting vertices can complete such a path. Summing over endpoints and dividing by $N$ bounds the average probability by
+\begin{equation}\label{e:split}
+ p^a+p^t\sum_{j<a}\Delta^j\le p^a+p^t\Delta^a.
+\end{equation}
+Taking $a=\lfloor\lambda t/(\lambda+D)\rfloor$, where $\lambda=\log(1/p)$ and $D=\log\Delta$, gives $C_p\exp(-c_pt/D)$.
+
+For paths using an extra edge, consider the endpoint where the first non-tree edge is entered. For an integer $b\le t$, the chance of reaching any such endpoint via at least $b$ tree edges is at most $2q p^b$, since each endpoint has just one tree path from $v$. For a shorter prefix, the starting vertex is in a union of at most $2q$ tree balls of radius $b$, an event of probability at most $4q\Delta^b/N$. This short-prefix event together with the required open path also has probability at most $2^qNp^t$. Use the geometric mean of these two bounds,
+\[
+ (4q\,2^q\Delta^b p^t)^{1/2}.
+\]
+Taking $b=\lfloor\min(1/2,\lambda/(2D))t\rfloor$ gives \eqref{e:tail}, absorbing rounding into the constants.
+\end{proof}
+
+
+\subsection{Two ways to encode a monotone curve}
+We use the elementary comparisons, with absolute constants,
+\begin{equation}\label{e:binom}
+ \log\binom{u+v}{u}\asymp \power(u,v)
+ \asymp \min(u,v)\bigl(1+|\log(u/v)|\bigr)
+\end{equation}
+for integers $u,v\ge1$, with the second comparison valid for positive reals. For $u\le v$, the binomial coefficient is between $((u+v)/u)^u$ and $(e(u+v)/u)^u$. Interchanging $u,v$ proves the claim.
+
+Quantize $z_t=\floor{2KF_t}$. If the tail at $t_*$ is at most $\eps/2$, sending $z_1,\ldots,z_{t_*}$ and using $z_{t_*}$ thereafter gives uniform error at most $\eps$ after division by $2K$. Thresholding the reconstructed curve then has regret at most $\eps$. Deadlines past the last useful time may simply be omitted.
+
+The first term of \eqref{e:tail} permits $t_*=\ceil{C_1(W+L)}$ with $C_1$ sufficiently large. A nondecreasing integer vector of this length with values in $[0,\floor{2K}]$ has at most $\binom{t_*+\floor{2K}}{t_*}$ possibilities by stars and bars. The first upper bound is therefore $O_{p,q}(\power(W+L,K))$.
+
+To exploit the second term of \eqref{e:tail}, put $w=\ceil{C_2D}$, with $C_2$ large enough that $F_\infty-F_{jw}\le C_3 2^{-j}$ for every integer $j\ge0$, where $C_3\ge1$. Stop at $Jw$ with $J=\ceil{\log_2(2 C_3 K)}$. Encode the nonnegative increments of $z_t$ within blocks of length $w$ relative to the preceding endpoint, starting with the publicly known $z_0$. In block $j$, $0\le j<J$, their sum is at most
+\[
+ 2K C_3 2^{-j}+1\ \le\ C_4 K 2^{-j}.
+\]
+The last inequality uses $K2^{-j}\ge1/(2C_3)$. Counting possible vectors within each block gives the bit bound
+\begin{equation}\label{e:blocks}
+ O_{p,q}\left(1+\sum_{j=0}^{J-1}\power(D,K2^{-j})\right).
+\end{equation}
+Here one may index the product set at once with a single rounding of its logarithm.
+
+Put $h=1+\plog(K/D)$. If $K\le D$, \eqref{e:binom} bounds the sum by a constant times $\sum_{j\ge0}K2^{-j}(1+\log(D/K)+j)$, which is $O(\power(D,K))$. If $K>D$, there are $O(h)$ terms with $K2^{-j}\ge D$, each $O(Dh)$, and all remaining terms sum to $O(D)$. Since $K/D=e^{h-1}\ge h$ and $h-\log h\asymp h$,
+\[
+ \power(Dh,K)\asymp Dh^2\quad(K\ge D).
+\]
+Thus the second bit bound is $O_{p,q}(\power(Dh,K))$. The better of these two descriptions and the $N$-bit seed indicator proves the upper bound in Theorem~\ref{t:main}.
+
+\paragraph{Radius upper bound.}
+The marked radius-$r$ ball about a vertex determines its probability of activation by each $t\le r$, since an open path of length at most $t$ to the root lies entirely inside that ball. Averaging recovers $F_t$ for $t\le r$. By \eqref{e:tail}, one can extend $F_r$ constantly at error at most $\eps$ once $r$ exceeds a suitable multiple of $\min(W+L,DL)$. At $r=N-1$ the entire curve is known. This gives the upper bound of Theorem~\ref{t:radius}.
+
+\section{A subcubic tree with many separated curves}\label{sec:clock}
+We first give a lower bound that requires no large degrees. A useful observation applies throughout. If each variable mark is more than $2r$ from all other marks, its addition changes only the rooted balls whose centers lie within $r$ of it. The multiset change is determined by its unmarked radius-$2r$ ball. Thus moving isolated marks among sites with identical such balls preserves the public multiset, provided their separation and number are preserved.
+
+\begin{proposition}\label{p:clock}
+For fixed $p,r$ there are constants $C,c>0$ such that for each integer $m\ge1$ and $N\ge C m^2$ a tree on $N$ vertices of degree at most three has $2^{m^2}$ layouts with identical $\sigma_r$ and pairwise curve distances at least $\exp(-cm)$.
+\end{proposition}
+\begin{proof}
+Set $w=2r+2$ and $H=mw+2r$. For $j=0,\ldots,m-1$, take a path with endpoints $u_j,v_j$ and a junction $o_j$ at distances $A=H+2$ from $u_j$ and $A+j$ from $v_j$. From $o_j$ grow a side path of length $H$, attaching a pendant leaf at each of its $H$ nonjunction sites. The block has $4H+5+j$ vertices. Its unique diameter has length $d_j=2A+j$, since off-path vertices have distance at most $H+1$ from the junction.
+
+Seed $u_j$, and choose an independent binary word $x\in\{0,1\}^m$ in each block. Seed the leaves at side-path locations
+\begin{equation}\label{e:slots}
+ z_i=2r+1+(i-1)w+x_i,\qquad i=1,\ldots,m .
+\end{equation}
+The variable marks lie on identical local pieces of the side path. Even at the last slot the distance of the marked leaf to site $H$ is at least $2r+1$. Their pairwise distances exceed $2r$, as do their distances from the fixed seeds. The observation above proves histogram equality.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.77cm,y=0.74cm,line cap=round,
+ site/.style={circle,fill=navy,minimum size=4pt,inner sep=0},
+ seednode/.style={circle,fill=sea,minimum size=7pt,inner sep=0},
+ every node/.style={font=\small}]
+ \draw[very thick,navy] (0,0)--(0,-1.55) (0,0)--(0,1.55) (0,0)--(11.7,0);
+ \node[seednode,label=left:{$u_j$}] at (0,1.55) {};
+ \node[site,label=left:{$v_j$}] at (0,-1.55) {};
+ \node[site,label=left:{$o_j$}] at (0,0) {};
+ \node[left,muted] at (-.05,.77) {$A$};
+ \node[left,muted] at (-.05,-.77) {$A+j$};
+ \foreach \i in {1,...,14}{
+   \pgfmathsetmacro{\x}{11.7*\i/14}
+   \draw[muted] (\x,0)--(\x,.72);
+   \node[site] at (\x,0) {};
+   \draw[fill=white,muted] (\x,.72) circle(2.4pt);
+ }
+ \foreach \i in {3,8,11}{\node[seednode] at ({11.7*\i/14},.72) {};}
+ \foreach \i in {3,7,11}{
+  \draw[sea,thick] ({11.7*\i/14-.25},1.05)--++(0,.16)--++(1.34,0)--++(0,-.16);
+ }
+ \node[sea] at (2.93,1.54) {$x_1=0$};
+ \node[sea] at (6.27,1.54) {$x_2=1$};
+ \node[sea] at (9.61,1.54) {$x_3=0$};
+ \draw[muted,{Latex}-{Latex}] (0,-.48)--(11.7,-.48);
+ \node[fill=white,muted] at (5.8,-.48) {$H$ side-path edges};
+ \node[anchor=west,muted,font=\footnotesize\sffamily] at (1.2,-1.25) {Filled green vertices are seeds. The two vertical paths are shortened.};
+\end{tikzpicture}
+\caption{One block for $r=1$ and $m=3$. The fixed seed at $u_j$ isolates the block when copies are joined. The final arrival at $v_j$ depends on all three choices.}
+\label{fig:clock}
+\end{figure}
+
+Only $v_j$ can be newly reached at step $d_j$. This requires the entire diameter path to be open. Conditional on that event, any marked side leaf connected to $o_j$ would reach $v_j$ earlier. To compute the probability of such a connection, examine the pendant edges in increasing order of $z_i$. If the first open pendant edge has index $i$, every more distant candidate also requires all $z_i$ initial side-path edges to be open. Thus the expected number of newly reached vertices at $d_j$ equals
+\begin{equation}\label{e:terminal}
+ p^{d_j} Q(x),\qquad Q(x)=1-\sum_{i=1}^m (1-p)^{i-1}p^{z_i+1}.
+\end{equation}
+Two words first differing at index $i$ give an absolute difference in that summand of
+$A_i=(1-p)^i p^{2r+2+(i-1)w}$. All later differences together have magnitude at most $A_i\rho/(1-\rho)$, where $\rho=(1-p)p^w\le1/4$. Hence the difference in $Q$ is at least $2A_m/3$, uniformly in the words. This argument works for every real $0<p<1$.
+
+One array consists of one block of each type and has size $Z=\sum_j(4H+5+j)=O_r(m^2)$. Use $R=\floor{N/Z}$ arrays, repeating the same words. Join all fixed seeds in a path by adding edges between successive fixed seeds. Attach any leftover vertices as a path at the first fixed seed. The degree bound is preserved. A path entering a block from outside passes through its seed at time zero, so no outside seed can accelerate an arrival in the block. The padding contributes the same curve to every layout.
+
+Given two distinct arrays of words, take the largest $j$ at which they differ. At time $d_j$ the shorter blocks have no new arrivals, and the longer blocks agree. By \eqref{e:terminal}, the two increments of the normalized curves differ by at least $(R/N)p^{d_j}2A_m/3$. Either the values at $d_j$ or those at $d_j-1$ differ by at least half this amount. Since $R/N\ge1/(2Z)$, this is at least $\exp(-c m)$ for some $c=c(p,r)$. There are $m^2$ independently chosen binary entries.
+\end{proof}
+
+Choosing $m=\floor{c_0\min(\sqrt N,L)}$ with sufficiently small fixed $c_0>0$ ensures $N\ge C m^2$ and $\exp(-cm)>2\eps$ for large $N,L$. Lemma~\ref{l:diam} now gives
+\begin{equation}\label{e:base}
+ B_{q,r}(N,\Delta,\eps)\ \gtrsim_{p,r}\ \min\{N,L^2\}.
+\end{equation}
+For exact decisions take $m=\floor{c_0\sqrt N}$. This also proves the exact part of Theorem~\ref{t:main}.
+
+
+\section{A construction for growing degree}\label{sec:fan}
+In the regime where the degree contributes additional information, we use a tree with many marked arms on one side of a hub and a much larger set of unmarked vertices on the other. Positions of marks encode the entire distribution of arrival times at the hub. Different routes to the hub share edges. Moreover, only the population average is observed, so a large change at the hub must survive averaging.
+
+\begin{lemma}[Realizing a family of arrival times]\label{l:fan}
+Fix $p$. There exist constants $A_0,\eta,\delta,c_0>0$ depending only on $p$ such that the following holds for $K=1/\eps$ sufficiently large. Suppose a real number $m$ satisfies
+\begin{equation}\label{e:params}
+ A_0 L<m\le \min\{W,D(1+L)\}.
+\end{equation}
+Put $s=\floor{\eta m}$, $a=\ceil{\delta m/D}$ and $J=\floor{Kp^{2a}/512}$. For any integer $1\le r<s/2$ there is an $N$-vertex tree of maximum degree at most $\Delta$ with $\binom{s+J}{s}$ seed sets in a single histogram class and pairwise curve distances strictly greater than $2\eps$. Moreover $s\ge c_0 m$ and $J\ge c_0 K p^{2a}$.
+\end{lemma}
+
+\begin{proof}
+Write $\lambda=\log(1/p)$ as before. Choose
+\[
+ \delta=\min\{1/8,1/(16\lambda)\},\qquad
+ \eta=\delta/(40(1+\lambda)).
+\]
+We may increase $A_0$ by any constant depending only on $p$. By \eqref{e:params}, $D>A_0/2$ when $L>1$. In particular $D$ can be required to exceed any fixed threshold used below.
+
+\paragraph{Tree and scales.}
+Put $b=\floor{\Delta^{1/2}}$, $c=\floor{\Delta^{1/4}}$. From a hub grow a full $b$-ary tree and a full $c$-ary tree, both of height $a$, sharing just the hub. Call the former the target tree. At the $R=c^a$ leaves of the latter, grow $R$ separate extension paths of length $4s$ each. Give the hub a further path of length $4(a+s)$ for joining copies. The hub degree $b+c+1$ and every other degree are at most $\Delta$.
+
+There are $P=b^a$ target leaves. For sufficiently large $D$ we have $\log c\ge D/5$ and $\log(b/c)\ge D/5$. Consequently
+\begin{equation}\label{e:fanbounds}
+ R\ge e^{\delta m/5},\qquad R/P\le e^{-\delta m/5},\qquad
+ P\le e^{(D+\delta m)/2}\le N^{9/16}.
+\end{equation}
+Choose $A_0$ large enough to ensure, for large $L$,
+\begin{equation}\label{e:scale2}
+ a\le s/2,\quad bp\ge4,\quad
+ p^s\le K^{-1},\quad p^{-2s}\le R,\quad
+ 1+\sum_{i=1}^a c^i+4sR+4(a+s)\le P/K .
+\end{equation}
+For clarity, $a/s\le (\delta m/D+1)/(\eta m-1)$, and $\lambda s\ge L$ follows from $m>A_0L$. The fourth bound follows from $2\lambda\eta<\delta/5$. The last left side divided by $P$ is $O((1+m)e^{-\delta m/5})$, so it suffices to take $A_0>10/\delta$ in addition to the preceding requirements.
+
+If $Z$ is the size of this tree including its joining path, then $P\le Z\le2P$ for large $D,L$ by \eqref{e:scale2}. Take $\nu=\floor{N/Z}$ copies, linking the far ends of their joining paths in a chain and adding any remaining vertices as a path at the first such end. Since $Z\le N$ for large $N$,
+\begin{equation}\label{e:mass}
+ \nu P/N\ge1/4 .
+\end{equation}
+No seed can reach a joining tip by time $2a+2s$. In particular the leftover path is then entirely inactive.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.79cm,y=.73cm, every node/.style={font=\small}, line cap=round,
+ vert/.style={circle,inner sep=0pt,minimum size=3.5pt,fill=navy}]
+ \node[vert] (hub) at (0,0) {};
+ \node[above,navy] at (0,.14) {$o$};
+ \foreach \j in {-1,1}{
+  \draw[navy,thick] (hub)--(1.25,1.08*\j) node[vert]{};
+  \foreach \i in {-.52,.52}{
+   \pgfmathsetmacro{\y}{1.08*\j+\i}
+   \draw[navy] (1.25,1.08*\j)--(2.7,\y) node[vert]{};
+   \draw[muted] (2.7,\y)--(8.8,\y);
+  }
+ }
+ \foreach \j in {-1,0,1}{
+   \draw[navy,thick] (hub)--(-1.7,1.2*\j) node[vert]{};
+   \foreach \a in {-.37,0,.37}{
+     \draw[muted] (-1.7,1.2*\j)--(-3.4,1.2*\j+\a) node[vert,fill=rust]{};
+   }
+ }
+ \foreach \x/\y in {4.35/1.60,4.95/.56,5.5/-.56,7.28/-1.60}{
+  \fill[sea] (\x,\y) circle (3pt);
+ }
+ \draw[sea,thick] (4.22,1.92)--(4.22,2.05)--(5.75,2.05)--(5.75,1.92);
+ \node[sea,above] at (5,2.05) {signal};
+ \draw[muted,densely dashed] (7.28,-1.95)--(7.28,1.95);
+ \node[muted,above] at (7.28,2.05) {late};
+ \draw[muted,densely dashed] (hub)--(0,-1.9);
+ \node[muted,below,font=\footnotesize\sffamily] at (0,-1.9) {joining path};
+ \node[rust,below,font=\footnotesize\sffamily] at (-3,-1.9) {$P$ targets};
+ \node[below,font=\footnotesize\sffamily] at (5.65,-1.9) {one seed per extension};
+\end{tikzpicture}
+\caption{Two trees sharing a hub, shown schematically. Late marks keep the number of seeds constant. The proof uses target branching much larger than source branching.}
+\label{fig:fan}
+\end{figure}
+
+
+\paragraph{Encoding the layout.}
+Use the same vector in every copy. It consists of nonnegative integers $x_j$ for $s\le j<2s$ with $\sum_j x_j\le J$. Put
+\[
+ \omega=64/(Kp^{2a}),\qquad H_j=\ceil{\omega p^{-j}},\qquad n_j=H_jx_j .
+\]
+We have $J=\floor{1/(8\omega)}$. Since $a\le1+\delta(1+L)$ and $2\lambda\delta\le1/8$, the quantity $Kp^{2a}$ tends to infinity at least as fast as a positive constant times $K^{7/8}$. This proves the claimed bound on $J$ after rounding. Also $p^j\le K^{-1}\le\omega$, so
+\begin{equation}\label{e:budget}
+ \sum_j n_jp^j\le2\omega J\le1/4,\qquad
+ \sum_j n_j\le p^{-2s}/4\le R.
+\end{equation}
+Order the extensions once. In successive groups of $n_j$ extensions put a single seed at distance $j$ from the start of its extension. Put a single seed at distance $3s$ in every unused extension. All seeds have the same unmarked radius-$2r$ neighborhood and are more than $2r$ apart. The local histogram is therefore independent of the vector. Stars and bars gives the required number of vectors.
+
+\paragraph{Reading the hub signal despite shared edges.}
+Let $U_t$ be the probability of hub activation by time $t$ in a copy, and $U'_t$ the corresponding probability for another vector. At the first differing $j$, the two sets of extensions assigned distances at most $j$ are nested. Their common members have identical marks. At time $a+j$ later marks cannot contribute. Suppose that the first vector has more marks at $j$. For each additional mark demand that its entire hub path be open and that every other extension assigned distance at most $j$ in that vector fail on its own extension segment. These events are disjoint as the chosen mark varies. The extension segments are disjoint from each other and from all shared edges. By \eqref{e:budget}, the probability for each mark is at least $(3/4)p^{a+j}$. On each event the first hub has been reached while the second has not, under the common open-edge coupling. Thus
+\begin{equation}\label{e:hub}
+ M:=\max_{a+s\le t\le a+2s}|U_t-U'_t|
+ \ \ge\ (3/4)p^{a+j} H_j
+ \ \ge\ (3/4)p^a\omega .
+\end{equation}
+The same bound holds with the roles reversed. The difference is zero before $a+s$ and constant from $a+2s$ through $2a+2s$, because the late marks are at distance $a+3s>2a+2s$ and the joining paths cannot yet relay a signal.
+
+\paragraph{From one vertex to the full population.}
+Choose $t_0$ attaining $M$ and observe the whole tree at $t_0+a$. Each target at depth $i$ activates with probability $p^i U_{t_0+a-i}$ by independence along its unique path to the hub. The contribution of all target levels $i=1,\dots,a$ to the difference in expected counts in one copy has magnitude at least
+\[
+ (bp)^a M-\sum_{i=1}^{a-1}(bp)^i M
+ \ \ge\ \tfrac12 Pp^a M .
+\]
+This choice of deadline prevents the shallower levels from canceling the signal. The copies have the same sign. The remaining vertices of the copies can cost at most $\nu P/(NK)\le 1/K$ in coverage fraction by \eqref{e:scale2}, and the leftover vertices contribute zero. Using \eqref{e:mass} and \eqref{e:hub} gives
+\[
+ \norm{F-F'}\ \ge\ \frac{3}{32}p^{2a}\omega-\frac1K
+ =\frac5K>2\eps .
+\]
+All queried times lie below $N$ for large $N$, since $a+s=O_p(\log N)$. This proves the lemma.
+\end{proof}
+
+\subsection{Matching the upper bound}
+\begin{proof}[Completion of the proof of Theorem~\ref{t:main}]
+It remains to prove the lower bound for positive tolerance. Put $h=1+\plog(K/D)$ and $m=\min\{W,Dh\}$. Then
+\[
+ m\le T\le m+L.
+\]
+If $m\le A_0 L$, then $\power(T,K)=O_p(L^2)$ and \eqref{e:base} suffices. Otherwise $T\asymp m$ and we may apply Lemma~\ref{l:fan}, increasing the threshold for $K$ to have $s>2r$. This realizes at least order $\power(s,J)$ bits. We verify that
+$\power(s,J)\gtrsim_p \power(m,K)$.
+
+If $K\le D$, then $m=D$ since $W\ge D$. The height $a=1$, and $J\asymp_p K$, which proves the claim. If $K>D$, then $D\le m\le Dh$ and $K=D e^{h-1}$. By \eqref{e:binom}, $\power(m,K)\lesssim m h$. On the other hand $s\asymp_p m$ and
+\[
+ \frac{J}{s}\gtrsim_p\frac{K e^{-2\lambda\delta h}}{D h}
+ \gtrsim_p \frac{e^{7h/8}}{h}.
+\]
+It follows that $\log(1+J/s)\gtrsim_p h$ for $h\ge1$, including bounded $h$ by positivity. The first term in \eqref{e:entropy} gives the desired bound. Together with Section~\ref{sec:upper} and Proposition~\ref{p:clock} this proves \eqref{e:main}.
+\end{proof}
+
+
+\subsection{An explicit example at fixed tolerance}\label{sec:explicit}
+Here is a shorter illustration of the necessity of the degree assumption. Set $p=1/2$, $r=1$, $\eps=1/16$. For an integer $u\ge2$, put $M=2^{u+2}$. At one hub attach $M$ disjoint arms of length $u+5$ and $16M(u+5)$ additional leaves. For each $d=3,\ldots,u+2$ place one seed at distance $d$ on every arm. The $u$ layouts have identical local histograms.
+
+For $d<d'$, observe at $d+1$. The later layout cannot reach any of the additional leaves. The earlier one has reached the hub by $d$ with probability $1-(1-2^{-d})^M\ge 1-(1-1/M)^M>1/2$. Its expected fraction of activated additional leaves is at least $1/4$. Even charging all other vertices against it, the gap in overall coverage exceeds
+\[
+ \frac{4M(u+5)-(1+M(u+5))}{1+17M(u+5)}>1/8=2\eps .
+\]
+Hence at least $\ceil{\log_2 u}$ bits are needed on this tree. Its size is $\Theta(u2^u)$. This elementary example gives an unbounded cost on a subsequence without using small unspecified tolerance constants.
+
+
+\subsection{The leading coefficient at fixed tolerance}\label{sec:sharp}
+The uniform law treats a variable tolerance up to multiplicative constants. Fixing it instead gives an exact coefficient and a cutoff. The one-step value $F_1$ is public because $r\ge1$.
+
+\begin{theorem}[Fixed tolerance]\label{t:fixed}
+Fix $p\in(0,1)$, $\eps>0$ and integers $r\ge1$, $q\ge0$. Put
+\[
+ H=\ceil{\frac{p}{2\eps}}-1 .
+\]
+If $H=0$, then $B_{q,r}(N,\Delta,\eps)=0$ for all sufficiently large $N$, and for every $N$ on trees. If $H\ge1$, uniformly in $N\ge\Delta+1$ as $\Delta\to\infty$,
+\begin{equation}\label{e:leading}
+ B_{q,r}(N,\Delta,\eps)= H\log_2\log\Delta+O_{p,q,r,\eps}(1),
+ \qquad
+ \RR_q(N,\Delta,\eps)\asymp_{p,q,\eps}\log\Delta .
+\end{equation}
+\end{theorem}
+\begin{proof}
+For all sufficiently large $N$ we first show
+\begin{equation}\label{e:massp}
+ F_\infty-F_1\le p .
+\end{equation}
+On a tree every new vertex can be charged to a distinct open edge of a shortest-path forest, so even $F_\infty-F_0\le p(N-1)/N$. More generally let $d$ be the number of edges between seeds and nonseeds. Every vertex first reached after step one uses a distinct open edge outside this cut. Furthermore, some cut edge must be open for any such activation. By independence the expected late fraction is at most
+\[
+ \frac{p(|E|-d)}N\bigl(1-(1-p)^d\bigr).
+\]
+If $d\ge q-1$ the claim follows at once. Otherwise the second factor is bounded away from one for fixed $p,q$, and $|E|/N\le1+(q-1)/N$. This proves \eqref{e:massp} and the zero-bit assertion by Lemma~\ref{l:diam}.
+
+For $H\ge1$, split $[0,p]$ into $H+1$ consecutive bins of width at most $2\eps$, including the final right endpoint. By Lemma~\ref{l:tail} take $T=O_{p,q,\eps}(\log\Delta)$ so that $F_\infty-F_T\le\eps$. Through time $T$ send the bin numbers of $F_t-F_1$. There are at most $\binom{T+H}{H}$ nondecreasing lists. Also send the index of a width-$\eps$ bin for $F_T$ itself. This last field costs $O_\eps(1)$ bits and guarantees diameter at most $2\eps$ at all later times, even for a final bin of full width. The upper bound follows. In particular when $p/(2\eps)$ is an integer there is no extra bin for a singleton at $p$. The same tail estimate proves the radius upper bound.
+
+For the lower bound take $\lambda=\log(1/p)$ and set
+\[
+ u=\floor{(\log\Delta)/(4\lambda)},\quad
+ M=\ceil{\Delta^{1/2}},\qquad P=\floor{\Delta^{3/4}} .
+\]
+At one hub put $P$ target leaves, $M$ arms of length $2u$ and a joining path of length $4u$. Its size $Z=1+P+2u M+4u$ satisfies $Z/P\to1$ and $Z/N\to0$ uniformly. Take $H$ groups of $\nu=\floor{N/(HZ)}$ copies each, join all far tips of the joining paths into a chain, and attach the remaining vertices at the first tip as a path. The degree is at most $\Delta$ for large $\Delta$. The targets of each group occupy fraction $\nu P/N=1/H+o(1)$.
+
+Partition the integers from $\ceil{u/2}$ to $u$ into $H$ consecutive disjoint ranges of nearly equal lengths. Group $j$ chooses one distance $d_j$ from range $j$. Place one seed at this distance from the hub on every arm of every copy in the group. All layouts have the same histogram even at radius $\floor{u/8}$, since the marks are isolated in the interiors of their arms. For two different choices take the first group where they differ, and let $d$ be its earlier distance. At time $d+1$, earlier groups agree and later groups have not reached any target. No joining tip is active. In the differing group only the earlier layout can reach the targets, and each target is reached with probability
+\[
+ p\bigl(1-(1-p^d)^M\bigr)\ \ge\ p(1-\exp(-M p^u))=p-o(1).
+\]
+All nontargets together have fraction $o(1)$. Thus the coverage difference is at least $p/H-o(1)>2\eps$, where strictness uses $H<p/(2\eps)$. There are $\Theta_{p,\eps}((\log\Delta)^H)$ choices in the common class. Lemma~\ref{l:diam} gives the claimed coefficient and the radius lower bound.
+\end{proof}
+For $p=1/2$ and $\eps=1/16$, three independent arrival times are possible at full asymptotic scale. Four jumps each strictly exceeding $1/8$ would exceed the total available increase.
+
+\section{Paths and the zero-message radius}\label{sec:path}
+The next construction also supplies the small-degree part of the radius lower bound. A gap is the string of unseeded sites between consecutive path seeds. On a path with seeded endpoints, only its two bordering seeds can initiate the first arrival in a gap, since a route from farther away must cross one of them.
+
+\begin{lemma}[Gap exchange, after~\cite{lab}]\label{l:gaps}
+Start a path with a seed. For each $k$ in a finite set of integers $\ge2r+2$, concatenate $M_k$ pairs of gaps, placing a seed at the end of every gap. Choose $u_k$ pairs of type $(k-2,k)$ and $M_k-u_k$ of type $(k-1,k-1)$ in a prescribed order. Fill any unused sites at the end with seeds. The path has $n$ vertices, with $1+\sum 2k M_k\le n$. All choices have the same radius-$r$ histogram. If $k$ is the largest index where two choices differ, then
+\begin{equation}\label{e:gap}
+ n\big[(F_k-F_{k-1})-(F'_k-F'_{k-1})\big]
+ =2p^k(1-p)(u_k-u'_k).
+\end{equation}
+\end{lemma}
+\begin{proof}
+All variable gaps have length at least $2r$. Seed locations between the two fixed end regions are more than $2r$ apart and more than $2r$ from the two bounding seeds, so their changes preserve the multiset by the isolated-mark observation. Within a gap of length $k\ge2$, a new activation at time $k$ is possible only at one of the two sites next to its bordering seeds. The long route must open and the single short edge must fail, so the expected new count is $2p^k(1-p)$. Shorter gaps have stopped changing. All longer gap counts agree, and the difference in the number of length-$k$ gaps is $u_k-u'_k$. This gives \eqref{e:gap}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:radius}]
+The upper bound was given in Section~\ref{sec:upper}. On $P_N$ take $k=2r+2$ and $M=\floor{(N-1)/(2k)}$ identical pairs. Compare the two extreme choices $u_k=0,M$. For $k\le (N-1)/2$, \eqref{e:gap} yields
+\[
+ \norm{F-F'}\ge (1-p)p^k M/N\ge (1-p)p^k/(8k).
+\]
+This is positive for $r$ a small fixed fraction of $N$, proving the zero-tolerance assertion. For positive tolerance choose $r=\floor{\gamma\min(N,L)}$, where $\gamma>0$ is small enough that $k\le(N-1)/2$ and $\lambda k\le L/2$ for sufficiently large $L,N$. The last bound then exceeds $2e^{-L}$ since $k=O(L)$. Thus $\RR_q\gtrsim_p \min(N,L)$.
+
+Put $m'=\min(W,DL)$. If $m'\le A_0 L$ then $\min(N,W+L,DL)\le \min(N,(A_0+1)L)$, as required. Otherwise use Lemma~\ref{l:fan} with $m=m'$ and $r=\floor{s/3}$. Its family has at least two members and $r\gtrsim_p m'$. Since $\min(W+L,DL)\le m'+L$, this gives the other case.
+\end{proof}
+
+\subsection{Uniform path bounds}
+\begin{proof}[Proof of \eqref{e:path} and the path exact bound]
+For the upper bound we may ignore the public histogram. If there are seeds, send their number, the two unseeded end lengths, and the histogram of positive internal gap lengths. Zero-length gaps are determined by subtraction. Coverage is additive in the separate gaps, ends, and seeds. A special symbol describes the empty layout.
+
+For reference, the number of vectors of nonnegative integers $(c_1,\ldots,c_J)$ with $\sum_{i=1}^J i c_i\le n$ is at most
+\begin{equation}\label{e:part}
+ e^{un}\prod_{i=1}^{J}(1-e^{-ui})^{-1},\qquad u>0,
+\end{equation}
+by summing geometric series. At $u=n^{-1/2}$ the log of the product, even with $J=\infty$, is
+$\sum_{j\ge1}1/(j(e^{uj}-1))\le u^{-1}\sum_{j\ge1}j^{-2}$. This gives $O(\sqrt n)$ bits for the whole curve, including $O(\log n)$ for the other fields.
+
+For a smaller budget let $t_*=\ceil{C_p L}$ with $C_p$ sufficiently large. At most two simple paths of length $t_*$ start at any site, so $F_\infty-F_{t_*}\le 2p^{t_*}\le\eps$. For all $t\le t_*$, internal gaps of length at least $2t_*$ each contribute $2\sum_{i=1}^t p^i$. Only their count matters. Use the same code truncated at $J=2t_*-1$ plus this count, and then extend the curve constantly. If $J\le\sqrt n$, take $u=J/n$ in \eqref{e:part}. Since $1-e^{-ui}\ge ui/2$ for $i\le J$, the log of the count is at most
+\[
+ J+J\log(2n/J)-\log(J!)=O\big(J(1+\log(n/J^2))\big).
+\]
+The $O(\log n)$ other bits fit within $O(x(1+\log(n/x^2)))$ because $\log n=2\log x+\log(n/x^2)$. If $J>\sqrt n$, then $x\asymp_p\sqrt n$ and the exact code suffices. Taking the better of these bounds and the $O_p(L^2)$ bound of Section~\ref{sec:upper} proves the upper estimate.
+
+
+For the lower bound set $d=\floor{\gamma x}$ with $\gamma>0$ sufficiently small, and let $k=2r+2,\ldots,2r+d+1$. Use Lemma~\ref{l:gaps} with
+\[
+ M_k=\floor{\frac{n-1}{2kd}},\qquad
+ H_k=1+\floor{\frac{2n\eps}{(1-p)p^k}}.
+\]
+Allow $u_k$ to be any multiple of $H_k$ up to $M_k$. The total length fits. At the largest differing index, \eqref{e:gap} and the triangle inequality give distance at least $(1-p)p^k H_k/n>2\eps$. For large $x$ we have $k\le 2d$, $p^k\ge e^{-L/2}$ by taking $\gamma$ small, and
+\[
+ \frac{M_k}{H_k}\ \ge\
+ c_p\,\frac{\min(n,e^{L/2})}{d^2}.
+\]
+Indeed $M_k\ge n/(16d^2)$ once $\gamma$ is small, and $H_k\le 1+C_p n e^{-L/2}$. The right side exceeds $2$ for large $x$ after decreasing $\gamma$, since $x\le\sqrt n$ and $x\le L$. Hence
+\[
+ \log(1+\floor{M_k/H_k})
+ \ \gtrsim_p\ \min\{1+\log(n/x^2),L\}.
+\]
+To see this directly, the $n$ term in the logarithm gives $\log(n/x^2)+\log(c_p/\gamma^2)$ and the exponential term gives at least $L/2-2\log L+\log(c_p/\gamma^2)$. Summing over $d$ indices proves the lower bound. For $\eps=0$ use $d=\floor{\gamma\sqrt n}$ and just $u_k=0,1$. This only needs $\gamma$ small enough for the lengths to fit, independently of $p$.
+\end{proof}
+
+\section{How many leaves may be seeded?}\label{sec:comb}
+First restrict seeds to the spine of $C_n$. If its coverage as a path is $F$, coverage on the entire comb is
+\begin{equation}\label{e:filter}
+ G_t=(F_t+pF_{t-1})/2,\qquad t\ge0,\qquad F_{-1}=0.
+\end{equation}
+A pendant vertex is reached precisely if the parent was reached at least one step earlier and the pendant edge is open. For layouts with the same seed count, $F_0=F'_0$. Taking a coordinate of maximum difference gives
+\[
+ \tfrac{1-p}{2}\norm{F-F'}\le \norm{G-G'}\le \tfrac{1+p}{2}\norm{F-F'} .
+\]
+Each marked spine ball determines the corresponding spine-rooted comb ball by attaching visible leaves, and the ball rooted at its own leaf by shortening the spine view by one. Therefore common path histograms give common comb histograms. The path upper codes do not need the public histogram except for a known seed count, which can be read from the marked roots. Using the path packing with tolerance $2\eps/(1-p)$ gives the lower bound. Multiplication of $\eps$ by a fixed constant changes $L$ by $O_p(1)$ and preserves the order of \eqref{e:path}. In particular, the exact cost with no seeded leaves is of order $\sqrt n$.
+
+\subsection{Exact upper bound with a leaf budget}
+Temporarily erase all leaf seeds. Send the path description in the proof of Theorem~\ref{t:thin}, which costs $O(\sqrt n)$ bits. The receiver can calculate the base curve by \eqref{e:filter}. Restore the effects of the leaf seeds using two more subsets of $\{1,\ldots,n\}$. The first records the spine coordinates of all seeded leaves. The second is the union, over those coordinates, of the nearest seeded spine sites weakly to the left and weakly to the right, omitting nonexistent neighbors.
+The second subset has size at most $2k$. It suffices as an unordered set because the actual nearest neighbor on either side is included, and no spurious nearer site can be present since every listed site is seeded. This also identifies every coordinate at which both vertices are seeded.
+
+Deleting the seeded spine vertices divides the spine into gaps and tails. For an unseeded spine component, no outside seed can improve on the arrival from a bordering spine seed. Its affected positions and its two borders, when present, can be reconstructed by the two subsets. Subtract its base contribution and recompute its new contribution including its leaves, processing a component only once. A seed on a leaf with a seeded parent changes only that leaf. With no spine seed, the first subset specifies the layout itself. The subset descriptions cost in total $O(k\log(1+n/k))$ bits for $k>0$, using $\sum_{i\le j}\binom ni\le(en/j)^j$ for $1\le j\le n/2$ and the raw indicator otherwise.
+
+\begin{remark}[Omitting the borders can fail]\label{r:failed}
+Take $n=8$, $r=1$, $p=1/2$ and a leaf seed at coordinate $2$. The spine seed sets $\{1,5,8\}$ and $\{1,4,8\}$ give the same path description, the same leaf set and the same marked radius-one histogram. The two internal gaps have lengths two and three in opposite orders. A direct two-step calculation gives coverage $297/512$ and $294/512$, respectively. This rules out that particular coarser code. It does not require every optimal code to store borders.
+\end{remark}
+
+\subsection{Recovering leaf locations from late arrivals}
+\begin{proposition}\label{p:recover}
+Let $h=\floor{n/2}$ and $\ell=n-h$. Restrict all seeds to leaves at sites $1,\ldots,h$. The last $h$ coverage increments, at times $\ell+2,\ldots,\ell+1+h$, determine their locations for every fixed $0<p<1$.
+\end{proposition}
+\begin{proof}
+Let $a_d$ be the probability that spine site $h$ is first reached at time $d$, and set it to zero outside $1\le d\le h$. The left part has diameter at most $h+1$. For $t\ge h+2$ the expected number of new arrivals therefore satisfies
+\begin{equation}\label{e:decode}
+ 2n(G_t-G_{t-1})=\sum_{j=1}^{\ell}
+       \bigl(p^j a_{t-j}+p^{j+1}a_{t-j-1}\bigr).
+\end{equation}
+All paths to the right pass through site $h$. Its first arrival is independent of the edges to the right. At $t=\ell+1+d$, the final leaf term is $p^{\ell+1}a_d$ and all other terms use larger indices. Descending from $d=h$ to $1$ recovers every $a_d$. All queried times are available for $n\ge2$. Exactly one candidate source lies at each distance $d$, namely the leaf at $h-d+1$. If seeded, it can reach the interface with positive probability while all other seed pendant edges fail. Thus $a_d>0$ exactly at the seeded distances.
+\end{proof}
+
+
+\begin{proof}[Completion of the proof of \eqref{e:comb}]
+Use the $M=\floor{h/(2r+1)}$ candidate leaves at multiples of $2r+1$ in the left part. Seed any $k'=\min(k,\floor{M/2})$ of them and no other vertices. Their isolated-mark neighborhoods are identical, so all $\binom{M}{k'}$ choices have the same histogram. Proposition~\ref{p:recover} distinguishes them at zero error. If $1\le k\le M/2$, the log of the binomial count is at least $k\log(M/k)\gtrsim_r k\log(1+n/k)$. If $k>M/2$, it is $\Omega_r(n)$, which still suffices. Together with the spine-only bound, the maximum of the two lower bounds is at least half their sum. This proves the exact assertions of Theorem~\ref{t:thin}.
+\end{proof}
+
+The triangular inversion can be ill-conditioned because the coefficient $p^{\ell+1}$ is exponentially small. Exact decoding on this family by itself would not justify a lower bound at polynomial accuracy. Proposition~\ref{p:clock} quantifies separation on a different family.
+
+
+\section{A comb with positive tolerance and a leaf budget}\label{sec:paired}
+We prove \eqref{e:positivecomb}. In particular a single fixed topology, the uniform comb, realizes the full bounded-degree order as soon as all leaves are available. The issue is how fast this happens as the leaf budget increases.
+
+\subsection{An upper bound by clipping the recorded distances}
+Take $T=\ceil{C_p L}$, with $C_p$ large enough for the mean tail in Lemma~\ref{l:tail} to be at most $\eps$ on the comb. We may calculate the curve exactly through $T$ and extend it constantly. If $x=\sqrt n$ the exact code suffices, since $\log(1+n/k)\le2\log(1+\sqrt n)$ for $k\ge1$. Assume $x=L<\sqrt n$.
+
+The path code used for \eqref{e:part}, truncated for this $T$ or sent in full, gives the erased curve exactly through $T$ at cost $O_p(L(1+\log(n/L^2)))$. For the correction described in Section~\ref{sec:comb}, the two subsets give a cost of $O(k\log(1+n/k))$. We can also bound the correction cost by $O_p(k\log(1+L))$ when $k\ge1$.
+
+Indeed, for the purpose of calculating the \emph{difference} caused by the leaf seeds, discard all spine seeds except the recorded borders. Every affected component still has precisely its previous boundaries. Components with no seeded leaf have zero correction, and a seeded leaf with a seeded parent retains that parent. In the reduced layout list the at most $3k$ occupied coordinates in order, with flags for the two kinds of seeds. Include boundary symbols at $0,n+1$ and record successive distances capped at $2T+1$. These data suffice. A root can have a nonzero correction only within spine distance $T$ of a seeded leaf. The complete radius-$T$ neighborhood of any such root lies within spine distance $2T$ of that leaf. Across a clipped gap the two strips of possible affected roots are disjoint and neither strip can see the far end of the gap. Replacing every longer distance by $2T+1$ therefore preserves the sum of corrections, with the original divisor $2n$ retained. The flags and capped distances, including a terminator, give the asserted code.
+
+Taking the better correction code, or using the general $O_p(L^2)$ code for the whole curve, proves the upper bound. This also covers $k=0$ by omitting the correction.
+
+\subsection{An array of permutations}
+Our lower bound uses \emph{two versions} of every layout. A difference of late increments between the two versions will isolate a digit of a permutation array. Even if one version loses information, a pair of messages must identify the input array. This incurs at most a factor of two in the lower bound on bits.
+
+Write $\alpha=1-p$ and take an integer $w\ge2r+4$ with $p^w\le\alpha/4$. Use positive integers $m,g,h,b$ such that
+\[
+ u=2^h,\qquad gh\le2m,\qquad bu\le m.
+\]
+Take $gu$ consecutive intervals of length $R=20wm$ edges on the spine, with adjacent intervals sharing just a seeded endpoint. Index intervals by a group $a=1,\ldots,g$ and a row $j=0,\ldots,u-1$. Coordinates in an interval run from $0$ to $R$. Both endpoints are spine seeds, and any remaining spine sites after the last interval are seeded. There are no other spine seeds. All additional marks are on leaves. Each row has $h$ label marks and $b$ data marks.
+
+Write $j_\ell$ for the $\ell$th binary digit of $j$ in a fixed ordering. In version $e\in\{0,1\}$, place the label marks at
+\begin{equation}\label{e:label}
+ X_{a\ell}+j_\ell+e,\qquad
+ X_{a\ell}=w\big((2(g-a)+1)h-\ell+1\big),\qquad 1\le\ell\le h .
+\end{equation}
+Thus $\ell=1$ is the rightmost label in its group. The label range ends by $4wm+2$. The data columns have coordinates
+\[
+ i_c=5wm+wc,\qquad c=1,\ldots,bu.
+\]
+Split the columns into $b$ successive batches of $u$ each. In each group and each batch choose an independent permutation of its $u$ rows. The chosen permutation assigns one row to each column, putting a leaf seed in the assigned row at that column. Consequently each row has one data mark per batch. There are $(u!)^{gb}$ arrays. All variable marks, including the labels, lie on isolated identical local pieces. Their total number is $gu(h+b)$, and the public histogram is the same across all arrays and both versions.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.82cm,y=.73cm,every node/.style={font=\small},line cap=round]
+ \foreach \y/\j in {3/00,2/01,1/10,0/11}{
+  \node[anchor=east,muted] at (-.18,\y) {\texttt{\j}};
+  \draw[navy] (0,\y)--(10.45,\y) (11.05,\y)--(12,\y);
+  \draw[navy] (10.55,\y-.12)--(10.72,\y+.12) (10.78,\y-.12)--(10.95,\y+.12);
+  \fill[sea] (0,\y) circle (2.6pt) (12,\y) circle(2.6pt);
+  \foreach \x in {1.4,1.7,2,3.1,3.4,3.7,5.1,6.3,7.5,8.7}{
+    \draw[muted!50] (\x,\y)--(\x,\y+.34);
+    \draw[muted!70,fill=white] (\x,\y+.34) circle(1.4pt);
+  }
+ }
+ \foreach \x/\y in {1.4/3,3.1/3,1.4/2,3.4/2,1.7/1,3.1/1,1.7/0,3.4/0}{
+   \fill[sea] (\x,\y+.34) circle(2.6pt);
+   \draw[rust,thick] (\x+.30,\y+.34) circle(2.6pt);
+ }
+ \foreach \x/\y in {5.1/2,6.3/0,7.5/3,8.7/1}{
+   \fill[sea] (\x,\y+.34) circle(2.7pt);
+ }
+ \node[navy] at (2.56,3.95) {two label bits};
+ \node[navy] at (6.9,3.95) {one permutation};
+ \node[muted] at (0,-.48) {$0$};
+ \node[muted] at (12,-.48) {$R$};
+ \foreach \x/\s in {5.1/1,6.3/2,7.5/3,8.7/4}{
+   \node[muted] at (\x,-.48) {$i_{\s}$};
+ }
+\end{tikzpicture}
+\caption{Four intervals in one group, displayed as rows. Filled dots show version zero. The open orange circles replace the label dots in version one. The data permutation is unchanged. Only relevant leaves are drawn, and distances are schematic.}
+\label{fig:paired}
+\end{figure}
+
+\subsection{A difference identity}
+For an array $A$ let $I_e(A,t)$ denote the expected \emph{count} of newly active vertices at step $t$ in version $e$. Consider distinct arrays $A,B$. Take the first data column on which any group differs, write $i$ for its coordinate, and put $t=R-i+1$. In group $a$ let $\delta_{a\ell}$ be digit $\ell$ of the row assigned by $A$ minus that assigned by $B$ in this column. Define $\Delta_e=I_e(A,t)-I_e(B,t)$.
+\begin{lemma}[Shift of the label marks]\label{l:shift}
+With the preceding notation,
+\begin{equation}\label{e:shift}
+ \Delta_1-\Delta_0
+ =p^t(p^{-1}-1)^2\alpha^b
+ \sum_{a=1}^g\sum_{\ell=1}^h
+ \delta_{a\ell}\,\alpha^{\ell-1}p^{i-X_{a\ell}+1}.
+\end{equation}
+Its absolute value is at least $\exp(-C m)$ for a constant $C=C(p,r)$.
+\end{lemma}
+\begin{proof}
+The endpoints separate the intervals. Work within one row at fixed $e$. The two arrays have identical marks strictly left of $i$, and the same number of marks at or to the right of $i$. All leaf seeds have coordinates at most $6wm$. Since $t\ge14wm+1$, first arrivals at time $t$ from the right endpoint occur only on the left of the interval, and those from all other seeds only on the right.
+
+From the right endpoint the only possible new arrivals are spine site $i-1$ and leaf $i$. The spine site's probability is unchanged. Conditional on the long route being open, every leaf seed at or beyond $i$ must fail on its pendant edge to avoid an earlier arrival. The number of these seeds is fixed, and everything to the left is unchanged.
+
+For a source strictly left of $i$, including the left endpoint, any new arrival at time $t$ has a route past the whole range of possible data marks. All marks at or beyond $i$ are closer to the target and must fail on their pendant edges. Once more only their number matters. More explicitly a leaf seed at $z<i$ has possible targets at spine coordinate $z+t-1$ and leaf coordinate $z+t-2$, when interior. The left endpoint has targets at $t$ and $t-1$, respectively. These candidates have no ties for the same target, since there is no leaf seed at site $1$. No source beyond $i$ other than the right endpoint can first arrive at time $t$. A seed at $i$ itself can newly reach just the leaf at $R-1$. The endpoint vertices and their leaves have no late arrivals.
+
+Let $\beta$ be the number of completed batches before this column. In a row whose assignment changes, exactly $\beta$ earlier data marks are present. The row has not been used earlier in the current batch. Compare the choice with a mark at $i$ to the choice without. In the former case the new arrival at leaf $R-1$ contributes $p^t\alpha^{b-\beta}$. Its path must open, the $b-\beta-1$ later marks must fail and so must the last spine edge to $R$. In the latter case the new arrival at leaf $i$ from $R$ contributes
+\[
+ p^t\alpha^{b-\beta}(1-P_e),
+\]
+where $P_e$ is the probability that the seeds strictly to the left connect to spine site $i$. All such connections are earlier and use edges disjoint from the right route and the pendant edge at $i$. The net difference, with the mark minus without, is therefore $p^t\alpha^{b-\beta}P_e$. A row whose assignment does not change contributes zero, even if later columns change.
+
+To compute $P_e$, inspect the pendant edges of the left sources from right to left. The first open one is the nearest candidate. If its spine route fails, every more distant source fails as well. If no pendant edge is open the last candidate is the left endpoint. The earlier data marks and the endpoint give the same terms for both versions. For label $\ell$ the number of nearer left marks is $\beta+\ell-1$. Hence
+\[
+ P_1-P_0=(p^{-1}-1)\alpha^\beta
+ \sum_{\ell=1}^h\alpha^{\ell-1}p^{i-X_{a\ell}-j_\ell+1}.
+\]
+For each group subtract the contribution of the departing row from that of the entering row. The identity $p^{-j_\ell}=1+(p^{-1}-1)j_\ell$ gives \eqref{e:shift}.
+
+Read the positive weights in the sum in order of increasing $a$, then increasing $\ell$. Within a group the ratio of consecutive weights is $\alpha p^w$. Between groups it is $\alpha^{1-h}p^{(h+1)w}$. Both are at most $1/4$. At least one digit differs, each difference belongs to $\{-1,0,1\}$ and the first nonzero term dominates the remaining terms by a factor of at least three. All exponents in the weights and the prefactor are $O_{p,r}(m)$. This proves the lower bound.
+\end{proof}
+
+\subsection{Choosing the array dimensions}
+\begin{proof}[Completion of the proof of Theorem~\ref{t:thin}]
+It remains to obtain the leaf term in \eqref{e:positivecomb}. The spine-only lower bound already gives the first term. If $L<2\log n$, then for sufficiently large $n$ we have $x=L$ and $\log(n/L^2)\ge L/3$ for large $L$. Thus the first term alone gives order $x^2$.
+
+Suppose $L\ge2\log n$. Choose $m=\floor{\gamma x}$ with a sufficiently small constant $\gamma=\gamma(p,r)>0$. The first term is at least $x$, so budgets $k<\sqrt m$ need no further argument, as $\sqrt m\log(1+x)=O_\gamma(x)$. Otherwise set
+\begin{align*}
+ h&=\max\left\{1,\floor{\tfrac14\log_2(1+\min(n/k,m))}\right\},\quad u=2^h,\\
+ y&=\min\{k,\floor{m^2/h}\},\qquad
+ g=\ceil{y/m},\qquad
+ b=\floor{\min(m,y)/(4u)} .
+\end{align*}
+We verify the requirements uniformly in the budget. We have $h\asymp\log(1+\min(n/k,m))$, $u\le C_1\min(m,n/k)^{1/4}$ and $y\ge\sqrt m$. Thus $b\ge h$ for large $m$, $bu\le m$, and $gh\le m+h\le2m$. Moreover
+\[
+ y/8\le gbu\le y/2,\qquad gu(h+b)\le 2gbu\le k.
+\]
+Indeed $y\le g\min(m,y)\le2y$ and the rounding of $b$ loses at most a factor of two.
+
+The required spine length is $1+guR$. For $y\le m$ it is $O_{p,r}(m^{5/4})$. For $y>m$ it is at most
+\[
+ 1+C_2 y(n/k)^{1/4}
+ \ \le\ 1+C_2 y^{3/4}n^{1/4}
+ \ \le\ 1+C_2 \gamma^{3/2} n ,
+\]
+using $y\le k$ and $y\le m^2$. Both cases fit after reducing $\gamma$.
+
+If two arrays shared messages in both versions, each pair of corresponding curves would differ by at most $2\eps$ at each deadline. Passing to one increment, multiplying by $2n$, and differencing the versions would give $|\Delta_1-\Delta_0|\le16n\eps$. But Lemma~\ref{l:shift} gives at least $e^{-Cm}>16n\eps$ for large $L$ by $L\ge2\log n$ and $C\gamma<1/4$. Thus the \emph{ordered pair} of messages is injective on the arrays. Both versions lie in the same public class. A code of length $B$ must satisfy $2^{2B}\ge(u!)^{gb}$. Consequently
+\[
+ B\gtrsim gbu\,h\gtrsim yh
+ \asymp_{p,r}\min\{x^2,\ k\log(1+\min(n/k,x))\},
+\]
+using $\log(u!)\asymp u\log u$ for $u\ge2$ and $m\asymp_{p,r}x$. Combining the two lower bounds proves \eqref{e:positivecomb}.
+\end{proof}
+
+\paragraph{A regime where the budget matters.}
+Take $n=\ceil{L^3}$ as $L\to\infty$. With unseeded leaves, the cost is of order $L\log L$. Allowing $\ceil{L^2/\log L}$ seeded leaves already raises the cost to order $L^2$, even though the allowed fraction of seeded leaves tends to zero. At polynomial accuracy in $n$, in contrast, the spine alone already has order $L^2$.
+
+\newpage
+\section{Finite checks and limitations}\label{sec:checks}
+The supporting program uses integer-weighted tree messages rather than floating-point comparisons. To compute the probability of failing to hear from an oriented branch $u\to v$ by time $t$, initialize every branch message to $1$ at time zero and iterate
+\[
+ m_{u\to v}(t+1)=(1-p)+p\,\mathbf 1_{\{u\notin S\}}
+                  \prod_{w\sim u,\,w\ne v}m_{w\to u}(t).
+\]
+A nonseed vertex $v$ remains inactive with probability $\prod_{u\sim v}m_{u\to v}(t)$. Disjoint subtrees justify the products. For rational $p=a/b$, the implementation scales each message by $b$ to the power of the size of its sending component. This includes the last edge. All curve values are then represented by integer counts with denominator $N b^{N-1}$.
+
+\begin{table}[ht]
+\centering\small
+\caption{Selected deterministic checks. Counts refer to finite enumerations.}\label{tab:checks}
+\begin{tabular}{@{}p{.29\linewidth}p{.665\linewidth}@{}}
+\toprule
+Check & Scope and outcome\\
+\midrule
+Open-subgraph check & All 47 unlabelled trees of orders 2 through 8, every seed subset and $p\in\{1/3,1/2,4/5\}$. All 23,460 curves agree with direct enumeration.\\[3pt]
+Gap exchange & All 2,106 tested pairs satisfy \eqref{e:gap}, with both radii 1 and 2 represented.\\[3pt]
+Comb messages & All 87,376 layouts at spine lengths 2 through 8 grouped by the proposed message. The 9,832 nonrepresentatives agree with their group representatives at all three probabilities.\\[3pt]
+Late-arrival recovery & All 4,932 tests of \eqref{e:decode} recovered the seeded positions, including empty choices and both parities of $n$.\\[3pt]
+Clipped corrections & 55,248 tests, including 7,935 actual shortenings. The changes in expected counts agreed through the prescribed horizon.\\[3pt]
+Cycle rank & In all 9,809 connected labelled simple graphs through order six with cycle rank one or two, simple paths between any pair had distinct non-tree edge sets.\\[3pt]
+Growing-degree construction & Four small parameter settings, 35 layouts each. All 2,380 pairs passed the hub comparison and target-level inequality. The full coverage curves were distinct in each setting.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The size of an exact difference.}
+Table~\ref{tab:thresholds} illustrates the separation guarantee. For one array, let $\delta$ be the smallest difference of two distinct terminal expected counts within any single block. The proof of Proposition~\ref{p:clock} guarantees all its words remain distinguishable whenever $\eps<\delta/(4N)$. These are sufficient thresholds for the constructed family. They may be far smaller than the true packing thresholds.
+\begin{table}[ht]
+\centering\small
+\caption{Subcubic examples with $r=1$. The three right columns show $\delta/(4N)$ rounded to three significant figures. The comparisons themselves were exact.}\label{tab:thresholds}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $N$ & Distinct projected curves & $p=1/3$ & $p=1/2$ & $p=4/5$\\
+\midrule
+2&91&16&$2.20\cdot10^{-19}$&$8.00\cdot10^{-14}$&$6.97\cdot10^{-8}$\\
+3&186&512&$4.49\cdot10^{-26}$&$2.39\cdot10^{-18}$&$3.75\cdot10^{-10}$\\
+4&314&65,536&$1.11\cdot10^{-32}$&$8.63\cdot10^{-23}$&$2.44\cdot10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $m=4$ all 65,536 vectors of terminal increments were computed from exact per-block curves for each $p$. We checked 76 full histograms, including every single-block replacement, and recomputed 14 joined layouts directly per probability. The common-histogram statement for all layouts follows from the proof. \par For \eqref{e:shift}, we computed both versions on five small arrays with 8, 16, 24, 64 and 576 choices. All 504,120 pair comparisons across three probabilities gave the predicted nonzero difference. The code uses shorter intervals and spacing five to test the identity. The proof uses larger spacings to get uniform separation. The small branching examples check ingredients of Lemma~\ref{l:fan} and are not claimed to satisfy its asymptotic size conditions.
+
+\paragraph{A finite certificate for the leading coefficient construction.}
+The script \texttt{leading.py} checks 36 parameter settings at and around the first four cutoffs $p/(2j)$ for three probabilities. For $p=1/2$ and $\eps=1/16$, use three groups with one hub each and four possible distances per group. Take $u=24$, $M=2^{28}$ and $V_0=1+2uM+4u$ nontargets per group, with $P=128V_0$ targets per group. The hub failure probability by its signal time is at most $1/(1+Mp^u)<1/16$. Even subtracting every nontarget, the gap for the first differing group is at least
+\[
+ \frac{(15/32)P-3V_0}{3(P+V_0)}=\frac{19}{129}>\frac18.
+\]
+These $4^3$ choices require at least six bits. This is an arithmetic certificate on a very large implicit tree. The asymptotic coefficient is proved in Theorem~\ref{t:fixed}.
+
+\paragraph{Boundaries.}
+The cost is for a deterministic simultaneous guarantee on expected coverage. The maximum over arbitrarily fine real cost thresholds is essential for the zero-error results. An actual sampled cascade, a finite menu of costs, a known query before transmission, or an average loss objective would change the problem. The constants are not uniform as $p$ tends to zero or one. The proofs do not show a practical bandwidth advantage after charging for the public histogram.
+
+\paragraph{Open problems.}
+Beyond the fixed-tolerance result of Theorem~\ref{t:fixed}, most estimates give orders up to constants. Determining a sharp leading coefficient for the comb with marked leaves would further distinguish the high-precision regimes. A second question is to determine the full tradeoff as $r$ grows below the zero-message threshold. Finally, the cycle-rank argument has constants depending on $q$. A sharp extension to graph families containing many cycles would need new control of paths between fixed endpoints.
+
+\paragraph{Reproducibility.}
+Run \texttt{python verify.py} in the companion archive with Python 3.10 or later. The script recomputes the seven archived tables and summaries in a temporary directory and compares them with the originals. The scripts use only the standard library. The finite tests check particular identities and constructions. The assertions for unbounded families and real $p$ depend on the proofs.
+
+\newpage
+\begin{thebibliography}{10}
+\small
+\bibitem{lab}
+Collective Decision Lab.
+\emph{Problem 13. Internal research notes}.
+\texttt{study/theory13/README.md} and \texttt{study/review13/second\_order.md},
+revision \texttt{926d87a8}, 2026. Private working materials.
+
+\bibitem{cohen}
+E. Cohen, D. Delling, T. Pajor and R. F. Werneck.
+Distance-based influence in networks: computation and maximization.
+\arx{1410.6976}, 2014.
+
+\bibitem{sketch}
+E. Cohen, D. Delling, T. Pajor and R. F. Werneck.
+Sketch-based influence maximization and computation: scaling up with guarantees.
+\arx{1408.6282}, 2014.
+
+\bibitem{chen}
+W. Chen, W. Lu and N. Zhang.
+Time-critical influence maximization in social networks with time-delayed diffusion process.
+\arx{1204.3074}, 2012.
+
+\bibitem{burkholz}
+R. Burkholz and J. Quackenbush.
+Cascade size distributions: why they matter and how to compute them efficiently.
+\arx{1909.05416}, 2019.
+
+\bibitem{gleeson}
+J. P. Gleeson, A. Cassidy, D. Giles and A. Faqeeh.
+Time-dependent influence metric for cascade dynamics on networks.
+\href{https://doi.org/10.1103/PhysRevE.111.054310}{\emph{Physical Review E} \textbf{111}, 054310}, 2025.
+
+\bibitem{alimohammadi}
+Y. Alimohammadi, C. Borgs and A. Saberi.
+Algorithms using local graph features to predict epidemics.
+\arx{2110.08961}, 2021.
+
+\bibitem{basu}
+S. Basu, D. Seo and L. R. Varshney.
+Hypergraph-based source codes for function computation under maximal distortion.
+\arx{2204.02586}, 2022.
+
+\bibitem{allard}
+T. Allard and H. B\"olcskei.
+Metric entropy of analytic function classes via ellipsoidal methods.
+\arx{2405.11066v2}, 2026.
+
+\bibitem{abelian}
+J. Karhum\"aki, S. Puzynina, M. Rao and M. A. Whiteland.
+On cardinalities of $k$-abelian equivalence classes.
+\arx{1605.03319}, 2016.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,136 @@
+\subsection{Extremal size of the largest open component}
+
+Let $L_1(H)$ be the number of vertices in a largest open component.
+Here the expectation is over percolation alone. Let
+\[
+ B_n(p,\rho)=\max_H \frac{\mathbb E_p L_1(H)}n ,
+\]
+over deterministic connected simple graphs of order $n$ with at
+most $(1+\rho)n$ edges. There is no bound on maximum degree.
+
+\begin{theorem}\label{thm:giant}
+For $0<p<1$ and $\rho>0$,
+\[
+ \lim_{n\to\infty} B_n(p,\rho)=M_p(\rho),\qquad
+ B_n(p,\rho)\le M_p(\rho)\left(1+\frac{1}{\rho\sqrt n}+\frac1n\right)
+                 +\frac{1}{ep\sqrt n}.
+\]
+There are graphs of every sufficiently large order with girth tending
+to infinity along which $L_1/n$ converges in probability to $M_p(\rho)$.
+Their maximum degree can be taken to be $o(n)$. Moreover for any
+prescribed sequence $b_n\to\infty$ the construction can keep the
+second largest open component of size at most $b_n$ for every edge
+configuration, with size zero when there is no second component.
+\end{theorem}
+\begin{proof}
+\emph{Sampling the largest component.}
+Install edges from a new root independently at rate $1/\sqrt n$.
+If $h>0$ edges were installed, append $\lceil h/\rho\rceil$ root
+leaves, making the graph admissible. The expected number reached
+among original sites, conditional on the installation pattern alone,
+is at most $M_p(\rho)(n+h/\rho+1)$. This bound also holds when
+$h=0$, since no site is reached. On the other hand, conditional on
+the open graph inside $H$, select a largest component by any fixed
+tie rule. If its fraction is $x$, the probability of missing it is
+$(1-p/\sqrt n)^{nx}\le e^{-p\sqrt n x}$. Since
+$x e^{-p\sqrt n x}\le 1/(ep\sqrt n)$ and $\mathbb Eh=\sqrt n$,
+averaging gives the displayed upper bound.
+
+\emph{Separating the installations.}
+Fix $g\ge3$ and a cyclic base in Theorem~\ref{thm:cover}.
+In its covering construction with $T>g$ mark each site with
+probability $\theta=T^{-1/2}$. Keep an installation only at a marked
+site with no other mark at internal distance at most $g$.
+This ensures girth at least $g$ even through the root. Let $b$ bound
+the size of every radius-$2g$ ball, uniformly in the covers, possible
+since the base and $g$ are fixed. Conditional on an internal open
+path to distance $T$, choose such a path independently of the marks.
+Greedy selection gives at least $(T+1)/b$ sites on it at pairwise
+distance greater than $2g$. The tests for isolated marks and open
+installations there are independent and each succeeds with probability
+at least $p\theta(1-\theta)^b$. Thus the probability of missing them
+is at most
+\[
+ \exp\big(-p\theta(1-\theta)^b(T+1)/b\big)=o(1).
+\]
+The argument for the installation count, deterministic choice and
+padding in Theorem~\ref{thm:cover} still works. If no mark survives,
+adding just one root edge creates no cycle. For every $g$ this gives
+a finite simple rooted graph of girth at least $g$, success above
+$M_p(\rho)-1/g$, and root degree at most $m/g$, by choosing a
+sufficiently good base and then a sufficiently deep cover.
+
+\emph{All orders and concentration.}
+For fixed $g$ use $\lfloor(n-1)/m\rfloor$ copies of this last graph,
+identifying their roots. Fill any remainder with root leaves. The
+edge count is at most $(1+\rho)(n-1)$ and every simple cycle stays
+in one copy. Given the common root, the counts reached within the
+copies are independent, since paths to the root use only their own
+edges. Each count is bounded by $m$. The fraction $Y_n$ in the
+root component has expectation at least $M_p(\rho)-1/g-o(1)$
+and variance $O(m/n)$ as $n\to\infty$. The maximum degree divided
+by $n$ is at most $1/g+O(m/n)$. Let $g$ increase sufficiently slowly
+that the chosen $m=m(g)$ satisfies $m/n\to0$.
+We may additionally require $m\le b_n$ eventually, by waiting
+until both bounds hold for every subsequent order before increasing
+$g$. The assembled graph is itself rooted-admissible, so
+$\mathbb E Y_n\le[1+(n-1)M_p(\rho)]/n$. Every open component
+avoiding the common root lies in one copy or is a singleton.
+Consequently $0\le L_1/n-Y_n\le m/n$ and the second largest
+component has size at most $m$, even if the root component is small.
+The variance estimate gives both asserted convergence and the
+matching lower limit.
+\end{proof}
+
+The conclusion concerns an optimum over graphs. High girth alone
+cannot enforce a particular giant size. For instance one can join
+two large subgraphs by a single bridge. The high-girth regular
+expanders of Krivelevich, Lubetzky and Sudakov~\cite{kls} impose
+additional expansion and regularity on the sequence itself.
+
+\subsection{A sharp comparison with independent degrees}
+
+At the same mean degree four, how much can one gain by designing
+the incidence pattern? For the thinned configuration model, Britton
+and Trapman~\cite{bt} give a general support theorem for the
+optimizing law. We evaluate the benchmark at our parameters by
+direct interpolation.
+
+\begin{proposition}\label{prop:config}
+For the configuration model with independent identically distributed
+ground degrees $D$ of mean four and bond probability one half,
+the largest limiting giant fraction is $1-q^4$ with
+$q=(\sqrt5-1)/2$. Only $D=4$ almost surely attains it. In particular
+this benchmark is below $0.854103$, strictly below both constructions
+in Theorem~\ref{thm:network}.
+\end{proposition}
+
+\begin{proof}
+Write $\Pr(D^*=d)=d\Pr(D=d)/4$. In the branching formula
+of~\cite[Section 2]{bt}, let $z$ include the failure of the edge
+itself, so $2z-1$ is the extinction probability after traversing it.
+Then $z\in[1/2,1]$ is the smallest solution of
+\[
+ 2z-1=\mathbb E z^{D^*-1},\qquad
+ S=1-\mathbb E z^D=4\mathbb E\left[\frac{1-z^{D^*}}{D^*}\right]
+\]
+where $S$ denotes the limiting giant fraction. For $z\ge q$,
+Jensen gives $S\le1-z^4\le1-q^4$, with equality requiring $z=q$
+and $D$ constant. Degree four indeed gives the smallest solution
+$q$ of $2z-1=z^3$.
+
+Suppose $z<q$, so $2z-1<z^3$. At the abscissae $u=z^{d-1}$,
+$d=1,2,\ldots$, interpolate the values $(1-z^d)/d$ linearly,
+extending by zero at zero. The resulting function is concave and
+increasing because the data lie on the concave increasing function
+$\int_z^1 u^{\ln t/\ln z}\,dt$. Jensen now bounds $S$ by four
+times the interpolant at $2z-1$. For $2z-1\le z^4$ this gives
+$S\le4/5$. Otherwise the relevant segment joins degrees four and
+five. Putting $v=(1-z-z^2)/z^3$ gives
+\[
+ S\le G(z)=(1-v)(1-z^4)+\tfrac45 v(1-z^5).
+\]
+Here $5z^4G'(z)=3-2z-z^2-z^4(18z-5)-3z^6-4z^7$ is decreasing
+on $[1/2,5/8]$ and equals $40829/524288$ at $5/8$. Hence
+$G(z)<G(q)=1-q^4$, as required.
+\end{proof}

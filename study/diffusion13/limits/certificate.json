@@ -1,0 +1,594 @@
+{
+  "arith_check": {
+    "alpha": "sqrt(2)-1",
+    "kernel": [
+      {
+        "cosets_at_m_eq_d": 27,
+        "grids": [
+          {
+            "digits": 5,
+            "m": 1,
+            "max_column_l1": 4,
+            "nonintegral_roundings": 15,
+            "rank": 4,
+            "trials": 4
+          },
+          {
+            "digits": 13,
+            "m": 3,
+            "max_column_l1": 5,
+            "nonintegral_roundings": 46,
+            "rank": 12,
+            "trials": 4
+          },
+          {
+            "digits": 29,
+            "m": 7,
+            "max_column_l1": 5,
+            "nonintegral_roundings": 112,
+            "rank": 28,
+            "trials": 4
+          }
+        ],
+        "poly_ascending": [
+          -2,
+          3
+        ]
+      },
+      {
+        "cosets_at_m_eq_d": 1,
+        "grids": [
+          {
+            "digits": 9,
+            "m": 2,
+            "max_column_l1": 7,
+            "nonintegral_roundings": 27,
+            "rank": 7,
+            "trials": 4
+          },
+          {
+            "digits": 21,
+            "m": 5,
+            "max_column_l1": 7,
+            "nonintegral_roundings": 62,
+            "rank": 19,
+            "trials": 4
+          },
+          {
+            "digits": 45,
+            "m": 11,
+            "max_column_l1": 7,
+            "nonintegral_roundings": 166,
+            "rank": 43,
+            "trials": 4
+          }
+        ],
+        "poly_ascending": [
+          2,
+          -4,
+          1
+        ]
+      },
+      {
+        "cosets_at_m_eq_d": 32,
+        "grids": [
+          {
+            "digits": 9,
+            "m": 2,
+            "max_column_l1": 11,
+            "nonintegral_roundings": 27,
+            "rank": 7,
+            "trials": 4
+          },
+          {
+            "digits": 21,
+            "m": 5,
+            "max_column_l1": 11,
+            "nonintegral_roundings": 76,
+            "rank": 19,
+            "trials": 4
+          },
+          {
+            "digits": 45,
+            "m": 11,
+            "max_column_l1": 11,
+            "nonintegral_roundings": 172,
+            "rank": 43,
+            "trials": 4
+          }
+        ],
+        "poly_ascending": [
+          -1,
+          2,
+          2
+        ]
+      },
+      {
+        "cosets_at_m_eq_d": 3125,
+        "grids": [
+          {
+            "digits": 9,
+            "m": 2,
+            "max_column_l1": 11,
+            "nonintegral_roundings": 28,
+            "rank": 7,
+            "trials": 4
+          },
+          {
+            "digits": 21,
+            "m": 5,
+            "max_column_l1": 11,
+            "nonintegral_roundings": 76,
+            "rank": 19,
+            "trials": 4
+          },
+          {
+            "digits": 45,
+            "m": 11,
+            "max_column_l1": 11,
+            "nonintegral_roundings": 172,
+            "rank": 43,
+            "trials": 4
+          }
+        ],
+        "poly_ascending": [
+          1,
+          -5,
+          5
+        ]
+      },
+      {
+        "cosets_at_m_eq_d": 1,
+        "grids": [
+          {
+            "digits": 13,
+            "m": 3,
+            "max_column_l1": 9,
+            "nonintegral_roundings": 19,
+            "rank": 10,
+            "trials": 4
+          },
+          {
+            "digits": 29,
+            "m": 7,
+            "max_column_l1": 9,
+            "nonintegral_roundings": 70,
+            "rank": 26,
+            "trials": 4
+          },
+          {
+            "digits": 61,
+            "m": 15,
+            "max_column_l1": 9,
+            "nonintegral_roundings": 171,
+            "rank": 58,
+            "trials": 4
+          }
+        ],
+        "poly_ascending": [
+          -1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "cosets_at_m_eq_d": 2187,
+        "grids": [
+          {
+            "digits": 13,
+            "m": 3,
+            "max_column_l1": 23,
+            "nonintegral_roundings": 39,
+            "rank": 10,
+            "trials": 4
+          },
+          {
+            "digits": 29,
+            "m": 7,
+            "max_column_l1": 23,
+            "nonintegral_roundings": 104,
+            "rank": 26,
+            "trials": 4
+          },
+          {
+            "digits": 61,
+            "m": 15,
+            "max_column_l1": 23,
+            "nonintegral_roundings": 232,
+            "rank": 58,
+            "trials": 4
+          }
+        ],
+        "poly_ascending": [
+          -1,
+          0,
+          0,
+          3
+        ]
+      },
+      {
+        "cosets_at_m_eq_d": 512,
+        "grids": [
+          {
+            "digits": 17,
+            "m": 4,
+            "max_column_l1": 31,
+            "nonintegral_roundings": 50,
+            "rank": 13,
+            "trials": 4
+          },
+          {
+            "digits": 37,
+            "m": 9,
+            "max_column_l1": 31,
+            "nonintegral_roundings": 127,
+            "rank": 33,
+            "trials": 4
+          },
+          {
+            "digits": 77,
+            "m": 19,
+            "max_column_l1": 31,
+            "nonintegral_roundings": 287,
+            "rank": 73,
+            "trials": 4
+          }
+        ],
+        "poly_ascending": [
+          -1,
+          0,
+          0,
+          0,
+          2
+        ]
+      }
+    ],
+    "last_time": {
+      "boundary_extra_states": 1024,
+      "boundary_mark_half": {
+        "denominator": 512,
+        "inside": 16,
+        "outside": 24
+      },
+      "rows": 15,
+      "states": 74880
+    },
+    "spacing": [
+      {
+        "M": 8,
+        "M0": 16,
+        "inside_pairs": 72,
+        "thinned": [
+          {
+            "delta_denominator": 1,
+            "kept": 18
+          },
+          {
+            "delta_denominator": 8,
+            "kept": 93
+          },
+          {
+            "delta_denominator": 32,
+            "kept": 153
+          },
+          {
+            "delta_denominator": 64,
+            "kept": 153
+          }
+        ],
+        "values": 153
+      },
+      {
+        "M": 16,
+        "M0": 32,
+        "inside_pairs": 272,
+        "thinned": [
+          {
+            "delta_denominator": 1,
+            "kept": 36
+          },
+          {
+            "delta_denominator": 8,
+            "kept": 221
+          },
+          {
+            "delta_denominator": 32,
+            "kept": 421
+          },
+          {
+            "delta_denominator": 256,
+            "kept": 561
+          }
+        ],
+        "values": 561
+      },
+      {
+        "M": 32,
+        "M0": 64,
+        "inside_pairs": 1056,
+        "thinned": [
+          {
+            "delta_denominator": 1,
+            "kept": 74
+          },
+          {
+            "delta_denominator": 8,
+            "kept": 529
+          },
+          {
+            "delta_denominator": 32,
+            "kept": 1168
+          },
+          {
+            "delta_denominator": 1024,
+            "kept": 2145
+          }
+        ],
+        "values": 2145
+      },
+      {
+        "M": 64,
+        "M0": 128,
+        "inside_pairs": 4160,
+        "thinned": [
+          {
+            "delta_denominator": 1,
+            "kept": 151
+          },
+          {
+            "delta_denominator": 8,
+            "kept": 1089
+          },
+          {
+            "delta_denominator": 32,
+            "kept": 3190
+          },
+          {
+            "delta_denominator": 4096,
+            "kept": 8385
+          }
+        ],
+        "values": 8385
+      }
+    ]
+  },
+  "construction_check": {
+    "blocks": 30,
+    "controls": {
+      "layout_edge_states": 4096,
+      "path_deficits": [
+        "21/4",
+        "79/16",
+        "313/64"
+      ]
+    },
+    "largest_tree": 2189,
+    "s2_rates": [
+      {
+        "deficit_per_main_floor_millionths": 12375000,
+        "m": 1
+      },
+      {
+        "deficit_per_main_floor_millionths": 6070816,
+        "m": 4
+      },
+      {
+        "deficit_per_main_floor_millionths": 3597045,
+        "m": 16
+      },
+      {
+        "deficit_per_main_floor_millionths": 2632930,
+        "m": 64
+      },
+      {
+        "deficit_per_main_floor_millionths": 2277887,
+        "m": 256
+      }
+    ],
+    "scalar": {
+      "automatic_from_m": 6,
+      "corners": 65,
+      "depth_one_tail_from_b": 4,
+      "tight": 4
+    }
+  },
+  "density_check": {
+    "achieved_bound": "2565023182473640752984289257692581594801962158759/3000000000000000000000000000000000000000000000000",
+    "cover": {
+      "coarse": 253,
+      "interpolation": 1305,
+      "max_depth": 11,
+      "special": 521
+    },
+    "lower_strict": "0.85500772",
+    "supersolution": [
+      "56150763/100000000",
+      "65764541/100000000"
+    ],
+    "upper": "0.85520750",
+    "width_less_than": "1/5000"
+  },
+  "filter_check": {
+    "block_decompositions": 4186,
+    "filtered_coordinates": 31676,
+    "geometric_products": 27,
+    "layouts": 2093
+  },
+  "ghost_check": {
+    "blocks": 6,
+    "coupled_masks": 13952,
+    "independent_masks": 83968,
+    "spanning_trees": 44,
+    "strict_root_tree_states": 52
+  },
+  "path_check": {
+    "columns": {
+      "max_variation": "4",
+      "samples": 3876
+    },
+    "joint": [
+      {
+        "all_translations": 30,
+        "alternatives": 210,
+        "comparisons": 3360,
+        "designs": 16,
+        "edges": 38,
+        "near": 56,
+        "p": "1/2",
+        "suffix_checks": 192
+      },
+      {
+        "all_translations": 30,
+        "alternatives": 210,
+        "comparisons": 3360,
+        "designs": 16,
+        "edges": 70,
+        "near": 56,
+        "p": "2/3",
+        "suffix_checks": 192
+      },
+      {
+        "all_translations": 30,
+        "alternatives": 210,
+        "comparisons": 3360,
+        "designs": 16,
+        "edges": 30,
+        "near": 56,
+        "p": "1/3",
+        "suffix_checks": 192
+      }
+    ],
+    "partitions": {
+      "cases": 1540,
+      "limit": 55
+    }
+  },
+  "pulse_check": {
+    "digits": [
+      {
+        "classes": 32768,
+        "m": 5,
+        "p": "1/2"
+      },
+      {
+        "classes": 19683,
+        "m": 3,
+        "p": "1/3"
+      },
+      {
+        "classes": 19683,
+        "m": 3,
+        "p": "2/3"
+      },
+      {
+        "classes": 4096,
+        "m": 2,
+        "p": "3/4"
+      },
+      {
+        "classes": 15625,
+        "m": 2,
+        "p": "2/5"
+      },
+      {
+        "classes": 46656,
+        "m": 2,
+        "p": "5/6"
+      }
+    ],
+    "prefix": {
+      "layouts": 1364,
+      "scaled_residuals": 23208
+    },
+    "windows": {
+      "cumulative_coordinates": 1935,
+      "pairs": 161,
+      "short_guard": {
+        "10": [
+          [
+            14,
+            -1
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            -1
+          ]
+        ],
+        "4": [
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            -1
+          ]
+        ],
+        "9": [
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            -1
+          ]
+        ]
+      }
+    }
+  },
+  "rank_check": {
+    "affected_roots": 31172,
+    "blocks": 37,
+    "edge_states": 16800,
+    "finite_example": {
+      "D_lower_floor": 319466397239049492998900590022184,
+      "L_lower_floor": 3340166523573752180069195410654128946,
+      "Q_over_L_ceiling_millionths": 5066531,
+      "d": 2409420839654,
+      "horizontal": 2204861010368,
+      "prefactor_floor_billionths": 5066421891,
+      "rank": 16923055632029568433853489000000000000,
+      "s": 1000000000000,
+      "x": "849/10000"
+    },
+    "largest_graph": 12465
+  },
+  "reliability_check": {
+    "parallel_both_ends": {
+      "failure": "15/64",
+      "invalid_lower_bound": "243/1024"
+    },
+    "rates": [
+      {
+        "p": "1/2",
+        "rooted_graphs": 43,
+        "strictly_better_partial_terms": 680,
+        "terminal_assignments": 2457,
+        "tight_basic": 40
+      },
+      {
+        "p": "2/3",
+        "rooted_graphs": 43,
+        "strictly_better_partial_terms": 536,
+        "terminal_assignments": 2457,
+        "tight_basic": 40
+      }
+    ]
+  },
+  "second_check": {
+    "extra_per_triangle_given_timely_hub": "1/4",
+    "max_vertices": 793,
+    "shared_seed_trees": 58,
+    "triangle_states": 8
+  }
+}

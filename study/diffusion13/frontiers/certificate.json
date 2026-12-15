@@ -1,0 +1,443 @@
+{
+  "comb_check": {
+    "absolute_sites": {
+      "F2_at_half": [
+        "297/512",
+        "147/256"
+      ],
+      "leaves": [
+        1
+      ],
+      "n": 8,
+      "spine": [
+        [
+          0,
+          4,
+          7
+        ],
+        [
+          0,
+          3,
+          7
+        ]
+      ],
+      "transported_leaves": [
+        4
+      ]
+    },
+    "lower": [
+      {
+        "classes": 5,
+        "gap_pairs": 1248,
+        "h": 12,
+        "layouts": 208,
+        "n": 46,
+        "partitions": 13,
+        "prefix": 0,
+        "r": 1,
+        "sum_of_three_parts": 21,
+        "tail_pairs": 4563
+      },
+      {
+        "classes": 4,
+        "gap_pairs": 840,
+        "h": 15,
+        "layouts": 120,
+        "n": 59,
+        "partitions": 15,
+        "prefix": 1,
+        "r": 2,
+        "sum_of_three_parts": 27,
+        "tail_pairs": 1350
+      },
+      {
+        "classes": 3,
+        "gap_pairs": 112,
+        "h": 14,
+        "layouts": 32,
+        "n": 60,
+        "partitions": 8,
+        "prefix": 2,
+        "r": 3,
+        "sum_of_three_parts": 29,
+        "tail_pairs": 64
+      }
+    ],
+    "upper": {
+      "bfs_layout_states_n1_to_4": 34952,
+      "changed_layouts": 1384,
+      "changed_leaf_masks": 948,
+      "layouts_n1_to_6": 5460
+    }
+  },
+  "core_check": {
+    "attacks": {
+      "independence_guess": "9/16",
+      "one_sided_cycle_loss": true,
+      "shared_failure": "5/8"
+    },
+    "cutoff_edge_states": 487912,
+    "extra_graphs": 1,
+    "harris_checks": 17352,
+    "labelled_orders_2_to_4": 43,
+    "layout_edge_states": 443640,
+    "layouts_with_target": 4032,
+    "loop_layouts": 1350,
+    "order_5_orbits": 21,
+    "pair_layouts": 1353,
+    "probabilities": [
+      "1/2",
+      "1/3",
+      "2/3"
+    ],
+    "pruned_states": 4272,
+    "strict_harris": 237,
+    "with_long_routes": 5256
+  },
+  "design_check": [
+    {
+      "arrays": 36,
+      "best_average_list": "1",
+      "bits_per_side": 2,
+      "comparisons": 38912,
+      "designs": 256,
+      "edges_per_row": 106,
+      "near": 0,
+      "p": "1/2",
+      "rows": 2,
+      "suffix_checks": 5120
+    },
+    {
+      "arrays": 36,
+      "best_average_list": "1",
+      "bits_per_side": 1,
+      "comparisons": 2432,
+      "designs": 16,
+      "edges_per_row": 122,
+      "near": 0,
+      "p": "2/3",
+      "rows": 2,
+      "suffix_checks": 320
+    },
+    {
+      "arrays": 6,
+      "best_average_list": "1",
+      "bits_per_side": 2,
+      "comparisons": 128,
+      "designs": 16,
+      "edges_per_row": 42,
+      "near": 0,
+      "p": "1/3",
+      "rows": 1,
+      "suffix_checks": 32
+    }
+  ],
+  "gadget_check": {
+    "attacks": {
+      "early_B_excess": "-19/2",
+      "invalid_lower_bound": "-133/16",
+      "near_mark_breaks_histogram": true,
+      "negative_hub_gap": "-41/512"
+    },
+    "boost": {
+      "arms_per_active_hub": 8,
+      "failure": "6561/65536",
+      "rank": 255,
+      "surplus": "128234697379/8589934592",
+      "target_probability": "11981891775/17179869184",
+      "targets": 256,
+      "vertices": 327
+    },
+    "joins": 31,
+    "strict_nonroot_gain": 30,
+    "weighted_edge_states": 84688
+  },
+  "residual_check": {
+    "n1_to_5": [
+      {
+        "conditioned_states": 9330,
+        "layouts": 1364,
+        "max_expected_site_load": "20/9",
+        "max_expected_site_load_sum_over_n": "2362/1215",
+        "p": "1/3"
+      },
+      {
+        "conditioned_states": 9330,
+        "layouts": 1364,
+        "max_expected_site_load": "3/2",
+        "max_expected_site_load_sum_over_n": "9/8",
+        "p": "1/2"
+      },
+      {
+        "conditioned_states": 9330,
+        "layouts": 1364,
+        "max_expected_site_load": "12/25",
+        "max_expected_site_load_sum_over_n": "42/125",
+        "p": "4/5"
+      }
+    ],
+    "same_histogram": {
+      "correct": [
+        "539/1024",
+        "269/512"
+      ],
+      "leaves": [
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          2,
+          3
+        ]
+      ],
+      "n": 6,
+      "p": "1/2",
+      "t": 4,
+      "uncorrected": [
+        "1841/3072",
+        "463/768"
+      ]
+    }
+  },
+  "row_check": {
+    "R8_to_13": {
+      "opposite_swap_pairs": 24072,
+      "pairs_changing_0_sides": 45408,
+      "pairs_changing_1_sides": 83776,
+      "pairs_changing_2_sides": 37871,
+      "prefix_classes": 379,
+      "row_columns": 5472,
+      "rows": 2016
+    },
+    "switches": [
+      {
+        "adjacent_comparisons": 781,
+        "bits": 10,
+        "classes": 243,
+        "p": "1/2",
+        "pairs": 5,
+        "width": 2
+      },
+      {
+        "adjacent_comparisons": 2368,
+        "bits": 12,
+        "classes": 1728,
+        "p": "2/3",
+        "pairs": 3,
+        "width": 4
+      },
+      {
+        "adjacent_comparisons": 3584,
+        "bits": 13,
+        "classes": 4608,
+        "p": "4/5",
+        "pairs": 2,
+        "width": 7
+      }
+    ],
+    "witnesses": {
+      "opposite_swap": {
+        "root_interval": [
+          "2/5",
+          "1/2"
+        ],
+        "step_10": [
+          [
+            12,
+            -1
+          ],
+          [
+            13,
+            4
+          ],
+          [
+            14,
+            -4
+          ],
+          [
+            15,
+            -1
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            17,
+            -1
+          ]
+        ],
+        "step_2": [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            -1
+          ]
+        ]
+      },
+      "position_one": {
+        "actual": [
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            -3
+          ],
+          [
+            9,
+            1
+          ]
+        ],
+        "predicted": [
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            -1
+          ]
+        ]
+      }
+    }
+  },
+  "window_check": {
+    "density": {
+      "edge_states_by_multiplicity": 33554432,
+      "mean": "332887115/436207616",
+      "nonroots": 13,
+      "rank": 12,
+      "width": "19/25"
+    },
+    "separated": [
+      {
+        "H": 2,
+        "delta": "0",
+        "groups": 1,
+        "guaranteed_excess_count_floor": 24961345271050,
+        "kind": "arms",
+        "layouts": 6,
+        "n": 100000000000000,
+        "pairs": 15,
+        "rank": 0,
+        "width": "1/4"
+      },
+      {
+        "H": 3,
+        "delta": "0",
+        "groups": 2,
+        "guaranteed_excess_count_floor": 8256023898570,
+        "kind": "arms",
+        "layouts": 9,
+        "n": 100000000000000,
+        "pairs": 36,
+        "rank": 0,
+        "width": "1/6"
+      },
+      {
+        "H": 2,
+        "delta": "0",
+        "groups": 1,
+        "guaranteed_excess_count_floor": 2497081,
+        "kind": "chains",
+        "layouts": 6,
+        "n": 10000000,
+        "pairs": 15,
+        "rank": 1896,
+        "width": "1/4"
+      },
+      {
+        "H": 3,
+        "delta": "0",
+        "groups": 2,
+        "guaranteed_excess_count_floor": 827349,
+        "kind": "chains",
+        "layouts": 9,
+        "n": 10000000,
+        "pairs": 36,
+        "rank": 3792,
+        "width": "1/6"
+      },
+      {
+        "H": 1,
+        "delta": "0",
+        "groups": 1,
+        "guaranteed_excess_count_floor": 309581,
+        "kind": "chains",
+        "layouts": 6,
+        "n": 10000000,
+        "pairs": 15,
+        "rank": 1251896,
+        "width": "1/2"
+      },
+      {
+        "H": 1,
+        "delta": "1/4",
+        "groups": 1,
+        "guaranteed_excess_count_floor": 12461345271050,
+        "kind": "arms",
+        "layouts": 6,
+        "n": 100000000000000,
+        "pairs": 15,
+        "rank": 0,
+        "width": "3/8"
+      },
+      {
+        "H": 2,
+        "delta": "0",
+        "groups": 2,
+        "guaranteed_excess_count_floor": 72140,
+        "kind": "chains",
+        "layouts": 9,
+        "n": 10000000,
+        "pairs": 36,
+        "rank": 628792,
+        "width": "1/4"
+      },
+      {
+        "H": 2,
+        "delta": "1/6",
+        "groups": 2,
+        "guaranteed_excess_count_floor": 4089357231903,
+        "kind": "arms",
+        "layouts": 9,
+        "n": 100000000000000,
+        "pairs": 36,
+        "rank": 0,
+        "width": "5/24"
+      },
+      {
+        "H": 3,
+        "delta": "0",
+        "groups": 3,
+        "guaranteed_excess_count_floor": 25671,
+        "kind": "chains",
+        "layouts": 8,
+        "n": 10000000,
+        "pairs": 28,
+        "rank": 422352,
+        "width": "1/6"
+      },
+      {
+        "H": 3,
+        "delta": "1/8",
+        "groups": 3,
+        "guaranteed_excess_count_floor": 1967369192756,
+        "kind": "arms",
+        "layouts": 8,
+        "n": 100000000000000,
+        "pairs": 28,
+        "rank": 0,
+        "width": "7/48"
+      }
+    ]
+  }
+}

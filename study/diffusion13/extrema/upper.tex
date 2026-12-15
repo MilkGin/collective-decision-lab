@@ -1,0 +1,281 @@
+\section{A sharp calculation for two cones}\label{sec:cones}
+
+We give an upper bound on the unrestricted threshold by solving a
+restricted optimization problem. The optimizing sequence uses two
+kinds of input. One has exactly five seeds and six triangles. The
+other has both counts diverging. The two kinds meet in the same graph,
+and their arrangement affects the expected coverage.
+
+\subsection{The graph family}
+
+Choose a positive integer $n$, counts $s_i\ge1$ for $1\le i\le n$,
+and any triangle-free simple graph on $v_1,\ldots,v_n$ with degrees
+$d_i$. Form two cones as follows.
+\begin{itemize}
+\item On the left, join $h$ directly to each of $n$ vertices $u_i$.
+Also put $d_i$ internally disjoint two-edge paths between $h$ and $u_i$,
+with private interiors called targets. Give $u_i$ exactly $s_i$ private
+leaf tips seeded in $A$.
+\item On the right, join a common vertex $y$ to every $v_i$, keeping
+the triangle-free graph. Give $v_i$ exactly $s_i$ private leaf tips
+seeded in $B$.
+\end{itemize}
+Choose an integer $t\ge6$ and an integer $l\ge0$. Put $l$ private
+two-edge paths at $y$ with tips in $A$, and the same number at a
+fresh vertex $w$ with tips in $B$. Join $h$ to each of $y,w$ by
+paths of length $t+2$ with private interiors. There are no other
+vertices, edges or seeds.
+
+Each switched pair $u_i,v_i$ has the same induced neighborhood on
+its neighbors, a star with $d_i$ rays and $s_i$ additional isolated
+tips. Triangle-freeness is used here. In one layout the tips of the
+first vertex are marked, in the other the tips of the second. Their
+own rooted balls also match, and the auxiliary tips and their parents
+match separately. All remaining balls see no mark. The graph is a
+block, with $\operatorname{dist}(A,h)=2$ and
+$\operatorname{dist}(B,h)>t$.
+
+Put $k=\ln 2$ and $j=\ln(4/3)$. For a type $(s,d)$ write
+\begin{align*}
+ a&=2^{-s},\qquad b=\tfrac12(3/4)^d,\qquad
+ \ell(s,d)=-\ln(a+b-ab),\\
+ R(s,d)&=3d/2,\qquad
+ E(s,d)=\frac d4-\frac s2-ab\left(1+\frac d3\right)
+                  -\left(1+\frac s2-a\right)2^{-d-1}.
+\end{align*}
+Let $L_*=\ell(5,6)$, $B_*=-E(5,6)$, and define
+\[
+ e=\frac1{4j}-\frac1{2k},\qquad R_\infty=\frac3{2j},\qquad
+ U=\frac{9e+R_\infty B_*}{eL_*+B_*}.
+\]
+In particular $e>0$ because $2>(4/3)^2$.
+
+\begin{theorem}\label{thm:cone}
+The infimum of $Q/L$ over the two-cone family with $D>0$ equals
+$U$. Consequently
+\[
+ C(0)\le U,\qquad 4.977368022<U<4.977368023 .
+\]
+The construction attaining this infimum in the limit uses $t=6$.
+\end{theorem}
+
+\subsection{Three additive estimates}
+
+For every choice of the data,
+\begin{equation}\label{eq:cone-sums}
+ Q=\sum_i R(s_i,d_i),\qquad L=\sum_i\ell(s_i,d_i),\qquad
+ D\le\sum_i E(s_i,d_i).
+\end{equation}
+Indeed on the left each target adds one cycle and on the right
+each edge of the triangle-free graph adds one. A route delivering
+to $h$ in time must come from a left tip. Its arm succeeds if some
+tip edge opens and either the direct edge or a two-edge route to $h$
+opens. These routes arrive by time three. Different arms use
+disjoint edges, proving the exponent formula.
+
+For the surplus, first force $h$ active. In a left arm the probability
+of failure at $u_i$ is $ab$. A specified target fails if its edge to
+$h$ is closed and either its other edge is closed or $u_i$ is not
+reached without this target. Its failure probability is
+$1/4+ab/3$. The total contribution on the left is thus at most
+\[
+ \frac s2+\frac12+\frac d4-ab(1+d/3)
+\]
+per arm. Write $F_i$ for the failure probability at $v_i$ in the
+right cone with only $y$ forced active at time two. In layout $A$
+arrival at $y$ is impossible before time two, and every useful route
+on the right starts through $y$. Hence $P_A(v_i)\le 1-F_i$ and
+each of its tips has probability at most $(1-F_i)/2$.
+
+In layout $B$ the chance of failing to reach $y$ by time two is
+at most $(3/4)^n$, using just one tip per arm. If $y$ is reached
+by then, any path counted by the forced process is available.
+Failure at $v_i$ also requires all its own tip edges closed, an event
+independent of the forced process. A union bound gives
+\[
+ 1-P_B(v_i)\le aF_i+(3/4)^n.
+\]
+The two arms together therefore contribute at most
+\[
+ \frac d4-\frac s2-ab(1+d/3)
+       -\left(1+\frac s2-a\right)F_i+(3/4)^n.
+\]
+Closing the $d+1$ cone edges at $v_i$ gives $F_i\ge2^{-d-1}$.
+
+To account for the error, $y,w$ together contribute at most one.
+On either joining path a vertex at distance $i$ from $h$ has
+activation probability at most $2^{-i}+2^{-(t+2-i)}$. The total
+contribution of the internal vertices of each path is thus at most
+$2-(t+1)/2\le-3/2$. Each pair of auxiliary paths contributes at most
+zero, since on the $y$ side both contributions are at most $1/2$
+each, while on the $w$ side the tip alone contributes $-3/2$.
+Finally $n(3/4)^n\le81/64$ by the ratio of consecutive terms.
+This proves~\eqref{eq:cone-sums} without a limiting error.
+
+\subsection{A supporting line valid for every integer type}
+
+Let $\theta=(R_\infty-U)/e$. We claim
+\begin{equation}\label{eq:cone-line}
+ R(s,d)-\theta E(s,d)\ \ge\ U\ell(s,d)\qquad(s\ge1,\ d\ge0).
+\end{equation}
+Equality holds at $(5,6)$ by the definition of $U$. The following
+details give finite, reproducible arithmetic for the strict cases.
+In particular $\theta>0$. Thus~\eqref{eq:cone-sums}
+and~\eqref{eq:cone-line} imply $Q\ge UL+\theta D$.
+
+Set $\omega=\theta/(2Uk)$. Replacing $E(s,d)$ by the larger
+$d/4-s/2$ makes the left side of~\eqref{eq:cone-line}, divided by
+$U$, equal to $\omega sk+(1-\omega)dj$, by the definition of
+$\theta$. By weighted arithmetic-geometric mean,
+\begin{align*}
+ &\omega sk+(1-\omega)dj-\ell(s,d)\\
+ &\qquad\ge -\omega\ln\omega-(1-\omega)\ln(1-\omega)
+        -(1-\omega)\ln2+\ln\big(1-\min(a,b)\big).
+\end{align*}
+Indeed $a+b-ab\ge(a+b)(1-\min(a,b))$, and the weighted mean
+of $a/\omega$ and $b/(1-\omega)$ equals $a+b$. We have
+$0.232<\omega<0.233$. On this interval the first three terms
+together increase, with value above $0.009$ at $0.232$.
+If $s\ge7$ or $d\ge15$, then $\min(a,b)\le1/128$ and
+$\ln(127/128)>-0.008$. This proves the strict inequality in the tail.
+
+Among the remaining $6\cdot15$ cases, omitting $(5,6)$, the
+smallest slack in~\eqref{eq:cone-line} exceeds $0.007$.
+The supplied \texttt{upper\_check.py} verifies these comparisons by
+rational arithmetic. To reproduce the numerical bounds, enclose a
+logarithm by scaling its argument by powers of two into $[1,2]$.
+For $1\le z\le2$ put $x=(z-1)/(z+1)$. Use the lower bound
+$2\sum_{i=0}^{39}x^{2i+1}/(2i+1)$ and add at most
+$2x^{81}/(81(1-x^2))$ for the upper bound. Both estimates follow
+from integration of the geometric series.
+
+\subsection{Attaining the supporting line}
+
+Take $s$ large, $d=\lceil sk/j\rceil$. The large type has
+\[
+ \ell(s,d)=sk+O(1),\qquad R(s,d)/\ell(s,d)\to R_\infty,\qquad
+ E(s,d)/\ell(s,d)\to e .
+\]
+For a fixed $\eta>0$ set
+$M=\lfloor e\,sk/(B_*+\eta)\rfloor$. In each of two classes put
+$N_0$ large vertices and $MN_0$ small vertices of type $(5,6)$,
+where $N_0=d+6$. Join each small vertex to six large vertices of
+the opposite class so that each large vertex receives $6M$
+incidences. This is possible by numbering the large vertices modulo
+$N_0$, using $M$ batches of small vertices with that numbering, and
+using shifts $0,\ldots,5$ in each batch. Complete the graph between
+the two large classes by shifts $0,\ldots,d-6M-1$.
+Here $6M/d\to6ej/(B_*+\eta)<1$, so every large vertex has a
+diverging number of large neighbors. The graph is simple and
+bipartite. Use these vertices as the right side of the two cones,
+take $t=6$ and $l=\lceil\sqrt n\rceil$.
+
+We show that the surplus upper estimate is attained up to $o(n)$.
+On the left, other arms activate $h$ by time two except with
+probability at most $(3/4)^{n-1}$. The forced probabilities at all
+vertices of the chosen arm are then available by time five. The sum
+of these errors tends to zero since the number of vertices is
+polynomial in $s$.
+
+On the right, $y$ is active in $A$ by time two with probability
+at least $1-(3/4)^l$. Any large vertex is then reached by time four
+except with probability $o(1)$, via its edge to $y$ or the
+$d-6M$ two-edge paths through its large neighbors. These routes
+avoid all edges incident to a specified small vertex. Consequently
+a small vertex in $A$ has probability at least $1-2^{-7}-o(1)$
+of arrival by time five, and each of its tips at least half this
+probability by time six. In layout $B$ the vertex fails with
+probability at least $2^{-5-7}$ by closure of all incident edges.
+These are precisely the probabilities needed to attain the
+right-side bound for the small type. For the large type,
+the error is $o(1)$ per vertex and $o(1)$ per tip using the same
+activation estimate in $A$ and the trivial upper bound one in $B$.
+There are $O(n)$ main tips in total. The auxiliary vertices and
+joining paths cost $O(l+1)=o(n)$. Thus
+\[
+ \frac{D}{2MN_0}\longrightarrow -B_*+(B_*+\eta)=\eta>0.
+\]
+The rank divided by the exponent tends to
+\[
+ \frac{9+R_\infty(B_*+\eta)/e}{L_*+(B_*+\eta)/e}.
+\]
+Letting $\eta$ decrease to zero proves Theorem~\ref{thm:cone}.
+\hfill$\square$
+
+\subsection{The maximal affine interval and necessary mixing}
+
+For $\lambda\ge0$ let $C_{\rm cone}(\lambda)$ be the same infimum
+in this family with the condition $D+\lambda L>0$. Define
+\[
+ \lambda_0=\frac{B_*-6je}{L_*+6j}.
+\]
+The same interval calculations give $0.20181<\lambda_0<0.20182$
+and $1.60307<\theta<1.60308$.
+
+\begin{theorem}\label{thm:cone-stability}
+For $0\le\lambda\le\lambda_0$,
+\[
+ C_{\rm cone}(\lambda)=U-\theta\lambda.
+\]
+For $\lambda>\lambda_0$ the left side is strictly larger.
+In the interval of equality, every minimizing sequence with $m$
+arms of type $(5,6)$ satisfies
+\[
+ \frac mL\longrightarrow\frac{e+\lambda}{B_*+eL_*},
+ \qquad n-m=o(L).
+\]
+All but $o(L)$ of the $6m$ right-side incidences from these arms
+lead to vertices of other types. The maximum of the $s_i$ and
+the maximum of the $d_i$ both diverge.
+\end{theorem}
+
+\begin{proof}
+The lower bound follows from the supporting line. To attain it,
+repeat the construction with
+\[
+ M=\left\lfloor\frac{(e+\lambda)sk}
+                  {B_*-\lambda L_*+\eta}\right\rfloor .
+\]
+For fixed $\eta>0$ and $\lambda\le\lambda_0$, the limit of $6M/d$
+is strictly below one, including at the endpoint. Now
+$(D+\lambda L)/(2MN_0)\to\eta$ by the same estimates.
+The normalized slack $(Q-\theta D-UL)/L$ tends to zero because
+both types approach equality per unit exponent and the total
+surplus error is $o(n)$. Sending $\eta$ to zero proves attainment
+in the limit.
+
+Conversely, suppose $Q/L\to U-\theta\lambda$ along any qualifying
+sequence. Then $D/L\to-\lambda$, and both
+$\sum_i E(s_i,d_i)-D$ and the sum of the slacks
+in~\eqref{eq:cone-line} are $o(L)$. Every type other than $(5,6)$
+has slack bounded below by a common positive constant, by the
+finite checks and the strict entropy margin. Hence $n-m=o(L)$.
+Over these other types only, let $S,T$ denote the sums of
+$s_i,d_i$, respectively, and let $L'=L-mL_*$.
+We have
+\[
+ kS\ge L',\qquad jT\ge L'-(n-m)\ln2,\qquad
+ \omega kS+(1-\omega)jT-L'\le o(L).
+\]
+The first two bounds use $a+b-ab\ge\max(a,b)$, and the third drops
+the nonnegative error from replacing $E$ by $d/4-s/2$ in the slack.
+Thus $kS=L'+o(L)$ and $jT=L'+o(L)$.
+By the same vanishing slack the sum of $E$ over these types is
+$(3T/2-UL')/\theta+o(L)=eL'+o(L)$.
+Substitution into $D=-mB_*+eL'+o(L)$ gives the stated limit for $m/L$.
+
+If a vertex $v_i$ of the small type has a small neighbor $v_j$,
+open their common edge and close the other twelve cone edges
+incident to the two vertices. The event has probability $2^{-13}$.
+It prevents activation from $y$ and is disjoint from the event that
+all seven edges at $v_i$ are closed. Therefore $F_i\ge2^{-7}+2^{-13}$.
+In the proof of~\eqref{eq:cone-sums} the joining paths already
+absorb the entire global error. Hence each such vertex costs a fixed
+additional positive amount in $\sum_i E(s_i,d_i)-D$, and there are
+only $o(L)$ of them. Counting the remaining incidences gives
+$6m\le T+o(L)$. Using $jT=L-mL_*+o(L)$ and the limit for $m/L$,
+this says exactly $\lambda\le\lambda_0$. In particular
+$L'/L\ge 6j/(L_*+6j)+o(1)>0$ asymptotically. Both $S$ and $T$
+are therefore of order $L$, spread across only $o(L)$ vertices.
+This proves maximality and the divergence assertions.
+\end{proof}

@@ -1,0 +1,356 @@
+\section{Moving tolerance and cycle rank}\label{sec:window}
+
+A gap strictly greater than $2\eps$ at one deadline forces two messages.
+When several such jumps nearly exhaust the available growth, their
+possible arrival times are more restricted than those of smaller jumps.
+This distinction matters even on trees.
+
+\begin{theorem}\label{thm:window}
+Fix $p\in(0,1)$ and integers $r,H\ge1$. Take unrestricted degrees and
+cycle rank at most $q$. Uniformly for integers $0\le q\le N/(2H)$ and
+\[
+ w=2\eps=\frac{p(1-\delta)}{H},\qquad
+ 0\le\delta\le\frac{1}{2(H+1)},
+\]
+put $W=\ln N$, $z=(1+q+N\delta)/N$, $A=\ln(1/z)$ and
+$\ln^+ x=\max\{0,\ln x\}$. Define
+\[
+ V=W+\frac{q}{\ln(q+2)},\qquad
+ U=1+\ln^+\!\left(\frac{Nz}{W}\right)+\frac{q}{\ln(q+2)+A}.
+\]
+For sufficiently large $N$ the worst additional bit cost is
+\begin{equation}\label{eq:window}
+ \B=\log_2\!\left(V^{H-1}+U^H\right)+O_{p,r,H}(1).
+\end{equation}
+\end{theorem}
+
+For example, on trees the two competing message counts have orders
+$(\ln N)^{H-1}$ and
+$[1+\ln^+((1+N\delta)/\ln N)]^H$. At $\delta=0$ and $H=1$,
+\eqref{eq:window} recovers the additive estimate in the earlier
+audit~\cite{audit}. The general scale $V$ can be much larger than
+$W+q/W$. For $q=\lfloor W^2\rfloor$, a constant delivery probability
+permits delays of order $W^2/\ln W$. Requiring failure probability
+of order $q/N$ changes the delay allowed by the same construction.
+
+\subsection{A reduction that keeps the rank small}
+
+Fix a layout. Let $d$ count seed-to-nonseed edges. A terminal is a
+vertex or a pair of adjacent nonseeds, and $D$ is the first open
+arrival time at the terminal. In the pair case identify the two
+vertices, discarding loops and keeping parallel edges. This preserves
+the minimum distance because a path stops at its first visit to the
+pair. The contracted edge need never be tested, and the rank cannot
+increase. A terminal already seeded has $D=0$.
+
+Repeatedly remove leaves other than the terminal. The remaining
+connected graph $C$ contains the terminal, possibly alone. Each
+deleted tree attaches to a unique vertex of $C$, and its edges,
+including its attachment edge, are independent of the edges of $C$.
+For an integer $a\ge0$, mark every vertex of $C$ that is a seed or
+can be reached from an attached seed within $a$ open edges in that
+attachment. Give all these marks time zero. Write $D_a$ for their
+minimum open distance to the terminal inside $C$, with infinity for
+no delivery. Then
+\begin{align}
+ D&\le a+D_a, \label{eq:coretime}\\
+ \Pr(D<\infty,\ D_a=\infty)&\le Np^a,\label{eq:coreunion}\\
+ \Pr(D_a=\infty)&\le \exp(c_p d p^a)\Pr(D=\infty),
+       \qquad c_p=(1-p)^{-1}. \label{eq:coreassoc}
+\end{align}
+Indeed any path from an attached seed first enters $C$ at the
+attachment vertex. On a successful simple path use the last seed
+before that entry, unless the entry itself is seeded. A remaining
+attachment route of length $>a$ is one of at most $N$ candidates.
+There are also at most $d$ candidates because each starts with a
+distinct cut edge toward $C$.
+This proves \eqref{eq:coreunion}. The event $D_a=\infty$ and the
+failure of each such long route are decreasing in the full product
+space of edge states. Their intersection implies $D=\infty$.
+Harris's inequality~\cite{harris} and
+$-\ln(1-p^\ell)\le c_p p^\ell$ for $\ell\ge1$ give
+\eqref{eq:coreassoc}.
+
+Condition only on the attachment edges and the edges in the deleted
+trees. Suppress degree-two vertices of $C$ except the terminal,
+temporarily recording their positions on the resulting chains.
+If $C$ is nontrivial, there are at most $2q$ retained vertices and
+$3q$ chains. Indeed every retained vertex except the terminal has degree
+at least three, and the terminal has degree at least one. Summing these
+degrees and using rank at most $q$ gives the bounds. A chain may return
+to the same vertex. Keep all marks at retained vertices, and on each
+chain keep only the first interior mark from each end, if any.
+This preserves $D_a$ for every state of the core edges. A route from
+an omitted mark to the terminal must pass a kept mark on its way out
+of the chain. This argument includes both directions around a loop.
+The singleton core needs at most one mark.
+
+There are now at most $8q+1$ marks. If none remain, or the terminal
+is marked, the answer is deterministic. Otherwise identify the kept
+marks as a single source in the original core, discard loops and
+retain parallel edges. The resulting rank is at most $9q$. This
+identification preserves the minimum distance by taking the suffix
+from the last visited mark. In particular the conditioning did not
+select core edges based on whether they were open.
+
+\subsection{Two passage-time estimates}
+
+We detail a version of the delayed tests of~\cite{audit} to track
+their two different time scales. For the conditioned problem above
+keep only edges on simple source-to-terminal paths. Suppress internal
+degree-two vertices. A link of length $\ell$ succeeds with probability
+$p^\ell$, taking $\ell$ steps. Distinct links have disjoint edge
+sets. If there are $M$ links and $v$ vertices, then
+$2M\ge 3(v-2)+2$ and $M-v+1\le9q$, so $M\le27q+1$.
+Set
+\[
+ K_p=\sup_{\ell\ge1}\ell[-\ln(1-p^\ell)]<\infty,\qquad
+ b_*(x)=1+\left\lceil 4K_p(27q+1)/x\right\rceil,\quad x>0.
+\]
+We claim, uniformly in the attachment history,
+\begin{align}
+ \Pr(D_a>b_*(x))&\le e^x\Pr(D_a=\infty),\label{eq:corecheap}\\
+ \Pr\big(b_*(\tfrac18\ln(q+2))<D_a<\infty\big)&=o(1)
+       \quad(q\to\infty).\label{eq:corelong}
+\end{align}
+These estimates also hold after averaging. For the two deterministic
+cases they hold immediately.
+
+Schedule a link from the first arrival at an endpoint, revealing its
+state only at the completion time. Settle ties together, cancel a
+test if its other endpoint was reached earlier, and never retry a
+failure. This computes the open distance since a simple path must
+traverse each used link in full. After settling time $t$ and scheduling
+outgoing links, the pending tests remain independent conditional on
+the revealed history. Their joint failure probability is $e^{-C_t}$,
+where $C_t$ is the sum of $-\ln(1-p^\ell)$ over these tests.
+Set $C_t=0$ after termination. A link is pending at most $\ell$ times,
+so
+\[
+ \sum_{t\ge0} C_t\le K_p M < b_*(x)x/4.
+\]
+Stop at the first time before $b_*(x)$ with the terminal unreached and
+$C_t\le x$, allowing an exhausted search to count as an empty frontier.
+On $D_a>b_*(x)$ such a stop exists. At the stop the conditional chance
+of no delivery is at least $e^{-x}$, proving \eqref{eq:corecheap}
+without conditioning on a future delay.
+
+For \eqref{eq:corelong} put $x=\ln(q+2)/8$, $b=b_*(x)$, and delete
+links longer than $L=\lceil4\ln(q+2)/\ln(1/p)\rceil$. The chance
+of deleting a successful link is at most $(27q+1)(q+2)^{-4}$.
+In the reduced exploration select the first live time before $b$
+with the terminal unreached and $C_t\le x$, and continue greedily
+with gaps of at least $L$. A finite delivery after $b$ requires at
+least $J=\lfloor b/(2L)\rfloor$ selections since more than half of
+the first $b$ times are eligible. At each selection, complete failure
+of the pending tests exhausts the search within $L$ steps and rules
+out the next selection. Iterated conditioning bounds the probability
+of the required selections and subsequent delivery by
+$(1-e^{-x})^J=o(1)$, since $J$ grows at least as fast as a positive
+multiple of $q/\ln^2(q+2)$. Adding the deletion probability gives
+\eqref{eq:corelong}.
+
+\begin{lemma}\label{lem:general}
+For every fixed $\eta>0$ there is an integer $T=O_{p,\eta}(V)$
+such that $F_\infty-F_T\le\eta$ for all layouts. This estimate
+holds without the restriction $q\le N/(2H)$.
+\end{lemma}
+\begin{proof}
+Take $a=O_{p,\eta}(W)$ large enough that $Np^a\le\eta/2$.
+For large $q$, use \eqref{eq:corelong} with $b=b_*(\ln(q+2)/8)$.
+For the remaining bounded $q$, a constant $b$ depending on $p,\eta$ suffices.
+There are at most $2^{9q}$ simple source-to-terminal paths after source identification
+since a path with given endpoints is determined by its set of
+non-tree edges. Indeed the symmetric difference of two such paths
+with the same set would be an even subgraph of a forest. Thus the
+probability of any open simple path between those endpoints longer
+than $b$ is at most $2^{9q}p^b$. In both cases the finite tail of
+$D_a$ after $b$ is at most $\eta/2$. Apply
+\eqref{eq:coretime}--\eqref{eq:coreunion} with $T=a+b$ and average
+over single-vertex terminals.
+\end{proof}
+
+\subsection{Nearly full growth forces earlier arrivals}
+
+Call a layout high if $F_\infty-F_1>p(1-\delta)$. Write $E'$ for
+the edges with two nonseed endpoints, $m'=|E'|$, and $D_e$ for
+the first arrival at either endpoint of $e$. An earliest arrival at
+the pair does not use $e$, so $D_e$ is independent of its state.
+Assign every vertex first activated after time one its own last
+edge in an open shortest-path forest. These edges are distinct,
+open and in $E'$. Consequently
+\begin{equation}\label{eq:windowmass}
+ N(F_\infty-F_1)\le p\sum_{e\in E'}\Pr(D_e<\infty)
+ \le p m'\le p(N-1+q-d).
+\end{equation}
+For a high layout it follows that
+\[
+ m'>N(1-\delta),\qquad d\le Nz,\qquad
+ \sum_{e\in E'}\Pr(D_e=\infty)\le Nz.
+\]
+
+\begin{lemma}\label{lem:early}
+If $z$ is sufficiently small and $A>\ln(q+2)$, there is a common
+integer $T=O_p(U)$ such that every high layout has
+$F_T\ge p-O_p(z^{3/4})$.
+\end{lemma}
+\begin{proof}
+Choose
+\[
+ a=\left\lceil\frac{\ln^+(8c_p Nz/A)}{\ln(1/p)}\right\rceil,
+ \qquad b=b_*(A/8),\qquad T=a+b+1 .
+\]
+When $A\ge W/2$, directly $a=O_p(1+\ln^+(Nz/W))$. The same estimate
+holds for $1\le A<W/2$ since $\ln(Nz/W)=W-A-\ln W\ge W/3$ for large $N$.
+Also $b=O_p(1+q/(\ln(q+2)+A))$. By
+\eqref{eq:coretime}, \eqref{eq:corecheap} and \eqref{eq:coreassoc},
+for each pair terminal
+\[
+ \Pr(D_e>a+b)\le e^{A/8+c_p d p^a}\Pr(D_e=\infty)
+ \le z^{-1/4}\Pr(D_e=\infty).
+\]
+A spanning forest of the nonseed graph contains at least $m'-q$
+edges. Root each component and associate each edge with its child.
+These children are distinct and are reached by $T$ if the associated
+edge is open and its pair is reached by $T-1$. By independence,
+\[
+ F_T\ge\frac{p}{N}\left(m'-q-\sum_{e\in E'}\Pr(D_e>a+b)\right)
+ \ge p(1-\delta-q/N-z^{3/4}).
+\]
+This proves the estimate.
+\end{proof}
+
+\subsection{Counting messages}
+
+The common public value $F_1$ is available because $r\ge1$. A low
+layout has $F_t-F_1\in[0,Hw]$, covered by $H$ ordered bins of width
+$w$, including the final endpoint. For a high layout,
+\eqref{eq:windowmass} gives
+\[
+ F_t-F_1\le p(1+q/N)\le p(1+1/(2H))\le(H+1)w.
+\]
+Use $H+1$ bins in this case. With $k$ bins, a monotone list through
+time $T$ has at most $\binom{T+k-1}{k-1}$ possibilities.
+When using Lemma~\ref{lem:general} take $\eta=p/(4H)\le w/2$,
+and also encode a width-$w/2$ bin for $F_T$ itself. This costs a
+bounded factor and guarantees diameter at most $w$ at every later
+time. Low layouts thus need $O(V^{H-1})$ messages.
+
+For high layouts, if $z$ exceeds a fixed small positive constant,
+then $V=O(U)$. The same holds if $A\le\ln(q+2)$. In that case
+$N\le Nz(q+2)\le Nz(Nz+1)$, so $\ln^+(Nz/W)$ is of order $W$,
+and the rank terms are comparable. In both cases use the general
+horizon. In the remaining range apply Lemma~\ref{lem:early}.
+The nonseed forest also shows $|S|\le N-m'+q\le Nz$, so
+$F_1\le(|S|+d)/N\le2z$. From \eqref{eq:windowmass} we obtain
+$F_\infty\le p+O_p(z)$. All high layouts therefore lie in a common
+interval of width $O_p(z^{3/4})$ after the early horizon. Choose
+the small constant for $z$ so this width is at most $p/(2H)\le w$.
+High layouts need $O(U^H)$ messages. Disjoint codebooks for the two
+cases prove the upper bound.
+
+\subsection{Separated layouts for both horizons}
+
+We use $g=H$ groups, or $g=H-1$ when $H\ge2$. The latter choice
+leaves fixed slack $p/g-w\ge p/[H(H-1)]$. Each group has a hub,
+a variable collection of seeds, and targets. A positive integer $u$
+sets the range of seed positions. Join successive hubs by paths of
+length $4u+4$ with disjoint new interiors. Write $Y$ for the number
+of vertices other than targets, including these interiors. Distribute
+the $N-Y$ targets as evenly as possible among the groups. Each target
+has an edge to its own hub. In one construction exactly $J$ targets
+per group also have a second edge. All choices made below are for
+sufficiently large values of the particular scale being realized.
+For bounded scales the one-message lower bound suffices.
+
+Use positions in $[\lceil u/2\rceil,u]$ spaced by two, split into
+$g$ successive disjoint windows of nearly equal sizes in group order.
+One choice per group gives $\Omega_{H}(u^g)$ layouts. The positions
+are sufficiently far from exceptional vertices for their unmarked
+radius-$2r$ balls to agree within each group. The variable seeds
+are mutually farther than $2r$ apart. Thus each mark changes only
+the rooted balls centered within radius $r$ of it, by a multiset
+change determined by its unmarked radius-$2r$ ball. The public
+histogram is common.
+
+Compare two layouts at the first differing group, writing $i$ for
+the earlier position there. We exhibit a deadline at most $2u+1$
+at which no target in that group is reachable from the later
+position, nor any target in a subsequent group in either layout.
+Earlier groups agree and no signal can cross a joining path by then.
+Suppose an event of probability at least $1-f$, independent of the
+target edges, lets the earlier layout try every available target
+edge in time. A lower bound on the difference in expected counts is
+\begin{equation}\label{eq:windowgain}
+ pN/g+p(1-p)J-(1+p)Y-p-Nf .
+\end{equation}
+Indeed each shared target gains $p(1-p)$ over a single edge, rounding
+loses at most one target, and we charge all nontargets adversely.
+A value strictly greater than $Nw$ forces distinct messages.
+
+\paragraph{Arms.}
+At every hub add $m=\lceil3W p^{-u}\rceil$ disjoint arms of length
+$2u$. Put one seed at the chosen distance on every arm of the group.
+Here $J=0$, $Y=O_H(um)$, and the graph is a tree. At time $i+1$,
+the earlier hub has been reached in time to try its targets except
+with probability $(1-p^i)^m\le N^{-3}$. All marks are in the
+interiors of long paths with identical local geometry.
+
+For $g=H-1\ge1$, set $u=\lfloor W/(2\ln(1/p))\rfloor$. Then
+$Y=o(N)$, giving $\Omega(W^{H-1})$ messages by the fixed slack.
+For $g=H$ write $X=\ln^+(Nz/W)$. If $N\delta\ge q$ and $X$ is
+large, take $u=\lfloor X/(2\ln(1/p))\rfloor$. Now
+\[
+ Y=O_{p,H}(X W e^{X/2})
+   =O_{p,H}(X e^{-X/2}Nz),\qquad N\delta\ge(Nz-1)/2.
+\]
+For sufficiently large $X$, the losses in \eqref{eq:windowgain}
+are strictly smaller than $pN\delta/H$. This gives $\Omega(X^H)$
+messages in this case.
+
+\paragraph{Chains.}
+Use hubs $h_0,\ldots,h_u$ per group, with $h_0$ the hub used for
+joining groups and attaching targets. Between consecutive hubs
+insert $m$ internally disjoint two-edge paths, each with its own
+new vertex. The $J$ shared targets also attach to $h_1$. Seed only
+$h_i$ at the selected position in a group. For this construction
+restrict the upper end of the position range to $u-r-1$ before
+forming the windows, to keep the radius-$2r$ balls away from both
+ends. At time $2i+1$ the two required hubs have both been reached
+in time if every link has an open two-edge path among its $m$
+designated paths. This event uses no target edges and fails with
+probability at most $f=u\exp(-\kappa m)$, where
+$\kappa=-\ln(1-p^2)$. From a position $i'\ge i+2$ the closest
+possible target is at distance at least $2i'-1>2i+1$.
+
+Take $u=\lfloor c q/m\rfloor$ for a small positive $c=c(p,H)$.
+The rank is $g[u(m-1)+J]$ and $Y\le 6Hcq+4H$. For $g=H-1\ge1$,
+take $J=0$ and $m=\lceil3\ln(q+2)/\kappa\rceil$. Then $f=o(1)$
+as $q$ grows, and $c$ can be chosen small enough that the fixed
+slack absorbs all losses. This gives
+$\Omega((q/\ln(q+2))^{H-1})$ messages.
+
+For $g=H$, take
+\[
+ J=\lfloor q/(4H)\rfloor,\qquad
+ m=\left\lceil 3[\ln(q+2)+A]/\kappa\right\rceil .
+\]
+For sufficiently small $c$, the rank is at most $q$ and there are
+enough targets for the specified $J$ since $q\le N/(2H)$. We have
+$f\le q(z/(q+2))^3=o(z)$ uniformly as $q$ grows. The available
+surplus in \eqref{eq:windowgain} over $Nw$ before losses is
+\[
+ pN\delta/H+p(1-p)J
+ \ \ge\ \frac{p(1-p)}{4H}(Nz-1)-p(1-p).
+\]
+Choose $6H(1+p)c<p(1-p)/(8H)$ as well. For sufficiently large
+$q/(\ln(q+2)+A)$ the surplus strictly covers all losses. We obtain
+$\Omega((q/(\ln(q+2)+A))^H)$ messages. If $q>N\delta$ then
+$Nz\le1+2q$ and $\ln(q+2)+A\le W+\ln 2$, so this rank term
+also controls $X$ up to an additive constant and a constant factor.
+
+The worst class can be chosen separately for each construction.
+Taking their maximum and the trivial one-message bound gives
+$\Omega_{p,r,H}(V^{H-1}+U^H)$ messages, since there are only
+constantly many terms. Together with the upper bound and rounding
+to whole bits this proves Theorem~\ref{thm:window}. \hfill$\square$

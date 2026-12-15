@@ -1,0 +1,135 @@
+\section{Scope, comparisons and reproducibility}\label{sec:checks}
+
+\paragraph{Relation to earlier results.}
+The internal study supplied the protocol, the paired-gap construction
+and the residual-volume argument in the absence of leaf seeds~\cite{second}.
+The tree draft~\cite{base} gave matching orders and a fixed-tolerance
+law for bounded rank. The audit~\cite{audit} treated the first critical
+tolerance with growing rank and derived a two-version column identity.
+Here we read two faces of a row simultaneously, account for possible
+cancellation by conditional entropy, and separate two time scales
+when rank and tolerance move together.
+
+In the external literature, maximal-distortion function coding
+uses compatible sets to describe admissible reconstructions~\cite{basu}.
+Distance-based influence oracles preprocess a network for seed-set
+queries~\cite{cohen}. Our sender instead encodes one private seed set
+for future deadlines and costs. The fixed-redundancy work of Brand
+et al.~\cite{brand} optimizes all-terminal connectivity. The optimizations
+in Sections~\ref{sec:firstbit} and \ref{sec:density} concern expected
+counts and, in the former, two layouts with the same summary.
+These comparisons delimit the formulation. They do not establish priority.
+
+\paragraph{Finite checks.}
+Run \texttt{python -B verify.py} in this directory with Python 3.10 or
+later. It recomputes \texttt{certificate.json} in memory using standard
+library code. The tables below count different units. Reused layouts
+and edge states are not independent trials.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrp{8.45cm}@{}}
+\toprule
+Module prefix & Count & Unit and comparison\\
+\midrule
+\texttt{comb}     & 5,460 & Layouts through six sites for canonical gap sorting.
+The separate partition and marked-tail test uses 360 layouts.\\
+\texttt{row}      & 5,472 & Row-column residuals over integer polynomials, implying
+167,055 pair comparisons by subtraction within prefix classes.\\
+\texttt{design}   & 41,472 & Comparisons of distinct feasible columns in three
+finite families, using directional arrival probabilities and 288 choices
+of label bits across the families.\\
+\texttt{residual} & 27,990 & Conditional states across three rates. Full
+tree-path inclusion-exclusion checks the conditional formula.\\
+\texttt{core}     & 17,352 & Association inequalities, 237 strict.
+There are 487,912 states counted with the attachment cutoff.\\
+\texttt{gadget}   & 31 & Joins including a single-copy control. A separate
+327-vertex block at $p=1/2$ has positive surplus.\\
+\texttt{window}   & 10 & Finite window certificates using exact inequalities
+on implicit graphs. The density example is counted by multiplicity.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A ranking reversal.}
+At $n=6$, $p=1/2$ take no spine seeds and use zero-based leaf masks
+$\{0,1,4\}$ and $\{0,2,3\}$. Their one-ball histograms agree.
+By step four, the coverages are $539/1024$ and $269/512=538/1024$.
+Dropping the subtraction in \eqref{eq:pendant-conditioning} would
+report $1841/3072$ and $463/768$ in the reverse order. This test
+uses both edge enumeration and a conditional computation.
+
+\paragraph{Two limits of the evidence.}
+In the 288 small designs the near-collision count was zero. This alone
+says little about arbitrary parameters, as the cancellation in
+Section~\ref{sec:comb} illustrates. For the core reduction, two routes
+sharing a final edge at $p=1/2$ can have joint failure $5/8$ instead
+of the independent estimate $9/16$. The proof uses association
+before conditioning and only uses independence on disjoint edges.
+The finite tests do not evaluate the infinite infima or supremum, prove
+an asymptotic statement by extrapolation or verify the entire proof
+in a proof assistant.
+
+\paragraph{Open questions.}
+Determine the exact values or give a certified numerical approximation
+scheme for $C(0)$, $\Lambda$ and $M_p(\rho)$. Decide whether the
+arithmetic limitation in \eqref{eq:rational-window} persists at
+transcendental $p$. A separate practical question is whether one can
+choose the labels efficiently without enumerating arrays.
+
+\clearpage
+\subsection*{Worked consequences for review}
+Take $p=1/2$ and $r=1$. Natural and binary logarithms give different
+numerical coefficients. All bit costs below are asymptotic.
+
+\paragraph{A change of precision.}
+For $k=n$, Theorem~\ref{thm:comb} gives $n+o(n)$ bits at zero regret.
+For $k=0$ the leading term is $\pi\sqrt{2n/3}/\ln 2$, approximately
+$3.701\sqrt n$ bits. At $\eps=1/n$ let $x=\log_2 n$.
+Theorem~\ref{thm:residual} gives
+$\frac12 x^2-2x\log_2 x+O(x)$ bits in both cases.
+The remainder can be significant even for quite large $n$.
+
+\paragraph{A change of tolerance at the same rank.}
+Let $W=\ln N$, $q=\lfloor W^2\rfloor$ and $H=1$. With $\eps=1/4$,
+$U$ has order $W$ and the bit count is $\log_2 W+O(1)$.
+With $\eps=7/32$ we have $\delta=1/8$ and $U$ has order
+$W^2/\ln W$. The answer becomes
+$2\log_2 W-\log_2\ln W+O(1)$.
+An upper bound using only $W+q/W$ for both horizons would fail here.
+
+\paragraph{What is known about the first bit.}
+Theorem~\ref{thm:threshold} implies
+\[
+ \frac{1}{\ln2}\le C(0)\le\frac{8}{\ln(4/3)},\qquad
+ \frac{1}{2\ln(4/3)}\le\Lambda\le\frac{2}{\ln(4/3)} .
+\]
+The first interval runs from about $1.44$ to $27.81$. It bounds a
+limiting coefficient multiplying $\ln N$. It should not be used as
+a finite-size estimate of the first rank at which a bit is needed.
+Even $C(\lambda)=0$ only implies sublogarithmic threshold rank.
+The tree limit separately gives zero threshold rank eventually when
+$\lambda>\Lambda$.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{second} Collective Decision Lab. \emph{Second-order term for approximate
+disclosure}. Internal appendix, \texttt{study/review13/second\_order.md},
+and the original \texttt{study/theory13} analysis.
+\bibitem{base} Collective Decision Lab. \emph{The bit complexity of diffusion
+curves on trees}. Internal manuscript, \texttt{study/diffusion13/paper/main.tex}.
+\bibitem{audit} Collective Decision Lab. \emph{Critical tolerance and column
+recovery in diffusion codes}. Internal supplement, \texttt{audit/supplement.tex}.
+\bibitem{hr} G. H. Hardy and S. Ramanujan. Asymptotic formulae in combinatory
+analysis. \emph{Proc. London Math. Soc.} (2) 17 (1918), 75--115.
+\href{https://doi.org/10.1112/plms/s2-17.1.75}{doi:10.1112/plms/s2-17.1.75}.
+\bibitem{harris} T. E. Harris. A lower bound for the critical probability in
+a certain percolation process. \emph{Proc. Cambridge Philos. Soc.} 56
+(1960), 13--20. \href{https://doi.org/10.1017/S0305004100034241}{doi:10.1017/S0305004100034241}.
+\bibitem{basu} S. Basu, D. Seo and L. R. Varshney. Hypergraph-based source
+codes for function computation under maximal distortion. \arx{2204.02586}.
+\bibitem{cohen} E. Cohen, D. Delling, T. Pajor and R. F. Werneck.
+Distance-based influence in networks: computation and maximization.
+\arx{1410.6976}.
+\bibitem{brand} R. Brand, R. Cohen, S. Haber and B. Barzel.
+On the most reliable graphs with fixed redundancy. \arx{2603.01256}.
+\end{thebibliography}

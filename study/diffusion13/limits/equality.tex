@@ -1,0 +1,136 @@
+\section{The boundary rate for exceptional probabilities}\label{sec:equality}
+
+A fixed finite exponent at degree $a$ yields a net of scale
+$M^{-a}$ if we allow more powers of $\alpha$ than $a$.
+The number of powers required remains fixed as $M$ grows.
+
+\begin{lemma}\label{lem:hankel}
+Let $0<\alpha<1$, $a\ge1$ an integer, and $c,w>0$. Suppose
+$|P(\alpha)|\ge cH(P)^{-w}$ for every nonzero integer polynomial
+of degree at most $a$. There are fixed $J,C$
+such that every $y\in[0,1]$ and $M\ge1$ admit integers
+$|h_i|\le CM$, $0\le i\le J$, with
+\[
+ \left|y-\sum_{i=0}^J h_i\alpha^i\right|\le CM^{-a}.
+\]
+\end{lemma}
+\begin{proof}
+Choose an integer $D$ with $D+1-a>a(w+1)$ and put $J=(a+2)D$.
+First we claim that, with $\|\cdot\|$ denoting distance to
+the nearest integer,
+\[
+ \delta=\max_{1\le i\le J}\|q\alpha^i\|\ge c' q^{-1/a},
+ \qquad q\in\mathbb Z,\quad q\ge1 .
+\]
+Otherwise take a sequence with $q\delta^a\to0$ and $q\to\infty$,
+since $\alpha$ is irrational. Write $x_i$ for a nearest integer
+to $q\alpha^i$, including $x_0=q$. Every maximal minor of the
+matrix with rows $(x_j,\ldots,x_{j+a})$, $0\le j\le J-a$,
+is $O_a(q\delta^a)$ by subtracting $\alpha^i$ times the first
+column from column $i$. Hence all such integer minors vanish.
+A nonzero polynomial of degree at most $a$ therefore gives a
+linear recurrence on this entire list of rows.
+
+For $0\le b\le(a+1)D$ let $M_b=(x_{i+j})_{0\le i\le D,0\le j\le b}$.
+The first $D+1-a$ shifts of the recurrence are independent vectors
+in its left kernel, so all ranks are at most $a$. For some
+$b\in\{0,D,\ldots,aD\}$ the ranks of $M_b,M_{b+D}$ coincide,
+say at $r$. Choose a primitive integer relation $P$ among the
+first $r+1$ rows of $M_{b+D}$, viewing the coefficients as a
+polynomial of degree at most $r$. The coefficient vectors of
+$X^sP$ for $0\le s\le D-r$ annihilate $M_b$ on the left.
+These independent vectors form a basis of that kernel.
+
+Let $V$ have those vectors as rows and $U$ consist of $r$
+independent columns of $M_b$. The maximal minors of $V$ are
+proportional, up to complementary signs, to the complementary
+minors of $U$. Indeed permute the coordinates to place
+$r$ independent rows of $U$ first, then change bases so that
+$U=(I_r\ \ Z^\top)^\top$ and $V=(-Z\ \ I_{D+1-r})$. Such changes
+multiply all maximal minors of each matrix by the same nonzero
+factor. Expanding along the identity entries gives the same
+minor of $Z$ up to sign for complementary choices. In the original
+bases the integer maximal minors of $V$ have gcd one. Indeed
+modulo every prime the shifts of $P$ remain independent because
+$P$ is primitive. Thus the maximal minors of $U$ are, up to signs, a
+nonzero integer multiple of those of $V$. Conversely the largest
+absolute minor of $V$ is at least $c_D H(P)^{D+1-r}$, by
+compactness after normalizing $P$ to height one and independence
+of the shifts over the reals. Consequently
+\[
+ H(P)^{D+1-r}\le C_D q^r,\qquad
+ c H(P)^{-w}\le |P(\alpha)|\le (r+1)\delta H(P)/q .
+\]
+The last bound uses the first column. They imply
+$q\le C_D'\delta q^{a(w+1)/(D+1-a)}$, a contradiction.
+
+For the transfer to a net consider the full lattice of vectors
+\[
+ \left(M^a\sum_{i=0}^J h_i\alpha^i,h_1/M,\ldots,h_J/M\right),
+ \qquad h_i\in\mathbb Z .
+\]
+Its dual vectors have coordinates
+$(q/M^a,M(k_1-q\alpha),\ldots,M(k_J-q\alpha^J))$
+for integers $q,k_i$. Every nonzero dual vector has length bounded
+below by a fixed positive constant, by the claim when
+$0<|q|\le M^a$ and directly otherwise.
+
+For clarity, this implies bounded covering radius in fixed dimension.
+Take a shortest nonzero dual vector $v$, which is primitive. The
+inner products of lattice points with $v$ generate $\mathbb Z$,
+since a larger common divisor would give a shorter dual vector.
+Lattice points thus lie in layers normal to $v$, spaced by $1/|v|$.
+The dual of the
+lattice in the zero layer is the orthogonal projection of the dual
+lattice, as seen by extending a basis of that layer by one lattice
+point in the next layer. Every nonzero projected vector has length
+at least $\sqrt3|v|/2$, by subtracting from a lift its nearest
+integer multiple of $v$. Pass to a nearest layer and iterate in
+one dimension less. This proves the asserted bound by induction.
+Apply it to $(M^a y,0,\ldots,0)$, then bound $|h_0|$ by the
+triangle inequality to obtain the lemma.
+\end{proof}
+
+\begin{theorem}\label{thm:equality}
+For transcendental $p$ with $m<\infty$ as in Theorem~\ref{thm:exception},
+fix $r$ and $A>0$. For $k=n\ge\exp((L-A\sqrt L)/m)$ one has
+\[
+ b_p=E_p(L)+O_{p,r,A}(L).
+\]
+Thus at $k=n=\lceil e^{\gamma L}\rceil$ for fixed $\gamma>0$
+the full order-$L$ remainder
+holds exactly for $\gamma\ge 1/m$.
+\end{theorem}
+\begin{proof}
+For $m=1$ the spine-only result of~\cite[Theorem~3]{frontiers}
+suffices. For $m\ge2$ assume $n<e^L$ as before and use
+Lemma~\ref{lem:hankel} with $a=m-1$. Its hypothesis holds by
+minimality of $m$. Use the weighted rows of Section~\ref{sec:arith}
+at lengths $J+3\le j\le T$, $T=\lfloor(L-2\ln L)/\lambda\rfloor$,
+allowing all multiplicities $0\le m_i\le M_0$ for $0\le i\le J$,
+where
+\[
+ M_0=\left\lfloor\frac{n}{4(J+1)T^2}\right\rfloor .
+\]
+These require at most $n/4$ spine edges and $O_J(n/T)$ marked leaves.
+Apply the lemma with $M=M_0/(8(C+1))$ to the fractional part of any
+target in $[M_0/4,3M_0/4]$. Add the integer part to $h_0$ and
+translate all other coefficients by $\lfloor M_0/2\rfloor$.
+This gives a net of radius $\eta=C M^{-a}$ on an interval of
+length $M_0/2$ in the permitted ranges.
+Approximating targets separated by $4\max(\Delta_j,\eta)$ gives
+log cardinality at least
+\[
+ \ln(M_0/\Delta_j)-\big(\ln(\eta/\Delta_j)\big)_+-O(1),
+\]
+with $\Delta_j$ from~\eqref{eq:polygrid}. The positive part is at
+most
+\[
+ \big(L-m\ln n-\lambda j+2(m-1)\ln L+O_p(1)\big)_+ .
+\]
+Its sum is $O_{p,A}(L)$, since at most $O_{p,A}(\sqrt L)$ terms
+are nonzero and each has this same upper bound. Summing the first
+terms and restricting the histogram as in Section~\ref{sec:arith}
+gives the lower bound. The general upper bound and
+Theorem~\ref{thm:exception} complete the proof.
+\end{proof}

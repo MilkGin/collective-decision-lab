@@ -1,0 +1,95 @@
+{
+  "clock_tests": {
+    "distinct_curve_tests": 199728,
+    "rows": 12
+  },
+  "comb_tests": {
+    "failed_simplification": {
+      "F_A": "297/512",
+      "F_B": "147/256",
+      "first_difference": 2,
+      "leaf_positions": [
+        2
+      ],
+      "n": 8,
+      "p": "1/2",
+      "r": 1,
+      "spine_A": [
+        1,
+        5,
+        8
+      ],
+      "spine_B": [
+        1,
+        4,
+        8
+      ]
+    },
+    "grouped": 87376,
+    "nonrepresentatives": 9832,
+    "triangular_decodes": 4932
+  },
+  "fan_certificate": 8,
+  "fan_tests": [
+    {
+      "N": 85,
+      "height": 1,
+      "layouts": 35,
+      "min_full_curve_distance": "1358851/356515840",
+      "p": "1/2",
+      "pairs_checked": 595,
+      "source_arms": 4,
+      "summary_count": 1,
+      "targets": 32
+    },
+    {
+      "N": 85,
+      "height": 1,
+      "layouts": 35,
+      "min_full_curve_distance": "2405414576/156905298045",
+      "p": "2/3",
+      "pairs_checked": 595,
+      "source_arms": 4,
+      "summary_count": 1,
+      "targets": 32
+    },
+    {
+      "N": 165,
+      "height": 2,
+      "layouts": 35,
+      "min_full_curve_distance": "70289/46137344",
+      "p": "1/2",
+      "pairs_checked": 595,
+      "source_arms": 4,
+      "summary_count": 1,
+      "targets": 100
+    },
+    {
+      "N": 165,
+      "height": 2,
+      "layouts": 35,
+      "min_full_curve_distance": "41377192016/3106724901291",
+      "p": "2/3",
+      "pairs_checked": 595,
+      "source_arms": 4,
+      "summary_count": 1,
+      "targets": 100
+    }
+  ],
+  "path_tests": {
+    "pairs": 2106
+  },
+  "tiny": {
+    "curve_checks": 23460,
+    "layout_probability_edge_states": 2573688,
+    "nonisomorphic_tree_counts_n2_to_8": [
+      1,
+      1,
+      2,
+      3,
+      6,
+      11,
+      23
+    ]
+  }
+}

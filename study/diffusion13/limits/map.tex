@@ -1,0 +1,71 @@
+\thispagestyle{fancy}
+\noindent{\LARGE\bfseries\color{navy}Two scales that the leading term hides\par}
+\vspace{9pt}
+\noindent{\large\bfseries\color{sea}When is one extra bit necessary?\par}
+\smallskip
+\noindent Fix $p=1/2$ and $r=1$. Write $w=2\eps$ for the largest
+gap two members of a message class may have at any one deadline.
+Let $K=2/\ln(8/5)$ and $H=1/(2\ln2)$. The following entries are
+asymptotic, with natural logarithms.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Threshold $w$ & Least cycle rank forcing a bit\\
+\midrule
+$1/2$ & $(C(0)+o(1))\ln N$, \quad $2.11954<C(0)<5.06643$\\[2pt]
+$1/2-K\ln N/N$ & $\Theta(\ln\ln N)$\\[2pt]
+$1/2-(K\ln N+H\ln\ln N)/N$ & Bounded, possibly zero\\[2pt]
+$1/2-(K\ln N+(H+0.01)\ln\ln N)/N$ & Zero eventually\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The change from the second row to the third is caused by
+the cost of reliably reaching a second hub. See
+Theorems~\ref{thm:critical} and \ref{thm:ranklower} and
+Corollary~\ref{cor:slope}. The fixed-density question in
+Theorem~\ref{thm:density} has a different normalization.
+
+\vspace{15pt}
+\noindent{\large\bfseries\color{sea}When do leaf seeds change the leading cost?\par}
+\smallskip
+\noindent Take $L=\ln(1/\eps)$, $n=\lceil e^{\gamma L}\rceil$ and
+$0<\gamma\le1$. Normalize the communication cost in nats by
+$L^2/(2\ln(1/p))$. Each line gives the limiting ratio for fixed
+$\gamma$ and $p$. The vertical scale is common after normalization.
+
+\begin{center}
+\begin{tikzpicture}[x=11.6cm,y=4.6cm,font=\small\sffamily]
+\foreach \x in {0.25,0.5,0.75,1}{
+  \draw[black!11] (\x,0) -- (\x,1);
+  \node[below,muted] at (\x,0) {\x};
+}
+\foreach \y in {0,0.25,0.5,0.75,1}{
+  \draw[black!12] (0,\y) -- (1,\y);
+  \node[left,muted] at (0,\y) {\y};
+}
+\draw[navy] (0,1.03) -- (0,0) -- (1.02,0) node[right] {$\gamma$};
+\draw[navy,very thick,domain=0:1,samples=61] plot (\x,{1-(1-\x)^2});
+\draw[rust,very thick,domain=0:1,samples=61] plot (\x,{1-(1-\x)^2/4});
+\draw[sea,very thick,domain=0:.5,samples=41] plot (\x,{1-(1-2*\x)^2/6}) -- (1,1);
+\draw[black,thick,dashed] (0,1) -- (1,1);
+\foreach \y/\c in {0/navy,0.75/rust,0.833333/sea,1/black}{
+  \draw[draw=\c,fill=white] (0,\y) circle (1.9pt);
+}
+\end{tikzpicture}
+
+\small
+\begin{tabular}{@{}ll@{}}
+\textcolor{navy}{\bfseries Spine only} \quad any $p$ & $1-(1-\gamma)^2$\\
+\textcolor{rust}{\bfseries All leaves allowed} \quad $p=1/2$ & $1-(1-\gamma)^2/4$\\
+\textcolor{sea}{\bfseries All leaves allowed} \quad $p=(\sqrt5-1)/2$ & $1-(1-2\gamma)_+^2/6$\\
+\textbf{Dashed} \quad all leaves allowed, $p$ transcendental & $1$\\
+\end{tabular}
+\end{center}
+\noindent In the quadratic example the other conjugate is $-1/p$,
+giving $h_p=5\ln(1/p)$. At $\gamma=3/4$ the first two ratios
+are $15/16$ and $63/64$. The other two are both one. Their lower
+order behavior need not agree. See Theorems~\ref{thm:path},
+\ref{thm:rational}, \ref{thm:algebraic} and \ref{thm:alltrans}.
+The open circles mark one-sided limits and do not describe fixed $n$.
+\clearpage
