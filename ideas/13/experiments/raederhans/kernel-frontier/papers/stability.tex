@@ -1,0 +1,67 @@
+\newpage
+\sect{Sharp distance to the family of maximizers}
+For fixed $\lambda>0$ let $\mathcal O_\lambda$ be the entire family in Theorem~\ref{t:allkernels}, on the same unit interval. For feasible $\kappa$ define
+\[
+ d_1(\kappa)=\inf_{H\in\mathcal O_\lambda}\|\kappa-H\|_1,\qquad
+ \Delta=\mathcal T(\lambda)-T(\kappa).
+\]
+\begin{theorem}\label{t:stable}
+There is a constant $C_\lambda<\infty$ depending only on the fixed positive budget such that
+\[
+ d_1(\kappa)\le C_\lambda\Delta^{1/m},\qquad
+ m=\begin{cases}4&\lambda=\lambda_*,\\2&\lambda\ne\lambda_*.\end{cases}
+\]
+Neither exponent can be increased, even on two-type examples. No maximum row bound is needed. The constants are not asserted uniform in the budget.
+\end{theorem}
+\begin{proof}
+Fix the optimizing price and let $\mathcal P=\{(s,t),(t,s)\}$, a singleton when $s=t$. First we show
+\begin{equation}\label{eq:coercive}
+ K(c)-J_c(u,v)\ \ge\ C^{-1}\operatorname{dist}((u,v),\mathcal P)^m .
+\end{equation}
+Here and below $C$ denotes a positive constant depending only on $\lambda$. It suffices to work locally by compactness. On the diagonal away from the transition both Hessian eigenvalues are negative. The symmetric eigenvalue is smaller than the antisymmetric eigenvalue by $4h'(s)>0$.
+
+At an asymmetric contact the Hessian is nonsingular. Indeed the two stationary equations in the proof of Theorem~\ref{t:orbit} can be divided by positive factors and written in logarithms as
+\[
+ \ln A(-\ln u)+\ln Q(u)-\ln Q(v)=0,\qquad
+ \ln A(-\ln v)+\ln Q(v)-\ln Q(u)=0 .
+\]
+At a zero these transformations preserve Jacobian rank. In the two log-$A$ coordinates their sum imposes the reciprocal line. The restriction of the first equation to that line is $-I$, with nonzero derivative at the positive zero by the strict crossing argument. Thus the Hessian is negative definite at this maximum.
+
+\newpage
+\paragraph{At the transition.}
+In coordinates $z=(u+v)/2$, $d=(v-u)/2$ the symmetric second derivative is strictly negative. For small $d$ let $z_0(d)$ locally maximize in $z$. It is analytic and even with $z_0(0)=F_*$. On the reciprocal curve from Section~\ref{s:orbit} use parameter $w$ in place of the earlier $v$, so $A(-\ln u)=e^w$, $A(-\ln v)=e^{-w}$. Then $d$ is asymptotically a positive multiple of $w$ and
+\[
+ I(w)=-Bw^3/12+o(w^3),\quad
+ J_c(u,v)=K(c)-C_0 B w^4/48+o(w^4),
+\]
+where $C_0>0$ is the positive prefactor denoted by $C$ there. The second equality follows by integrating the displayed derivative along this curve. Both gradient components there are $O(w^3)$ by the two log equations. Hence $|z-z_0(d)|=O(w^3)$ and moving to the local maximizer changes value by $O(w^6)$. Uniform strict concavity in $z$ now bounds the loss below by a positive multiple of
+\[
+ d^4+(z-z_0(d))^2.
+\]
+Since $z_0(d)-F_*=O(d^2)$ this proves~\eqref{eq:coercive} also at criticality.
+
+\paragraph{Recovering row sums from almost optimality.}
+Set $\epsilon=\Delta^{1/m}$ and $k(x)=\int\kappa(x,y)\,dy$. By~\eqref{eq:deficit},~\eqref{eq:coercive} and H\"older,
+\[
+ \iint\kappa\,\operatorname{dist}((q(x),q(y)),\mathcal P)\le C\epsilon,\qquad
+ \int(q-c)_+\le \Delta .
+\]
+Assign each $x$ its nearest extinction value $\sigma(x)\in\{s,t\}$, breaking ties measurably. Let $\bar\sigma(x)$ be the partner of that value. The first bound implies
+\[
+ \int k|q-\sigma|+\iint\kappa(x,y)|q(y)-\bar\sigma(x)|\,dx\,dy\le C\epsilon .
+\]
+For the second term this follows immediately near either ordered contact. Elsewhere the distance is bounded below. The same argument shows that the total within-part mass is $O(\epsilon)$ if $s<t$.
+
+\newpage
+On $\{q>(1+c)/2\}$ the unweighted measure is $O(\Delta)$, and on its complement $k\ge-\ln q\ge-\ln((1+c)/2)>0$. Hence $\int|q-\sigma|=O(\epsilon)$. To pass through the logarithm, use Lipschitz continuity above $s/2$. Below $s/2$ the bound on $\int k|q-\sigma|$ gives $\int_{\{q<s/2\}}k=O(\epsilon)$, and $-\ln q\le k$. Therefore the extinction equation gives
+\[
+ \int\big|k(x)(1-\bar\sigma(x))+\ln\sigma(x)\big|\,dx=O(\epsilon).
+\]
+In the diagonal case this says $\|k-\lambda\|_1=O(\epsilon)$. In the asymmetric case the two prescribed degrees are $a,b$ on the classes of $t,s$ respectively, with total $L^1$ error $O(\epsilon)$. By symmetry their cross masses agree. Thus the class of $t$ has mass $b/(a+b)+O(\epsilon)$. Move a measurable set of size $O(\epsilon)$ to correct this exactly. Its integrated degree is $O(\epsilon)$ by the row estimate. Deleting all within-part entries now costs $O(\epsilon)$, with the same order of error for the prescribed row sums.
+
+\paragraph{Repairing the margins.}
+In the diagonal case multiply $\kappa(x,y)$ by $f(x)f(y)$ where $f=\min(1,\lambda/k)$, setting $f=1$ on zero rows. The removed mass is at most $2\int(k-\lambda)_+$. The new degrees are at most $\lambda$. If their deficit is $d(x)$ add $d(x)d(y)/\int d$ unless the integral is zero. This costs $O(\epsilon)$ and achieves the required row sums. In the asymmetric case use the prescribed degrees $a,b$ in the same truncation. The two residual integrals agree by the exact part sizes. Add the product of deficits divided by their common integral on each cross rectangle only. This produces an optimizer within $O(\epsilon)$.
+
+\paragraph{Sharpness.}
+Take parts of masses $\theta,1-\theta$ and constant cross value $\lambda/[2\theta(1-\theta)]$. Start at the optimal proportion, choosing $1/2$ for the diagonal phase, and change it by $h$. The row sums $\lambda/(2\theta),\lambda/(2(1-\theta))$ move with nonzero derivatives. Comparing to the nearest allowed degree bounds $d_1$ below by a positive multiple of $|h|$. Extinction varies analytically since the two survival maps compose to a strictly concave map with derivative below one at its positive fixed point. The loss is $O(h^2)$ by stationarity. At criticality, exchanging parts sends $h$ to $-h$, so first motion is antisymmetric. Its quadratic coefficient vanishes by the Hessian and~\eqref{eq:deficit}, and odd coefficients vanish by symmetry. The loss is then $O(h^4)$.
+\end{proof}

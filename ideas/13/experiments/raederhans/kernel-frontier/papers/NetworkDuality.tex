@@ -1,0 +1,21 @@
+\def\papertitle{An exact local dual for extremal percolation on finite networks}
+\def\shorttitle{An exact local dual for extremal percolation}
+\input{style}
+\begin{document}
+\raggedbottom
+\opening{PROBABILITY \enspace / \enspace NETWORK OPTIMIZATION}{An exact local dual for extremal\\[3pt] percolation on finite networks}
+
+\noindent\textbf{Abstract.}
+Under an edge budget per site, how large a fraction of a network can be reached in expectation from a root after independent edge deletion? We give an exact optimization over probability distributions on single vertices with labelled incident edges. The constraints match the two orientations in distribution. Its dual uses continuous antisymmetric functions of two failure probabilities. There is no gap even with unbounded degrees. A finite linear program gives explicit additive bounds, with a separate truncation estimate for high degrees. We relate the same value at positive excess budget to extremal largest components on deterministic connected simple graphs.
+
+\paragraph{Two obstacles.}
+A local probability recursion can overestimate root access because different paths use common edges. In the opposite direction, matching the messages in a local solution can yield disconnected graphs, and an infinite recursion may admit more than one fixed point. An approximation needs to handle both problems without a fixed loss in the edge budget. We do this through high-girth realizations, replacement of a small fraction of internal edges by root incidences, and a connectivity repair. A thinning argument accounts for incidences lost to large degrees in a weak limit.
+
+\paragraph{Scope and reading order.}
+Lemma~\ref{l:compare} and Theorem~\ref{t:graphexact} develop the graph comparison at fixed retention. Theorem~\ref{t:complete-dual} is the variational statement and Proposition~\ref{p:finite-lp} gives the quantitative approximation. Readers interested only in the dual may begin in Section~\ref{s:complete-dual}. The convergence rate is in the approximation parameters. The size of the linear program can grow very rapidly. The theorem does not determine where a particular regular tree is optimal.
+
+\paragraph{Project context.}
+The starting point is a question about the largest connected set after random transmission on a designed network. The earlier \prone\ and \href{https://github.com/raederhans/collective-decision-lab/pull/3}{finite-degree calculations} use special upper certificates. The question here is whether allowing all continuous edge prices makes that method complete, at the level of optimal values.
+\input{graph}
+\input{duality}
+\end{document}

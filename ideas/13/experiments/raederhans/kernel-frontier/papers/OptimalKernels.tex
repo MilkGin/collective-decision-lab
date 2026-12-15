@@ -1,0 +1,80 @@
+\def\papertitle{Extremal survival and stability for symmetric Poisson kernels}
+\def\shorttitle{Extremal survival and stability}
+\input{style}
+\begin{document}
+\raggedbottom
+\opening{PROBABILITY \enspace / \enspace EXTREMAL GRAPH THEORY}{Extremal survival and stability\\[3pt] for symmetric Poisson kernels}
+
+\noindent\textbf{Abstract.}
+We maximize the survival probability of a multitype Poisson branching process over all symmetric integrable kernels of bounded mean intensity. There is a threshold $\lambda_*=1.836422651078\ldots$. Above it, and at equality, the optimizers have constant row integral. Below it, every optimizer is bipartite with constant row integrals on the two sides. Their proportions and row integrals are unique up to exchange. We derive the transition from a global crossing inequality, obtain a jump in the second derivative of the optimum and prove stability in $L^1$ with optimal exponents $1/2$ off the transition and $1/4$ at it. Quantitative cut-norm continuity then connects the result to optimal percolation on deterministic simple graphs in a joint limit of order, degree and retention.
+
+\sect{The optimization problem}
+Let $\kappa$ be a symmetric nonnegative integrable kernel on $[0,1]^2$. A particle at $x$ produces children according to a Poisson process of intensity $\kappa(x,y)\,dy$, independently from particle to particle. The initial type is uniform. Let $T(\kappa)$ denote survival and define
+\[
+ \mathcal T(\lambda)=\sup_{\iint\kappa\le\lambda} T(\kappa),\qquad \lambda>0 .
+\]
+The integral controls average offspring, permitting very unequal row sums. In the homogeneous case the survival threshold is one. We ask when a constant row sum becomes optimal against every symmetric allocation, including unbounded kernels.
+
+Britton and Trapman \cite[Theorem 3.1]{bt} solved the rank-one subproblem. Their largest root of $2\mu=e^{\mu-1/2}$ is approximately $1.756$. We show that the full class strictly improves on their optimal value for every $0<\lambda<\lambda_*$, including the interval between these thresholds. The scalar survival equation, bipartite examples and general kernel recursion belong to the classical theory \cite{bjr}. Our optimization does not prescribe the row-sum distribution.
+
+\noindent\textbf{Reading guide.} Theorem~\ref{t:allkernels} classifies equality. Theorems~\ref{t:stable} and~\ref{t:cut} quantify two different forms of stability. Theorem~\ref{t:sim} addresses finite graphs, followed by the exact boundary where a density constraint first reduces the limiting optimum.
+
+\newpage
+\sect{A two-variable bound with an exact loss identity}
+Let $q(x)$ be extinction starting at $x$. Row integrals are finite almost everywhere, so $q(x)>0$ almost everywhere. By independence and conditioning on the first generation,
+\[
+ -\ln q(x)=\int\kappa(x,y)(1-q(y))\,dy .
+\]
+Iterating the extinction recursion from zero gives the least solution by truncating to finite generations. We allow disjoint blocks. In that case the mean survival need not be the size of any single giant component.
+
+For a scalar $0<c<1$ put
+\[
+ h_c(u)=\frac{(c-u)_+}{-\ln u},\quad h_c(0)=h_c(1)=0,\qquad
+ J_c(s,t)=(1-s)h_c(t)+(1-t)h_c(s).
+\]
+Write $K(c)=\max J_c$ on the closed unit square. The identity $h_c(q)(-\ln q)=(c-q)_+$ also holds at $q=1$. Integrating, substituting the extinction equation and interchanging $x,y$ gives
+\begin{equation}\label{eq:deficit}
+\begin{aligned}
+ 1-c+\lambda K(c)/2-T(\kappa)
+  ={}&\int(q-c)_+ +\tfrac12 K(c)\left(\lambda-\iint\kappa\right)\\
+ &+\tfrac12\iint\kappa(x,y)\big[K(c)-J_c(q(x),q(y))\big]\,dx\,dy .
+\end{aligned}
+\end{equation}
+All terms are nonnegative for feasible kernels. This allocation by logarithmic failure is adapted from the \prtwo\ and the subsequent \href{https://github.com/raederhans/collective-decision-lab/pull/3}{finite-network study}. The main issue is equality, especially when the maximizing pair is asymmetric.
+
+For $0<s,t<c$, put $a=(-\ln t)/(1-s)$ and $b=(-\ln s)/(1-t)$. On parts of masses $b/(a+b)$ and $a/(a+b)$, take kernel $a+b$ across the parts and zero within. Its row integrals are $a,b$ and extinction probabilities are $t,s$. The two survival equations compose to a strictly concave scalar map fixing zero, so the positive solution is unique and is obtained by iteration from full survival. The mean intensity is
+\[
+ \frac{2ab}{a+b}=\frac{2}{P(s,t)},\qquad
+ P(s,t)=\frac{1-s}{-\ln t}+\frac{1-t}{-\ln s}.
+\]
+When $(s,t)$ maximizes $J_c$, this example realizes equality at its own budget. The following analysis shows that a single pair suffices at every positive budget. We call $c$ a price in the variational analysis.
+
+\input{asymmetric}
+\newpage
+\sect{Separation from rank-one kernels}
+A nonzero symmetric nonnegative rank-one kernel of mean $\mu$ is $w(x)w(y)/\mu$ with $\int w=\mu$. Its extinction is $\exp(-\theta w(x))$ where $\theta=\mu^{-1}\int w(1-\exp(-\theta w))$ is the largest nonnegative solution. This is the mixed-Poisson problem treated by \cite[Theorem 3.1]{bt}. A kernel of smaller positive mean can be increased by scaling, preserving rank one and weakly increasing survival. Thus it suffices to compare at the same mean.
+
+Put $\mu_c$ equal to the largest root of $2\mu=e^{\mu-1/2}$. The rank-one optimum at budget $\lambda$ is attained with $w=\max(\lambda,\mu_c)$ on a set of mass $\min(1,\lambda/\mu_c)$ and zero elsewhere. Here $1.75<\mu_c<1.76<\lambda_*$ by substitution. When $\lambda\ge\mu_c$, this optimizer has constant rows. It is optimal in the full class precisely for $\lambda\ge\lambda_*$ by Theorem~\ref{t:allkernels}. For $\lambda<\mu_c$, its zero rows have extinction one, so the first loss in~\eqref{eq:deficit} is at least
+\[
+ (1-c)(1-\lambda/\mu_c)>0
+\]
+at the optimizing price. This proves strict separation throughout the subthreshold interval.
+
+\paragraph{The meaning of uniqueness.}
+Only the unordered pair of extinction probabilities, and hence the two row sums and proportions, is unique. Arbitrary rearrangements of the cross block preserving both margins are still optimal. Even the constant-row phase need not be homogeneous entry by entry. At the transition, for example, a balanced bipartite kernel and a constant kernel can both be optimal.
+
+\paragraph{What a quantitative statement must control.}
+We next measure distance to this entire family in the original coordinates, allowing the partition itself to vary. This is stronger than comparing two survival values. The proof uses the degeneration of exactly one local direction at criticality. In the subsequent section we address a converse continuity question for arbitrary kernels under cut perturbations.
+
+\input{stability}
+\input{cut}
+\input{density}
+\begin{thebibliography}{9}
+\bibitem{bjr} B. Bollob\'as, S. Janson and O. Riordan.
+\href{https://arxiv.org/abs/math/0504589}{The phase transition in inhomogeneous random graphs}. Random Structures \& Algorithms 31 (2007).
+\bibitem{brcut} B. Bollob\'as, S. Janson and O. Riordan.
+\href{https://arxiv.org/abs/0901.2091}{The cut metric, random graphs, and branching processes}. Journal of Statistical Physics 140 (2010).
+\bibitem{bt} T. Britton and P. Trapman.
+\href{https://arxiv.org/abs/1010.0524}{Maximizing the size of the giant}. Journal of Applied Probability 49 (2012).
+\end{thebibliography}
+\end{document}

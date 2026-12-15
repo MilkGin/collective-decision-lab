@@ -1,0 +1,229 @@
+\newpage
+\sect{A unique maximizing pair at every price}\label{s:orbit}
+
+For $0<c<1$ write
+\[
+ h(u)=h_c(u)=\frac{(c-u)_+}{-\ln u},\quad h(0)=h(1)=0,\qquad
+ J_c(s,t)=(1-s)h(t)+(1-t)h(s).
+\]
+Let $K(c)=\max_{[0,1]^2}J_c$. Define $W_*>\ln 3$ and the associated constants by
+\[
+ (e^{W_*}-1)(e^{W_*}-3)=2W_*,\qquad
+ F_*=e^{-W_*},\quad \lambda_*=\frac{W_*}{1-F_*},\quad
+ c_*=F_*+\frac{F_*W_*}{1-\lambda_*F_*}.
+\]
+The difference of the two sides of the defining equation increases strictly above $\ln 3$, from a negative value to infinity. We will also see directly that $0<c_*<1$.
+
+\begin{theorem}\label{t:orbit}
+For every $0<c<1$ there is exactly one maximizing pair with $s\le t$. It lies in $(0,c)^2$. For $c\le c_*$ it is diagonal. For $c>c_*$ it is strictly asymmetric, and it is the only stationary pair with $0<s<t<c$.
+\end{theorem}
+\begin{proof}
+A maximizing pair has positive value. A coordinate at or above $c$ can be lowered for a strict gain when the partner has positive $h$. Once both coordinates are below $c$, a zero coordinate can be increased to $\epsilon$ for a gain of order $1/|\ln\epsilon|$ at cost $O(\epsilon)$. At an interior maximizer,
+\[
+ h'(s)=Q(t),\quad h'(t)=Q(s),\qquad Q(u)=\frac{h(u)}{1-u}.
+\]
+For $w=-\ln u> -\ln c$, put
+\[
+ U=\frac{e^w-1}{w},\qquad V=\frac{1-u}{c-u},\qquad
+ A(w)=\frac{h'(u)}{Q(u)}=U-V.
+\]
+Indeed $h'=(h/u-1)/w$. The function $U=\int_0^1 e^{vw}\,dv$ increases strictly, and $V$ decreases strictly from infinity to $1/c$. Thus $A$ increases from $-\infty$ to infinity, with strictly positive derivative. In the remainder of the proof use $y=A(w)>0$ as a coordinate, writing $w=w(y)$ and suppressing $c$. A stationary pair corresponds to the reciprocal coordinates $y,1/y$. The diagonal point is determined by $y=1$.
+
+Define
+\[
+ H=U(e^w-1-2y),\qquad E(y)=\frac{H}{y(1+y)}.
+\]
+Throughout this range $E>0$. Indeed $V>1$ and strict convexity of the exponential gives $2U<1+e^w$, whence $e^w-1-2y>0$.
+
+\newpage
+\paragraph{Locating the diagonal change.}
+At fixed $y$, raising $c$ strictly decreases $w$, since $\partial_c A>0$. Thus $E(y)$ decreases strictly with $c$, with strictly negative derivative. For $y=1$, $w(1)$ decreases from infinity to the unique positive solution $w_0$ of $U=2$ as $c\uparrow1$. Here $\ln 3<w_0<\ln 4$ by substitution. At $w_0$ the limiting value of $E(1)$ is $e^{w_0}-3<1$. The equality $E(1)=1$ therefore occurs at a unique $c$ in $(0,1)$, exactly when $w(1)=W_*$. Substitution into $U-V=1$ yields $c=c_*$.
+
+At the stationary diagonal $s=t=u$, the Hessian eigenvalue along $(1,-1)$ is
+\[
+ (1-u)h''(u)+2h'(u)=2h'(u)(1-E(1)).
+\]
+This follows from $h''=(2h'-h/u)/(uw)$ and $h=(1-u)h'$ there. Since $h'>0$, asymmetry is necessary for optimality when $c>c_*$. To exclude distant competing maxima, we count all asymmetric stationary pairs.
+
+\paragraph{A scalar criterion.}
+Differentiating $A$ and $Q$ gives
+\[
+ (e^w-1)A'(w)=y(1+y)+H,\qquad
+ (e^w-1)\frac{d\ln Q(e^{-w})}{dw}=-(1+y).
+\]
+For the first equality use $(e^w-1)U'=U(e^w-U)$ and $-(e^w-1)V'=V(V-1)$. In particular
+\[
+ R(y)=-\frac{d\ln Q(e^{-w(y)})}{d\ln y}=\frac1{1+E(y)}.
+\]
+For $v>0$ set $s=e^{-w(e^v)}$, $t=e^{-w(e^{-v})}$. Then $0<s<t<c$. The remaining stationarity equation $Q(t)/Q(s)=e^v$ is equivalent to
+\[
+ I(v)=\int_0^v\big[R(e^z)+R(e^{-z})-1\big]\,dz=0.
+\]
+The sign of $I'(v)$ equals that of $1-E(e^v)E(e^{-v})$. As $y\to0$ the numerator $H$ has a positive limit, so $E(y)\to\infty$. As $y\to\infty$, $U/y\to1$ and $E(y)\sim w(y)\to\infty$. Hence $I'(v)\to-1$ as $v\to\infty$.
+
+\medskip
+We prove that the product $E(y)E(1/y)$ can cross one only upwards for $y>1$. This suffices for uniqueness even if the product is not globally monotone.
+
+\newpage
+\paragraph{The crossing inequality.}
+Set $x=y/(1+y)$, $b=(V-1)/(1+y)>0$, and write $E=E(y)$. Then $U=(1+y)(1+b)$, $Z=(e^w-1)/y=2+E/(1+b)$. With a dot denoting $d/d\ln y$, the preceding derivatives give
+\[
+ \dot w=\frac{yZ}{(1+y)(1+E)},\qquad
+ \frac{\dot U}{U}=\frac{yZ+1-U}{(1+y)(1+E)},\qquad
+ \frac{\dot Z}{Z}=\frac{yZ+1}{(1+y)(1+E)}-1 .
+\]
+Substitution in $E=U(Z-2)/(1+y)$ gives the logarithmic derivative
+\[
+ \begin{aligned}
+ G(y)=\frac{\dot E}{E}
+ &=\frac{\dot U}U+\frac{\dot Z}{Z-2}-x\\
+ &=x(1+2/E)-1-\frac1{1+E}
+ -\frac{2xEb/(1+b)+(3-2x/E)b}{1+E}.
+ \end{aligned}
+\]
+At $E=y$, the first three terms of the last line sum to zero and the last term is strictly negative. Therefore $E(y)-y$ has strictly negative derivative at every zero and crosses only downwards.
+
+Now take any $y>1$ with $E(y)E(1/y)=1$. Necessarily $E<y$, since otherwise $E(1/y)\le1/y$, contradicting the downward crossing property. Also $b(1/y)>yb(y)$ because $V$ decreases in $w$. In the expression for $G(1/y)$ the final term decreases in $b(1/y)$, since
+$3-2(1-x)E>3-2x>0$. Replacing $b(1/y)$ by $yb$ thus gives an upper bound on $G(1/y)$. Subtracting and collecting terms gives
+\[
+ (1+y)(1+E)\,[G(y)-G(1/y)]
+ \ge \frac{2(y-E)(E^2+E+1)}{E}+bM,
+\]
+where
+\[
+ M=\frac{2y}{1+yb}-\frac{2yE}{1+b}+yE[3(1+y)-2E]-3(1+y)+\frac{2y}{E}.
+\]
+With $E,b$ held fixed and $y\ge\max(1,E)$,
+\[
+ \partial_y M=\frac2{(1+yb)^2}-\frac{2E}{1+b}+E(3+6y-2E)-3+\frac2E
+ \ge5E-3+\frac2E>0.
+\]
+The last sign follows by the arithmetic-geometric mean inequality. At the two possible starting values,
+\[
+ \begin{aligned}
+ M(1)&=\frac{2(1-E)[(1-E)^2b+E^2-E+1]}{E(1+b)} &&(E\le1),\\
+ M(E)&=(E-1)\left[(E+1)^2+\frac{2E^2 b^2}{(1+b)(1+Eb)}\right] &&(E\ge1).
+ \end{aligned}
+\]
+Both are nonnegative. Thus $G(y)-G(1/y)>0$ at every product contact, as required.
+
+\newpage
+\paragraph{Counting the solutions.}
+If $c<c_*$ then $E(1)>1$ and the product is strictly greater than one for every $y>1$, by the crossing inequality. When $c=c_*$ the same conclusion follows by continuity from below, since a strictly upward crossing at $y>1$ would require smaller values immediately to its left. Consequently $I(v)<0$ for every $v>0$ in both cases. The diagonal is the only possible maximum.
+
+If $c>c_*$ then $E(1)<1$ and the product tends to infinity. It crosses one exactly once for $y>1$. Thus $I$ starts at zero, initially increases strictly, then decreases strictly to $-\infty$. Its unique positive zero gives the unique possible maximizing pair up to interchange, since the diagonal has positive antisymmetric curvature.
+\end{proof}
+
+\paragraph{Rate of symmetry breaking.}
+The proof also identifies a square-root onset. Let $v(c)>0$ be the positive zero above for $c>c_*$. Then $v(c)\to0$ as $c\downarrow c_*$ by compactness, uniqueness and continuity of the maximizing pair. Write $E_c(1)$ for the partial derivative with respect to price at $y=1,c=c_*$, and $B=\dot G(1)$ there. Differentiating the expression for $G$ above gives, at $y=E=1$,
+\[
+ B=\frac{2b^3+10b^2+12b+3}{4(1+b)}>0 .
+\]
+Here $\dot b=\dot U/(1+y)-x(1+b)$, $\dot x=x(1-x)$ and $\dot E=E G$. All functions near this point are analytic by $A'(w)>0$. The log product $\ln[E(e^z)E(e^{-z})]$ is even in $z$ and expands as
+\[
+ 2E_c(1)(c-c_*)+Bz^2+o(|c-c_*|+z^2).
+\]
+Using $I'(z)=[1-E(e^z)E(e^{-z})]/[(1+E(e^z))(1+E(e^{-z}))]$ and integrating gives
+\[
+ \frac{I(v)}v=-\frac{E_c(1)}2(c-c_*)-\frac{B}{12}v^2
+ +o(|c-c_*|+v^2).
+\]
+Thus $v(c)^2\sim -6E_c(1)(c-c_*)/B$, a strictly positive multiple of $c-c_*$. The difference $t-s$ is asymptotic to $2F_*v(c)/A'(W_*)$ by the inverse function theorem. The value also has a strict second-order change. Along this reciprocal pair curve with price fixed, write $s_v,t_v$ for the derivatives of the respective coordinates. Direct differentiation gives
+\[
+ \frac{d J_c(s,t)}{dv}
+ =Q(s)(e^{I(v)}-1)\big[-(1-t)e^v s_v+(1-s)t_v\big].
+\]
+The factor multiplying $e^{I(v)}-1$ tends to $C=2h_{c_*}(F_*)F_*/A'(W_*)>0$. Write $K_0(c)$ for the stationary diagonal value and $\delta=c-c_*>0$. Uniformly for $0\le v\le v(c)$ the derivative is $Cv[-E_c(1)\delta/2-Bv^2/12+o(\delta)]$. Consequently
+\[
+ K(c)-K_0(c)\sim \frac{3C E_c(1)^2}{4B}\,\delta^2.
+\]
+
+\newpage
+\sect{The optimizing kernels at fixed mean}\label{s:classification}
+Write $s(c)\le t(c)$ for the pair of Theorem~\ref{t:orbit} and
+\[
+ P(s,t)=\frac{1-s}{-\ln t}+\frac{1-t}{-\ln s}.
+\]
+\begin{proposition}\label{p:invert}
+$K$ is continuously differentiable and strictly convex on $(0,1)$. Its derivative $K'(c)=P(s(c),t(c))$ increases from zero to infinity. Thus every $\lambda>0$ selects a unique price through $K'(c)=2/\lambda$.
+\end{proposition}
+\begin{proof}
+The ordered pair varies continuously by compactness and uniqueness, since $J_c$ is jointly continuous even at the endpoints for price in a compact subset of $(0,1)$. Near each fixed price the maximizing pairs remain in a compact subset of $(0,c)^2$. For sufficiently close prices, evaluating each objective at the other price's maximizer sandwiches the difference quotient of $K$ between the two corresponding $P$ values. This proves continuous differentiability. Convexity follows by taking the maximum of the convex functions of $c$.
+
+If $K$ were affine on an open interval, an interior maximizing pair would maximize at that same pair of coordinates for all sufficiently close prices. Indeed its affine value there has identical slope to $K$. Differentiating the stationarity conditions with respect to $c$ then gives $\nabla P=0$. But multiplying the two resulting equations would give
+\[
+ (1-s)(1-t)=st(-\ln s)(-\ln t),
+\]
+impossible since $1-u>u(-\ln u)$ for $0<u<1$. Thus $K'$ increases strictly.
+
+As $c\downarrow0$ both coordinates are below $c$, so $P\le2/|\ln c|$. As $c\uparrow1$ use the continuous extension $h_1(1)=1$ and $h_1(0)=0$. By $h_1(u)=\int_0^1 u^v\,dv\le(1+u)/2$ we have $J_c\le J_1\le1-st$, and the maximum of $J_1$ is one only at $(0,1),(1,0)$. Testing fixed interior pairs near these corners gives $K(c)\to1$. Thus $(s(c),t(c))\to(0,1)$ and $P\to\infty$.
+\end{proof}
+
+At $c=c_*$ both coordinates are $F_*$ and $2/P=\lambda_*$. The square-root onset above holds in the budget variable as well. Indeed $I(v)/v$ is analytic in $v^2,c$ near $(0,c_*)$ with nonzero $v^2$ derivative. On the asymmetric side $v^2$ therefore extends analytically, as does $K'=P$ by symmetry. On the diagonal side $K''$ has a finite strictly positive limit, since $e^{-w(1)}$ increases with $c$ with positive derivative, as does $2(1-u)/(-\ln u)$ with $u$. The gain just computed implies $K''(c_*+)>K''(c_*-)>0$. Hence $\lambda_* - \lambda$ is asymptotically a positive multiple of $c-c_*$.
+
+\newpage
+\begin{theorem}\label{t:allkernels}
+Let $\mathcal T(\lambda)$ be the maximum survival of a uniformly started Poisson branching process on $[0,1]$ with nonnegative symmetric kernel $\kappa$ of integral at most $\lambda>0$. Select $c$ as in Proposition~\ref{p:invert}, write $s=s(c)$, $t=t(c)$, and put
+\[
+ a=\frac{-\ln t}{1-s},\qquad b=\frac{-\ln s}{1-t}.
+\]
+Then
+\[
+ \mathcal T(\lambda)=1-c+\tfrac12\lambda K(c)=1-\frac{bt+as}{a+b}.
+\]
+For $\lambda\ge\lambda_*$ optimality is equivalent to constant row integral $\lambda$ almost everywhere. For $0<\lambda<\lambda_*$ optimality is equivalent to the following conditions, up to null sets and exchange of parts.
+\begin{itemize}
+\item The type space partitions into sets of masses $b/(a+b)$ and $a/(a+b)$. The kernel vanishes within each set.
+\item Row integrals on those sets are $a$ and $b$ respectively.
+\end{itemize}
+In particular one bipartite pair suffices throughout the asymmetric regime. Within the cross rectangle the kernel need not be constant.
+\end{theorem}
+\begin{proof}
+Since $2ab/(a+b)=2/P=\lambda$, the two-type construction at the maximizing pair attains the upper bound. Indeed take kernel $a+b$ across the two parts and zero within. Extinction values $t,s$ solve $t=e^{-a(1-s)}$, $s=e^{-b(1-t)}$. These are the least solution by uniqueness of positive survival, since the two survival maps $1-e^{-au}$ and $1-e^{-bu}$ compose to a strictly concave map fixing zero. The same iteration from zero extinction gives the same blockwise solution for every kernel satisfying the stated conditions.
+
+Conversely equality in the symmetrized upper bound requires full budget, extinction $q(x)\le c<1$ almost everywhere, and
+$J_c(q(x),q(y))=K(c)$ for $\kappa(x,y)\,dx\,dy$ almost every pair. Every row integral must be positive almost everywhere by the extinction equation. Therefore almost every type has extinction in $\{s,t\}$.
+
+When $s=t$, the extinction equation forces constant row integral $(-\ln s)/(1-s)=\lambda$. Every such kernel attains equality by the scalar recursion. When $s<t$, there is no kernel mass between types with equal extinction. The extinction equation fixes the row integrals on the two parts, and symmetry of the cross mass fixes their proportions. This proves necessity.
+\end{proof}
+
+\newpage
+\paragraph{A change in curvature.}
+At $\lambda_*$, $\mathcal T$ is continuously differentiable with distinct one-sided second derivatives. Indeed the preceding price analysis gives analytic branches on either side extending to the threshold. Differentiating $\mathcal T=1-c+\lambda K(c)/2$ with $K'(c)=2/\lambda$ gives
+\[
+ \mathcal T'(\lambda)=K(c)/2,\qquad \mathcal T''(\lambda)=-\frac{2}{\lambda^3 K''(c)}
+\]
+on each branch locally. Since the price decreases with the budget, $\mathcal T''(\lambda_*-) > \mathcal T''(\lambda_*+)$.
+
+\subsection*{The very sparse limit}
+As $\lambda\downarrow0$, write $\ell=\lambda/2$ and $L=\ln(1/\ell)$. The small part of the optimizing bipartition has mass asymptotic to $\ell^2/L$. Its row integral is asymptotic to $L/\ell$ and the large part has row integral asymptotic to $\ell$. More precisely,
+\begin{equation}\label{eq:small}
+ \mathcal T(\lambda)=\ell-\frac{\ell^2}2+\frac{\ell^2}{L}
+ -\frac{(2\ln L+1)\ell^2}{L^2}+o\!\left(\frac{\ell^2}{L^2}\right).
+\end{equation}
+
+To see this put $w=-\ln s$, $v=-\ln t$. Now $c\uparrow1$, $s\to0$, $t\to1$ and $h(t)\to1$ since $K(c)\to1$. Stationarity at $s$ gives
+\[
+ \frac{1}{s w^2}\sim h'(s)=\frac{h(t)}{1-t}\sim\frac1v .
+\]
+At $t$ we have
+\[
+ \frac{ce^v-1-v}{v^2}=h'(t)=\frac{h(s)}{1-s}\sim\frac1w,
+\]
+so $1-c\sim v^2/2$. The budget equation gives
+\[
+ v=\ell\left(1-s+\frac{v(1-t)}w\right).
+\]
+Hence $v\sim\ell$, and $s w^2\sim v$ implies $w-2\ln w=L+o(1)$, first giving $w\sim L$ and then $w=L+2\ln L+o(1)$. Substituting back,
+\[
+ v=\ell-\frac{\ell^2}{w^2}+o(\ell^2/w^2).
+\]
+The row integrals are $a=v/(1-s)$ and $b=w/(1-t)$, and the smaller mass is $a/(a+b)=\ell/b=\ell(1-t)/w$. Therefore
+\[
+ \begin{aligned}
+ \mathcal T(\lambda)&=1-t+\frac{\ell(1-t)}w(t-s)\\
+ &=\ell-\frac{\ell^2}{2}+\frac{\ell^2}w-\frac{\ell^2}{w^2}
+ +o(\ell^2/w^2).
+ \end{aligned}
+\]
+Using the expansion of $w$ gives~\eqref{eq:small}.
