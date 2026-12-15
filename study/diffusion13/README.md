@@ -8,6 +8,8 @@
 
 **2026 年 12 月 15 日续稿**　[第二轮中文导读](frontiers/README.md) · [英文稿](frontiers/frontiers.pdf) · [精确检验](frontiers/certificate.json)。续稿处理双向读取、叶片预算的精确首项与统一二阶项、移动容差、第一位披露的变分门槛和正环秩密度。独立运行 `python -B study/diffusion13/frontiers/verify.py` 即可检查新证据。下文所列页码与命令仍对应首稿。
 
+**第三轮**　[中文导读和证据范围](limits/README.md) · [42 页英文稿](limits/limits.pdf) · [精确计算](limits/certificate.json) · [形式化子结论](limits/formal/README.md)。新增树上最大覆盖差的二阶展开、临界点的环秩、正密度覆盖率界，以及梳状树中间精度的算术分界。先看英文稿第 2 页及定理 3、10、16、20、30。
+
 ## 建议阅读顺序
 
 1. 在浏览器中打开 `notes/Guide-zh.html`。另附的三页中文 PDF 采用同一份正文。

@@ -1,0 +1,157 @@
+\subsection{Sending an exact prefix and a rounded suffix}\label{sec:upper}
+
+We give the general suffix estimate first. Use $F_{-1}=0$,
+$\Delta_t=F_t-F_{t-1}$, $C_t=\Delta_t-p\Delta_{t-1}$ for $t\ge1$.
+The conditioning argument of~\cite[Section on weighted residuals]{frontiers}
+gives $\sum_{t\ge1}(t+1)p^{-t}|C_t|\le C_p$ for arbitrary seeds.
+Also $\Delta_t\le4p^t$, by summing paths at distance exactly $t$.
+
+Given $F_0,\ldots,F_q$ exactly, $0\le q\le T$, it suffices to spend
+\begin{equation}\label{eq:suffix}
+ \sum_{q<t\le T}(L-\lambda t-2\ln L)+O_p(L)
+\end{equation}
+nats on the rest. To see this, round $F_t/\eps$ to $a_t$ using a
+common tie rule, with $a_{-1}=0$. Through
+$D=\lceil(L+\ln(8/\alpha))/\lambda\rceil$, transmit
+$w_t=a_t-\operatorname{round}((1+p)a_{t-1}-p a_{t-2})$
+after the prefix. This recovers the rounded values recursively.
+Continuing constantly after $D$ costs at most $\eps/2$ in additional
+error by summing $4p^t$, so the total error is at most $\eps$.
+We have $|w_t-C_t/\eps|\le 3$. The last $D-T=O_p(\ln L)$
+coordinates each cost $O_p(\ln L)$ nats by the increment bound.
+For the intervening $l=T-q$ coordinates take disjoint unit cubes
+around the possible integer vectors. With weights $(t+1)p^{-t}$
+these cubes lie in an $\ell^1$ ball of radius $O_p(1/\eps)$,
+since the weights sum to $O_p(Tp^{-T})=O_p(1/\eps)$.
+Its log volume is at most
+\[
+ \sum_{q<t\le T}(L-\lambda t-\ln(t+1))-\ln(l!)+O_p(l).
+\]
+Here both $\ln(l!)$ and $\sum_{q<t\le T}\ln(t+1)$ are
+$l\ln L+O_p(L)$ uniformly, even at $l=0$, proving \eqref{eq:suffix}.
+
+\begin{proof}[Upper bound of Theorem~\ref{thm:rational}]
+At each target, arrival exactly at time $t$ is determined by a
+ball with at most $4t$ edges. Every contributing configuration has
+at least $t$ open edges. After division by $p^t$ the probability
+is an integer polynomial in $p$ of degree at most $3t$. Hence
+\[
+ z_t=2n v^{3t}C_t/p^t\in\mathbb Z,\qquad
+ \sum_{t\ge1}(t+1)v^{-3t}|z_t|\le 2n C_p .
+\]
+The known $F_0$ starts exact reconstruction. Put
+$q=\lfloor (L-\ln n)_+/(\lambda+3\ln v)\rfloor$.
+For large $L$ this is at most $T$. Through $q$, cubes of side one
+inflate this weighted ball by only $O_p(1)$ in radius. Their log
+count is at most
+\[
+ \sum_{t=1}^q(\ln n+3t\ln v-\ln(t+1))-\ln(q!)+O_p(q)
+ =\sum_{t=1}^q(\ln n+3t\ln v-2\ln L)+O_p(L).
+\]
+Adding \eqref{eq:suffix} saves
+$\sum_{t=1}^q(L-\ln n-(\lambda+3\ln v)t)$ from $E_p(L)$ up to
+$O_p(L)$. This proves the claimed bound.
+\end{proof}
+
+\subsection{Growth at the other algebraic roots}
+
+\begin{lemma}\label{lem:conj}
+For arbitrary comb layouts and $t\ge1$,
+$X_t=2n\Delta_t/p^t$ is an integer polynomial in $p$ of degree
+at most $3t$. Its evaluation at any fixed complex $z\notin\{0,1\}$
+satisfies
+\[
+ |X_t(z)|\le C_z n(t+1)^C
+    \max\{1,|1-z|,|z|,|z||1-z|^2\}^{t}.
+\]
+\end{lemma}
+\begin{proof}
+The configuration argument above proves the degree claim, and
+$|X_t(p)|\le 8n$. For the complex bound, fix an unseeded target.
+Inclusion-exclusion for the union of open seed paths leaves, after
+taking the increment, exactly the nonempty subsets of eligible seeds
+whose greatest distance from the target is $t$. Each term is a sign
+times $p$ raised to the number of distinct edges in the union.
+
+Order the distance-$t$ seeds and group subsets by their first selected
+one. Its path is mandatory, and earlier ties are excluded. Also fix
+the two extreme spine coordinates of the union, including the target
+coordinate when taking extrema. Fix the selection flags of all seeds
+at these two coordinates, at the target coordinate and at the
+mandatory source coordinate. There are polynomially many groups,
+including when some coordinates coincide. Discard any inconsistent
+flags. The fixed paths now cover the entire spine span, and include
+the $t$ mandatory edges. Outside the mandatory path the span adds
+$i$ spine edges. The chosen source is at
+horizontal distance at least $t-2$ and on its side any extension
+is bounded. More precisely, the two horizontal reaches are at most
+$t-b$ for target leaf indicator $b$, and the mandatory horizontal
+reach is $t-b-b'$ for source leaf indicator $b'$. If $b'=1$
+one extra edge on the source side is possible, so the bound
+$i\le t+1$ always suffices.
+
+Any remaining eligible seed inside the span, except excluded ties,
+is optional independently. A spine seed cancels the entire group.
+Otherwise each optional leaf adds a distinct pendant and gives a
+factor $(1-p)$ after summing its two choices. The surviving normalized
+terms are therefore of the form $\pm p^{i+O(1)}(1-p)^j$ with
+$0\le i\le t+1$ and $0\le j\le t+i+1$. The bounded extra power
+accounts for the fixed pendants. Maximizing the magnitude at $z$
+up to constant factors reduces to maximizing a linear function
+of $(i,j)$ over $0\le i\le t$, $0\le j\le t+i$ after taking logs.
+The four vertices give precisely the stated maximum. Sum over groups
+and targets.
+\end{proof}
+
+\input{algebraiclower}
+
+\subsection{The algebraic envelope}
+
+\begin{theorem}\label{thm:algebraic}
+Take a fixed algebraic irrational $p\in(0,1)$ of degree $d$, with $h_p$
+as in Lemma~\ref{lem:lattice}. Put $s_d=(L-d\ln n)_+$ and, for $k\ge1$,
+$s_k'=(L-\ln n-(d-1)\ln k)_+$. For fixed $r\ge1$ one has
+\begin{align}
+ b_p&\le E_p(L)-\frac{s_d^2}{2(\lambda+h_p)}
+                    +O_p(L+s_d\ln L), &&0\le k\le n,\label{eq:alg-up}\\
+ b_p&\ge E_p(L)-\frac{(s_k')^2}{2(\lambda+h_p)}
+                    -O_{p,r}(L+s_k'\ln L), &&C_p L^3\le k\le n.
+                    \label{eq:alg-down}
+\end{align}
+Here $C_p$ is sufficiently large. In particular for $k=n$ in this
+last range the same quadratic correction holds on both sides. For
+$k=n$, the full expansion $E_p(L)+O_{p,r}(L)$ holds along a sequence
+exactly when $s_d=O(\sqrt L)$, with the error constant allowed to
+depend on the bound for $s_d/\sqrt L$.
+\end{theorem}
+\begin{proof}
+First $h_p>0$. If $a=1$ and all other roots have modulus at most
+one, the product of the roots has absolute value less than one,
+contradicting integrality and nonvanishing of the constant term.
+Set $q=\lfloor s_d/(\lambda+h_p)\rfloor\le T$ for large $L$.
+Transmit $X_t$ exactly through $q$. By Lemma~\ref{lem:conj} and the
+coset calculation in Lemma~\ref{lem:lattice}, the possible conjugate
+tuples belong to at most $O_p(a^{3t})$ translates of a fixed lattice,
+and lie in a box of volume at most
+$C_p n^d(t+1)^{C_p}\prod_{z\ne p}R_z^t$. All side lengths can be
+taken at least one, so tiling with fixed cells bounds the point count
+per translate by a constant times this volume. The finitely many
+degrees $3t<d-1$ only require the base lattice. Thus the log count
+is at most $d\ln n+h_pt+O_p(\ln(t+1))$ per coordinate. Combine
+with \eqref{eq:suffix}. The sum of savings is
+$s_d^2/(2(\lambda+h_p))+O_p(L+s_d\ln L)$, giving \eqref{eq:alg-up}.
+
+For the lower bound let $M=\delta_p k/T^2$ with $\delta_p>0$ small.
+At each sufficiently large $t\le T$ use Lemma~\ref{lem:lattice} at
+$m=t-4$. The total reserved length and leaf count are both
+$O_p(T^3+MT^2)$, since the sparse set uses $O(t)$ positions and only a bounded number of coefficients per
+deadline need range $O_p(M)$. Choose $\delta_p$ small and $C_p$ large
+to meet both budgets. Apply \eqref{eq:combined} with
+$A_t=(d-1)\ln M+(t-4)h_p$. The positive parts have intercept
+$L-\ln n-(d-1)\ln k+O_p(\ln L)$ and slope $-(\lambda+h_p)$,
+giving \eqref{eq:alg-down} by integration. The case $n\ge e^L$
+uses the spine-only bound. Finally $s_d=O(\sqrt L)$ implies $n$
+grows exponentially in $L$. If $s_d/\sqrt L$ is unbounded, pass to
+a subsequence on which it diverges. The loss in \eqref{eq:alg-up}
+then dominates both $L$ and $s_d\ln L$.
+\end{proof}

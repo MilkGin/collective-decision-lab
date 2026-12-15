@@ -1,0 +1,370 @@
+\section{An exact extremum on trees and constructions with cycles}\label{sec:stars}
+
+For $2\eps=p-\lambda\ln N/N$, let $Q_N(\lambda)$ be the least
+cycle rank among connected simple graphs on $N$ vertices for which
+two layouts with the same histogram have a gap strictly greater than
+$2\eps$ at some deadline. Then $Q_N(\lambda)/\ln N\to C(\lambda)$
+for fixed $\lambda\ge0$ by~\cite[Theorem 7]{frontiers}. In this
+part, $L$ denotes a failure exponent and $\lambda$ the tolerance
+parameter. Both symbols change meaning in Section~\ref{sec:path}.
+
+Use the finite blocks of~\cite[Theorem 7]{frontiers}. A block has a
+vertex $h$, two seed sets $A,B$ with equal radius-$r$ histograms, and
+a deadline $t$ with $2r\le\operatorname{dist}(A,h)\le t-1$ and
+$\operatorname{dist}(B,h)\ge t$. Let $Q$ be the cycle rank,
+$L=-\ln\Pr(D_A(h)>t-1)$ and
+\[
+ D=\sum_{v\ne h}\big[\Pr(D_A(v)\le t)-\Pr(D_B(v)\le t)-p\big].
+\]
+Here $D_X$ denotes open distance to $X$. Recall that
+$\Lambda=\inf_{Q=0}(-D/L)$ and
+$C(\lambda)=\inf_{D+\lambda L>0}Q/L$. In particular these are
+optimization problems over graphs of arbitrary finite size.
+
+\begin{theorem}[The tree extremum at one half]\label{thm:tree-exact}
+For $p=1/2$ and $r=1$,
+\[
+ \Lambda=\frac{2}{\ln(8/5)}.
+\]
+Consequently if $M_N$ is the maximum same-histogram coverage gap on
+$N$-vertex trees, over all deadlines, then
+$N(1/2-M_N)/\ln N\to 2/\ln(8/5)$ under the characterization of
+\cite[Theorem 7]{frontiers}. The lower bound holds for arbitrary seed
+sets, including seeds at internal vertices. Leaf seeds suffice
+asymptotically for the upper bound.
+\end{theorem}
+
+\subsection{An asymmetric placement of auxiliary seeds}
+
+We first give an upper construction for arbitrary $p$ and $r=1$.
+Fix an integer $s\ge1$. A branch at a hub is a vertex joined to the
+hub and to $s$ private leaf tips. Put $m$ main branches at each
+of two hubs $h,u$. Put $l=\lceil\sqrt m\rceil$ auxiliary branches
+at each of $u,v$, where $v$ is a third hub. Join $h$ to $u$ and $u$
+to $v$ by paths of length six with disjoint interiors. Use $t=4$.
+In $A$ seed every tip in the main branches of $h$ and in the auxiliary
+branches of $u$. In $B$ seed every tip in the main branches of $u$
+and in the auxiliary branches of $v$. Only the marked tips and their
+parents see marks in their one-balls, so the histograms agree.
+
+Put $F_s=1-(1-p)^s$ and $k_s=-\ln(1-pF_s)$. The exponent at $h$
+equals $mk_s$. In $A$ the main branches of $h$ have the same total
+expected coverage as the main branches of $u$ in $B$, since the
+unmarked auxiliary branches cannot affect their activation.
+In $A$ the auxiliary branches of $u$ reach $u$ by time two with
+probability $1-e^{-lk_s}$. Independently of this event, the path
+from $u$ to each main branch vertex or tip has length one or two.
+No main branch of $h$ is reached by $B$. The remaining vertices
+number $O_s(l+1)$. Therefore
+\[
+ -D\le 2mp(1+s)-m(1-e^{-lk_s})(p+sp^2)+O_s(l+1).
+\]
+This gives $\Lambda\le[p+sp(2-p)]/k_s$. Taking $s=2$ at $p=1/2$
+yields $2/\ln(8/5)$. The same construction with $s=1$ gives a
+strictly larger upper bound, $5/[4\ln(4/3)]$.
+
+\subsection{A lower bound for every tree block}
+
+Throughout the proof let $p=1/2$, $r=1$, $K=2/\ln(8/5)$ and
+$f(j)=1-2^{-j}$. Root the tree at $h$. For each $v\ne h$, write
+$c$ for its number of children, $a$ for the indicator that its parent
+belongs to $A$, $b$ for its number of children in $A$, and $k$ for
+its number of neighbors in $B$. These letters are local to $v$.
+The following two weights depend only on the number of neighbors and
+the number of marked neighbors:
+\[
+ \phi_c(j)=
+ \begin{cases}
+  1/2 & j=1\le c,\\
+  5/8 & 2\le j\le c,\\
+  0 & \text{otherwise},
+ \end{cases}
+ \qquad
+ \beta_c(j)=
+ \begin{cases}
+  2^{-j-1}&1\le j=c,\\
+  0&\text{otherwise}.
+ \end{cases}
+\]
+The histogram permits us to replace a sum of $f(k)+\phi_c(k)$
+over nonseeds of $B$ by the sum of $f(b+a)+\phi_c(b+a)$ over
+nonseeds of $A$. In both sums $h$ may be omitted since it has no
+marked neighbor. For nonroots $c$ is just degree minus one.
+
+\paragraph{Lower estimates in layout \(B\).}
+A nonseed with $k$ marked neighbors is reached by step one with
+probability $f(k)$. Call such a vertex a terminal when $k=c\ge1$,
+so it has exactly one nonseed neighbor. These terminals cannot be
+adjacent to $h$ since $\operatorname{dist}(B,h)\ge3$.
+We assign each terminal the bonus $\beta_c(k)$ beyond the step-one
+count, with one exception. If two terminals are each other's unique
+nonseed neighbor and have $k,j$ seed neighbors, subtract
+$2^{-k-j-1}$ from the bonus of \emph{each}. Write $\beta'_v$ for
+this adjusted bonus, zero for other nonseeds.
+
+To check the assignment, a paired terminal gains at least
+$2^{-k-1}f(j)$ by step two. Group all other terminals by their
+unique nonseed neighbor $y$, which is neither a terminal nor $h$.
+Let $d$ count the seeds adjacent to $y$. Write $k_i$ for the seed
+counts of the grouped terminals and $P=\prod_i(1-f(k_i)/2)$.
+Beyond step one the gain at $y$ is at least $2^{-d}(1-P)$.
+At terminal $i$ the gain by step three is at least
+\[
+ 2^{-k_i-1}\left(1-2^{-d}\frac{P}{1-f(k_i)/2}\right).
+\]
+These expressions use disjoint edge sets on the separate branches.
+The gain at $y$ covers the shortfall of the terminals because
+$1-P\ge\sum_i(f(k_i)/2)P/(1-f(k_i)/2)$ by counting exactly one
+successful branch, and $f(k_i)\ge 2^{-k_i}$. The charged vertices
+are disjoint between groups. This proves that the sum of the adjusted
+bonuses is available for every $t\ge3$.
+
+\paragraph{Upper estimates in layout \(A\).}
+Force $h$ active and allow unlimited time. This can only increase
+coverage outside $h$. Let $u_v$ be the probability of connection
+to an $A$-seed within the subtree rooted at $v$, and $y_v$ the
+probability the parent connects to a seed or $h$ outside this subtree.
+For $v\notin A$, writing $w_i$ for the $u$-values at its nonseed
+children, we have
+\[
+ u_v=1-2^{-b}\prod_i(1-w_i/2),\qquad
+ \Pr(v\text{ active})=u_v+(1-u_v)y_v/2 .
+\]
+Its contribution to $1/2$ minus forced coverage is therefore
+$-u_v/2+(1-u_v)(1-y_v)/2$. Group the positive summands at their
+parents. At a nonseed parent $v\ne h$ their sum is at least
+\[
+ W_v=\frac14\,2^{-b}\sum_i(1-w_i)\prod_{j\ne i}(1-w_j/2).
+\]
+Indeed the probability of no activation from above $v$ is at least
+$1/2$, and all remaining incoming branches except the one under
+consideration must fail. This remains true when the parent of $v$
+is seeded. In fact the grouped amount is exactly $(2-y_v)W_v$, since the
+external edge into $v$ supplies activation with probability $y_v/2$.
+The improvement $(1-y_v)W_v$ will matter in Section~\ref{sec:finite}.
+
+\paragraph{Local accounting.}
+The two seed counts agree. The $B$ seeds each contribute one and
+the $A$ seeds each contribute $-1/2$ to the lower bound on $-D$.
+Reassign their net half per seed to the parent of each $A$ seed.
+No such parent is $h$. Use the histogram replacement above, adding
+and subtracting $\phi_c(k)$ in the $B$ nonseed sum. Temporarily use the unadjusted bonus. Then $-D$ plus the total
+pair deductions is at least the sum over nonroots of
+\begin{equation}\label{eq:star-credit}
+ R_v=\frac b2+
+ {\bf1}_{v\notin A}\left[f(b+a)+\phi_c(b+a)-u_v/2+W_v\right]
+ +{\bf1}_{v\notin B}\left[\beta_c(k)-\phi_c(k)\right].
+\end{equation}
+We will pass the following amount $T_v$ to the parent, using the first
+applicable case:
+\[
+ T_v=
+ \begin{cases}
+  0 &v\in A,\\
+  1/2 &\text{the parent belongs to }A,\\
+  K[-\ln(1-u_v/2)] &\text{the parent is }h,\\
+  3u_v/2 &\text{otherwise}.
+ \end{cases}
+\]
+We check the sum of the balances $R_v+\sum_{x\text{ child of }v}T_x-T_v$,
+before adding the improvement to $W_v$. All transfers cancel except
+those to $h$. For later use let $J_v$ denote this balance. Since
+\[
+ G_c=\max_{0\le j\le c+1}(\phi_c(j)-\beta_c(j))=
+ \begin{cases}
+ 0&c=0,\\ 1/4&c=1,\\ 1/2&c=2,\\ 5/8&c\ge3,
+ \end{cases}
+\]
+we may use $-G_c$ for the last term.
+
+\paragraph{Vertices seeded in \(A\).}
+Here the balance is at least $c/2-G_c\ge c/4$ by the receipts and
+the first term of~\eqref{eq:star-credit}. The sum of $c$ over $A$
+seeds equals that over $B$ seeds by the degree histogram. Each
+terminal pair in $B$ consumes a different child incidence of a $B$
+seed, since the upper terminal has its parent in $B$. The deduction
+for the two terminals together is $2^{-k-j}\le1/4$. Thus the seed
+balances pay all deductions.
+
+\paragraph{Nonseeds of \(A\) below depth one.}
+Substitute $-G_c$ for the final term of the balance.
+It is affine separately in every $w_i$. Its minimum over the cube
+is attained at a vertex, by minimizing in one coordinate at a time.
+With $z$ ones and $m=b+z$ the needed inequality is
+\begin{align}
+ &b/2+f(b+a)+\phi_c(b+a)+3z/2+(c-m)2^{-m}/4 \nonumber\\
+ &\hspace{18mm}\ge G_c+f(m)/2+
+  \begin{cases}3f(m)/2&a=0,\\1/2&a=1.\end{cases}
+ \label{eq:star-scalar}
+\end{align}
+For $a=0$, the right side is at most $21/8$.
+The cases $z\ge2$, $z=1,b\ge1$, or $b\ge3$ have left side at
+least $3$. For $z=0,b=2$ use $19/8\ge5/8+2f(2)$.
+The remaining cases reduce to $c/4\ge G_c$ when $m=0$ and
+$3/2+(c-1)/8\ge G_c+1$ when $m=1$.
+For $a=1$, the right side is at most $13/8$. If $z\ge1$ or
+$b\ge2$, the left side is at least $15/8$. The two remaining cases,
+$z=0$ with $b=0,1$, follow by substitution using $c\ge b$.
+
+\paragraph{Children of \(h\).}
+Such a vertex is outside both seed sets and has no $B$ neighbor.
+Put $g(u)=-K\ln(1-u/2)$. For every $b\le c$,
+\[
+ b/2+f(b)/2+\phi_c(b)\ge g(f(b)).
+\]
+For $b=0,2$ there is equality. For $b=1,3$ the comparisons reduce
+to $(4/3)^8<(8/5)^5$ and $(16/9)^{32}<(8/5)^{41}$, respectively.
+For $b\ge4$ the left side is at least $99/32> K\ln 2$ since
+$2^{64}<(8/5)^{99}$.
+The factor $1-u_v/2$ is at least
+$(1-f(b)/2)\prod_i(1-w_i/4)$, by positive association of the events
+that the common edge to $h$ and the respective incoming routes do
+not jointly succeed. Equivalently, apply
+$(1+xy)/2\ge(1+x)(1+y)/4$ repeatedly for $x,y\in[0,1]$.
+Consequently $g(u_v)\le g(f(b))+\sum_i g(w_i/2)$.
+Convexity gives $g(w_i/2)\le w_i g(1/2)\le 5w_i/4$.
+Since $(u_v-f(b))/2\le\sum_i w_i/4$, the receipts $3\sum_i w_i/2$
+pay the entire increase. This proves nonnegative balance at depth one.
+
+Summing yields $-D\ge\sum_{v\text{ child of }h}g(u_v)$.
+The branches are independent, and their unlimited-time success
+probability can only exceed that available by $t-1$. Thus the sum is
+at least $KL$. This proves Theorem~\ref{thm:tree-exact}. \hfill$\square$
+
+\subsection{Sharing edges at the far boundary}\label{sec:boundary}
+
+Write $\kappa_j=-\ln(1-p^j)$ and $\alpha=1-p$. One way to economize
+on cycles is to use a single edge to balance the visible degrees of
+two vertices in the region seeded by $B$. A second saving comes from
+using leaves for the first layer of the input.
+
+\begin{theorem}[Upper bounds for the rank threshold]\label{thm:rank-star}
+For all $p,r$ as above,
+\[
+ C(0)\le
+ \frac{2(2r-1)}{\kappa_1}+\frac{1+p/2}{\kappa_2}.
+\]
+If $\alpha>\kappa_2/\kappa_1$ this improves to
+\[
+ C(0)\le
+ \frac{2(2r-2)+1/2}{\kappa_1}+\frac{1+p/2}{\kappa_2}.
+\]
+In particular, for $p=1/2$ and $r=1$,
+\[
+ C(\lambda)\le
+ \left(\frac{1}{2\ln 2}+\frac{5}{4\ln(4/3)}\right)
+ \left(1-\frac{\lambda\ln(8/5)}{2}\right)_+ .
+\]
+The prefactor is approximately $5.06642$.
+\end{theorem}
+
+\begin{proof}
+Put $a=2r-1$, $t=a+3$, and choose $\sigma\in\{0,1\}$ with
+$\alpha>\sigma\kappa_2/\kappa_1$. Fix
+$0\le x<\alpha-\sigma\kappa_2/\kappa_1$. As $s\to\infty$ set
+\[
+ d=\lceil s\kappa_1/\kappa_2\rceil,\qquad
+ d'=d-\lfloor xd\rfloor,\qquad n=2d,\qquad l=\lceil\sqrt s\rceil.
+\]
+Build two families, left and right, of $n$ copies each. A copy has
+layers $1,\ldots,a$ of size $s$, with all edges between consecutive
+layers. For $\sigma=0$ add layer zero of size $s$ with all edges to
+layer one. For $\sigma=1$ instead give each vertex of layer one $s$
+private leaf neighbors, whose union forms layer zero. Mark layer
+zero of every left copy in $A$ and of every right copy in $B$.
+
+Call layer $a$ the terminal layer. Give each left terminal $d$
+paths of length two to the common $h$, with distinct interior vertices
+called targets. For the right copies, split the $n$ indices into
+two classes of size $d$. At each terminal position use
+the same simple $d'$-regular bipartite graph between the two
+classes, joining only vertices at that position. Use cyclic shifts
+$0,\ldots,d'-1$ modulo $d$, so each such graph is connected for
+large $s$. Add $d-d'$ unmarked leaves at each right terminal.
+
+At each right terminal and, when $\sigma=1$, at each right
+layer-one vertex, attach $l$ private paths of length $2r$ with tips
+seeded in $A$. Count coincident attachment sites only once. At the
+corresponding left sites attach $l$ compensating unmarked paths of
+length $2r$. At a new vertex $w$ add an equal number of paths of
+length $2r$ with tips seeded in $B$. Connect $w$ to $h$ by a path of length $2t+3$. For each of the
+$s$ terminal positions connect its vertex in the first right copy to
+$h$ by another such path and add a compensating leaf at the corresponding
+left vertex. All path interiors are private. These connections ensure
+connectedness even if $\sigma=a=1$.
+
+We verify the histogram with induced balls. Around layer zero of a
+copy, the subgraph within distance $2r$ consists of the layers and
+one additional step from their terminals, together with the
+visible initial segments of any paths attached earlier at layer one.
+The external terminal neighbors are distinct and pairwise nonadjacent. In particular the horizontal
+edges to other right copies give different neighbors at different
+positions, all in the opposite class. The subgraphs on the two sides
+thus match, including the extra leaf or path step at the first copy.
+Each auxiliary tip has a length-$2r$ path as its entire $2r$-ball.
+Different groups of marks (one layer zero or one auxiliary tip)
+are at distances greater than $2r$ from one another, even across
+layouts. Therefore the roots whose $r$-balls see each group can be
+matched, together with their unmarked versions. All other roots see
+no change. Also $\operatorname{dist}(A,h)=a+2=t-1$ and
+$\operatorname{dist}(B,h)>t$.
+
+Only shortest paths within a left copy followed by a target can
+deliver to $h$ by $t-1$. For one copy, let $x_j$ be the number
+of vertices reached along forward edges in layer $j$, and put
+$x_0=s$ even in the leaf version. For fixed sets of reached vertices
+in layers $1,\ldots,a$, failure requires the closure of
+$\sum_{j=0}^{a-1}x_j(s-x_{j+1})$ edges and failure of $d x_a$
+independent two-edge paths. The first term $s(s-x_1)$ counts the
+same number of edges in both versions. Since
+$x_j(s-x_{j+1})\ge s(x_j-x_{j+1})$ and
+$d\kappa_2\ge s\kappa_1$, this event has probability at most
+$e^{-s^2\kappa_1}$. There are at most $2^{as}$ choices of the sets.
+Closing just the first layer of edges suffices for failure. Independence
+between copies gives
+\[
+ n(s^2\kappa_1-as\ln2)\le L\le ns^2\kappa_1 .
+\]
+
+Every left terminal has $s$ edge-disjoint input paths of length
+$a$ and hence is reached by $a$ with probability $1-o(1)$ in $A$.
+The other copies reach $h$ by $t-1$ with probability $1-o(1)$.
+Both events avoid the two edges at a given target, so that target
+is reached in $A$ with probability at least $1-\alpha^2-o(1)$ and
+is unreachable in $B$. Each right terminal is reached in $A$ by
+time $2r$ with probability $1-o(1)$ via its auxiliary paths.
+Consequently each unmarked leaf there contributes at least
+$-p-o(1)$ to $D$, since its $B$ probability is at most $p$.
+When $\sigma=1$ we must also account for $ns^2$ pairs of layer-zero
+leaves. Each left leaf contributes $1-p$, and the right leaf is
+seeded in $B$. The auxiliary paths at layer one give the right
+leaf probability at least $p-o(1)$ of being reached in $A$ by $t$.
+All other vertices number $o(ns^2)$. The resulting counts are
+\begin{align*}
+ D&\ge nsp\,[\alpha d-(d-d')-\sigma s]-o(ns^2),\\
+ Q&=2n(a-\sigma)s^2+ns(d+d'/2)+o(ns^2).
+\end{align*}
+For the rank, the targets each add two edges and one vertex,
+the horizontal edges number $nsd'/2$, and private leaves and
+paths cancel up to the $O(s)$ joining paths.
+
+The strict bound on $x$ gives $D>0$ for large $s$. Thus
+\[
+ C(0)\le \frac{2(a-\sigma)}{\kappa_1}
+          +\frac{3-x}{2\kappa_2}.
+\]
+Taking $x\uparrow\alpha-\sigma\kappa_2/\kappa_1$ proves both bounds.
+
+At $p=1/2$, $r=1$, both this construction and the extremal tree
+sequence use $t=4$. Join copies of each kind at $h$. The histogram
+is preserved since only the ball at $h$ changes and it sees no mark.
+The exponents and ranks add. Surpluses are superadditive since $B$
+cannot reach any other copy by the deadline and $A$ can only gain.
+For $\lambda>0$ choose any $0<f<1$ with $f\Lambda<\lambda$. By
+integer replication one can make the fraction of the total exponent
+supplied by trees arbitrarily close to $f$. Using trees with
+$-D/L$ sufficiently close to $\Lambda$ gives $D+\lambda L>0$ for
+the joint block. Its rank per unit exponent approaches at most
+$1-f$ times the cyclic upper bound. Taking
+$f\uparrow\min(1,\lambda/\Lambda)$ proves the last assertion.
+\end{proof}

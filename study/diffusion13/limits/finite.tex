@@ -1,0 +1,248 @@
+\section{The second tree term and the rank at equality}\label{sec:finite}
+
+The limiting tree coefficient alone leaves an ambiguity when the
+loss tolerance is set exactly at that coefficient. Resolving it
+requires accounting for the probability that a second hub fails.
+
+\begin{theorem}\label{thm:critical}
+At $p=1/2$ and $r=1$, put $K=2/\ln(8/5)$ and $H=1/(2\ln 2)$.
+Then, as $N\to\infty$,
+\begin{align}
+ N(1/2-M_N)&=K\ln N+H\ln\ln N+O(1),\label{eq:second-tree}\\
+ Q_N(K)&=\Theta(\ln\ln N).\label{eq:critical-rank}
+\end{align}
+More generally at $2\eps=1/2-(K\ln N+\mu\ln\ln N)/N$ for fixed
+$\mu$, the least rank forcing a bit is $\Theta(\ln\ln N)$ for
+$\mu<H$, bounded for $\mu=H$, and eventually zero for $\mu>H$.
+\end{theorem}
+
+\subsection{A construction using common seeds}
+
+Join $h$ and $u$ by a path of length six. At each put $m$ branches
+with two leaf tips, as in Section~\ref{sec:stars}. Seed the tips at
+$h$ only in $A$ and at $u$ only in $B$. At $u$ add $l$ more leaves
+seeded in \emph{both} layouts. Use $t=4$. The one-ball histograms
+match, since only the main tips and their parents change. Pad with
+unmarked leaves at $h$. Optionally replace $2q$ padding leaves by
+$q$ triangles, by joining disjoint pairs. This adds exactly $q$ to
+the rank and preserves histogram equality.
+
+Take $m=\lceil\ln N/\ln(8/5)\rceil$ and $l=\lceil\log_2 m\rceil$.
+The failure probability at $h$ in $A$ by time two is $(5/8)^m\le1/N$.
+The failure probability at $u$ in $A$ by time one is $2^{-l}\le1/m$.
+In each layout its own marked branches contribute $2+7/8+O(1/m)$
+per branch. Indeed the parent has three possible open incoming
+edges, and the other $m-1$ branches activate its hub by time two
+except with probability at most $(5/8)^{m-1}$. In $A$ an unmarked
+branch at $u$ contributes at least $(1-2^{-l})(1/2+2/4)$ in
+expectation. No branch at $h$ is reached in $B$. Thus the $6m$
+main vertices have deficit $2m+O(1)$ from half their count.
+The common leaves cost $l/2$. The path costs $O(1)$.
+Each plain padding leaf contributes $1/2$ to the gap up to a total
+$O(1)$ loss. At a triangle vertex the direct and two-edge routes
+give success $5/8$ conditional on timely activation of $h$, so
+\[
+ N(1/2-F_4(A)+F_4(B))\le K\ln N+H\ln\ln N-q/4+O(1)
+\]
+uniformly for $q=O(\ln\ln N)$. This gives all the requisite upper
+constructions, using a sufficiently large additive constant in $q$
+to enforce strict separation.
+
+\subsection{A bound stable under removal of cycles}
+
+\begin{lemma}\label{lem:ghost}
+Every block at these parameters, of rank $Q$ and exponent $L>0$,
+satisfies
+\[
+ -D+3Q\ge K L,\qquad -D+3Q\ge K L+H\ln L-O(1).
+\]
+\end{lemma}
+\begin{proof}
+Choose a spanning tree containing all edges at $h$, possible since
+they form a star. For every removed edge attach one new leaf at
+each former endpoint. Seed all these leaves in $A$ and none in $B$.
+Original degrees and the entire rooted star at $h$ are unchanged.
+We use this new tree only for the upper estimate in $A$. For the lower
+estimate in $B$ keep the original graph. In particular, $c$ is the
+original degree minus one at a nonroot, $k$ is its original number
+of $B$ neighbors, and $a,b,u_v,y_v,W_v$ refer to the new tree.
+No new seed is nearer to $h$ than distance two.
+
+At an original target, condition on the retained edge states. An
+original open route either stays in the tree or has a last removed
+edge. From that edge onward it is covered by the corresponding new
+seed if its pendant is open. First couple both new pendants to the
+removed edge. Then make them independent. For a fixed target and
+deadline this second change can only increase the probability of
+arrival, since conditional on the tree we need the union over the
+eligible pendant indicators. This argument is marginal for each
+target. Thus the new failure exponent $L'$ satisfies $L'\ge L$.
+
+\paragraph{The size of the available excess.}
+The lower estimate for $B$ in Section~\ref{sec:stars} remains valid
+on the original graph. The two-step routes through grouped terminals
+use disjoint edge sets even if they share a source, and the third-step
+edge to a terminal is independent of the routes through the others.
+Each pair still uses a distinct child incidence at a $B$ seed in
+the chosen spanning tree. Indeed the first vertex of the pair
+encountered on a tree path from $h$ must be entered from a seed,
+since their only nonseed neighbor is each other.
+
+Use the original seed count on both sides and sum only over original
+vertices. All new leaves are $A$ seeds, hence supply no transfer or
+$W$ term. To include them in the $b/2$ receipts costs exactly $Q$.
+For the histogram replacement the original sums of $f+\phi_c$ over
+nonseeds agree. At an original nonseed each replaced incidence can
+only increase its number of $A$ neighbors by zero or one. Each unit
+increase raises $f+\phi_c$ by at most one. Let $d_v$ count deleted
+incidences at $v$ and let $e_v$ be the change in $f+\phi_c$ there,
+set to zero at original $A$ seeds and at $h$. The cost is
+$\sum_v e_v\le\sum_v d_v=2Q$. We only compare the triples
+(root mark, degree, marked-neighbor count). An induced ball can
+change at other vertices when an edge between neighbors is removed.
+
+Write $P$ for the sum of the deductions over all terminal pairs,
+and $V=\sum_{v\in A}c_v=\sum_{v\in B}c_v$ over original seeds.
+The new leaves have $c=0$. Putting $S=-D-KL'+3Q$ gives
+\begin{equation}\label{eq:slack}
+ S\ \ge\ (V/4-P)+\sum_v(d_v-e_v)+
+ \sum_{v\ne h,\ v\notin A}\big[J_v+(1-y_v)W_v\big]\ \ge\ 0 .
+\end{equation}
+Indeed the root transfers sum to at least $KL'$. This proves the
+first inequality. We next quantify the slack.
+
+We record two strictness facts from the local inequalities.
+For a nonseed below depth one and $c\ge1$, the corner slack in
+\eqref{eq:star-scalar} is at least $1/8$ if $b+a>0$ or $z>0$.
+For $m=b+z\ge6$ the left side alone is at least $3$.
+For $m\le5$ it suffices to substitute $m\le c\le\max(3,b+a,m)$,
+since thereafter only the positive linear term in $c$ varies.
+The minimum over these cases is $1/8$, also checked in
+\texttt{formal/tree.smt2}. In addition, the slack is at least
+$b/2-21/8$. Multi-affine interpolation means averaging over
+independent Bernoulli corners of means $w_i$, so a positive corner
+margin holds in proportion to its corner probability.
+
+For a child of $h$, the proof at depth one retains at least
+\[
+ W_v+(5/4-g(1/2))\sum_i w_i+
+ \big[b/2+f(b)/2+\phi_c(b)-g(f(b))\big].
+\]
+The middle coefficient is strictly positive. The bracket is strictly
+positive except for $b=0,2$, and grows at least linearly for large $b$.
+In particular a nonseed with $c=b+a=1$ at any depth costs a fixed
+positive amount.
+
+In fact $Q=O(S)$. When $d_v\ge2$, $e_v\le13/8$ gives
+$d_v-e_v\ge3d_v/16$. For $d_v=1$, a change smaller than one is
+at most $1/2$, by inspecting $f+\phi_c$. Equality $e_v=1$ requires
+an originally unmarked neighborhood at a nonseed with $c\ge1$.
+The new leaf gives $b=1$ there and hence a uniform positive balance,
+also at depth one. These charges use distinct vertex terms of
+\eqref{eq:slack}. This estimate is only used for counting exceptions.
+The original inequality remains available in full.
+
+By the histogram comparison there are $O(S)$
+nonseeds with $c=k=1$ in $B$. Only pairs of two such vertices can
+deduct the full $1/4$, while all other pairs deduct at most $1/8$.
+There are at most $V$ pairs. Hence $P\le V/8+O(S)$ and
+\eqref{eq:slack} gives $V=O(S)$.
+
+\paragraph{Many terminals must have a reliable parent.}
+At depth one the total of $\sum_i w_i$ is $O(S)$, and the sum of
+$b$ over vertices with $b\ne2$ is $O(S)$. Vertices with $b=2$
+and $c>2$ also number $O(S)$. Indeed if $\sum_i w_i\le1/2$,
+one term in $W_v$ is bounded below by an absolute positive constant,
+using $\prod(1-w_i/2)\ge1-\sum w_i/2$. For the others use the
+sum of the $w_i$. Since $L'\le\sum_{v\sim h}-\ln(1-u_v/2)$ and
+$u_v\le f(b)+\sum_i w_i/2$, it follows that at least
+$c_0 L'-O(S)$ children of $h$ have $c=b=2$ for some $c_0>0$.
+Here $-\ln(1-u/2)\le u\ln 2$ on $[0,1]$.
+
+The histogram comparison produces at least $c_0 L'-O(S)$ nonseeds
+in $B$ with $c=k=2$, necessarily at depth at least two.
+Discard those in $A$ or whose parent is in $A$. Their number is
+$O(V)$ by the degree sum and the child count at seeds. Of the
+remainder, only $O(S)$ have $b>0$ or $\sum_i w_i>1/2$, by the
+corner margin. Indeed the probability of at least one unit corner
+entry is $1-\prod_i(1-w_i)\ge1-e^{-\sum_i w_i}$.
+Every retained vertex $v$ has $W_v\ge 1/4$ by substituting two
+children with $w_1+w_2\le1/2$.
+
+Let $X$ be the maximum $J_u$ over nonroot nonseeds in $A$'s layout,
+taking zero for an empty set. At the parent $u$ of a retained $v$,
+the balance formula gives
+\[
+ X\ge J_u\ge b/2+3\sum_i w_i/2-5,
+\]
+where $b,w_i$ now refer to $u$. Indeed the outgoing transfer is at
+most $K\ln2<3$, and the other negative terms total at most $1/2+5/8$.
+The probability that $u$ fails to activate without the branch through
+$v$ satisfies
+\[
+ 1-y_v\ \ge\ 2^{-1-b}\prod_i(1-w_i/2)
+ \ \ge\ 2^{-1-b-\sum_i w_i}\ \ge\ 2^{-11-2X}.
+\]
+For the first inequality close the incoming edge from above and
+require failure of every child branch, even the omitted one.
+The second uses concavity of $\ln(1-w/2)$ on $[0,1]$.
+
+If $S$ exceeds a sufficiently small fixed multiple of $L'$, we
+have $S\ge H\ln L'-O(1)$ immediately. Otherwise a fixed positive
+multiple of $L'$ vertices were retained. In \eqref{eq:slack} the
+maximum balance and the improvements to the $W_v$ occur as distinct
+summands. Hence
+\[
+ S\ge X+c_1 L'2^{-2X}\ge H\ln L'-O(1),
+\]
+where the last inequality follows by minimizing over real $X$.
+Substituting $S$ and using $L'\ge L$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:critical}]
+For a tree extremizer, or for a least-rank witness in the indicated
+window, the construction ensures rank $O(\ln N)$ and gap
+$G\ge1/2-O(\ln N/N)$. The truncation and leaf deletion argument in
+\cite[proof of Theorem 7]{frontiers} supplies a block of the same
+rank with $L\ge\ln N-O(\ln\ln N)$ and
+$D\ge N(G-1/2)+c N e^{-L}-O(1)$ for a fixed $c>0$. Thus
+\[
+ N(1/2-G)\ge K L+cN e^{-L}+H\ln L-O(Q+1)
+ \ge K\ln N+H\ln\ln N-O(Q+1).
+\]
+The last step minimizes the first two terms in $L$. At $Q=0$
+this gives the missing tree bound. A strict witness for $\mu<H$
+must therefore have $Q=\Omega(\ln\ln N)$. This completes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:slope}
+At $p=1/2,r=1$, let $U_0=1/(2\ln2)+5/(4\ln(4/3))$. Then
+\[
+ \frac{(K-\lambda)_+}{3}\le C(\lambda)
+ \le U_0\big(1-\lambda/K\big)_+ .
+\]
+In the narrower window of Theorem~\ref{thm:critical}, for $\mu<H$
+and least rank $q_N$, one has
+\[
+ \frac{H-\mu}{3}\le\liminf\frac{q_N}{\ln\ln N}
+ \le\limsup\frac{q_N}{\ln\ln N}\le\frac{U_0}{K}(H-\mu).
+\]
+\end{corollary}
+\begin{proof}
+Use the first inequality of Lemma~\ref{lem:ghost} in the variational
+definition and Theorem~\ref{thm:rank-star} for the upper bound.
+For the finer lower bound the lemma gives $-D+3q_N\ge KL+H\ln L-O(1)$.
+For the upper bound take $f>(H-\mu)/K$ and any $\delta>0$.
+Use the common-seed tree without padding with
+$m=\lceil(\ln N-f\ln\ln N)/\ln(8/5)\rceil$.
+At $h$ join copies of one fixed deadline-four cyclic block of
+positive surplus and $Q/L\le U_0+\delta$ from
+Theorem~\ref{thm:rank-star}, enough to supply exponent
+$f\ln\ln N+O_\delta(1)$ rounded upwards. The total exponent is at
+least $\ln N$. Nonroot surpluses are superadditive under joining,
+and padding to $N$ costs only $O(1)$ more in total deficit.
+The resulting deficit is at most
+$K\ln N+(H-Kf)\ln\ln N+O(1)$ and the rank at most
+$(U_0+\delta)f\ln\ln N+O_\delta(1)$. Let $f$ and $\delta$ decrease
+to their respective endpoints.
+\end{proof}

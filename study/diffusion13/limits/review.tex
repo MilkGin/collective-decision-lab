@@ -1,0 +1,70 @@
+\section{Scope and checks}\label{sec:checks}
+
+\paragraph{Relation to other problems.}
+The two-terminal problem here varies the order subject to a rank
+budget, excludes direct terminal edges in its sharp form, and permits
+parallel edges away from one terminal. Romero~\cite{romero} studies
+local optimality near zero at fixed order and size. The network
+calculation in Section~\ref{sec:density} uses the directed tree
+messages of bond percolation, as in Karrer, Newman and
+Zdeborov\'a~\cite{knz}. We need one-sided bounds for finite graphs
+with cycles. The argument uses positive association~\cite{harris}
+and an explicit inequality on pairs of messages. The almost-everywhere
+result in Section~\ref{sec:arith} imports an extremality theorem from
+metric Diophantine approximation. The polynomial exponents in
+Theorem~\ref{thm:exception} are those of Mahler's classification.
+Schleischitz~\cite{sch} relates them to simultaneous approximation
+of powers. The recurrence height comparison in
+Lemma~\ref{lem:hankel} is related to the Davenport--Schmidt
+argument in Badziahin and Bugeaud~\cite[Theorem 4.4]{bb}.
+We include a direct proof to retain the constant at the boundary.
+We use these estimates to identify which exponential graph sizes
+allow a linear remainder in the communication cost. This is a
+targeted comparison only.
+
+\paragraph{How to falsify the arguments.}
+The accompanying programs check separate implications. The tree
+test compares exact directed recursions with a closed count, including
+internal seeds in small controls. The two-terminal test enumerates
+open edges and includes a counterexample to dropping simplicity at $h$.
+For the comb, whole-path inclusion-exclusion works over $\mathbb Z[p]$
+and retains a short-guard failure at step nine. Independent checks
+exercise the partition counts, mixed columns, algebraic kernel and
+spacing. With the exception of the covering certificate in
+Lemma~\ref{lem:edge}, these finite enumerations are tests of proofs
+and do not establish their asymptotic conclusions.
+
+Run \texttt{python -B verify.py} here for the exact checks and
+\texttt{python -B formal/verify.py} for the separate SMT checks.
+The latter tests satisfiability of each set of premises before
+excluding a counterexample or recording an explicit witness. It
+does not verify the reduction from graphs to scalar inequalities,
+the full induction, the lattice arguments or the limit passages.
+The directory guide records the remaining mathematical questions.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{baseline} Collective Decision Lab. \emph{The bit complexity of diffusion
+curves on trees}. Internal manuscript, \texttt{study/diffusion13/paper/main.tex}.
+\bibitem{second} Collective Decision Lab. \emph{Second-order term for approximate
+disclosure}. Internal appendix, \texttt{study/review13/second\_order.md}.
+\bibitem{frontiers} Collective Decision Lab. \emph{How many bits determine a
+diffusion decision?} Internal manuscript,
+\texttt{study/diffusion13/frontiers/frontiers.tex}, revision \texttt{0f21638}.
+\bibitem{harris} T. E. Harris. A lower bound for the critical probability in
+a certain percolation process. \emph{Proc. Cambridge Philos. Soc.} 56
+(1960), 13--20. \href{https://doi.org/10.1017/S0305004100034241}{doi:10.1017/S0305004100034241}.
+\bibitem{knz} B. Karrer, M. E. J. Newman and L. Zdeborov\'a.
+Percolation on sparse networks. \emph{Physical Review Letters}
+113 (2014), 208702. \arx{1405.0483}.
+\bibitem{km} D. Y. Kleinbock and G. A. Margulis.
+Flows on homogeneous spaces and Diophantine approximation on manifolds.
+\emph{Annals of Mathematics} 148 (1998), 339--360. \arx{math/9810036}.
+\bibitem{romero} P. Romero. Existence, uniqueness and construction of locally
+most reliable two-terminal graphs. \arx{2509.16514}.
+\bibitem{sch} J. Schleischitz. An equivalence principle between
+polynomial and simultaneous Diophantine approximation. \arx{1704.00055}.
+\bibitem{bb} D. Badziahin and Y. Bugeaud. On simultaneous rational
+approximation to a real number and its integral powers, II.
+\emph{New York Journal of Mathematics} 26 (2020), 362--377.
+\href{https://nyjm.albany.edu/j/2020/26-19v.pdf}{Journal PDF}.
+\end{thebibliography}

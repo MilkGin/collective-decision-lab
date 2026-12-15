@@ -1,0 +1,255 @@
+\section{The intermediate precision range on paths and combs}\label{sec:path}
+
+Write $P_T(n)$ for the number of partitions of \emph{all} integers
+from zero through $n$ into parts of size at most $T$. Thus
+$P_T(n)=\#\{c\in\mathbb Z_{\ge0}^T:\sum_{\ell=1}^T\ell c_\ell\le n\}$.
+Use natural logarithms and put
+\[
+ L=\ln(1/\eps),\qquad \lambda=\ln(1/p),\qquad T=\lfloor L/\lambda\rfloor,
+ \qquad s=(L-\ln n)_+,\quad x_+=\max(x,0).
+\]
+A path or cycle has $n$ vertices. A comb has $n$ spine sites and
+$2n$ vertices in all. Use $\mathcal E$ for $(\ln 2)\B$, the bit cost
+expressed in nats. Let $\mathcal E_0$ denote a path, a cycle, or a
+comb allowing seeds only on its spine. The subscript here denotes
+the leaf budget, with $\eps$ still positive. On a comb $\mathcal E_k$
+allows at most $k$ leaf seeds.
+
+\begin{theorem}[A continuous range of precisions]\label{thm:path}
+Fix $0<p<1$, integer $r\ge1$, and $c,C>0$. As $n,L\to\infty$,
+\begin{align}
+ \mathcal E_0&=\frac{L^2-s^2}{2\lambda}
+             -\frac{2L\ln L}{\lambda}+O_{p,r,c}(L),
+                    && n\ge cL^2, \label{eq:path-large}\\
+ \mathcal E_0&=\ln P_T(n)+O_{p,r,C}(\ln n),
+                    && n\le CL^2. \label{eq:path-small}
+\end{align}
+On the comb the same estimates hold for $\mathcal E_k$ with an
+additional $O_p(k\ln(2+\min\{L,n\}))$ error.
+\end{theorem}
+
+In particular \eqref{eq:path-large} retains its stated error for
+$k=O(L/\ln L)$. At $\eps=n^{-\gamma}$ with fixed $\gamma>1$, its
+quadratic term is $(2\gamma-1)(\ln n)^2/(2\lambda)$.
+The subtraction by $s^2/(2\lambda)$ is valid even for transcendental
+$p$. For combs, the earlier two-term expansion~\cite{second,frontiers} applies
+directly when $s=O(\sqrt L)$. We prove the larger deficit here by
+counting the integer multiplicities of short gaps and controlling
+the joint geometry of the remaining contributions.
+
+\subsection{Gap profiles and the transition at quadratic size}
+
+Write $f_t$ for the activated fraction of the path or cycle. The public
+histogram reveals the seed count, including the spine seed count on
+a comb, since the spine and leaf degrees differ when $n\ge2$.
+The empty configuration is immediate. The spine-only comb curve is
+$(f_t+pf_{t-1})/2$ with $f_{-1}=0$, by independence of a pendant edge.
+For two layouts with equal seed counts, the supremum distance between
+these curves is at least $(1-p)/2$ times that between the spine curves.
+Use a coordinate maximizing the absolute spine difference. For an
+upper bound an approximation to the spine within $\eps$ suffices.
+
+Measure a gap between consecutive seeds by its \emph{edge} length
+$\ell$, so it has $\ell-1$ interior sites. On a cycle with one seed
+the same seed bounds the unique gap at both ends. In any gap the two
+routes to an interior target use disjoint edges. Its contribution,
+summed over the interior sites, to the expected count at time $t$ is
+\[
+ f^{(\ell)}_t=2\sum_{a=1}^{\min(t,\ell-1)}p^a
+ -p^\ell\#\{1\le j<\ell:\max(j,\ell-j)\le t\}.
+\]
+On a path the two tails use just a single geometric sum apiece.
+There are at most two possible length-$t$ arrivals per target on
+the path or cycle. Choose $D=T+O_p(1)$ sufficiently large that the
+growth after $D$ is at most $\eps/4$ by summing $2p^t$.
+Only the tail lengths capped at $D$ are needed through this time.
+
+Each gap differs from the common profile $2\sum_{a=1}^t p^a$ by at
+most $(2/(1-p)+\ell)p^\ell$. Since the total gap length is at most
+$n$, replacing every gap longer than $D$ by this common profile gives
+error at most $\eps/4$ after increasing $D$ by a constant. The number
+of replacements is known from the total number of gaps and the short
+counts. Sending the counts through $D$ and the two capped tail lengths
+therefore gives an upper bound $\ln P_D(n)+O(\ln n)$ in nats. The
+decoder extends the approximation constantly beyond $D$.
+
+Assume for now $n\le CL^2$. For $j\ge T/2$, consider the uniform
+distribution on the $P_j(n)$ vectors of counts. Its expected
+multiplicities are nonincreasing in the part size, since
+$\Pr(c_i\ge a)=P_j(n-ai)/P_j(n)$ for $a\ge1$, taking zero for negative
+arguments. Thus $\mathbb E c_j\le 2n/[j(j+1)]=O_{p,C}(1)$.
+The mass function of $c_j$ is nonincreasing as well, being proportional
+to $P_{j-1}(n-aj)$ at $a$. Markov's inequality places at least half
+the mass on boundedly many initial values. In particular
+$P_{j-1}(n)/P_j(n)=\Pr(c_j=0)$ is bounded below by a positive constant.
+
+For a lower bound set $J=T-\lceil(\ln n+C_p)/\lambda\rceil$ with
+$C_p$ sufficiently large. Then $J\ge T/2$ eventually and
+$\ln P_J(n)=\ln P_T(n)+O_{p,C}(\ln n)$. To leave room for both path
+endpoints, first restrict to partitions of sum at most $n-1$. This
+costs at most $\ln(n+1)$, since deleting one part from a partition
+of $n$ leaves at most $n$ choices for the deleted part. Now fix
+the multiplicities of 1 and 2 by pigeonholing at a cost of at most
+$2\ln(n+1)$. Discard the fixed parts, concatenate the remaining parts in sorted order
+as gaps between seeds and pad to length $n-1$ by unit gaps. Use length
+$n$ instead on a cycle and identify the ends. Distinct selected
+partitions remain distinct. The number of possible histograms is
+polynomial in $n$ for fixed $r$, since bounded degree gives only a
+constant number of marked rooted ball types. Restrict to one histogram
+at cost $O_r(\ln n)$.
+
+At the largest differing length $\ell\ge3$, the discrepancy in new
+spine arrivals at time $\ell-1$ is at least $2p^{\ell-1}(1-p)$ in
+counts. Indeed the two sites adjacent to the bounding seeds admit
+arrival from the far seed when its route is open and the near edge
+closed. Longer gaps cancel and shorter ones have finished.
+Thus the curve difference, even on a comb, is at least
+$p^{\ell-1}(1-p)^2/(2n)>2\eps$ by the choice of $C_p$. This proves
+\eqref{eq:path-small} at zero leaf budget.
+
+\subsection{An upper bound by projected volumes}
+
+Now let $n\ge cL^2$ and $m=\lfloor s/\lambda\rfloor\le T$.
+For $m>0$, send exact gap counts through $m$. The log of the number
+of possibilities is bounded by
+\begin{equation}\label{eq:short-count}
+ \ln P_m(n)\le m-\sum_{\ell=1}^m\ln(1-e^{-m\ell/n})
+             \le m\ln n-2\ln(m!)+O_{p,c}(m).
+\end{equation}
+The first inequality sums geometric series with weight
+$\exp(-m\sum\ell c_\ell/n)$. For the second use $m^2/n=O_{p,c}(1)$,
+$1-e^{-x}\gtrsim_{p,c} x$ on this bounded interval and Stirling's
+formula. When $m=0$ the cost is zero. The two tail lengths capped at
+$D$ cost $O_p(\ln L)$ nats.
+
+For this code keep all remaining gap profiles exact through $D$.
+Round $f_t/\eps$ to the nearest integer $q_t$ with a fixed tie rule.
+Send $w_t=q_t-q_{t-1}$ for $1\le t\le D$, encoded jointly. The
+receiver knows $q_0$ and uses $\eps q_D$ after $D$. The error is
+at most $3\eps/4$. Each $w_t$ differs from the true increment
+divided by $\eps$ by at most one.
+After removing the increment $2p^t$ of the common profile, define
+\begin{equation}\label{eq:gap-column}
+ u_\ell(t)=p^{-\ell}\big[f^{(\ell)}_t-f^{(\ell)}_{t-1}-2p^t\big]
+ =-2p^{t-\ell}{\bf1}_{t\ge\ell}
+ -\#\{1\le j<\ell:\max(j,\ell-j)=t\}.
+\end{equation}
+The column vanishes through $D$ for $\ell>2D$.
+Its total variation starting at zero is at most four. Before $\ell$,
+the count in the second term is nondecreasing and at most two.
+At $t=\ell$ the column reaches $-2$ and thereafter approaches zero
+monotonically.
+Consequently every $j$-row, $j$-column minor of the matrix of these
+columns has absolute value at most $4^j$. Order the selected rows
+increasingly and subtract the preceding selected row from each row
+after the first, working from the bottom. Each resulting column has
+Euclidean norm bounded by its sum of absolute values, at most four.
+Apply Hadamard's determinant inequality.
+
+Set $v_\ell=p^\ell u_\ell/(\ell\eps)$ as vectors of length $D$.
+After fixing the initial fields, the unrounded increment vector in
+units of $\eps$ lies in a known translate of
+\[
+ K=\operatorname{conv}\big(\{0\}\cup\{v_\ell:m<\ell\le2D\}\big).
+\]
+Indeed the coefficients are $\ell c_\ell/n$ with sum at most one.
+The translation includes the common profiles of all remaining gaps,
+whose number is known. Disjoint unit cubes centered at the possible
+integer vectors, up to shared boundaries, fit in a translate of
+$K+[-3/2,3/2]^D$.
+
+For a coordinate set $I$, let $\pi_I$ denote projection onto $I$.
+By successively adding one axis segment at a time,
+\[
+ \operatorname{vol}_D(K+[-3/2,3/2]^D)=
+ \sum_{I\subseteq\{1,\ldots,D\}}3^{D-|I|}
+      \operatorname{vol}_{|I|}(\pi_I K),
+\]
+with zero-dimensional volume one. For a single segment this follows
+by lengthening each nonempty interval fiber by three and integrating
+over the projection. Iteration works since projection commutes with
+addition of the other segments.
+
+For $j=|I|>0$ the projected volume is at most the sum of volumes of
+simplices on zero and $j$ projected columns. If full dimensional,
+extend the ray through each nonzero point to a boundary face.
+A point of the face is a convex combination of at most $j$ vertices,
+by eliminating affine dependencies in its supporting hyperplane.
+Taking the convex hull with zero covers the original point.
+In lower dimension the $j$-volume vanishes. Each simplex volume is at
+most
+\[
+ \frac{4^j}{j!}\prod_{\ell=m+1}^{m+j}\frac{p^\ell}{\ell\eps},
+\]
+by the minor bound and the decreasing column scales. Counting choices
+of $I$ and subsets of the columns costs just $O_p(L)$ nats. Thus
+the log count of increment vectors is at most
+\begin{equation}\label{eq:projected-max}
+ O_p(L)+\max_{0\le j\le D}
+ \left\{\sum_{\ell=m+1}^{m+j}(L-\lambda\ell-\ln\ell)-\ln(j!)\right\}.
+\end{equation}
+In braces each successive increment equals
+$L-\lambda(m+j)-\ln(m+j)-\ln j$. It is negative above $T-m$
+and is nonnegative through $T-m-O_p(\ln L)$. The intervening
+increments have magnitude $O_p(\ln L)$, so substituting $j=T-m$
+loses at most $O_p((\ln L)^2)$. Adding \eqref{eq:short-count}
+gives
+\[
+ m\ln n+(T-m)L-\frac{\lambda}{2}
+       \big[T(T+1)-m(m+1)\big]
+ -\ln\!\big[m!\,T!\,(T-m)!\big]+O_{p,c}(L).
+\]
+The factorial term has magnitude $2T\ln T+O(T)$ uniformly in $m$,
+since $\binom Tm\le2^T$. Using $m=s/\lambda+O(1)$ when $\ln n<L$
+and $m=0$ otherwise proves the upper bound in \eqref{eq:path-large}.
+
+\subsection{Matching the deficit and adding leaf seeds}
+
+Use the paired gaps of~\cite{baseline,second}. For
+$j=2r+2,\ldots,T$ let $b$ be the number of indices and set
+\[
+ M_j=\left\lfloor\frac{n-1}{2jb}\right\rfloor,\qquad
+ H_j=1+\left\lfloor\frac{4n\eps}{(1-p)^2p^j}\right\rfloor .
+\]
+From a seeded endpoint append $M_j$ pairs of gaps each using $2j$
+edges, with lengths $(j-1,j+1)$ or $(j,j)$ in edges. Pad with unit
+gaps and identify endpoints on a cycle as above.
+Take the first $a_j$ pairs in the first form and the rest in the
+second form, varying $a_j$ in multiples of $H_j$ up to $M_j$.
+All moving seeds remain farther than $2r$ from other seeds and the
+path ends, in locally identical segments. Thus the public histograms
+agree, also after adjoining unmarked leaves. At the largest differing
+$j$, the length-$j+1$ counts differ by at least $H_j$ and all
+larger lengths agree. The earlier last-arrival estimate gives
+separation at least $p^j(1-p)^2 H_j/(2n)>2\eps$.
+
+Even when $M_j=0$, the number of choices is at least
+$(n-1)/(4jb H_j)$, by the trivial one-choice bound when the
+unrounded $M_j$ is below one and $\lfloor x\rfloor\ge x/2$
+otherwise. Since
+$\ln H_j\le \ln n-L+\lambda j+(s-\lambda j)_++O_p(1)$, summing gives
+\[
+ \mathcal E_0\ge bL-\lambda\sum_j j-b\ln b-\sum_j\ln j
+                 -\frac{s^2}{2\lambda}-O_p(b),
+\]
+using $\sum_{j\ge1}(s-\lambda j)_+\le s^2/(2\lambda)$.
+This proves \eqref{eq:path-large} by $b=T-O_r(1)$.
+
+For leaf seeds, apply the upper bound to the spine after erasing
+the leaf marks. Restore the difference exactly through
+$D'=\min(n+1,D)$ using the clipping argument of~\cite{baseline}.
+Keep the seeded leaves and, for each, its nearest seeded spine site
+weakly to either side if present. Removing all other spine seeds
+preserves the correction because a seeded spine site shields the affected
+interval from outside sources and a mark on its own leaf affects
+only that leaf. Encode flags and successive distances of these at
+most $3k$ sites and the two end sentinels, capping distances at
+$2D'+1$. Roots seeing a correction lie within $D'$ of a leaf mark.
+Their marked balls through $D'$ are preserved, since no such ball
+can see across a clipped distance. Keep divisor $2n$. This costs
+$O_p(k\ln(2+\min(L,n)))$ nats for $k\ge1$. Extend the corrected
+approximation constantly. The full comb tail is bounded by
+$\sum_{t>D'}4p^t$ or is zero past the diameter. Increase $D$ by
+a fixed constant so that this tail is at most $\eps/4$.
+The lower bounds still apply by using no leaf seeds.
+\hfill$\square$
