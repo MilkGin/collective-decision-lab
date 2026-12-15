@@ -1,0 +1,62 @@
+\newpage
+\subsection*{A quantitative window at the first and last transitions}
+
+\begin{theorem}\label{t:rate}
+The two endpoints satisfy
+\[
+ p_-(d)=\frac{\lambda_*}{d}+O(d^{-2}),\qquad
+ p_+(d)=\frac{\lambda_*}{d}+O(d^{-2}).
+\]
+In particular the entire possible transition region has width $O(d^{-2})$. This does not require the optimality set to be an interval.
+\end{theorem}
+
+\begin{proof}
+Write $\tau=1/d$, $p=\tau\lambda$. By the qualitative result it suffices to work near $(\lambda,\tau)=(\lambda_*,0)$. Write
+$X(s)=1-\tau\lambda(1-s)$ and let $u_d$ denote the regular branch product, so $u_d=X(u_d)^{1/\tau-1}$, $F_d=u_dX(u_d)$. Use the normalized charge in coordinates $s=u+v$, $t=u-v$,
+\[
+ \Phi(u,v)=\frac{-\ln X(s)}{p}h_{c_d}(X(s)t)
+           +\frac{-\ln X(t)}{p}h_{c_d}(X(t)s).
+\]
+It extends analytically near $(u,v,\lambda,\tau)=(F_*,0,\lambda_*,0)$ and is even in $v$. Indeed $\tau^{-1}\ln X$ has a removable singularity. The limiting regular equation has derivative $1-\lambda_* F_*>0$ when written as $u-\exp[-\lambda_*(1-u)]=0$. The implicit function theorem gives the regular branch, and the formula for $c_d$ extends analytically too. At $\tau=0$ write $F=F(\lambda)$ and $h=h_c$ for the corresponding limiting quantities. Then $\Phi(u,v)=J_c(u+v,u-v)$.
+
+\emph{The degenerate maximum.}
+The regular center $(u_d,0)$ is stationary. Write $B(\lambda,\tau)=\Phi_{vv}(u_d,0)/2$. At $\tau=0$,
+\[
+ B(\lambda,0)=(1-F)h''(F)+2h'(F)
+ = h'(F)\frac{(1-F)(3F-1)-2F^2\ln F}{F^2(-\ln F)}.
+\]
+This has a simple zero at $\lambda_*$ with negative derivative. Indeed $F$ decreases with nonzero derivative, and the numerator has derivative $4-8F-4F\ln F>0$ near $F_*$. At criticality, put $f=F_*$ and evaluate derivatives of $h$ at $f$. We have $\Phi_{uu}(f,0)=-8h'<0$. Maximize locally in $u$ by solving $\Phi_u=0$ to get an analytic even function $u(v)$ with $u(0)=u_d$. At criticality the coefficient of $v^4$ in $\Phi(u(v),v)$, divided by $h'$, is
+\[
+ \frac{(1-f)h^{(4)}}{12h'}+\frac{h'''}{3h'}
+ +\frac{[(1-f)h'''+h'']^2}{16(h')^2}
+ =\frac{2(f^3+11f^2-7f+1)}{3f(1-f)^2(1-3f)^2}<0 .
+\]
+The squared term accounts for the displacement of $u(v)$. The equality follows by differentiating $(-\ln u)h(u)=c-u$, using $h=(1-f)h'$, $(1-f)h''=-2h'$ and $-\ln f=(1-f)(1-3f)/(2f^2)$. The cubic is convex and negative at both endpoints of $[1/4,1/3]$.
+
+\newpage
+\emph{Upper side of the window.}
+Uniformly in a sufficiently small neighborhood, the reduced function therefore satisfies
+\[
+ \Phi(u(v),v)-\Phi(u_d,0)\le B(\lambda,\tau)v^2-\kappa v^4
+\]
+for some $\kappa>0$. Its quadratic coefficient is unchanged by the displacement since $\Phi_u(u_d,0)=0$ and $u(v)-u_d=O(v^2)$. The critical limiting charge has a unique global maximum, so compactness and uniform convergence confine every maximizer to this neighborhood after shrinking the parameter range. There $\Phi_{uu}<0$, so every maximizer lies on the reduced curve. Analyticity and the sign of $B_\lambda$ now imply $B<0$ when $\lambda\ge\lambda_*+C\tau$ for a sufficiently large constant $C$. Thus the regular charge is globally maximal, proving regular optimality.
+
+\emph{An exact-budget perturbation.}
+Take $K_{d-1,d-1}$ and add a simple cycle on one side. The degrees are $d-1$ and $d+1$ in equal proportions. On the covering tree let $l,h_1,j$ be branch products sent from low to high, high to low and high to high, respectively. They satisfy
+\[
+ l=X(h_1)^{d-2},\qquad
+ h_1=X(l)^{d-2}X(j)^2,\qquad
+ j=X(l)^{d-1}X(j).
+\]
+At $\tau=0$ the constant solution is $(F,F,F)$ and the maximum row sum of the update Jacobian is $\lambda F<1$. The nearby solution is analytic and is the least fixed point. Indeed, a small closed cube about $(f,f,f)$ is invariant and contractive for all nearby parameters. At criticality the limiting iteration from zero increases to $(f,f,f)$, so a fixed finite iterate enters the cube's interior and the same holds nearby by continuity.
+
+With $V=F\lambda(1-F)/(1+\lambda F)>0$, expansion yields
+\[
+ (l,h_1,j)=(u_d,u_d,u_d)+\tau(V,-V,-V)+O(\tau^2).
+\]
+To see this, subtract the regular update. The first-order forcing is $F\lambda(1-F)(1,-1,-1)$ from the three exponent sums relative to $d-1$. The limiting linear response is $\lambda F$ times the vector of second, first and first deviations, respectively.
+
+In the $(u,v)$ coordinates the cross edges therefore have $u-u_d=O(\tau^2)$ and $v=V\tau+O(\tau^2)$ up to orientation. Their charge gain over the center is $B(\lambda,\tau)v^2+O(\tau^4)$ by stationarity and evenness. The cycle edges have gain $O(\tau^2)$ and form exactly a fraction $\tau$ of all edges. For $\lambda\le\lambda_*-C\tau$ the positive $B$ exceeds any prescribed constant times $\tau$ by taking $C$ large enough. Hence the mean gain is strictly positive.
+
+All site failure products here lie strictly below $c_d$, by continuity at the critical solution. Thus survival equals $1-c_d+(pd/2)\overline\Phi$, where $\overline\Phi$ is the mean charge over edges. This identity holds for the regular comparator as well, so the witness strictly defeats it. Lemma~\ref{l:compare} transfers this comparison to the rooted optimum. Combining the two sides proves the theorem.
+\end{proof}

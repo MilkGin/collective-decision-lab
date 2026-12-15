@@ -1,0 +1,56 @@
+\newpage
+\sect{A stronger charge at degree four}\label{s:dual}
+The symmetric edge bound relaxes the degree constraint. Restoring the integer degrees improves the answer even where that bound fails by local curvature. We adapt the degree-dependent charges of the \prone, imposing stationarity exactly at the regular pair.
+\begin{proposition}\label{p:dual}
+Throughout $0.5087\le p\le0.5115$, one has $M_p(1)=1-z_4^4$ and $M_p$ has a strict corner at $\rho=1$.
+\end{proposition}
+\begin{proof}
+Write $z=z_4$, $F=z^4$, $q=pz^2$ and put
+\[
+ H=F\frac{1+q}{1-3q},\qquad
+ c=0.81948146-0.059203(p-0.5101),\qquad Q=(c-F)/2 .
+\]
+On an edge with incoming messages $x,y$, let $f=x(y-r)/p$, $g=y(x-r)/p$ be the site failure products, taking zero at the root. Set $a=-\ln x$, $L=-\ln f$ for $f>0$. Outside the band $I=[.035,.238]$ assign the charge $(c-f)_+a/L$, extended by zero at $f=0,1$. Inside the band a nonroot degree $k$ satisfies $k\ge3$ since $f\ge r^k$. Assign
+\[
+ J_k(f,g)=\frac{c-f}{k}+A_k(f,p)\left(a-\frac{L}{k}\right).
+\]
+The slopes $A_k$ are linear in $f$ between the knots in \texttt{dtable.py}, with one common column for all $k\ge7$. The five zero entries specify instead
+\[
+ A_4(f,p)=H-0.35(f-F)\qquad(.124\le f\le .138).
+\]
+Summing the charges at a site gives $(c-f)_+$, since $\sum a=L$. We prove that the sum on each edge is at most $Q$, with equality only for $k=l=4$ and $f=g=F$. For $k\ge7$ the charge is affine in $1/k$, so it suffices to include $7$ and the limit at infinity. The certificate gives uniform positive slack $\gamma$ on all edges incident to the root or an irregular vertex.
+
+Indeed, if $N$ counts these edges and $u=m(1+\rho)-e$, summation gives
+\[
+ m[1-F+Q(\rho-1)-s(G)]\ge Qu+\gamma N.
+\]
+Here $D_0+\sum_{k_v\ne4,\,v\ne o} k_v\le2N$. Since $|k-4|\le 3k$ for positive integer $k$, the degree sum gives $m|\rho-1|\le u+3N$. This proves a strict corner by the covering-tree lower bound of Lemma~\ref{l:compare}.
+
+\newpage
+\emph{Checking the edge inequality.}
+Write $h=p/r$ and $U=\sqrt{r^2+2p(f+g)+h^2(f-g)^2}$. Inverting the message relations gives $x=(r+h(g-f)+U)/2$ and $y$ by interchange. For $f,g\le.45$ we have $r\le x,y\le1$. Differentiating gives
+\[
+ a_f=h(1-r/x)/U,\quad a_g=-h/U,\quad
+ a_{fg}=h^2(r+h(f-g))/U^3,\quad
+ a_{gg}=h^2(r+h(g-f))/U^3.
+\]
+In particular $0\le a_f\le1.2$, $-4\le a_{ff}\le0$ and $a_{gg}\ge0$.
+
+For the $4,4$ pair on $[.124,.138]^2$ put $E=J_4(f,g)+J_4(g,f)$. At $f=g=F$, $E=Q$ and
+\[
+ E_f=E_g=-\tfrac14+H\left(\frac1{4F}-\frac{p}{z^2(1+q)}\right)=0 .
+\]
+Here $.596<z<.604$, $.126<F<.134$, $.31<A_4<.38$, $U>.699$ and $a_{fg},a_{gg}<1.65$. Consequently
+\[
+ E_{ff},E_{gg}\le -\frac{.31}{4(.138)^2}+.38(1.65)-\frac{.7}{4(.138)}<-4,
+ \quad |E_{fg}|\le .76(1.65)+.7(1.05)/.699<2.4 .
+\]
+Strict concavity proves the assertion for this pair.
+
+Elsewhere \texttt{dual.py} covers $(f,g,p)$ by boxes split at the knots, including both one-sided extensions at band boundaries. It first tries direct interval bounds, using monotonicity of $a$ in $f,g$. For boxes with $0<f,g\le .45$ it can also interpolate each degree pair separately from the eight corners. If $-\partial_{ii}$ of the charge sum minus $Q$ is bounded above by $K_i$, linear interpolation in coordinate $i$ costs at most $K_i\Delta_i^2/8$ by convexity after adding a quadratic. Sum these errors. Inside $I$ one may take
+\[
+ K_f=2+\frac1{6 f_{\min}^2}+2\sup(-\partial_f A_k)_+
+ \left(1.2+\frac1{3f_{\min}}\right)
+\]
+by the product rule and $0<A_k<1/2$. The opposite charge is convex in $f$. The corresponding bound outside $I$, the uniform $K_p=1000$ and all rounding details are derived in \texttt{dual.md}. With reflected pairs counted once, 135,461 boxes pass by direct bounds and 23,333 by interpolation. Every comparison is strict, excluding only the central $4,4$ calculation settled above.
+\end{proof}

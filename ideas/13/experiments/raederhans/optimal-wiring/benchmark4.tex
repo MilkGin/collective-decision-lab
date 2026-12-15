@@ -1,0 +1,56 @@
+\newpage
+\sect{The value of choosing who connects to whom}\label{s:benchmark}
+For a ground degree law with $f(t)=\mathbb E t^K$ and $\mathbb E K=\mu$, the thinned configuration model has limiting giant fraction $1-f(t)$ at the least solution of $t=r+pf'(t)/\mu$ in $[r,1]$. Write $I_p(\mu)$ for the maximum over ground laws. Britton and Trapman~\cite{bt} show that some optimizer is supported on zero and two consecutive positive degrees.
+
+\begin{theorem}\label{t:benchmark}
+Suppose $1/2\le p<1$, $d\ge4$, $D=d+1$ and $\mu=d+\theta$, $0\le\theta\le1$. The unique optimizing law puts masses $1-\theta,\theta$ on $d,D$, even under $\mathbb E K\le\mu$. At noninteger means $M_p(\mu/2-1)>I_p(\mu)$. At integer means $\mu\ge5$ there is equality. For fixed $0<p<1$ these claims hold for all sufficiently large $d$.
+\end{theorem}
+
+\begin{proof}
+Put $z=z_d$, $q=pz^{d-2}$ and $\kappa=(d-1)q$. Use $dz<d-1$ and
+\[
+ \kappa+zqC<1,\qquad C=\frac{d(d+1)z^{d-1}(1-z)}{1-(d+1)z^d+dz^{d+1}}.
+\]
+For $p\ge 1/2$ we have $z<.619$ by substitution at $p=1/2$, $d=4$. By monotonicity of $q$ in $p$ we have $\kappa<.575$, $zq<.119$ using the decreasing geometric bounds from $d=4$. The numerator of $C$ increases in $z$ and decreases in $d$ (successive ratio $(1+2/d)z$). The denominator has opposite monotonicities, so $C<1.81/.629<3$. At fixed $p$ we have $z\to r$ and $dq,C\to0$ as $d\to\infty$.
+
+\emph{Optimizing degrees.} Put $f_*(t)=(1-\theta)t^d+\theta t^D$, $R=f-f_*$ and $g(t)=r+pf_*'(t)/\mu$. The map $g$ contracts $[r,z]$ into itself with constant $\kappa$ by $dz<d-1$. Write $t_*$ for its fixed point. At fixed mean, $R$ is the expected gap $H_K$ from $t^K$ to the secant in the exponent through $d,D$. Each $H_k$ is positive off $\{d,D\}$ for $0<t<1$. For $k<d$,
+\[
+ H_k=(1-t)^2\sum_{j=k}^{d-1}(j+1-k)t^j,
+ \qquad H_0=1-(d+1)t^d+dt^{d+1}.
+\]
+Thus $H_k/H_0$ increases weakly in $t$, since the ratio of coefficients $(j+1-k)_+/(j+1)$ increases in $j$ (cross multiply after differentiation and pair indices). For $k>D$ this also holds since $H_k/(1-t)^2=\sum_{j=d}^{k-2}(k-1-j)t^j$. Hence $R/H_0$ is nondecreasing and $R'\ge-CR$ on $[r,z]$ by the same bound on $-H_0'/H_0$.
+
+For $t\ge t_*$, $f(t)\ge f_*(t_*)$ at once. For $t<t_*$,
+\[
+ (1-\kappa)(t_*-t)\le g(t)-t=-pR'(t)/\mu\le pCR(t)/\mu .
+\]
+Thus $f_*(t_*)-f_*(t)\le\mu z^{d-1}(t_*-t)<R(t)$. This proves uniqueness. A law of smaller mean $\nu>0$ with positive giant can be improved. Mix in mass $(\mu-\nu)/(N-\nu)$ at a large integer $N$ with $t^{N-1}<f'(t)/\nu$, $t^N<f(t)$ at the old solution. Both the fixed point and the failure strictly decrease. Zero survival is dominated. For integer $\mu\ge5$ apply Theorem~\ref{t:main}.
+
+\newpage
+\emph{Improving the matching.} Now let $0<\theta<1$, $\pi_d=1-\theta$, $\pi_D=\theta$ and $\alpha_i=i\pi_i/\mu$. For $0\le h<\min_i\alpha_i^2$ define a stochastic matrix $P$ by
+\[
+ \big(\alpha_i P_{ij}\big)_{i,j=d,D}=\alpha\alpha^{\mathsf T}
+    + h\begin{pmatrix}-1&1\\1&-1\end{pmatrix}.
+\]
+Use a tree with root type law $\pi$, forward degrees $i-1$ after the root's $i$ children, and independent child types with row law $P_{i\cdot}$ given parent type $i$. Its mean failure is
+\[
+ J(h)=\sum_i\pi_i t_i^i,\qquad t_i=r+p\sum_jP_{ij}t_j^{j-1}.
+\]
+The recursion from $r$ is a contraction of $[r,z]^2$ in the maximum norm with constant $\kappa$, by the same derivative bound. Hence the solution varies continuously with the parameters and differentiably in $h$ by the implicit function theorem. At $h=0$, both $t_i=t_*$. Put $\Delta=t_*^{d-1}-t_*^{D-1}>0$, $u_j=(j-1)t_*^{j-2}$ and $v=p\Delta(-1/\alpha_d,1/\alpha_D)$. Differentiation at zero gives
+\[
+ t_i'=v_i+c,\qquad c=\frac{p^2\Delta(u_D-u_d)}{1-p\sum_j\alpha_j u_j}<0,
+ \qquad
+ J'(0)=\mu\left(-p\Delta^2+c\sum_i\alpha_i t_*^{i-1}\right)<0.
+\]
+Thus a small positive $h$ improves on the optimal independent pairing.
+
+\emph{Realization.} For rational $\theta,h$ take $n\pi_i$ sites with $i$ slots each, choosing $n$ a large multiple so that $n\mu\alpha_iP_{ij}$ are integers, even on the diagonal. Partition each type's slots uniformly into these destination counts and pair each class uniformly with its reverse, pairing diagonal classes internally. At every fixed depth a uniform site's tree of walks converges in distribution to the tree above. Indeed exposure uses boundedly many slots, collisions have probability $O(1/n)$ and sampling without replacement gives the stated independent limits. On every realization the message update on $[r,z]$ contracts uniformly by $\kappa$, so one can pass from fixed depth to mean survival and then select a deterministic pairing by averaging.
+
+A finite simple cover removes loops and multiple edges. Use sufficiently many cyclic sheets, distinct shifts for parallel edges in a common orientation, and distinct positive shifts below half the sheet count for loops at each site. Reverse orientations negate the shifts. This preserves all trees of walks and degree proportions. Apply Lemma~\ref{l:compare} on each component, all of positive excess density, and combine by concavity to get $M_p(\mu/2-1)\ge1-J(h)$. Approximate irrational parameters by rationals with $\theta$ approached from below, using monotonicity in the budget and continuity of $J$.
+
+\emph{Size of the gain.} At fixed $p$ use $t_*-r\le z-r=O_p(r^d)$ to expand $g$ at $r$. With $a,b$ as in~\eqref{eq:profile}, $t_*-r=p r^{d-1}(a+rb)/\mu+O_p(d r^{2d})$. Hence $f_*(t_*)=r^d(1-p\theta)+p r^{2d-2}(a+rb)^2/\mu+O_p(d^2r^{3d})$. Subtracting~\eqref{eq:profile}, uniformly in $\theta$, yields
+\[
+ M_p(\mu/2-1)-I_p(\mu)=p^3r^{2d-2}\min(a,b)^2/\mu+O_p(d^2r^{3d}).
+\]
+This estimate alone cannot prove strictness arbitrarily close to an endpoint.
+\end{proof}
