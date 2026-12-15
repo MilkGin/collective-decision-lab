@@ -34,6 +34,14 @@
 
 **第四轮**　[中文审阅指南](../../study/diffusion13/extrema/README.md) · [网络可靠性与最大分量](../../study/diffusion13/extrema/Networks.pdf) · [传播期限与第一位披露](../../study/diffusion13/extrema/Thresholds.pdf) · [Lean 证明](../../study/diffusion13/extrema/lean/README.md)。第一篇证明正超额边预算下的三个极值相等，排除有限带根最优图及渐近双类型最优方案，将 $M_{1/2}(1)$ 逼近到宽度小于 $1/50000$ 的区间。第二篇给出树上随期限变化的统一公式，将一般图的第一位临界系数收紧至 $3\le C(0)<4.977368023$。两个精确常数仍开放。
 
+## 网络极值与团队复核
+
+[研究汇总](experiments/raederhans/kernel-frontier/README.md) · [三页中文盘点](experiments/raederhans/kernel-frontier/Problem13-ReviewMap.pdf) · [下一步与讨论问题](experiments/raederhans/kernel-frontier/NEXT.md) · [复算入口](experiments/raederhans/kernel-frontier/REPRODUCE.md)
+
+从 13B 的固定边预算问题继续研究最优连接方式。建议先读[泊松核相图与稳定性主稿](experiments/raederhans/kernel-frontier/OptimalKernels.pdf)，再分别复核[给定行和的优化](experiments/raederhans/kernel-frontier/PrescribedRows.pdf)与[带根网络对偶](experiments/raederhans/kernel-frontier/NetworkDuality.pdf)。三篇均为待复核证明稿。
+
+[正则窗口与四正则旧稿](experiments/raederhans/optimal-wiring/REPORT.md)和[第二轮审查](experiments/raederhans/pr1-audit/ROUND2.md)保留原版本。复算四正则证书时使用[修订版核验说明](experiments/raederhans/kernel-frontier/degree4/dual.md)。旧审查未覆盖上述三篇新增稿件。
+
 ## 下一项检验
 
 理论同事优先检查相同局部摘要下的整数布局构造与二阶项，并与已有度量熵结果逐项对照。计算同事补充有限规模的精确位数，分别计算摘要已知和从头发送的成本。四张公开图上，仅发送分层摘要所需的位数已等于从头支持所有概率、期限和成本查询的最少位数，因此现阶段不主张整体节省通信。
