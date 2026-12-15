@@ -1,0 +1,132 @@
+\newcommand{\shorttitle}{Rooted reliability under an edge budget}
+\input{preamble}
+\begin{document}
+\heading{Rooted reliability under an edge budget}{Covering trees, the largest component and two-type networks}
+
+\noindent\textbf{Abstract.}
+Given a budget of edges per vertex, how large a fraction of a
+network can one source reach after independent edge failures?
+We equate the optimum at any positive excess density with maximal
+survival on universal covering trees and with the largest asymptotic
+expected fraction in one open component. The latter optimum can be
+approached in probability on graphs of diverging girth. We give a strict
+improvement for any finite network with an internal cycle.
+At opening probability one half and two edges per nonroot,
+no finite graph attains the supremum. A seven-type construction beats the optimal thinned
+configuration model at the same mean degree. This construction
+and an upper bound certified by integer arithmetic place it in
+an interval of width below $1/50\,000$. We solve the restricted
+problem with two equitable types per component and negligible
+root degree, with a stability statement. Its optimum is strictly
+below the seven-type value.
+
+\section{The optimization problem}
+Let $G$ be a finite connected loopless graph with a distinguished
+root $o$ and $m\ge1$ other vertices. Parallel edges are allowed
+only at the root. Each edge is independently open with probability
+$p\in(0,1)$. For $\rho\ge0$ set
+\[
+ s_p(G)=\frac1m\sum_{v\ne o}\Pr_p(v\leftrightarrow o),\qquad
+ M_p(\rho)=\sup_{|E(G)|\le(1+\rho)m}s_p(G).
+\]
+The order is free. At $(p,\rho)=(1/2,1)$ our comparison is
+\[
+ \underbrace{0.85500773130502}_{\text{upper bound, two types}^{\,*}}
+ \ <\ \underbrace{0.85501831745182}_{\text{seven-type lower bound}}
+ \ <\ M_{1/2}(1)\ \le\ \underbrace{0.855038}_{\text{all graphs}} .
+\]
+Here $^{*}$ refers to the limit in Theorem~\ref{thm:twotype},
+with $o(m)$ root edges. Even reaching the middle number in a finite
+network requires at least $12\,841$ nonroots
+(Corollary~\ref{cor:finite-density}).
+
+\paragraph{Relation to earlier work.}
+Bailey et al.~\cite{bailey} study the expected order of the root
+component and optimization at fixed order and size. Britton and
+Trapman~\cite{bt} maximize giant size under a mean constraint in
+two random graph models, including the thinned configuration model.
+Here one can also choose the incidence pattern between vertex types.
+Our recursion uses the percolation messages of
+Karrer et al.~\cite{knz} and the nonbacktracking tree described by
+Tim\'ar et al.~\cite{timar}. Theorem~\ref{thm:cover} concerns
+equality after optimization, with a construction in each direction.
+We use a standard finite-cover argument and include it explicitly.
+\draftnote
+\input{structure}
+\input{giant}
+\input{networks}
+\input{density}
+\clearpage
+\input{coefficients}
+
+\section{Interpretation and open questions}
+\paragraph{A small strict improvement.}
+Join the root by one edge to a triangle. Opening all possible
+edge subsets with equal weights gives mean success $3/8$.
+Replace the triangle by a six-cycle, joining the same root
+to two opposite vertices. There are now eight edges serving
+six sites, again $4/3$ edges per site. Counting the 256 open
+subsets gives $109/256$. This illustrates the strict inequality
+in Proposition~\ref{prop:improve}. As a control, duplicating
+an internal path with a root edge at each end leaves the
+mean unchanged, despite the cycle through the root.
+
+\paragraph{Finite descriptions.}
+
+The tree objective in Theorem~\ref{thm:cover} allows finite base
+graphs of unbounded complexity. Corollary~\ref{cor:nonattainment}
+concerns the original rooted graphs. It leaves open whether a
+single finite \emph{base} maximizes survival. A finite base would
+still yield a sequence of ever larger networks. Theorem~\ref{thm:twotype}
+excludes a base with two equitable types at the stated parameters.
+It does not settle the minimum number of types needed. The
+inequality for all graphs allows continuous failure products on
+each edge, with only a limited consistency check at degree three.
+A sharper certificate could enforce that the incident products at
+a vertex arise from a single neighborhood.
+
+\paragraph{An implication for disclosure.}
+The fixed-density theorem of~\cite{frontiers} gives the leading
+coefficient $\lceil M_p(\rho)/w\rceil-1$ of
+$\log_2(N/\ln N)$ in the worst-case bit count, for fixed tolerance
+width $w=2\eps>0$, positive density and fixed observation radius.
+For example, choose $w=0.85501$. The two-type benchmark would give
+zero whereas the true coefficient is one. This use of the network
+bounds depends on the separate disclosure theorem. All network
+proofs above are independent of that reduction.
+
+\paragraph{Reproduction.}
+Run \texttt{python -B verify.py} in the supplement.
+The network files verify the integer search, endpoint estimates,
+all cells in the upper bound, and a small exact lift example. Only
+the explicitly identified arithmetic inequalities are proved by
+exhaustion. The certificate presupposes the analytic reductions above.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{bailey} A. Bailey, G. Gordon, M. Patton and J. Scancella.
+Expected value expansions in rooted graphs.
+\emph{Discrete Applied Mathematics} 128 (2003), 555--571.
+\href{https://doi.org/10.1016/S0166-218X(02)00568-1}{doi:10.1016/S0166-218X(02)00568-1}.
+\bibitem{bt} T. Britton and P. Trapman. Maximizing the size of the giant.
+\emph{Journal of Applied Probability} 49 (2012), 1156--1165.
+\href{https://doi.org/10.1239/jap/1354716664}{doi:10.1239/jap/1354716664}.
+\bibitem{kls} M. Krivelevich, E. Lubetzky and B. Sudakov.
+Asymptotics in percolation on high-girth expanders. \arx{1803.11553}.
+\bibitem{timar} G. Tim\'ar, R. A. da Costa, S. N. Dorogovtsev
+and J. F. F. Mendes. Nonbacktracking expansion of finite graphs.
+\emph{Physical Review E} 95 (2017), 042322. \arx{1702.05380}.
+\bibitem{limits} Collective Decision Lab.
+\emph{Precision and thresholds in diffusion disclosure}.
+Internal notes, \texttt{study/diffusion13/limits/limits.tex},
+revision \texttt{32d5697}.
+\bibitem{frontiers} Collective Decision Lab. \emph{How many bits determine a
+diffusion decision?} Internal manuscript,
+\texttt{study/diffusion13/frontiers/frontiers.tex}, revision \texttt{0f21638}.
+\bibitem{harris} T. E. Harris. A lower bound for the critical probability in
+a certain percolation process. \emph{Proc. Cambridge Philos. Soc.} 56
+(1960), 13--20. \href{https://doi.org/10.1017/S0305004100034241}{doi:10.1017/S0305004100034241}.
+\bibitem{knz} B. Karrer, M. E. J. Newman and L. Zdeborov\'a.
+Percolation on sparse networks. \emph{Physical Review Letters}
+113 (2014), 208702. \arx{1405.0483}.
+\end{thebibliography}
+\end{document}

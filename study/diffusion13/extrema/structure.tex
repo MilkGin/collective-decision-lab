@@ -1,0 +1,171 @@
+\section{Removing the distinguished vertex}\label{sec:structure}
+
+For a finite connected simple graph $H$, let $\tau_p(H)$ be the
+probability of an infinite open path from a uniformly chosen site in
+its universal covering tree. More precisely, choose $v$ uniformly in
+$H$, and root the tree at the walk of length zero at $v$. Its vertices
+are walks starting at $v$ without an immediate reversal, and its edges
+extend a walk by one step. Each tree edge is open independently with
+probability $p$. This definition also applies to a tree $H$, with
+$\tau_p(H)=0$.
+
+\begin{theorem}[A rootless variational formula]\label{thm:cover}
+For $0<p<1$, $\rho>0$ and every fixed positive integer $g$,
+\[
+ M_p(\rho)=
+ \sup\left\{\tau_p(H):
+   \ |E(H)|\le(1+\rho)|V(H)|,\quad {\rm girth}(H)\ge g\right\}.
+\]
+The supremum ranges over finite connected simple graphs. On the
+rooted side it suffices to take limits of simple graphs with $o(m)$
+root edges and internal girth tending to infinity.
+\end{theorem}
+
+The restriction $\rho>0$ matters. At zero budget beyond a tree the
+rooted star gives $M_p(0)=p$ and every nonroot needs at least one
+open edge on its unique route. But a connected rootless base with
+at most as many edges as vertices is a tree or unicyclic. Even in
+the latter case only two infinite directions are available on the
+lifted cycle, giving zero survival.
+
+\begin{lemma}\label{lem:cover}
+Every finite connected simple graph has a finite connected cover of
+girth at least $g$, with the same edge density and the same $\tau_p$.
+\end{lemma}
+\begin{proof}
+For each closed walk of length $1\le l<g$ without immediate reversal,
+take a separate set of letters $0,\ldots,l$. Prescribe permutations
+for the oriented edges of the graph in this coordinate so that the
+successive steps send $0$ to $1$, $1$ to $2$, and so on. Opposite
+orientations use inverse permutations. For any one undirected edge
+these prescriptions form a partial bijection, since a clash at a
+shared index would be an immediate reversal. Complete arbitrarily.
+Let $\Gamma$ be the product of the finite permutation groups and
+$\gamma_e$ the resulting tuple on each oriented edge. Use the right
+action convention for composition. In the lift join $(u,a)$ to
+$(v,a\gamma_e)$ for each $e=uv$ and $a\in\Gamma$. No listed walk can
+close anywhere since its product moves letter zero in its coordinate.
+A short simple cycle in the lift would project to a listed walk.
+In a connected component all fibers have equal size by the edge
+bijections. The rooted trees of walks are unchanged by unique lifting.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cover}]
+\emph{From survival to coverage.}
+For a base $H$ containing a cycle, take connected covers of girth
+exceeding $2T+2$ with $T\to\infty$. Their orders $n$ tend to infinity
+since each cover contains a cycle. Install a single edge to a new
+root independently at each vertex with probability $\theta=T^{-1/2}$.
+At any site whose open internal cluster reaches distance $T$ in its
+tree neighborhood, at least $T+1$ distinct sites are available for
+an open installation. The mean success is therefore at least
+\[
+  \tau_p(H)\big[1-(1-p\theta)^{T+1}\big].
+\]
+This average includes the installations and the open edges. With
+probability tending to one at most $2\theta n$ installations occur,
+by the variance bound. The success fraction is bounded by one, so a
+deterministic choice subject to this cap attains the displayed lower
+bound up to $o(1)$. Add one edge if needed for connectivity. For $h$
+root edges add $\lceil h/\rho\rceil$ pendant vertices at the root.
+The resulting network is admissible since the new vertices together
+create at least $h$ units of budget beyond their own edges.
+
+These additions cost $o(n)$ vertices. For each fixed radius, all but
+$o(n)$ original sites have no installation within that radius since
+$H$ has bounded degree. They require an open internal path out to that
+radius. Sending the radius to infinity proves convergence to $\tau_p(H)$
+by continuity of probabilities for decreasing events and finite
+branching. Trees with zero survival require no lower estimate. The
+supremum is positive, for example by taking a large clique with
+sufficiently many pendant leaves, as justified below.
+
+\emph{From coverage to survival.}
+Fix any admissible rooted network $G$ with $m$ nonroots. Take $n$
+copies of its internal graph. Replace the root by a common clique of
+size $s$ tending to infinity with $s^2=o(n)$. Designate a distinct
+clique vertex for each original root edge, and join it to its original
+endpoint in each copy. Even parallel root edges now give a simple
+graph. This graph is connected, with $nm+s$ vertices and
+$n|E(G)|+\binom{s}{2}$ edges. Append
+$\lceil\binom{s}{2}/\rho\rceil$ leaves at a clique vertex to meet
+the rootless budget.
+
+Start the tree of walks at an original site. Stop each branch at its
+first clique vertex. The probability of reaching such a vertex within
+$m$ steps is at least the site's original success probability. Indeed
+in $G$ one can restrict to simple paths of length at most $m$.
+At each step delete the present vertex before testing continuation.
+The failure events through the different first edges are decreasing,
+so Harris's inequality~\cite{harris} bounds joint failure below by
+the product. Iterating this bound and allowing previously deleted
+vertices except for immediate reversals gives the stated tree bound.
+Each parallel terminal incidence is treated as a separate first edge.
+
+At the first reached clique vertex, chosen by a deterministic order
+using only the stopped exploration, the fresh descendants along clique
+edges contain a tree of forward degree at least $s-2$. Its survival
+probability tends to one. Indeed for $a=1-p/2$ and large $s$ one has
+$1-p+pa^{s-2}\le a$. Iteration from $1-p$ bounds failure along
+a branch by $a$, hence failure at the site by $a^{s-2}$. Averaging,
+the rootless survival is at least the mean success in $G$ minus $o(1)$.
+Apply Lemma~\ref{lem:cover} to impose any prescribed girth. This proves
+the reverse inequality and the claim about optimizing sequences by
+diagonal selection.
+\end{proof}
+
+\subsection{When a finite network can be improved}
+
+\begin{proposition}\label{prop:improve}
+At any $0<p<1$, if the internal graph of a rooted network contains
+a cycle, some finite lift of the internal graph with a common
+root and the same edge density has
+strictly higher mean success.
+\end{proposition}
+\begin{proof}
+Choose a simple internal cycle and a shortest path from the root to
+that cycle, meeting it at $v$. Fix a different site $u$ on the
+cycle and a path edge $e$ on the approach from the root to $v$.
+Let $A_1,A_2$ be the failures of the two alternatives starting at
+$u$ along its two cycle edges, testing continuations to the root
+with $u$ deleted. Each failure is decreasing and has strictly larger
+conditional probability when $e$ is closed than when it is open.
+To see strictness, open the other edges of the approach and the
+cycle and close all remaining edges except $e$. This assignment
+has positive probability and makes both alternatives depend on $e$.
+
+Conditional on $e$, Harris's inequality still applies to the
+remaining independent edges. The covariance of the two conditional
+means is $p(1-p)$ times the product of their two strictly positive
+differences. Hence the two failures are strictly positively correlated.
+Intersecting with all other failure events at $u$ preserves a strict
+improvement over the full product by Harris's inequality, since each
+additional probability is at least $1-p$. Thus the stopped tree bound
+in the preceding proof is strict at $u$ already at depth $m$ and is
+weakly valid everywhere else.
+
+Take covers of the internal components with girth exceeding $2m+2$
+by Lemma~\ref{lem:cover}. Repeat covers as needed to give the same
+fiber size in every component. Restore every root incidence at every
+copy of its endpoint to a single common root, with separate independent
+edges. The lift is connected and the edge count and the number of
+nonroots scale equally. Up to first contact with the root, depth $m$
+now realizes the stopped tree calculation exactly, since the internal
+balls are trees. Even before counting any longer routes, the mean
+has increased strictly.
+\end{proof}
+
+\begin{corollary}\label{cor:nonattainment}
+No finite network attains $M_{1/2}(1)$. The number of nonroots in
+any optimizing sequence tends to infinity.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{prop:improve} only an internal forest remains.
+Fill unused budget up to $2m$ by additional root edges, allowing
+parallel edges. This only increases success. Since at most $m-1$
+edges are internal, the new root degree is at least $m+1$.
+Theorem~\ref{thm:density} then bounds success by less than $0.84$,
+whereas Theorem~\ref{thm:network} gives more than $0.855$.
+For bounded $m$ there are only finitely many admissible networks
+up to isomorphism.
+\end{proof}

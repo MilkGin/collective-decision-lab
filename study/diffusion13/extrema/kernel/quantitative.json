@@ -1,0 +1,62 @@
+{
+  "pair-witness": [
+    {"w0": "w", "w1": "1-w", "half": "1/2-y"},
+    "w/4+(1-y)*(1-w)/4-1/8", "w0/8+half*w1/4"
+  ],
+  "path-seeds": [
+    {"pairs": "V/8+t/8-P", "rare": "S-t/8", "reserve": "S-V/4+P"},
+    "16*S-V", "8*(pairs+rare+reserve)"
+  ],
+  "path-retained": [
+    {"cards": "R-M+3*V/2+n+I", "one": "4*S-n", "seeds": "16*S-V", "active": "24*S-I"},
+    "R-M+52*S", "cards+one+3*seeds/2+active"
+  ],
+  "path-mass": [
+    {"root": "224*S+3*M/4-U", "kept": "R-M+52*S"},
+    "263*S+3*R/4-U", "root+3*kept/4"
+  ],
+  "multiple-incidences": [
+    {"several": "d-2", "cap": "13/8-e"}, "d-e-3*d/16", "13*several/16+cap"
+  ],
+  "seed-count": [
+    {"reserve": "S-V/4+P", "bound": "V/8+N/16-P", "rare": "64*S-N"},
+    "40*S-V", "8*reserve+8*bound+rare/2"
+  ],
+  "extra-child": [
+    {"small": "1/2-w", "many": "A-3/4"}, "(1-w)*A/16-3/128",
+    "(small*many+3*small/4+many/2)/16"
+  ],
+  "two-children": [
+    {"small": "1/2-u-v", "u0": "u", "v0": "v"},
+    "((1-u)*(1-v/2)+(1-v)*(1-u/2))/4-1/4",
+    "1/16+3*small/8+u0*v0/4"
+  ],
+  "root-mass": [
+    {"union": "3*M/4+b+r/2+C-U", "b": "64*S-b", "r": "64*S-r", "ex": "128*S-C"},
+    "224*S+3*M/4-U", "b+r/2+ex+union"
+  ],
+  "retained": [
+    {"cards": "R-M+d+3*V/2+I", "bad": "64*S-d", "seeds": "40*S-V", "active": "24*S-I"},
+    "R-M+148*S", "cards+bad+3*seeds/2+active"
+  ],
+  "mass-via-retained": [
+    {"root": "224*S+3*M/4-U", "kept": "R-M+148*S"},
+    "335*S+3*R/4-U", "root+3*kept/4"
+  ],
+  "parent-outflow": [
+    {"receipts": "J-b/2-3*r/2+u+G+T", "prob": "1/2-u", "negative": "5/8-G", "out": "3-T"},
+    "J-b/2-3*r/2+5", "receipts+prob+negative+out+7/8"
+  ],
+  "parent-exponent": [
+    {"maximal": "X-J", "lower": "J-b/2-3*r/2+5", "nonneg": "r"},
+    "11+2*X-(1+b+r)", "2*(maximal+lower+nonneg)"
+  ],
+  "scale": [
+    {"slack": "8192*T*Z-R", "exponential": "Y-T", "pos": "Z"},
+    "8192*Y*Z-R", "slack+8192*pos*exponential"
+  ],
+  "log-loss": [
+    {"budget": "335*S+3*R/4-U", "scale": "8192*Z-R", "linear": "Z-S"},
+    "6479*Z-U", "budget+3*scale/4+335*linear"
+  ]
+}

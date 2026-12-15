@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,tikz,fancyhdr}
+\definecolor{navy}{HTML}{182F46}
+\definecolor{sea}{HTML}{006B61}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A54520}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}\shorttitle}
+\fancyhead[R]{\small\sffamily\color{sea}Collective Decision Lab \enspace / \enspace 13}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}15 December 2026 \quad / \quad Internal research draft}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\newtheoremstyle{main}{9pt}{7pt}{\itshape}{}{\bfseries\color{navy}}{.}{.55em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\B}{\mathsf B}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\heading}[2]{%
+\hypersetup{pdftitle={#1},pdfauthor={Internal research draft}}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{sea}COLLECTIVE DECISION LAB \hfill PROBLEM 13 \ \ / \ \ 15 DEC 2026\par}
+\vspace{4pt}\hrule\vspace{15pt}
+{\noindent\color{navy}\LARGE\bfseries #1\par}
+\vspace{5pt}
+\noindent{\large\color{muted}#2\par}\vspace{11pt}}
+\newcommand{\draftnote}{\vfill
+\noindent\rule{\linewidth}{.35pt}\par
+{\footnotesize\color{muted}\noindent AI-generated working paper for mathematical review.
+No human proof review or authorship determination. This version makes no claim of priority.\par}
+\clearpage}

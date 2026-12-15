@@ -1,0 +1,314 @@
+{
+  "density_check": {
+    "cover": {
+      "coarse": 418,
+      "interpolation": 7480,
+      "max_depth": 20
+    },
+    "edge_cap": "0.335119",
+    "intercept": "0.184800",
+    "root_cap": "0.317066",
+    "root_cells": 45,
+    "upper": "0.855038"
+  },
+  "lower_check": {
+    "edge": {
+      "boxes": 36258,
+      "corner": 1,
+      "depth": 24
+    },
+    "outside": {
+      "layouts": 3898,
+      "open_masks": 25792,
+      "positive_excess": 99
+    },
+    "scalar": {
+      "depth": 5,
+      "intervals": 517
+    }
+  },
+  "networks_check": {
+    "alternating": {
+      "lower": "0.85500773130501",
+      "matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "min_scaled_slack": 85,
+      "scale": 1000000000000000000,
+      "upper": "0.85500773130502",
+      "upper_messages": {
+        "1->2": 657645406618820523,
+        "2->1": 561507625271145325
+      },
+      "weights": [
+        2,
+        1
+      ]
+    },
+    "base": {
+      "edges": 178,
+      "order": 89
+    },
+    "configuration": {
+      "derivative_numerator_at_endpoint": "40829/524288",
+      "upper": "0.854103"
+    },
+    "finite": {
+      "cap_at_13": "903199840693826214377/1056358400000000000000",
+      "max_root_ratio": "984127409/902650000000",
+      "min_nonroots": 12841,
+      "min_root_edges": 14
+    },
+    "search": {
+      "best": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "others_below": "0.85501823",
+      "settings": 180
+    },
+    "seven": {
+      "lower": "0.85501831745182",
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          3,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          5,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "min_scaled_slack": 83,
+      "scale": 1000000000000000000,
+      "upper": "0.85501831745183",
+      "upper_messages": {
+        "1->5": 658021260012035089,
+        "2->4": 657744226826176828,
+        "2->5": 663280461408479323,
+        "3->4": 613669238601369638,
+        "3->6": 608913439613235125,
+        "3->7": 609600771764744122,
+        "4->2": 581396589593983516,
+        "4->3": 587242660249359326,
+        "4->7": 587312312916297853,
+        "5->1": 562176591494229766,
+        "5->2": 561683588555294688,
+        "6->3": 612885115940052102,
+        "7->3": 609041569598324378,
+        "7->4": 613179689101888421,
+        "7->7": 609126474910410358
+      },
+      "weights": [
+        40,
+        12,
+        4,
+        4,
+        24,
+        1,
+        4
+      ]
+    },
+    "two_types": {
+      "cases": 10774,
+      "cutoff": 47,
+      "largest_cap_at": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "largest_certified_cap_rounded_up": "854975356026483771/1000000000000000000",
+      "strict_bound": "0.855",
+      "tails": 10
+    }
+  },
+  "structure_check": {
+    "cycle_masks": 11760,
+    "double_lifts": [
+      [
+        3,
+        [
+          1
+        ],
+        "3/8",
+        "109/256"
+      ],
+      [
+        3,
+        [
+          1,
+          1
+        ],
+        "9/16",
+        "615/1024"
+      ],
+      [
+        3,
+        [
+          1,
+          2
+        ],
+        "29/48",
+        "331/512"
+      ],
+      [
+        4,
+        [
+          1
+        ],
+        "41/128",
+        "1413/4096"
+      ],
+      [
+        4,
+        [
+          1,
+          1
+        ],
+        "123/256",
+        "8175/16384"
+      ],
+      [
+        4,
+        [
+          1,
+          2
+        ],
+        "67/128",
+        "4459/8192"
+      ]
+    ],
+    "forest_control": true,
+    "proxy_orders_and_edges": [
+      [
+        395,
+        650
+      ],
+      [
+        1586,
+        2630
+      ],
+      [
+        12484,
+        20780
+      ]
+    ],
+    "sampling": {
+      "connected_bases": 38,
+      "open_states": 624,
+      "patterns": 608
+    }
+  },
+  "tree_check": {
+    "construction": {
+      "layout_edge_states": 12288,
+      "size_deadline_cases": 30
+    },
+    "corners": {
+      "automatic_from_m": 6,
+      "depth_one_tail_from_b": 4,
+      "ordinary": 92,
+      "path": 201,
+      "tight_path": 8
+    },
+    "deadline_two": {
+      "layouts": 100724,
+      "trees": 873
+    }
+  },
+  "upper_check": {
+    "arm_masks": 263204,
+    "finite": {
+      "M": 9885157858,
+      "d": 240942083966,
+      "ratio_upper_ceiling_billionths": 4977368198,
+      "s": 100000000000,
+      "surplus_lower_floor": 4763591970793021
+    },
+    "graph_orders": [
+      1057,
+      2607,
+      6171
+    ],
+    "line": {
+      "U_floor_billionths": 4977368022,
+      "equality": [
+        5,
+        6
+      ],
+      "slack_floor_millionths": 7449,
+      "smallest_certified_slack_at": [
+        6,
+        8
+      ],
+      "strict_cases": 89
+    }
+  }
+}

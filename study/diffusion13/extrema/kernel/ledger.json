@@ -1,0 +1,69 @@
+{
+  "branch-union": [
+    {}, "1-(u+(1-u)*w/2)-(1-u)*(1-w/2)", "0"
+  ],
+  "forced-cavity": [
+    {}, "1/2-(u+(1-u)*y/2)+u/2-(1-u)*(1-y)/2", "0"
+  ],
+  "regroup-child": [
+    {}, "(1-w)*(1-y/2)*A/2-(2-y)*(1-w)*A/4", "0"
+  ],
+  "extra-credit": [
+    {"failure": "1-y", "credit": "W"}, "(2-y)*W-W", "failure*credit"
+  ],
+  "terminal-deduction": [
+    {}, "x/2-x*(1-z)/2+z/2-z*(1-x)/2-x*z", "0"
+  ],
+  "pair-max": [
+    {"left": "1/2-x", "right": "1/2-z", "pos": "x"},
+    "1/4-x*z", "left/2+pos*right"
+  ],
+  "pair-small": [
+    {"left": "1/4-x", "right": "1/2-z", "pos": "x"},
+    "1/8-x*z", "left/2+pos*right"
+  ],
+  "terminal-gap": [
+    {}, "x/2-x*(1-h*A)/2-h*x*A/2", "0"
+  ],
+  "terminal-group-paid": [
+    {"failure": "h", "spare": "1-P-E"},
+    "h*(1-P)-h*E", "failure*spare"
+  ],
+  "ghost-union": [
+    {"one": "u", "two": "v"},
+    "1-(u+v-u*v)/2-(1-u/2)*(1-v/2)", "one*two/4"
+  ],
+  "corner-trigger": [
+    {"product": "Y", "spare": "1-Y*(1+R)", "many": "R-1/2"},
+    "1-Y-1/3", "2*(spare+product*many)/3"
+  ],
+  "depth-one-slack": [
+    {"spread": "R/2-B+P", "log": "h-g-v/64", "split": "g+79*R/64-G"},
+    "h+W-(B-P)/2+3*R/2-G-W-R/64-v/64", "spread/2+log+split"
+  ],
+  "midpoint": [
+    {}, "sq(1-(u+v)/8)-(1-u/4)*(1-v/4)", "sq(u-v)/64"
+  ],
+  "pair-incidences": [
+    {"penalty": "n/4-P", "inject": "V-n"}, "V/4-P", "penalty+inject/4"
+  ],
+  "pair-count-refined": [
+    {"penalty": "t/4+(n-t)/8-P", "inject": "V-n", "two": "N-2*t"},
+    "V/8+N/16-P", "penalty+inject/8+two/16"
+  ],
+  "tree-telescope": [
+    {}, "(J-R-I+T)+(D+I)-(J+D-R+T)", "0"
+  ],
+  "global": [
+    {
+      "forced": "A+N/2+U/2-W-H",
+      "terminal": "B-N-F-beta+P",
+      "seeds": "(N+2*Q)/2+F+phi+e-U/2+W+beta-phi-R-J-V/4"
+    },
+    "A+B+3*Q-R-(V/4-P+2*Q-e+J+H)", "forced+terminal+seeds"
+  ],
+  "nonnegative-slack": [
+    {"balance": "S-(V/4-P+2*Q-e+J+H)", "pairs": "V/4-P", "changes": "2*Q-e", "local": "J", "extra": "H"},
+    "S", "balance+pairs+changes+local+extra"
+  ]
+}

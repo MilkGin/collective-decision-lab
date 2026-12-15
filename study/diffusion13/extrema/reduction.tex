@@ -1,0 +1,143 @@
+\section{Why finite blocks determine the first bit}\label{sec:reduction}
+
+We now allow cycles. The public ball includes edges between
+neighbors. For $\lambda\ge0$ put
+$2\eps=1/2-\lambda\ln N/N$, for sufficiently large $N$. Denote by
+$Q_N(\lambda)$ the least cycle rank $|E|-|V|+1$ of a connected
+simple graph on $N$ vertices with two equal-histogram layouts
+whose coverage gap at some deadline strictly exceeds $2\eps$.
+
+A \emph{block} is a finite such graph with equal-histogram layouts
+$A,B$, an integer $t\ge3$ and a vertex $h$ satisfying
+\[
+ 2\le\operatorname{dist}(A,h)\le t-1,\qquad
+ \operatorname{dist}(B,h)\ge t.
+\]
+These distances use all edges. No gap condition is imposed on a
+block. Write $Q$ for its rank, $P_X(v)=\Pr(D_X(v)\le t)$, and
+\[
+ L=-\ln\Pr(D_A(h)>t-1),\quad
+ D=\sum_{v\ne h}\big(P_A(v)-P_B(v)-1/2\big),\quad
+ C(\lambda)=\inf_{D+\lambda L>0}\frac QL.
+\]
+The infimum is over blocks of unrestricted order. We include the
+specialized reduction from~\cite{frontiers} to specify the role of
+the deadline and the strict inequality.
+
+\begin{proposition}\label{prop:threshold}
+For each fixed $\lambda\ge0$, $Q_N(\lambda)/\ln N\to C(\lambda)$.
+\end{proposition}
+
+\begin{proof}
+Identify the distinguished vertices of any collection of blocks
+at a common deadline. Add any number $P$ of unmarked leaves at
+$h$. Only the one-ball at $h$ changes among old vertices (apart
+from identifying the copies of $h$), and all affected balls are
+unmarked. The ranks and exponents add. Outside $h$, arrival in
+$A$ can improve, and arrival in $B$ through $h$ is impossible by
+$t$. Thus
+\[
+ N(F_t(A)-F_t(B)-1/2)\ge
+ \sum_i D_i-3/2-(P/2)\exp(-\textstyle\sum_i L_i).
+\]
+Take $\lceil\ln N/L\rceil$ copies of a qualifying block and fill
+to order $N$. This proves the upper limit.
+
+We will also use a supply of positive surplus at any deadline
+$t\ge3$. Join $h$ to $u$ via $J$ internally disjoint paths of
+length two, and $u$ to $v$ by a path of length $t+2$. Put $b$
+additional private two-edge paths at each of $h,u$ with tips
+seeded in $A$, and $2b$ at $v$ with tips seeded in $B$.
+The marked tips and parents match. The two endpoints $h,u$
+are reached by time two in $A$ except with probability at most
+$2(3/4)^b$ using only these paths. No middle site between $h,u$
+can be reached in $B$. Taking $b$ a sufficiently large absolute
+constant therefore gives rank $J-1$ and surplus at least
+$J/8-O(t+1)$. In particular $Q_N(\lambda)=O(\ln N)$.
+
+\paragraph{Reducing a witness.}
+Take a minimizing witness and let $E'$ be the edges with both
+endpoints outside $A$. Let $T_e$ be the first arrival time in $A$
+at either endpoint of $e$. Charging arrivals after step one to
+distinct last edges, independently of their first endpoint time,
+gives
+\[
+ N/2-O(\ln N)\le N(F_t(A)-F_1(A))
+ \le\tfrac12\sum_{e\in E'}\Pr(T_e\le t-1).
+\]
+In particular $|E\setminus E'|$, $|A|$ and
+$\sum_{e\in E'}\Pr(T_e=\infty)$ are $O(\ln N)$, and so is
+$NF_t(B)$ since $NF_t(A)\le |A|+|E|/2$.
+
+\paragraph{A uniform bound on late arrivals.}
+Put $T=\lfloor(\log_2N)/2\rfloor$. We claim that
+\[
+ \Pr(T\le T_e<\infty)\le o(1)\Pr(T_e=\infty)
+ \quad\text{uniformly for } e\in E'.
+\]
+Identify the seeds into one terminal and the endpoints of $e$ into
+another. This preserves $T_e$ and leaves rank $O(\ln N)$. Keep the
+union of simple terminal paths, suppressing internal degree-two
+vertices. By the degree sum the result has $O(\ln N)$ links.
+A link of length $j$ succeeds independently with probability $2^{-j}$
+and takes $j$ steps. On first reaching one endpoint schedule a test
+at completion time. Cancel if the other endpoint is reached sooner.
+Settle simultaneous completions together, revealing no pending state.
+
+At integer time $i$ after scheduling, put
+$C_i=\sum -\ln(1-2^{-j})$ over pending links, using zero after
+stopping. Conditional on revealed history their simultaneous
+failure has probability $e^{-C_i}$ and prevents any further arrival.
+Each link contributes for at most $j$ instants, so
+$\sum_i C_i\le cT$ for some uniform constant $c$ since
+$\sup_j -j\ln(1-2^{-j})<\infty$.
+At most $T/8$ times have $C_i>8c$. Stop at the first time
+before $\lfloor T/2\rfloor$ with $C_i\le8c$ and the terminal
+unreached, counting exhaustion as such an observation.
+Every path with $T_e\ge T$ stops, and the probability of stopping
+is at most $e^{8c}\Pr(T_e=\infty)$.
+
+Given any stopped history, ignore pending and unseen links longer
+than $R=\lceil 4\log_2\ln N\rceil$. The probability of ignoring
+a success is $O((\ln N)2^{-R})=o(1)$. In this shortened search,
+observe successively the earliest times from $\lceil T/2\rceil$
+through $T-1$ with the terminal unreached, the search live,
+$C_i\le8c$, and at least $R$ steps since the previous observation.
+A finite delivery at or after $T$ requires at least
+$\lfloor T/(4R)\rfloor$ observations by the same sum bound.
+At each, simultaneous failure prevents delivery and exhausts the
+search within $R$ steps, with conditional probability at least
+$e^{-8c}$. Hence the conditional probability of such late delivery
+is bounded by $(1-e^{-8c})^{\lfloor T/(4R)\rfloor}=o(1)$.
+This proves the claim. Each arrival after step $T$ uses a distinct
+edge with $T\le T_e<\infty$. Thus truncating to $t'=\min(t,T)$
+costs $o(\ln N)$ in total expected counts in $A$, and can only
+reduce coverage in $B$.
+
+\paragraph{Producing the block.}
+In a spanning tree take the minimal subtree containing $A$ and
+all endpoints of deleted edges. Its specified and branching vertices
+together have total degree $O(\ln N)$ within it. For any remaining
+edge with two unspecified degree-two endpoints, closing the two
+outer edges prevents either endpoint from being reached. Thus there
+are $O(\ln N)$ such edges by the failure sum. Outside this subtree,
+every tree edge not directly incident to it is cut off by closing
+the preceding edge. Consequently all but $O(\ln N)$ vertices are
+pendant leaves attached to a core of size $O(\ln N)$.
+
+Choose a vertex $h$ with $\Omega(N/\ln N)$ such leaves.
+Reapplying the arrival count at $t'$ gives
+$\Pr(D_A(h)>t'-1)=O((\ln N)^2/N)$, since $h$ cannot be seeded
+and the unseeded leaf edges have $T_e=D_A(h)$.
+No vertex of degree at least $\deg h$ has a $B$ seed at distance
+at most $t'-1$. An open shortest path followed by one more edge
+would otherwise give expected coverage at least
+$(\deg h-T)2^{-T}$, exceeding $O(\ln N)$. Histogram equality at
+$h$ now excludes $A$ seeds within distance one. We have a block
+at $t'$ with $L\ge\ln N-O(\ln\ln N)$ and
+$D\ge-\lambda\ln N-o(\ln N)$. Take $k$ copies and join one
+positive-surplus construction of rank $k\,o(\ln N)+O(t'+1)$
+sufficient to make the constraint strict. Divide the rank by
+$kL$, first let $k\to\infty$ at fixed $N$, then $N\to\infty$.
+This proves the lower limit.
+\end{proof}
