@@ -1,0 +1,347 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,xcolor,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{ink}{HTML}{172F48}
+\definecolor{teal}{HTML}{006D68}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={When does regular wiring maximize percolation under an edge budget?}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}COLLECTIVE DECISION LAB\enspace / \enspace PROBLEM 13}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}RESEARCH DRAFT\enspace 15 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Percolation under an edge budget}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\rho_d}
+\newcommand{\cover}{\mathcal T}
+\newcommand{\prone}{\href{https://github.com/raederhans/collective-decision-lab/tree/cc8b435fcb388467958d8561fac3e2c64759df75/study/diffusion13/extrema}{project manuscript}}
+\newcommand{\prtwo}{\href{https://github.com/raederhans/collective-decision-lab/blob/70cbe1a5db12d6d23ca7cad88708234f936a0e8c/ideas/13/experiments/raederhans/pr1-audit/REPORT.md}{companion audit}}
+\begin{document}
+\raggedbottom
+\noindent{\color{teal}\sffamily\bfseries PROBABILITY \enspace / \enspace EXTREMAL GRAPH THEORY}\par
+\vspace{7pt}
+\noindent{\LARGE\bfseries\color{ink} When does regular wiring maximize\\[3pt] percolation under an edge budget?}\par
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+A source must reach as many sites as possible after each edge is independently retained with probability $p$. We optimize over all finite networks at a prescribed edge density. At mean degree budget $d$, the regular tree gives a natural candidate for the supremum. In the regime $dp\to\lambda$ we give a variational formula for the optimum, attainable in the limit using at most two bipartite degree pairs. We identify when regularity becomes exactly optimal at finite degree. Both the first and the permanent onset of optimality occur at
+\[
+ p=\frac{\lambda_*}{d}+O(d^{-2}),\qquad
+ \lambda_*=1.836422651078\ldots .
+\]
+The proof requires a global inequality for two branch probabilities and a fourth-order calculation at a degenerate maximum. We also identify exact corners of the budget curve at integer and intermediate degrees. For $p\ge1/2$ and every noninteger mean above four, choosing how to match the degrees strictly improves on the best thinned configuration model. At mean four the same strict separation holds on an explicit interval beginning at $1/2$.
+
+\subsection*{How to read the results}
+The central issue is whether concentrating edges on a few sites can compensate for leaving others with fewer routes. A regular tree has positive survival above $p=1/(d-1)$. That threshold measures survival on one design. The larger constant above measures competitiveness against \emph{all} designs, including ones with unbounded maximum degree and multiple structural scales.
+
+\begin{itemize}
+\item Sections 1--2 specify the budget and the passage between finite networks and trees. Sections 3--4 give a direct proof for high retention.
+\item For the sparse transition go to Theorems~\ref{t:var}, \ref{t:phase} and \ref{t:rate}. Lemma~\ref{l:global} rules out a distant asymmetric maximum. Corollary~\ref{c:kernel} characterizes all optimal symmetric Poisson kernels above the threshold.
+\item For fixed retention see Theorems~\ref{t:pair}, \ref{t:pairprice} and \ref{t:benchmark}. At degree four, Sections~\ref{s:small}--\ref{s:dual} bound the first and permanent onset between $.506762964$ and $.5087$ by separate certificates.
+\end{itemize}
+\noindent\textbf{Status.} Research draft for independent mathematical review. The transition results do not assume monotonicity of the optimality set. The finite-degree interval computations are separate from the asymptotic proof.
+\newpage
+\sect{The budget and its marginal value}
+Let $G$ be a finite connected undirected loopless graph with a root $o$ and $m\ge1$ other vertices. Only root edges may have multiplicity. Declare each edge open independently with probability $0<p<1$. Set $r=1-p$ and
+\[
+ s(G)=m^{-1}\sum_{v\ne o}\Pr(v\leftrightarrow o),
+ \qquad M_p(\rho)=\sup_{|E(G)|\le(1+\rho)m}s(G),\qquad \rho\ge0 .
+\]
+Here $2(1+\rho)$ is the mean degree budget, counting root incidences in the degree sum and normalizing by the number of nonroots. A regular or bipartite tree optimum always refers to the value of the supremum. A finite network with a source need not attain it.
+
+The supremum allows arbitrary order. Identifying the roots of several copies of two networks averages edge density and success with weights proportional to their nonroot counts. Any weight can be approximated by integer copy counts from the side that respects the budget. Taking near optimizers proves concavity in $\rho$.
+
+Write $\dd=d/2-1$. For $p>1/(d-1)$ let $z_d$ be the unique solution below one in $(0,1)$ of $z=r+pz^{d-1}$. Indeed $p(1+z+\cdots+z^{d-2})=1$.
+\begin{theorem}\label{t:main}
+For each fixed $p\in(0,1)$ and all sufficiently large integers $d$,
+\[
+ M_p(\dd)=1-z_d^d,\qquad
+ M'_{p,-}(\dd)\sim 2pr^{d-1},\qquad M'_{p,+}(\dd)\sim 2pr^d
+ \quad(d\to\infty).
+\]
+In particular, $M_p$ has infinitely many points of nondifferentiability. The equality and strict corner hold whenever $p\ge 1/2$ and $d\ge5$.
+\end{theorem}
+\noindent The cutoff at five has a hand proof. Theorem~\ref{t:pair} treats intermediate budgets. Section~\ref{s:small} extends the probability range by computer. The derivatives here are in the budget, with $p$ fixed throughout.
+
+\newpage
+\sect{Comparing a network with a tree}\label{s:comparison}
+Give each oriented edge a failure message $x_{u\to v}$. Initialize all messages to $r$. Messages from $o$ remain fixed. At every other vertex iterate
+\[
+ x_{u\to v}\ \gets\ r+p\prod_{a\to u\ne\overline{u\to v}} x_{a\to u}
+\]
+simultaneously, excluding just the reverse incidence. The iterations increase to a least fixed point. Let $f_v$ be the product of all incoming limiting messages at $v\ne o$.
+
+\begin{lemma}\label{l:compare}
+The failure probability at $v\ne o$ is at least $f_v$. Conversely, if $H$ is a finite connected simple graph with $|E(H)|\le(1+\rho)|V(H)|$ and $\rho>0$, then $M_p(\rho)$ is at least the mean survival on its universal covering tree, started at a uniform base vertex. In particular $M_p(\dd)\ge1-z_d^d$ for supercritical $p$.
+\end{lemma}
+\begin{proof}
+For the upper comparison, consider simple paths to the root of length at most $T$. After each first step delete the departure vertex before testing continuation. Failure along an edge means it is closed or continuation fails. These events are decreasing, so their intersection has probability at least their product. One proof conditions on one edge and inducts on the number of independent coordinates. The two conditional means for any two decreasing events vary in the same direction, giving nonnegative covariance. Iterate with the intersection indicator. The first edge is independent of the continuation test after deletion. Repetition gives a product bound on the tree of simple paths. Allowing all nonbacktracking extensions and forcing success at depth $T$ can only lower comparison failure. Stop at root contact, with separate slots for parallel terminal edges. The resulting calculation is the message iteration. Take $T>m$ and then the limit.
+
+For the reverse comparison recall the construction of the \prone. We may assume $H$ has a cycle. Take a finite connected cover of girth exceeding $2T+2$. To see existence, allocate a separate permutation coordinate for every nonbacktracking closed walk of length $l\le2T+2$. Prescribe successive steps taking $0$ to $1$ through to $l$, with opposite orientations inverse. This gives partial bijections since any conflict at a shared letter would require an immediate reversal. Complete them arbitrarily. Label each edge by its tuple of permutations. Lift by right multiplication on the product group. No listed walk can close since its product moves letter zero in its own coordinate. A connected component has equal fiber sizes and retains the same tree of walks.
+
+Independently install one edge to a new root at each of the $n$ lifted sites with probability $T^{-1/2}$. Conditional on an open path to depth $T$, the chance of no open installation on it is at most $(1-p/\sqrt T)^{T+1}$. The radius-$T$ ball is a tree. By a variance bound at most $2n/\sqrt T$ installations occur with probability tending to one, since $n>2T$. Averaging gives a deterministic choice within $o(1)$ of the lower bound. For $h$ installations, adding one first if necessary, append $\lceil h/\rho\rceil$ root leaves to meet the budget. Their fraction vanishes. Apply this to $K_{d+1}$, where independence on the covering tree gives failure $z_d^d$.
+\end{proof}
+
+\newpage
+\sect{An interval of supporting slopes}
+Fix $d\ge3$, $p>1/(d-1)$ and put $z=z_d$, $F=z^d$, $S=1-F$. Define
+\[
+ q=pz^{d-2}=1-r/z,\quad w=\frac{q}{1-(d-1)q},\quad
+ C=\frac{z^{d-1}}{1-(d-1)q},\quad B=C(z-r)=Fw.
+\]
+Since $1/q=\sum_{i=0}^{d-2}z^{-i}>d-1$, these are positive. Consider
+\[
+ U=F(1-z)(1+(d+1)w),\qquad
+ L=F\min_{j\in\{0,\ldots,d-1\}}\left(\frac{(1-q)^j}{z}-1+jw\right).
+\]
+\begin{proposition}\label{p:support}
+Suppose
+\begin{equation}\label{eq:criteria}
+ (1-q)^{d-1}>z,\qquad d(1-z)>1,\qquad L>U.
+\end{equation}
+Then $M_p(\dd)=S$ and $M_p(\rho)\le S+2b(\rho-\dd)$ for every $\rho\ge0$ and every $b\in[U,L]$. In particular $M'_{p,-}(\dd)-M'_{p,+}(\dd)\ge2(L-U)>0$.
+\end{proposition}
+
+\begin{proof}
+An incoming message $x$ below $z$ helps a vertex succeed. Charge this advantage using $\delta=(z-x)_+$. At a nonroot $v$ of degree $k$, including root incidences, put
+\[
+ A_v=f_v+C\sum_{\rm in}\delta-C\sum_{\rm out}\delta .
+\]
+The charges cancel on internal edges. We will show that
+\begin{equation}\label{eq:local}
+ A_v\ge
+ \begin{cases}
+ F+(d-k)L & k<d,\\
+ F & k=d,\\
+ F-(k-d)U & k>d .
+ \end{cases}
+\end{equation}
+
+\emph{Degrees at least $d$.}
+Clipping inputs from above at $z$ and telescoping $j$ factors gives
+$(z^j-\prod_i x_i)_+\le z^{j-1}\sum_i\delta_i$. At the site and in its $k$ outgoing updates, respectively, this yields
+\[
+ f_v\ge z^k-z^{k-1}\sum_{\rm in}\delta,\qquad
+ \sum_{\rm out}\delta\le k(z-r)(1-z^{k-d})+(k-1)p z^{k-2}\sum_{\rm in}\delta .
+\]
+The constant term uses $z-r=pz^{d-1}$. Each input occurs in all but one outgoing update. At $k=d$, the coefficient $z^{k-1}+C(k-1)pz^{k-2}$ equals $C$. It decreases thereafter since $dz/(d-1)<1$. Thus $A_v\ge z^k-kB(1-z^{k-d})$.
+For $h=k-d\ge1$, Bernoulli's inequality applied to $z^{-h}$ gives
+\[
+ 1-z^h\le \frac{h(1-z)}{1+(h-1)(1-z)},\qquad
+ (1+d/h)(1-z^h)\le(d+1)(1-z).
+\]
+The second inequality uses $(d+1)(1-z)\ge1$. Substitution proves~\eqref{eq:local} for $k\ge d$.
+
+\newpage
+\emph{Degrees below $d$.}
+Now $r^{d-2}\ge z^{d-1}$ by~\eqref{eq:criteria}. Each outgoing message is at least $r+pr^{k-1}\ge z$. All outgoing deficits vanish.
+Clipping incoming messages at $z$ can only decrease the product while preserving the incoming charges. The resulting function on $[r,z]^k$ is affine in each variable separately, so has a minimum at a corner. If $j$ messages equal $r$ and $h=d-k$, its value divided by $F$ is
+\[
+ z^{-h}(1-q)^j+jw .
+\]
+At $h=1$ this is at least $1+L/F$. Increasing $h$ by one at fixed $j$ adds at least $(1-z)z^{-2}(1-q)^j\ge(1-z)/z\ge L/F$, using~\eqref{eq:criteria} and the choice $j=0$ in the definition of $L$. This proves~\eqref{eq:local}.
+
+\emph{Summing charges.}
+Write $e=|E(G)|$, $D_0=\deg(o)$, $k_v=\deg(v)$ and $\mathcal I=\{v\ne o:k_v\ne d\}$. In the sum of $A_v$ over nonroots only root incidences can add to the sum of $f_v$, by at most $B D_0$. Also $U>B$ by~\eqref{eq:criteria}. For $U<b<L$ put
+\[
+ \eta=\min\{b-B,(b-U)/(d+1),(L-b)/(d+1)\}>0 .
+\]
+Since $k\le(d+1)|k-d|$ at each irregular degree, and $\sum_{v\ne o}(d-k_v)=dm-2e+D_0$, the result is
+\begin{equation}\label{eq:stability}
+ \sum_{v\ne o} f_v\ \ge\
+ mF+b(dm-2e)+\eta\left(D_0+\sum_{v\in\mathcal I} k_v\right).
+\end{equation}
+Apply Lemma~\ref{l:compare}, use $e\le(1+\rho)m$ and pass to the endpoints in $b$. The lower comparison gives equality at $\dd$. Dividing the supporting lines by their respective one-sided increments proves the derivative assertion.
+\end{proof}
+
+\sect{Checking the criterion by hand}
+For fixed $d$, both $z$ and $q$ decrease in $p$ by their geometric sum formulas. The inequality $L>U$ is equivalent to positivity for $0\le j\le d-1$ of
+\[
+ H_j=(1-q)^j-z(2-z)+zw[j-(d+1)(1-z)] .
+\]
+By $(1-q)^j\ge1-jq$ and $w\ge q$,
+\begin{equation}\label{eq:easy}
+ H_j\ge(1-z)\,[1-z-(d-1)q-z(d+1)w] .
+\end{equation}
+For $p\ge1/2$ and $d\ge6$ we have $z\le0.52$ since $(1+0.52^5)/2<0.52$. Thus $q\le0.52^{d-2}/2$ and
+$(d-1)q<0.183$, $(d+1)w<0.314$ by the decreasing geometric bounds starting at six. These imply all three inequalities in~\eqref{eq:criteria}.
+
+\newpage
+For $p\ge1/2$ and $d=5$, $(1+0.544^4)/2<0.544$ gives $z\le0.544$, $q\le0.544^3/2<0.081$. The first two tests in~\eqref{eq:criteria} follow immediately. On this rectangle $w<0.12$, and
+\[
+ \partial_z H_j=-2(1-z)+w[j-6(1-2z)]<0,\quad
+ \partial_q H_j=-j(1-q)^{j-1}+\frac{z[j-6(1-z)]}{(1-4q)^2}\le0 .
+\]
+For the latter inequality the fraction is nonpositive for $j\le2$. Otherwise it is at most $0.544\cdot1.264/0.676^2<1.51$ and the opposing term has magnitude at least $3\cdot0.919^3>2.3$. At $(z,q)=(0.544,0.081)$ rational substitution gives strict lower bounds $0.029,0.013,0.004,0.001,0.003$ for $j=0,\ldots,4$ in order. This proves the cutoff at five.
+
+\begin{corollary}\label{c:scale}
+Fix $a>\ln2$. For all sufficiently large $d$ the equality and corner hold simultaneously for $(\ln d+a)/d\le p<1$.
+\end{corollary}
+\begin{proof}
+At $p_0=(\ln d+a)/d$ put $u=1-p_0+2p_0/d$. Then $u^{d-2}\le(e^{-a}+o(1))/d$ by $1-x\le e^{-x}$, so $1-p_0+p_0u^{d-1}\le u$. For all $p\ge p_0$, monotonicity gives $z\le u$ and $dq\le(e^{-a}+o(1))p_0$. Hence $dw\le(e^{-a}+o(1))p_0$ while $1-z\ge(1-2/d)p_0$. Since $2e^{-a}<1$, the bracket in~\eqref{eq:easy} is positive. Bernoulli's inequality gives $(1-q)^{d-1}>z$ and $d(1-z)>1$ holds for large $d$.
+\end{proof}
+
+\paragraph{Marginal returns and interpolation.}
+This also proves the fixed-$p$ optimality in Theorem~\ref{t:main}. For its asymptotics fix $p$. Eventually $r\le z\le(1+r)/2$ by substitution. Thus $z-r=pz^{d-1}$ is exponentially small and $(z/r)^d=1+o(1)$. Substituting again gives $z-r=O_p(r^d)$, $q,w=O_p(r^d)$ and $F_d=z_d^d=r^d+O_p(d r^{2d})$. Here the subscript denotes dependence of constants on fixed $p$. Uniformly for $j\le d-1$, $(1-q)^j=1+O_p(d r^d)$. Consequently $L\sim pr^{d-1}$ and $U\sim pr^d$. By concavity and the supporting lines,
+\[
+ 2L\le M'_{p,-}(\dd)\le2(F_{d-1}-F_d),\qquad
+ 2(F_d-F_{d+1})\le M'_{p,+}(\dd)\le2U .
+\]
+The endpoints in each squeeze are equivalent, proving Theorem~\ref{t:main}. The jump is asymptotic to $2p^2r^{d-1}$. For $0\le\theta\le1$ the chord to the next corner and the upper support of slope $2U$ similarly give, uniformly,
+\[
+ 1-M_p(\dd+\theta/2)=r^d(1-\theta p)+O_p(d r^{2d}).
+\]
+This approximation makes no claim of exact linearity between corners.
+
+\input{scaling}
+\input{rate}
+\input{kernel}
+\input{profile}
+\input{pair}
+\input{benchmark4}
+
+\newpage
+\sect{Where degree four breaks regularity}\label{s:small}
+The analytical result admits a computer-assisted extension. The following sufficient lower endpoints for regular optimality are rounded outwards. The degree-four entry is strengthened in Section~\ref{s:dual}.
+\begin{proposition}\label{p:windows}
+For each $d$ in the table, $M_p(\dd)=1-z_d^d$ and the budget curve has a strict corner at $\dd$ throughout $p_{\min}\le p<1$.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+$d$ & 3&4&5&6&7&8\\
+\midrule
+$p_{\min}$ & .699 & .5115 & .402 & .331 & .281 & .244\\
+End of interval calculation & .85 & .75 & .66 & .61 & .56 & .55\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+For the upper tails use Section 4. At $d=3,p\ge.85$ take $z\le.177,q\le.151$. At $d=4,p\ge.75$ take $z\le.264,q\le.053$. Both pairs follow by substitution and monotonicity and suffice for~\eqref{eq:criteria} by~\eqref{eq:easy}.
+
+For the remaining closed intervals use the edge function proposed in the \prtwo. With $F=z^d$, set
+\[
+ \lambda=1-\frac{dq}{1+q},\quad
+ c=F+\frac{F(-\ln F)}{\lambda},\quad
+ Q=\frac{2(c-F)}d,\quad h(f)=\frac{(c-f)_+}{-\ln f}
+\]
+with $h(0)=h(1)=0$. On an edge write the two incoming messages as $x=r+ps$, $y=r+pt$. The endpoint products are $xt,ys$, using zero at the root. The certificate in \texttt{regular.py} and \texttt{regular.md} proves $0<F<c<1$ and
+\[
+ E(s,t)=(-\ln x)h(xt)+(-\ln y)h(ys)\le Q,\quad 0\le s,t\le1,
+\]
+with equality only at $s=t=z^{d-1}$. The center is stationary by direct differentiation. The verifier covers the full parameter boxes by outward-rounded integer bounds on values, nonzero linear combinations of partial derivatives in the smooth interior, or strict concavity on a rectangle containing the center. The six interval runs use 189,714 terminal boxes counting reflected pairs once. The detailed derivative formulas, endpoint monotonicity and log series errors are recorded with the code.
+
+The incident charges sum to $(c-f_v)_+$ at a nonroot, giving $s(G)\le1-c+Qe/m$. This is sharp as a supremum at $\dd$ by Lemma~\ref{l:compare}. To see the corner, call an edge bad when either message is outside $(z-\epsilon,z+\epsilon)\subset(r,1)$. Every bad edge loses a fixed $\gamma>0$ by compactness, including every root edge. At an endpoint with one good edge the product $x(y-r)/p$ is strictly between $(z+\epsilon)^{d+1}$ and $(z-\epsilon)^{d-1}$ for sufficiently small $\epsilon$. Thus at most $d$ incidences are good there and if all are good the degree is $d$.
+\newpage
+If there are $a$ bad edges then $D_0+\sum_{v\in\mathcal I}k_v\le2(d+1)a$. With $u=(1+\rho)m-e\ge0$ the degree sum gives
+\[
+ m|\rho-\dd|\le u+d(d+1)a,\quad
+ m[S+Q(\rho-\dd)-s(G)]\ge Qu+\gamma a .
+\]
+This subtracts at least $\min\{Q,\gamma/(d(d+1))\}|\rho-\dd|$ from the supporting line and proves the corner.
+\end{proof}
+
+\paragraph{A pairwise crossover can be misleading.}
+Let $R$ denote the regular tree of degree four and $T$ the alternating tree of degrees three and six. They have the same mean degree in their finite bases. Their survival curves cross near $p=0.503412873892$. A third base $H$ has 17 vertices of types $B,D,E,Q,F$ in counts $6,2,2,4,3$. Their respective neighbor multisets are
+\[
+ \mathrm{DEE},\qquad \mathrm{BBBQQ},\qquad \mathrm{BBBBBB},
+ \qquad \mathrm{DFFF},\qquad \mathrm{QQQQ}.
+\]
+Join every $B$ to both $E$ vertices and every $Q$ to all three $F$ vertices. Split $B$ and $Q$ equally between the two $D$ vertices. This uses 34 edges. At the crossing this base beats both competitors by more than $0.0003101$. At $p=0.505$ the three covering survivals are
+\[
+ S_T=0.8619135424\ldots\quad <\quad S_R=0.8623181138\ldots
+ \quad <\quad S_H=0.8624120193\ldots .
+\]
+Thus the crossover cannot identify the onset of regular optimality.
+
+\paragraph{A family of witnesses.}
+Start with four $A$, four $B$, four $D$ and two $E$ vertices. Join $A_i$ to $D_i,D_{i+1\bmod 4},E_{\lfloor i/2\rfloor}$, indexing from zero. Join $B_i$ to $D_i$ and both $E$ vertices. Give each $D$ two children, then give each intermediate child three children. At layer $k$ add a cycle with an antipodal matching. Every added vertex has degree four. The mean degree is exactly four.
+
+The supplement \texttt{crossing.md} and its integer checker sandwich the least message fixed point between lower iterates and verified strict supersolutions. Overlapping intervals of advantage for $T,H$, other small bases and the layered family through $k=7$ show that $R$ loses throughout $0<p\le0.506759330133$.
+\newpage
+\paragraph{A finite irregular core with regular branches.}
+A further example extends the exclusion through $0.506762964$. The scale of its advantage warrants particular care. Let 26 vertices labeled A through Z meet 12 degree-five and seven degree-six vertices. Their lists of letter neighbors are
+\[
+ \begin{array}{cl}
+ 5 & \mathrm{DTV,\ AXY,\ CRP,\ ESK,\ AFW,\ EFM,\ ICZ,\ IDQ,\ HBL,\ HJU,\ GJN,\ BGO}\\
+ 6 & \mathrm{GXUMLZ,\ JVZOWN,\ BKLQWN,\ HUQOPM,\ FDVSPR,\ ACRSYT,\ EIKTYX}.
+ \end{array}
+\]
+Every letter occurs three times. Attach two children to each degree-five vertex. Continue to depth ten with three children per new internal vertex. Within each of the twelve groups of descendant leaves add a cycle and an antipodal matching. The resulting connected simple graph has $45+24(3^{10}-1)/2=708621$ vertices and mean degree exactly four.
+
+On a parameter cell $[a,b]$, the verifier bounds the core messages from above by a supersolution at $a$, using upper bounds on $z_4(a)$ into the core. It verifies that each message bound $t$ from the core into a branch is below $z_4(b)$. Extending by $z=z_4(p)$ on the remaining branch incidences therefore gives a supersolution for all $a\le p\le b$, since each noncore vertex has degree four. Put $q=pz^2$. At such a vertex, incoming relative deficits $h_i=1-x_i/z$ yield outgoing deficit
+\[
+ q\Big[1-\prod_{i=1}^3(1-h_i)\Big].
+\]
+This increases in each deficit and in $q$. Both $q$ and $z$ decrease in $p$. Start with $1-t/z_4(b)$ on each initial outward incidence and zero elsewhere, holding those initial entries fixed. Iterate the deficit update at $b$, including leaf edges. This bounds deficits below and gives a lower bound on the total survival advantage by summing the core and branch contributions.
+
+The integer calculation in \texttt{witness.py}, detailed in \texttt{witness.md}, accepts 132 closed cells. The smallest certified \emph{mean} advantage exceeds $1.4\cdot10^{-16}$. Strict positivity at the last endpoint continues to its right, since the same strict core tests and finite branch bounds persist by continuity. Together with Proposition~\ref{p:dual} below and Proposition~\ref{p:windows}, this yields
+\begin{equation}\label{eq:window}
+ \boxed{\quad .506762964<p_-(4)\le p_+(4)\le.5087 .\quad}
+\end{equation}
+In particular $M_p(1)>I_p(4)$ on $[1/2,.506762964]$ by Theorem~\ref{t:benchmark}. The simpler degree-independent edge bound fails even at $.511456$ by positive antisymmetric curvature. The next proof explains why this failure does not imply suboptimality of regularity.
+\input{dual}
+\newpage
+\sect{What near optimizers must look like}
+At each regular corner proved above, every sequence with $s(G)\to S$ under the specified budget satisfies
+\[
+ D_0+\sum_{v\in\mathcal I}k_v=o(m),\qquad dm/2-e=o(m)
+\]
+by~\eqref{eq:stability} or the edge estimates of Sections~\ref{s:small}--\ref{s:dual}. No finite graph attains $S$ since it has a root incidence. At each fixed radius almost every nonroot has a regular tree neighborhood free of root incidences. To see this, first discard fixed neighborhoods of the irregular sites and root. The degree sum above bounds the first step, and subsequent steps through regular sites cost a bounded factor.
+
+For any remaining site couple its open breadth-first exploration to the regular tree out to a fixed depth $T$. New tests occupy distinct slots. Fill unused slots, including returns to discovered vertices, with independent draws. A simple cycle of length $l<T$ through the site costs at least
+\[
+ p^l(1-p)^{d-1+(l-1)(d-2)}(1-z^{d-1})
+\]
+in comparison with tree survival to depth $T$. Indeed, in the tree open only the next cycle step among siblings in the first $l$ steps, then require survival from the returning slot. The graph search discards this last slot, even if the reverse orientation was tested earlier. Thus a positive density of cycles of bounded length through sites would contradict optimality on taking $T$ large, since tree success decreases to $S$. A non-tree ball of radius $j$ contains a cycle of length at most $2j+1$. This proves the claim. Local convergence alone is insufficient, as the example in \texttt{stability.md} illustrates.
+
+\begin{theorem}\label{t:cap}
+At any fixed $\rho>0$ and integer $D\ge1$, the optimum at order $m$ under the additional constraint $D_0\le D$ tends to $(1-r^D) M_p(\rho)$.
+\end{theorem}
+\begin{proof}
+Percolate internally. Components of size below $T=\lceil m^{3/4}\rceil$ contribute at most $DT/m$ in fraction reached. Larger ones are hit with probability at most $1-r^D$ each. Their total fraction $X$ satisfies $\E X\le M_p(\rho)+o(1)$. Indeed discard the root and install $k=\lceil\sqrt m\rceil$ independent uniform root incidences with replacement. Connect each untouched underlying component by one extra root edge, at most $D$ in total. Pad with $\lceil(k+D)/\rho\rceil$ leaves. A large open component is missed with probability at most $e^{-pkT/m}$. Comparing expected counts with the unrestricted optimum proves the bound.
+
+Conversely fix a near-optimal graph. Join the true root to $D$ distinct ports and connect each port to a hub by $\lfloor\sqrt m\rfloor$ private two-edge paths. Make one more port per root edge of the fixed graph and connect each to the hub in the same way. In many disjoint copies replace each old root edge by one to its assigned port. This gives a simple graph. The auxiliary network uses $O(\sqrt m)$ sites and edges. For $h$ auxiliary edges reserve $\lceil h/\rho\rceil$ extra sites, use as many copies as fit and fill the balance with leaves at the hub. With probability $1-o(1)$ all ports reach the hub, independently of the true root edges and the copies. Let $m$ diverge and then take the initial graph arbitrarily near optimal.
+\end{proof}
+
+\newpage
+\sect{Scope and relation to earlier work}
+The expected size of the component containing a source is a classical reliability objective \cite{bailey}. Optimizing the size of a giant under a mean constraint has also been studied for random graph models \cite{bt}. A fixed mean in a thinned configuration model leaves different choices from optimizing over every deterministic incidence pattern. The influence of degree mixing on giant size already appears in Newman's examples \cite{newman}. The recursion and comparison in Section~\ref{s:comparison} are related to percolation messages \cite{knz} and nonbacktracking influence bounds \cite{akl}. Our focus is on matching global bounds, strict slope changes and their asymptotic sizes under an edge budget.
+
+The \prone\ relates this rooted supremum to the optimum expected largest open component after normalizing and passing to large orders. The distinction matters for degree bounds. A fixed root degree loses a factor by Theorem~\ref{t:cap}. For the largest component without a chosen root, high-girth regular expanders give the regular-tree value in the supercritical regime \cite{kls}. The general bounded-degree problem outside the regular regimes remains separate.
+
+\paragraph{An unresolved issue.}
+At $p=1/2$, the regular value is exact for every $d\ge5$ by a hand proof. At $d=4$, the alternating $(3,6)$ tree already beats it. At $d=3$ the regular tree has zero survival while a rooted star gives $1/2$. Thus at this probability regular optimality holds exactly for the integers $d\ge5$ among $d\ge3$. The supporting estimates leave the exact unrestricted optimum $M_{1/2}(1)$ open. The companion computation in \texttt{types.md} and \texttt{unbounded.md} concerns equitable partitions, where all vertices of a type have identical neighbor counts by type. It determines how many types per component are needed to beat the alternating $(3,6)$ value. It does not select an unrestricted extremizer.
+
+\paragraph{Provenance.}
+This draft develops the project manuscript (revision \texttt{cc8b435}) and the \prtwo\ (revision \texttt{70cbe1a}). The audit proposed the small-degree charge and identified the pairwise crossover. Section~\ref{s:var} rescales that charge. The two-price argument in Section~\ref{s:pairprice} is independent. Sections~\ref{s:small}--\ref{s:dual} use the accompanying integer certificates. This is a research draft for mathematical review. Priority and publication readiness have not been established.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{akl} E. Abbe, S. Kulkarni and E. Lee.
+\href{https://www.jmlr.org/papers/v21/18-112.html}{Generalized nonbacktracking bounds on the influence}. JMLR 21(31), 2020.
+\bibitem{bailey} A. Bailey, G. Gordon, M. Patton and J. Scancella.
+\href{https://doi.org/10.1016/S0166-218X(02)00568-1}{Expected value expansions in rooted graphs}. Discrete Applied Mathematics 128, 555--571, 2003.
+\bibitem{bjr} B. Bollob\'as, S. Janson and O. Riordan.
+\href{https://arxiv.org/abs/math/0504589}{The phase transition in inhomogeneous random graphs}. Random Structures \& Algorithms 31, 3--122, 2007.
+\bibitem{bt} T. Britton and P. Trapman.
+\href{https://doi.org/10.1239/jap/1354716664}{Maximizing the size of the giant}. Journal of Applied Probability 49, 2012.
+\bibitem{knz} B. Karrer, M. E. J. Newman and L. Zdeborov\'a.
+\href{https://arxiv.org/abs/1405.0483}{Percolation on sparse networks}. Physical Review Letters 113, 208702, 2014.
+\bibitem{kls} M. Krivelevich, E. Lubetzky and B. Sudakov.
+\href{https://arxiv.org/abs/1803.11553}{Asymptotics in percolation on high-girth expanders}. arXiv:1803.11553.
+\bibitem{newman} M. E. J. Newman.
+\href{https://doi.org/10.1103/PhysRevLett.89.208701}{Assortative mixing in networks}. Physical Review Letters 89, 208701, 2002.
+\end{thebibliography}
+\endgroup
+\end{document}

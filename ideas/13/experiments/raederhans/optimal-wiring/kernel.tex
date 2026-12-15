@@ -1,0 +1,26 @@
+\newpage
+\subsection*{An exact optimization for multitype Poisson processes}
+The limiting formula can also be read as a standalone optimization problem. In the branching-process formulation of Bollob\'as, Janson and Riordan \cite{bjr}, let each particle of type $x\in[0,1]$ have children given by an independent Poisson process of intensity $\kappa(x,y)\,dy$. The initial type is uniform. Allow any measurable symmetric nonnegative kernel with $\iint\kappa\le\lambda$. Write $T(\kappa)$ for the survival probability. No bound on individual row integrals is imposed.
+
+\begin{corollary}\label{c:kernel}
+For every $\lambda>0$ the maximum of $T$ equals the variational value in Theorem~\ref{t:var}. A kernel with at most four types suffices. For $\lambda\ge\lambda_*$ the maximizing kernels are precisely those with row integral $\lambda$ almost everywhere. For $0<\lambda<\lambda_*$ every kernel with constant row integral is strictly suboptimal.
+\end{corollary}
+\begin{proof}
+Let $t(x)$ denote extinction from type $x$. Iterating from zero gives the least fixed point
+\[
+ -\ln t(x)=\int \kappa(x,y)(1-t(y))\,dy .
+\]
+This follows by conditioning on the first generation and taking the limit. The right side is finite almost everywhere by integrability. Consequently for every $0<c<1$,
+\[
+ \begin{aligned}
+ T(\kappa)&\le 1-c+\int(c-t(x))_+\,dx\\
+ &=1-c+\tfrac12\iint \kappa(x,y)J_c(t(x),t(y))\,dx\,dy\\
+ &\le 1-c+\tfrac12\lambda K(c).
+ \end{aligned}
+\]
+For an active pair in Theorem~\ref{t:var}, divide a block of mass $w>0$ into subblocks of masses $wb/(a+b)$ and $wa/(a+b)$. Set the symmetric kernel to $(a+b)/w$ across them and zero within each. The row integrals are $a,b$, and extinction is $t,s$ by the same two-type equations. Mixing at most two such disjoint blocks as in that theorem gives exact attainment.
+
+For $\lambda\ge\lambda_*$ take $c=c(F)$. The constant kernel attains equality. Any optimizer must exhaust the budget, have $t(x)\le c<1$ almost everywhere and hence have positive row integrals almost everywhere. By Lemma~\ref{l:global}, $t(x)=t(y)=F$ for $\kappa(x,y)\,dx\,dy$ almost every pair. The fixed point equation then forces the row integrals to equal $\lambda$ almost everywhere. Conversely constant row integrals give the scalar recursion. Below $\lambda_*$ its survival even at full budget is strictly beaten by the limiting comparisons in Theorem~\ref{t:phase}.
+\end{proof}
+
+\noindent This statement is about survival. For reducible kernels it does not identify the size of a single largest component with the sum of contributions of disjoint blocks.
