@@ -82,7 +82,7 @@ Near the lower ends of these ranges one Hessian eigenvalue at the symmetric poin
 Enclose the four inputs $(s,t,p,c)$ independently on the current box, allowing $c$ to vary over its certified interval. The gradient test is only attempted when all these inputs give $0<f,g<c$ and interior $s,t$. Denote this rectangle by $B$ and let $w_0$ be its midpoint rounded down to the internal grid in each coordinate. For fixed real weights $m,n$ write $J=mE_s+nE_t$. The mean value theorem gives, for each $w\in B$,
 
 $$
- J(w)\in J(w_0)+\sum_{i=1}^4(m[E_{si}](B)+n[E_{ti}](B))(B_i-w_{0i}).
+ J(w)\in J(w_0)+\sum_{i=1}^4(m[E_{si}]\,(B)+n[E_{ti}]\,(B))(B_i-w_{0i}).
 $$
 
 Brackets enclose derivatives throughout $B$. If this interval excludes zero then all stationary points for fixed $p,c$ are excluded. The code tries both coordinate projections and the two rows of the adjugate of the entrywise midpoint of the interval Hessian in $s,t$. The weights are constants on the box. Their choice affects only efficiency. No matrix inversion, nonsingularity hypothesis or numerical root finder is needed.
