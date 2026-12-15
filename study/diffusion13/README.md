@@ -6,6 +6,8 @@
 
 **后续复核**　[审计与三个反例](audit/README.md) · [8 页英文补充稿](audit/supplement.pdf) · [精确计算结果](audit/certificate.json)。补充稿将定理 9 的临界容差分析扩展至增长的环秩，并把引理 13 的双差推广到任意列。原稿与复算数据保留不变。
 
+**2026 年 12 月 15 日续稿**　[第二轮中文导读](frontiers/README.md) · [英文稿](frontiers/frontiers.pdf) · [精确检验](frontiers/certificate.json)。续稿处理双向读取、叶片预算的精确首项与统一二阶项、移动容差、第一位披露的变分门槛和正环秩密度。独立运行 `python -B study/diffusion13/frontiers/verify.py` 即可检查新证据。下文所列页码与命令仍对应首稿。
+
 ## 建议阅读顺序
 
 1. 在浏览器中打开 `notes/Guide-zh.html`。另附的三页中文 PDF 采用同一份正文。

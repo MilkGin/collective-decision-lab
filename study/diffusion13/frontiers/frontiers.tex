@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,tikz,fancyhdr}
+\definecolor{navy}{HTML}{182F46}
+\definecolor{sea}{HTML}{006B61}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A54520}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={How many bits determine a diffusion decision?},pdfauthor={Internal research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}How many bits determine a diffusion decision?}
+\fancyhead[R]{\small\sffamily\color{sea}Collective Decision Lab \enspace / \enspace 13}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}15 December 2026 \quad / \quad Internal research draft}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\newtheoremstyle{main}{9pt}{7pt}{\itshape}{}{\bfseries\color{navy}}{.}{.55em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\B}{\mathsf B}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{sea}COLLECTIVE DECISION LAB \hfill PROBLEM 13 \ \ / \ \ 15 DEC 2026\par}
+\vspace{3pt}\hrule\vspace{15pt}
+{\noindent\color{navy}\LARGE\bfseries How many bits determine a diffusion decision?\par}
+\vspace{6pt}
+\noindent{\large\color{muted}Leaf budgets, moving tolerances and the first obstruction on graphs with cycles}\par
+\vspace{12pt}
+\noindent\textbf{Abstract.}
+A sender knows the seed set on a public graph and must describe it
+before learning the cost and deadline of a diffusion decision. Both
+parties know the histogram of marked local neighborhoods. For a comb
+we determine the leading communication cost at very high precision
+for every leaf budget. At lower precision we give a two-term expansion
+independent of that budget, and a limitation on its range for rational
+edge probabilities. For general graphs we identify two time scales
+near each fixed jump in tolerance. At the first jump we prove existence
+of a limiting rank threshold divided by $\ln N$, and characterize the
+constant by finite rooted graphs. A separate optimization gives the
+leading coefficient at each fixed positive rank density. All results
+concern worst-case deterministic communication, with no computational
+restriction on the code.
+
+\section{Protocol and reading guide}
+A finite connected simple graph on $N$ vertices is known. Each edge
+is independently open with fixed probability $0<p<1$, once for the
+entire process. For the private seed set $S$, let $F_t(S)$ be the
+expected fraction of vertices at open distance at most $t$ from $S$.
+Write $F_\infty=F_{N-1}$ and extend the curve constantly thereafter.
+Both parties know the multiset $\sigma_r$ of rooted induced balls
+of fixed integer radius $r\ge1$ in the original graph, marked by
+membership in $S$, up to rooted isomorphism. This determines $F_0$
+and $F_1$. No degree beyond a ball's boundary is reported.
+
+After one fixed-length deterministic message, an arbitrary deadline
+$1\le t<N$ and cost $c\in[0,1]$ are announced. Accepting pays $F_t-c$
+and rejecting pays zero. Regret is the difference from the better
+payoff. A group within a histogram class can share a message exactly
+when its range at each time is at most $2\eps$, for regret tolerance
+$\eps$. Indeed a larger difference forces opposite actions at the
+midpoint cost, while thresholding at the midpoint of the group's
+extrema at each deadline suffices. This is the diameter criterion
+of the original study~\cite{second,base}. The charged bits $\B$ are
+the maximum over classes of the ceiling of the binary log of the
+minimum number of messages, also maximized over graphs when specified.
+The code may depend on the class. Neither the histogram nor computation
+is charged.
+
+\noindent{\small\sffamily\color{sea}\bfseries 13A \enspace}
+Sections~\ref{sec:comb} and \ref{sec:residual} treat very high and
+lower precision on the same graph. The intermediate range remains open
+at the level of precise coefficients.
+
+\noindent{\small\sffamily\color{sea}\bfseries 13B \enspace}
+Section~\ref{sec:window} counts messages to a constant factor.
+Section~\ref{sec:firstbit} resolves a threshold hidden by that factor.
+Section~\ref{sec:density} allows arbitrary fixed positive rank density.
+Auxiliary notation is local to each section.
+Here cycle rank is $|E|-N+1$, the number of edges outside a spanning tree.
+Unless indicated otherwise, $\ln$ denotes the natural logarithm and
+$\log_2$ converts counts of messages to bits.
+\vfill
+\noindent\rule{\linewidth}{.35pt}\par
+{\footnotesize\color{muted}\noindent AI-generated exploratory proofs and code.
+No independent human review, authorship determination or priority claim.
+The starting manuscripts are preserved at revision \texttt{9b24ff0}.\par}
+\clearpage
+\input{comb}
+\input{residual}
+\input{window}
+\input{threshold}
+\input{density}
+\input{checks}
+\end{document}

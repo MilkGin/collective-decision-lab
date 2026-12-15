@@ -1,0 +1,299 @@
+\section{Comb codes at high precision}\label{sec:comb}
+
+Let $C_n$ have $n$ spine sites with a single pendant leaf at each, so
+$N=2n$. Any spine sites and at most $k$ leaves may be seeds. Set
+\[
+ S(n,k)=\sum_{j=0}^k\binom nj,\qquad
+ A(n,k)=\pi\sqrt{2n/3}+\ln S(n,k).
+\]
+The first term comes from unordered spacings between spine seeds.
+The second is the log of the number of possible leaf masks.
+
+\begin{theorem}[Full leading term]\label{thm:comb}
+Fix $p,r$. For every sequence $0\le k\le n$, as $n\to\infty$,
+\[
+ (\ln 2)\,\B_{\eps}(C_n,r;k)=(1+o(1))A(n,k)
+ \quad\text{if}\quad \ln(1/\eps)/\sqrt n\longrightarrow\infty ,
+\]
+where $\ln(1/0)=+\infty$. In particular this includes zero regret.
+\end{theorem}
+
+At $k\sim c\sqrt n/\ln n$ the coefficient of $\sqrt n$ in nats is
+$\pi\sqrt{2/3}+c/2$. If $k/n\to\rho>0$ then the cost per spine site
+in bits tends to $h_2(\min(\rho,1/2))$, with $h_2$ binary entropy.
+The error term concerns the sum. It need not resolve the smaller
+term in a regime where the other dominates.
+
+\subsection{An exact code and a partition family}
+
+A spine seed separates its two sides. Any route crossing that seed
+is no faster than starting there. Permute the internal intervals
+between consecutive spine seeds in nondecreasing order of their
+lengths in edges, carrying each interval's entire interior leaf mask.
+Keep the two end segments fixed, and transfer the flags on the leaves
+of spine seeds in order of those seeds. Such a flag affects only that
+leaf. Thus the sum of expected coverages is unchanged at every time.
+The sorted layout is a computational representation and need not have
+the original histogram.
+
+Send the end lengths, number of spine seeds, partition of the intervening
+length, and one subset of the $n$ canonical leaf positions. With no spine
+seed send the leaf mask alone and a flag. The number of partitions of
+any integer at most $n$ is at most $P(n)$, the partition number of $n$.
+By Hardy and Ramanujan~\cite{hr},
+\begin{equation}\label{eq:canonical}
+ (\ln2)\,\B_0(C_n,r;k)
+ \le \ln P(n)+\ln S(n,k)+O(\ln n)=A(n,k)+O(\ln n).
+\end{equation}
+Sorting lengths while leaving all leaf positions fixed can change the
+curve, as the eight-site example of~\cite{base} shows.
+
+For the lower bound let $R/\sqrt n\to\infty$, $R=o(n)$, and reserve a
+segment of $m=n-o(n)$ consecutive spine edges. We can place seeds at
+both ends, with no leaf marks in the segment, to obtain a family
+$\mathcal P$ with
+\begin{equation}\label{eq:family}
+ \ln|\mathcal P|=\pi\sqrt{2n/3}+o(\sqrt n)
+\end{equation}
+whose gaps in edges are at most $J=\lfloor R/3\rfloor$. Indeed
+start with all partitions of $m$ and delete parts greater than $J$.
+The number of possible deleted multisets is bounded by
+\[
+ \exp(um)\prod_{\ell>J}(1-e^{-u\ell})^{-1},
+ \qquad u=(J\sqrt n)^{-1/2}.
+\]
+Its logarithm is $o(\sqrt n)$ since $uJ\to\infty$, $un=o(\sqrt n)$,
+and the log product is $O(e^{-uJ}/u)$. Fix one deleted multiset by
+pigeonholing. Also fix the multiplicities of 1 and 2, at polynomial
+cost. Replace all fixed parts by their total length in unit edges,
+then concatenate the remaining parts in sorted order, each connecting
+two seeded sites. This construction is injective on the retained
+partitions. If the largest differing edge length is $j\ge3$, at
+time $j$ only the two leaves on the first and last interior spine sites
+of a gap of that length can contribute a discrepancy. Each has probability
+$p^j(1-p)$ of first arrival then, by opening the long route and
+closing the short spine edge. Longer lengths cancel. Thus the absolute
+increment difference in counts is at least $2p^j(1-p)$. All increments
+after $J$ vanish on this segment.
+
+\subsection{Reading from both ends of an interval}
+
+Use a row with spine sites $0,\ldots,R$, both endpoints seeded and
+no interior spine seeds. Exactly $K$ leaves are marked, at positions
+in $\{2,\ldots,R-2\}$. Number positions inward from either endpoint.
+For a side $s$, let $x_s$ be the mark indicator at position $i$.
+Write $z_{s,1}<\cdots<z_{s,\beta_s}<i$ for its prefix marks, and
+$\alpha=1-p$. Let $I_t$ be the expected number of new arrivals at $t$.
+
+\begin{lemma}[Two-sided increment]\label{lem:row}
+If two rows have equal $K$ and equal prefixes on both sides, then for
+$2\le i\le\lfloor(R-4)/2\rfloor$ and $t=R-i+1$,
+\begin{align}
+ \Delta I_t&=p^t\sum_{s\in\{\mathrm L,\mathrm R\}}\Delta x_s\, W_s(i),
+ \label{eq:rownew}\\
+ W_s(i)&=\alpha^K p^i+
+ \sum_{a=1}^{\beta_s}\alpha^{K-a}p^{i-z_{s,a}+1}.\nonumber
+\end{align}
+There is no restriction on the positions between the two new bits
+apart from the fixed total.
+\end{lemma}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.64cm,y=.74cm, every node/.style={font=\footnotesize\sffamily}]
+\fill[sea!8] (3.55,-.48) rectangle (14.45,1.3);
+\draw[muted,thick] (0,0)--(18,0);
+\foreach \x in {0,...,18}{
+ \draw[muted] (\x,0)--(\x,.85);
+ \fill[muted] (\x,0) circle (1.6pt);
+ \draw[draw=muted,fill=white] (\x,.85) circle (2pt);
+}
+\foreach \x in {0,18}{\fill[navy] (\x,0) circle (3pt);}
+\foreach \x in {2,15}{\fill[navy] (\x,.85) circle (2.6pt);}
+\foreach \x in {5,6,7,8,9,10,11,12,13}{\node[sea,above] at (\x,.92) {\tiny ?};}
+\foreach \x in {4,14}{\draw[rust,thick] (\x,.85) circle (4.4pt);}
+\draw[sea,very thick,->] (4,.72)--(4,.08)--(17,.08)--(17,.72);
+\draw[rust,very thick,->] (18,-.1)--(3.88,-.1)--(3.88,.72);
+\node[navy,below] at (0,-.15){$0$};
+\node[navy,below] at (18,-.15){$R$};
+\node[rust,above] at (4,1.05){$i$};
+\node[rust,above] at (14,1.05){$R-i$};
+\node[sea,below] at (9,-.36){unrevealed positions};
+\end{tikzpicture}
+\caption{The two routes affected by the left bit at $i$ for $R=18$,
+$i=4$. A marked leaf can reach the opposite penultimate leaf (green).
+If unmarked, it can be reached from the right endpoint (orange).
+Filled dots on the upper row are known marks. The right bit has the reflected pair of routes.}\label{fig:row}
+\end{figure}
+
+\begin{proof}
+At this late time, a prefix leaf at $2\le j<i$ on the left has just
+two candidate targets, the spine site $R-i+j$ and the leaf at
+$R-i+j-1$. Both lie strictly inside the opposite revealed prefix.
+The long route runs through the entire unknown middle. Given its
+opening, every mark there must fail on its pendant edge, since
+otherwise it arrives earlier. This factor depends only on the
+number of unknown marks. Other blockers are fixed. There are no
+ties with another prefix source, and opposite-side arrivals from
+the middle are strictly earlier if successful. The analogous claim
+holds from the right. An endpoint's spine target is fixed for the
+same reason. No mark strictly inside the middle can first reach
+any target this late.
+
+For one side, say the left, let $P$ be the probability of reaching
+spine site $i$ from its prefix including the endpoint. The nearest
+open marked pendant in the prefix wins if its spine route is open.
+If that route fails all farther routes also fail. With all pendants
+closed the endpoint is the remaining source, so
+\[
+ P=\alpha^{\beta_s}p^i+\sum_{a=1}^{\beta_s}
+                  \alpha^{\beta_s-a}p^{i-z_{s,a}+1}.
+\]
+When $x_s=1$, the only new target for that mark is the leaf at
+$R-1$. The remaining $K-\beta_s-1$ pendant marks to its right and
+the final spine edge at $R$ must all fail, giving
+$p^t\alpha^{K-\beta_s}$. When $x_s=0$, the opposite endpoint can
+reach leaf $i$ with probability $p^t\alpha^{K-\beta_s}(1-P)$.
+The prefix event uses edges disjoint from the opposite route.
+These two targets are distinct from those for the other side.
+Taking the difference gives \eqref{eq:rownew}.
+\end{proof}
+
+\paragraph{Why one coordinate does not suffice.}
+With $R=14$, masks $\{2,3,5,10\}$ and $\{2,3,9,10\}$ have the same
+radius-one histogram. At $i=5$ their increment difference equals
+$p^{12}(1-p)^2[(1-p)p^2+2p-1]$. The bracket has a zero in
+$(2/5,1/2)$. The step-two difference is $2p^3-p^4>0$.
+If position one is allowed the formula itself can fail, since an
+endpoint ties that source. For $R=8$, $i=2$ and masks $\{1,2\}$ and
+$\{1,6\}$ the actual difference is $2p^7-3p^8+p^9$ while the
+unrestricted substitution would give $p^9(1-p)$.
+
+\subsection{A fixed design chosen by averaging}\label{sec:entropy}
+
+Concatenate $g$ rows, sharing their seeded endpoints. The common
+endpoint and its leaf have no arrivals after step one. Each row has
+two sides, so a data column is a binary vector of length $2g$.
+We use $h$ label marks per side. Choose an integer $w\ge2$ with
+$p^w\le\alpha/4$. Index the sides from $s=1$ to $2g$.
+Use slots $j=2h(s-1)+a$, $1\le a\le h$, leaving $h$ empty slots
+between successive sides. Each used slot places a mark at inward
+distance $wj+\xi_j$ on its own side, for independent fair bits
+$\xi_j$. Set
+\[
+ i_0=4wgh+2,\qquad i_1=\lfloor(R-4)/2\rfloor,\qquad m_0=i_1-i_0+1.
+\]
+Choose exactly $b$ data marks per row among the $2m_0$ positions with
+indices $i_0$ through $i_1$. Thus $K=b+2h$ is fixed. Only the
+nonempty range $1\le b\le2m_0$ will be used. There are
+$\binom{2m_0}{b}^g$ arrays. The labels will be fixed once for the
+entire family, before any message is sent.
+
+Fix an array, a column $i$ and its earlier data columns. Compare its
+column to an alternative differing on $d$ sides, extendible with
+these prefixes. The total increment difference does not depend on
+the extensions, by Lemma~\ref{lem:row}. Condition on all labels except
+the $hd$ bits on the differing sides. In \eqref{eq:rownew} the effect
+of switching one of these bits, of rank $a$ within its side, is
+up to sign
+\[
+ c_j=\alpha^{K-a+1}p^{R+1-wj}.
+\]
+Earlier data marks have a fixed number of labels before them.
+Thus the remaining expression is affine in those independent bits.
+Within a side the ratio $c_j/c_{j+1}=\alpha p^w$ is at most $1/4$.
+Across a boundary the earlier-to-later ratio is
+$\alpha^{1-h}p^{w(h+1)}\le1/4$ by the empty slots. This remains true
+when some sides are skipped. The largest changed weight dominates
+the sum of all smaller ones. Two assignments of these $hd$ bits
+therefore give differences separated by at least
+\begin{equation}\label{eq:eta}
+ \eta_R=\tfrac23\alpha^R p^{R+1}.
+\end{equation}
+Only one assignment can fall in $[-8n\eps,8n\eps]$ when
+$16n\eps<\eta_R$. Thus the probability of such a near cancellation
+is at most $2^{-hd}$, even if all earlier data columns are adversarially
+chosen but fixed before the design draw.
+
+Let $Z_i$ count all extendible alternative columns within this
+interval of the actual increment, including the actual column.
+The number at Hamming distance $d$ is at most $\binom{2g}d$. For
+each fixed array,
+\[
+ \mathbb E_\xi Z_i\le (1+2^{-h})^{2g}.
+\]
+Use independent uniform choices of the array $X$ and, if present, an
+adjacent partition segment $P$ as above. Choose one label design
+for which
+\begin{equation}\label{eq:averaging}
+ \sum_i \mathbb E_X\ln Z_i\le
+ 2gm_0\ln(1+2^{-h}).
+\end{equation}
+Such a design exists by averaging and Jensen's inequality.
+It is fixed before coding. No coins are shared by the parties.
+
+Let $Y$ consist of the public histogram and a valid message, padded
+within each class to the worst bit cost. On a comb of fixed radius
+the number of possible rooted ball types is a constant, so
+$\mathcal H(Y)\le (\ln2)\B_\eps(C_n,r;k)+O_r(\ln n)$, with entropy
+in nats. Given $Y$ the count increments of any two compatible inputs
+differ by at most $8n\eps$: the two adjacent coverage coordinates each
+differ by at most $2\eps$ and $N=2n$. The partition segment has already
+stopped changing at all read times, and fixed fillers cancel.
+Given also the preceding columns, the conditional support of the next
+column has size at most $Z_i$ evaluated at \emph{each} array in that
+fiber. Hence the entropy chain rule gives
+\[
+ \mathcal H(X\mid Y)\le\sum_i\mathbb E_X\ln Z_i .
+\]
+Given $X,Y$ the partition is unique, because its increment separation
+exceeds $8n\eps$ by \eqref{eq:eta}. Subtracting conditional entropy
+from $\mathcal H(X,P)$ yields
+\begin{equation}\label{eq:entropy}
+ (\ln2)\B_\eps(C_n,r;k)\ge
+ \ln|\mathcal P|+g\ln\binom{2m_0}b
+ -2gm_0\ln(1+2^{-h})-O_r(\ln n).
+\end{equation}
+When no partition segment is used take $|\mathcal P|=1$.
+This is a counting argument for a deterministic code. It neither
+requires every pair to separate at its first difference nor provides
+an efficient algorithm for choosing the labels.
+
+\subsection{Fitting all leaf budgets}
+
+Write $L=\ln(1/\eps)$, set
+$A_*=\min(\ln n,\sqrt{L/\sqrt n})$ and $R=\lfloor A_*\sqrt n\rfloor$.
+Then $A_*\to\infty$, $R=o(n)$, and $16n\eps<\eta_R$ eventually.
+All rows and any extra segment share seeded boundaries. It suffices
+to treat subsequences on which $k/n$ has a limit, by compactness.
+
+\paragraph{Positive limiting density.}
+Let $k/n\to\rho>0$. Take $g=\lfloor(n-1)/R\rfloor$,
+$h=\lceil A_*\rceil$ and fill the unused sites with spine seeds.
+Then $gh=o(R)$ and $2m_0/R\to1$. Use
+$b=\min(m_0,\lfloor k/g\rfloor-2h)$, so $b/(2m_0)$ tends to
+$\min(\rho,1/2)$. The logarithm of the array count is
+$\ln S(n,k)+o(n)$ by Stirling's formula. The penalty in
+\eqref{eq:entropy} is $o(n)$ and the partition term in the claimed
+answer is $o(n)$.
+
+\paragraph{Vanishing density.}
+If $k<\sqrt n/(\ln n)^2$, then $\ln S(n,k)=o(\sqrt n)$ and the
+partition family alone suffices. Otherwise let $D=n/k\to\infty$ and take
+\[
+ g=\left\lfloor\frac{n-1}{R(1+\ln D)^3}\right\rfloor,\quad
+ h=\lceil\log_2 D\rceil,\quad b=\lfloor k/g\rfloor-2h.
+\]
+Here $g\to\infty$, $gR=o(n)$, $gh/R=O(1/(A_*^2(1+\ln D)^2))$
+and $gh/k=O(D/[R(1+\ln D)^2])=o(1)$. The last estimate follows
+because $D\le\sqrt n(\ln n)^2$ and $D/(1+\ln D)^2$ increases for
+$D>e$. Thus $2m_0\sim R$, $gb\sim k$, and
+\[
+ \frac{2m_0}{b}\sim\frac{D}{(1+\ln D)^3}\longrightarrow\infty.
+\]
+The array logarithm is $(1+o(1))k\ln D=(1+o(1))\ln S(n,k)$.
+The penalty is $O(gR/D)=o(k)$. Use the other $n-1-gR$ edges for
+\eqref{eq:family}, so both entropies contribute to \eqref{eq:entropy}.
+In all cases the number of leaf marks is at most $k$. This proves
+Theorem~\ref{thm:comb} with the upper bound \eqref{eq:canonical}.
+\hfill$\square$

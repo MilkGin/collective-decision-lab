@@ -1,0 +1,315 @@
+\section{The first bit, to leading order}\label{sec:firstbit}
+
+Near a jump, Theorem~\ref{thm:window} counts bits up to
+a bounded additive error. Such an error can hide the first bit. Here we
+characterize its threshold by an infimum over finite graphs. The proof
+also identifies the leading loss from $p$ in the largest possible
+same-summary gap on trees. Throughout this section $p,r$ are fixed, all
+seed sets are allowed, and there is no degree bound.
+
+For fixed $\lambda\ge0$ put $2\eps=p-\lambda\ln N/N$ and let
+$Q_N(\lambda)$ be the least cycle rank allowing two layouts with equal
+$\sigma_r$ and gap \emph{strictly} above $2\eps$ at some deadline. Write
+$M_N$ for the maximum such gap on trees without the strict inequality
+requirement. Use $D_X(v)$ for the open distance from a seed set $X$, and
+$\operatorname{dist}(X,v)$ for distance with every edge present.
+
+\paragraph{Finite optimization.}
+Take a finite connected simple graph $G$ with distinguished vertex $h$,
+two layouts $A,B$ with $\sigma_r(A)=\sigma_r(B)$, and integer $t\ge 2r+1$
+such that
+\[
+  2r\le\operatorname{dist}(A,h)\le t-1,\qquad
+  \operatorname{dist}(B,h)\ge t.
+\]
+Call this a block. Define its rank $Q=|E|-|V|+1$, reliability exponent
+$L$ and surplus $D$ by
+\[
+ L=-\ln\Pr\{D_A(h)>t-1\},\qquad
+ D=\sum_{v\ne h}\big[\Pr\{D_A(v)\le t\}-\Pr\{D_B(v)\le t\}-p\big].
+\]
+Thus $0<L<\infty$. In particular the distinguished vertex itself does
+not contribute to $D$. Put
+\[
+ C(\lambda)=\inf_{D+\lambda L>0}\frac{Q}{L},\qquad
+ \Lambda=\inf_{Q=0}\frac{-D}{L},
+ \qquad \kappa_j=-\ln(1-p^j),
+\]
+where both infima range over all blocks, without a size parameter.
+
+\begin{theorem}[Variational thresholds]\label{thm:threshold}
+For every fixed $\lambda\ge0$,
+\[
+ \lim_{N\to\infty}\frac{Q_N(\lambda)}{\ln N}=C(\lambda),
+ \qquad
+ \lim_{N\to\infty}\frac{N(p-M_N)}{\ln N}=\Lambda .
+\]
+The function $C$ is nonincreasing and $1/[p(1-p)]$-Lipschitz. With
+$x_+=\max(x,0)$ we have
+\begin{align*}
+ \max\left\{0,\frac{1}{\kappa_1}-\frac{\lambda}{p},
+   \frac{1-\lambda\kappa_{2r}/p}{2\kappa_1+\kappa_{2r}}\right\}
+ &\le C(\lambda)\le \frac{(\Lambda-\lambda)_+}{p(1-p)},\\
+ \frac{p}{\kappa_{2r}} &\le \Lambda\le \frac{4rp}{\kappa_{2r}} .
+\end{align*}
+In both limits the numerator is at least the limit times $\ln N$
+minus $O_{p,r,\lambda}(1)$. The infima need not be assumed
+attained. These formulas do not give a closed form or a stopping
+rule for the finite search.
+\end{theorem}
+
+\subsection{Joining blocks at a vertex}
+
+Identify the distinguished vertices of $k$ copies of a block and add
+any number of unmarked pendant leaves there. The rank is $kQ$. Every
+root whose ball changes is at distance less than $r$ from $h$, or is
+new. All such balls see no mark in either layout. A root at distance
+exactly $r$ sees $h$ only on its boundary, with no new incident edge
+visible. Thus the marked histograms are still equal. This argument also
+allows joining different blocks at the same deadline.
+
+The failure probability at $h$ by time $t-1$ becomes $e^{-kL}$ by
+independence. In layout $B$, a path through $h$ cannot reach another
+vertex by $t$, so each old vertex other than $h$ keeps its probability.
+In $A$ it can only gain. Consequently, for the joined graph padded to
+$N$ vertices with $P$ new leaves,
+\begin{equation}\label{eq:joinblocks}
+ N\{F_t(A)-F_t(B)-p\}\ \ge\ kD-1-p-pP e^{-kL}.
+\end{equation}
+The term $-1-p$ allows the worst case at $h$, where $B$ may arrive
+exactly at time $t$.
+If $d$ counts edges crossing from $A$ to its complement in one copy, charging
+each arrival after time one to its last edge and using equal $F_1$ gives
+$N(F_t(A)-F_t(B))\le p(N-1+kQ-kd)$ on the joined graph.
+Use no padding and let $k\to\infty$ to get $D\le p(Q-d)$.
+Closing all $d$ edges gives $L\le d\kappa_1$. On a tree every possible
+route to $h$ can start at its last seed, so at most $d$ paths need
+be considered, each of length at least $2r$. Harris's inequality
+for their failure events~\cite{harris} gives $L\le d\kappa_{2r}$.
+More generally, root a spanning tree at $h$. Close every incident
+non-tree edge and each edge from $h$ to a child whose subtree contains
+an endpoint of a non-tree edge. This requires at most $2Q$ closures,
+one per endpoint counting multiplicity. Remaining routes to $h$
+lie in untouched tree branches. Their edge states are independent
+of the closures, so the same argument gives
+$L\le 2Q\kappa_1+d\kappa_{2r}$. Inserting $d<Q+\lambda L/p$ when
+$D+\lambda L>0$ proves the stated lower bounds on $C$.
+For trees $-D\ge pd$ gives the lower bound on $\Lambda$.
+
+For an explicit tree block take any $t\ge 2r+1$ and two hubs joined
+by a path of length $t+2$. Attach $m$ paths of length $2r$ to each hub.
+Seed the tips on the first side in $A$ and on the second in $B$.
+The first hub is $h$. All tip marks have identical unmarked $2r$-balls,
+and no $r$-ball sees two marks. Symmetry gives zero total coverage
+difference, so $D=-4rpm+O_{p,r}(t+1)$ and $L=m\kappa_{2r}$.
+Sending $m$ to infinity at fixed $t$ proves the upper bound on $\Lambda$.
+
+\paragraph{Adding positive surplus.}
+For any fixed deadline $t\ge 2r+1$, take two hubs $u,v$ each with
+$m_0$ such paths and join them by a path of length $t+2$. Attach a
+new distinguished $h$ to $u$ via $J$ internally disjoint paths of
+length two and also give $h$ its own $m_0$ paths of length $2r$.
+To balance the marks, give $v$ a total of $2m_0$ paths of length
+$2r$. Seed the tips at $u,h$ in $A$ and those at $v$ in $B$. This
+is a block by the same isolated-tip argument. Its rank is $J-1$.
+Each intermediate vertex is unreachable by $B$ by $t$. In $A$
+both its neighbors are reached by $t-1$ using just the marked
+paths except with probability at most $2(1-p^{2r})^{m_0}$.
+The two incident edges are independent of those paths. Choosing
+$m_0=m_0(p,r)$ sufficiently large gives surplus at least
+$b=p(1-p)/2$ per intermediate vertex. Thus the block has
+\begin{equation}\label{eq:boost}
+ D\ge bJ-O_{p,r}(t+1).
+\end{equation}
+This proves finiteness of $C(\lambda)$. The same construction permits
+any fixed $0<b<p(1-p)$ by increasing $m_0$, with the implicit constant
+then depending on $b$ as well.
+
+For $\lambda_2>\lambda_1\ge0$ take any block with
+$D+\lambda_2 L>0$. Join $k$ copies to one positive-surplus block at
+the same deadline. Choose
+$J=k(\lambda_2-\lambda_1)L/b+O_{p,r,b}(t+1)$ large enough to supply
+at least $k(\lambda_2-\lambda_1)L$ surplus. The new exponent is at
+least $kL$, so the combined block qualifies at $\lambda_1$. Dividing
+its rank by $kL$, sending $k$ to infinity, taking the infimum, and then
+letting $b$ increase to $p(1-p)$ gives
+\[
+ 0\le C(\lambda_1)-C(\lambda_2)\le
+ \frac{\lambda_2-\lambda_1}{p(1-p)} .
+\]
+The first inequality follows from nesting of the constraints. For
+$\lambda>\Lambda$ a tree block qualifies, hence $C(\lambda)=0$.
+Continuity and the Lipschitz bound give the claimed upper bound.
+
+Now set $k=\lceil\ln N/L\rceil$ for any fixed block. For all sufficiently
+large $N$ there is room to pad to $N$, and $P e^{-kL}\le 1$.
+If $D+\lambda L>0$, the right side of \eqref{eq:joinblocks} plus
+$\lambda\ln N$ tends to positive infinity. For a tree block the loss
+from $p$ in total counts is at most $-kD+O(1)$. Taking infima gives both
+upper limits. In particular, extremizers for both questions have rank
+$O(\ln N)$ and gap at least $p-O(\ln N/N)$.
+
+\subsection{Reducing an arbitrary near-extremizer to a block}
+
+The smaller layout could stay small for a long time. An early lower
+bound on coverage in the larger layout, such as Lemma~\ref{lem:early},
+does not by itself preserve the accuracy needed here. We first give
+a relative bound on arrivals lost by reducing the deadline.
+
+\begin{lemma}\label{lem:truncateblock}
+Suppose a graph has rank $Q=O(\ln N)$ and two layouts $A,B$ with the
+same summary have $F_t(A)-F_t(B)\ge p-O(\ln N/N)$. Decreasing $t$ to
+\[
+ t'=\min(t,T),\qquad T=\left\lfloor\frac{\ln N}{2\ln(1/p)}\right\rfloor
+\]
+decreases the gap by at most $o(1/N)$. At the new deadline there is
+a choice of $h$ with $\Omega(N)$ pendant leaves making the graph a
+block with $L\ge\ln N-O(\ln\ln N)$.
+\end{lemma}
+\begin{proof}
+Let $E'$ be the edges with both endpoints outside $A$, and let
+$D_e$ be the first arrival in $A$ at either endpoint of $e$. This time
+is independent of the state of $e$. Counting distinct last edges of
+arrivals after time one yields
+\[
+ pN-O(\ln N)\le N(F_t(A)-F_1(A))
+ \le p\sum_{e\in E'}\Pr(D_e\le t-1).
+\]
+Consequently $|E\setminus E'|=O(\ln N)$,
+$|A|=O(\ln N)$ by connectedness, and
+$\sum_{e\in E'}\Pr(D_e=\infty)=O(\ln N)$. Also
+$NF_t(B)=O(\ln N)$ by $NF_t(A)\le |A|+p|E|$.
+
+\paragraph{A relative tail bound.}
+For each $e$ identify all seeds in $A$ to a source, and contract the
+two endpoints of $e$ to a terminal, removing loops. The resulting
+open distance is $D_e$. Its graph has rank $O(\ln N)$, since identifying
+the seeds increases rank by at most $|A|-1$. Retain only the union of
+simple source-to-terminal paths, and suppress internal degree-two
+vertices. If the resulting graph has $v$ vertices and $m$ links, then
+$2m\ge 3(v-2)+2$ and $m-v+1=O(\ln N)$, so $m=O(\ln N)$.
+Each link of length $j$ transmits independently with probability $p^j$
+and takes $j$ steps. This uses disjoint link interiors.
+
+When the first endpoint is reached, schedule a link test for its
+completion time. Discard it if the other endpoint is reached sooner.
+Settle equal-time completions together and expose no pending state.
+This computes ordinary open distances, since a shortest path uses each
+link end to end. After the arrivals and scheduling at time $i$, let
+$C_i$ sum $\kappa_j$ over pending links, setting it to zero after
+stopping. Conditional on the revealed history, pending and unseen
+links still have their independent original laws. Before delivery,
+simultaneous failure of all pending links has probability $e^{-C_i}$
+and prevents delivery. Deterministically,
+\[
+ \sum_i C_i \le m\sup_{j\ge1}j\kappa_j\le cT
+\]
+for a constant $c>0$ independent of $e,N$. Call $i$ cheap if
+$C_i\le 8c$. There are at most $T/8$ expensive times.
+
+Stop at the first cheap time before $\lfloor T/2\rfloor$ with the
+terminal unreached, counting exhaustion as a cheap observation.
+This stop occurs on every trajectory with $D_e\ge T$. Its probability
+is at most $e^{8c}\Pr(D_e=\infty)$ by conditioning at the stop.
+On any stopped history, discard pending and unseen links longer than
+$R=\lceil 8\ln\ln N/\ln(1/p)\rceil$. The conditional probability of
+any such link transmitting is at most $mp^R=O((\ln N)^{-7})$.
+In the truncated continuation the capacity sum bound still holds.
+Between $\lceil T/2\rceil$ and $T-1$, greedily observe successive
+cheap live times at least $R$ apart, before delivery. A finite delivery
+at or after $T$ requires at least $\lfloor T/(4R)\rfloor$ observations,
+since more than $T/4$ times there are cheap and live. At each one,
+with conditional probability at least $e^{-8c}$ every pending test
+fails, exhausting the search within $R$ steps. This prevents a further
+observation as well as any delivery. Iterated conditioning therefore
+bounds this late success probability in the truncated process by
+$(1-e^{-8c})^{\lfloor T/(4R)\rfloor}$. In particular
+\[
+ \Pr(T\le D_e<\infty)
+ \le o((\ln N)^{-2})\Pr(D_e=\infty)
+\]
+uniformly. The argument conditions on revealed histories, never on
+future survival. Every arrival after $T$ has a distinct last edge
+with $T\le D_e<\infty$. Summation proves the claimed loss in the gap,
+since moving the deadline earlier can only reduce $F_t(B)$.
+
+\paragraph{Finding the distinguished vertex.}
+Applying the first display of the proof at $t'$ gives
+$\sum_{e\in E'}\Pr(D_e>t'-1)=O(\ln N)$. Choose a spanning tree and
+let $K$ be its minimal subtree containing $A$ and the endpoints of
+all edges outside the tree. These specified vertices and the branching
+vertices of $K$ together number $O(\ln N)$, and their total degree
+within $K$ is $O(\ln N)$ by the tree degree sum. For each remaining
+edge of $K$ with two unspecified degree-two endpoints, closing their
+two other tree edges in $K$ isolates the pair from every seed with
+probability $(1-p)^2$. No attached subtree contains a seed or an
+extra edge. Thus $|K|=O(\ln N)$. For any edge outside $K$ in the
+spanning tree whose nearer endpoint has positive distance from $K$,
+closing the preceding edge prevents either endpoint being reached.
+There are only $O(\ln N)$ such edges. Hence all but $O(\ln N)$
+vertices are pendant leaves attached directly to $K$.
+
+Consider vertices $v$ in $K$ with at least $\sqrt N$ such leaves.
+They account for $N-o(N)$ leaves and none is seeded in $A$, since
+$|E\setminus E'|=O(\ln N)$. Every such leaf edge has $D_e=D_A(v)$,
+so $\Pr(D_A(v)>t'-1)=O((\ln N)/\sqrt N)$. Closing all edges from $v$
+to other vertices in $K$, including non-tree edges, would prevent
+delivery. Thus each such $v$ has degree $\Omega_p(\ln N)$ in $G[K]$.
+The total degree there is $O(\ln N)$, so there are only boundedly many
+such vertices. Choose $h$ with $P=\Omega(N)$ of these leaves. Its
+failure probability is $O((\ln N)/N)$ by the same edge sum.
+No vertex of degree at least $\deg(h)$ can have a $B$-seed within
+$t'-1$ steps. Otherwise an open shortest path followed by one edge
+would give expected count at least $(\deg(h)-T)p^T$ in $B$, exceeding
+$O(\ln N)$. If $s=\operatorname{dist}(A,h)\le 2r-1$, then $s\le t'-1$
+by the failure bound. On a shortest such path take a root at distance
+$\max(0,s-r)$ from $h$. Its marked $r$-ball sees the entire degree of
+$h$ and the path to the mark. An equal ball in $B$ would violate the
+preceding degree bound. Thus $s\ge 2r$, proving all block conditions.
+\end{proof}
+
+\subsection{The strict inequality and the remainder}
+
+Apply Lemma~\ref{lem:truncateblock} to an extremizer for either
+question. Delete the $P=\Omega(N)$ pendant leaves at $h$. None is
+marked in either layout, since all marks are at distance at least
+$2r$ from $h$. Every deleted root and every root whose ball changes
+sees no mark, by the same boundary argument used for joining blocks.
+The rank, exponent and remaining arrival probabilities are unchanged,
+and the stripped graph is still a block at $t'$. Each removed leaf had
+activation probability $p(1-e^{-L})$ in $A$ and zero in $B$ by $t'$.
+Thus deletion increases surplus by $pP e^{-L}$. For some constant
+$c>0$ the new surplus $D_*$ satisfies
+\[
+ D_* \ge N(F_t(A)-F_t(B)-p)+ cN e^{-L}-O(1),
+\]
+where the bounded term allows for truncation and omitting $h$.
+
+For a tree attaining $M_N$, use $-D_*\ge\Lambda L$ to get
+\[
+ N(p-M_N)\ge\Lambda L+cN e^{-L}-O(1)\ge\Lambda\ln N-O(1),
+\]
+since $c e^x-\Lambda x$ is bounded below for $x=\ln N-L$.
+
+For a witness of rank $Q_N(\lambda)$ we have
+$D_*\ge-\lambda\ln N+cN e^{-L}-O(1)$. Join $k$ copies of the stripped
+block without padding. If $x=\ln N-L>0$, attach one of the two-hub
+tree blocks at deadline $t'$ with
+$m=\lceil kx/\kappa_{2r}\rceil$ arms per side. If $x\le0$, omit it.
+The resulting exponent is at least $k\ln N$ and the rank remains
+$kQ_N(\lambda)$. By the tree block calculation the surplus is at least
+\[
+ -k\lambda\ln N + k\left(c e^x-\frac{4rp}{\kappa_{2r}}x_+\right)
+ -O_{p,r,\lambda}(k+t'+1).
+\]
+The parenthesis has a uniform lower bound. Finally attach a block from
+\eqref{eq:boost} at deadline $t'$ with $J=O_{p,r,\lambda}(k+t'+1)$
+large enough to bring the surplus strictly above $-k\lambda\ln N$.
+Its addition can only increase the exponent. Hence
+\[
+ C(\lambda)\le
+ \frac{kQ_N(\lambda)+O_{p,r,\lambda}(k+t'+1)}{k\ln N}.
+\]
+Let $k\to\infty$ at fixed $N$ to obtain the desired lower bound
+$Q_N(\lambda)\ge C(\lambda)\ln N-O_{p,r,\lambda}(1)$.
+This completes Theorem~\ref{thm:threshold}. \hfill$\square$
