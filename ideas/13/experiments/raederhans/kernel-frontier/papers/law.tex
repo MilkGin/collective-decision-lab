@@ -1,0 +1,129 @@
+\newpage
+\sect{Prescribing the row function on an atomless space}\label{s:law}
+Work now on $[0,1]$ with Lebesgue measure. Prescribe a nonnegative integrable function $r(x)$ and allow every symmetric nonnegative measurable kernel $K$ with $\int K(x,y)\,dy=r(x)$ almost everywhere. The set is nonempty by the product construction $r(x)r(y)/\int r$, or zero for zero mean. Write
+\[
+ V^+(r)=\sup_K T(K),\quad V^-(r)=\inf_K T(K),\quad
+ T(K)=\int t_K,\quad L(t_K)=Kt_K
+\]
+where $t_K$ is the greatest solution. As before $L(z)=-\ln(1-z)$. The recursion follows by conditioning on the first generation. Types of rate zero have no incident mass and contribute zero. All grid labels there are set to zero outside the programs. In this section kernels with the same rate at two locations may still have different neighbor distributions.
+
+\paragraph{An obstruction to the simple price rule.}
+Consider a finite rate list with masses $\pi_i$. A possible extension of a scalar bound is to choose $0<c_i<1$ and prices $\alpha_i$ with
+\[
+ \frac{(c_i-s)_+}{-\ln s}(1-t)
+ +\frac{(c_j-t)_+}{-\ln t}(1-s)
+ \le\alpha_i+\alpha_j\qquad(0<s,t<1)
+\]
+for all $i,j$. Extend the ratios by zero at extinction one. Integrating over edges at the two extinction probabilities gives the valid bound $\sum_i\pi_i(1-c_i+r_i\alpha_i)$, by symmetry and the extinction equation. But even its best value can be far too large.
+
+Take distinct rates $1<r_i\le1.01$. A survival vector with essential supremum $m$ satisfies $L(m)\le1.01m$, so $m\le0.02$ by $L(m)\ge m+m^2/2$. On the other hand each $i=i$ price inequality alone bounds the optimum under a \emph{mean} budget $r_i$ by $1-c_i+r_i\alpha_i$, using a single price on every type of that auxiliary problem. Indeed the inequality forces $\alpha_i\ge0$ and applies to every pair of extinction probabilities. At mean one, a kernel equal to four on a half-by-half square and zero elsewhere has survival strictly above $1/4$, since the row sum on the square is two. Thus this price family gives a bound above $1/4$. It loses the constraint linking a row's own survival to its neighbors.
+
+\paragraph{The remedy.}
+We keep a survival coordinate at each end of an edge and enforce a conditional first moment at that coordinate. This makes both the maximization and minimization accessible by finite linear programs. The distinction between the greatest solution and a smaller fixed point requires different inequalities for the two programs.
+
+\newpage
+\subsection*{Two finite linear programs}
+Suppose first that $r$ takes $k$ distinct positive values $r_i$ on sets of masses $\pi_i$, possibly with a remaining zero set. Let $R=\max_i r_i$ and $q_i=\pi_i r_i$. Put $h=1/n$ for $n\ge2$. For grid values $0\le z<1$ take
+\[
+ L(z)-h\le l(z)\le L(z),\qquad l(0)=0 .
+\]
+One may choose rational $l$ by a truncated series for $L$, bounding the remainder after order $N$ by $z^{N+1}/((N+1)(1-z))$.
+
+A label $a=(i,z_a)$ records a rate and a grid value. Use variables $X_{ab}=X_{ba}\ge0$ and write $m_a=\sum_b X_{ab}/r_i$ for $a=(i,z_a)$. Require $\sum_{a:\,i(a)=i}m_a=\pi_i$ for every $i$ and use objective $\sum_a m_a z_a$ in both programs.
+\begin{itemize}
+\item Let $U_n$ be the maximum for $z_a\in\{0,h,\ldots,1-h\}$ with
+\[
+ \sum_b X_{ab}z_b\ge [l(z_a)-r_i h]m_a\qquad\text{for every }a.
+\]
+\item Let $D_n$ be the minimum for $z_a\in\{h,2h,\ldots,1\}$ with
+\[
+ \sum_b X_{ab}z_b\le l(z_a)m_a\qquad\text{whenever }z_a<1.
+\]
+\end{itemize}
+Zero labels in the first program and all-one labels in the second give feasibility. Together with bounded row masses this gives attainment.
+
+\begin{theorem}\label{t:grid}
+With $\gamma=(R+1)h$, the two programs satisfy
+\[
+ U_n-\sqrt{2\gamma}\le V^+(r)\le U_n+h,\qquad
+ D_n-\sqrt{2\gamma}-h\le V^-(r)\le D_n .
+\]
+Each program has at most $kn(kn+1)/2$ edge variables. An optimal solution yields a kernel with at most $kn$ positive-rate classes that achieves the constructive side of its inequality. The programs are rational for rational data and rational $l$.
+\end{theorem}
+The bounds concern exact linear program values. Floating-point solver output alone is not a certificate.
+
+\newpage
+\begin{proof}
+Each feasible $X$ gives a kernel by partitioning each rate set into pieces of masses $m_a$, omitting empty pieces, and using $X_{ab}/(m_a m_b)$ on a pair of pieces. Row sums are exact. Conversely any measurable choice of grid labels respecting rates yields such $X$ by integrating the original kernel over pairs of pieces.
+
+\paragraph{Maximum.}
+Round the true survival down to the grid. Since $t_K\le1-e^{-R}$, all labels are allowed. Replacing every neighbor's survival by its label costs at most $r_i h$ per row, so integration gives the maximum program's constraint. Rounding the objective costs at most $h$.
+
+Conversely in the step kernel obtained from a maximizing $X$, put $z=z_a$ on each piece. Then $L(z)\le Kz+\gamma$. Let $t$ denote its true survival and $v=(z-t)_+$. The positive semidefinite estimate from Section 2 gives
+\[
+ \tfrac12\int v^3\le \int v[L(z)-L(t)]-\int L'(t)v^2
+ \le\gamma\int v.
+\]
+Indeed $K$ is nonnegative and $\int vKv\le\int L'(t)v^2$ on the active and inactive blocks. Thus $\int v\le\sqrt{2\gamma}$ by Jensen. This proves the first pair of bounds.
+
+\paragraph{Minimum.}
+For the kernel constructed from any feasible minimizing-program solution, its positive-rate labels obey $z\ge1-\exp(-Kz)$, including when $z=1$. Since they are strictly positive, comparing at a maximal ratio gives $t_K\le z$ on these finitely many pieces. This gives $V^-(r)\le D_n$. A zero label would invalidate the comparison.
+
+For an arbitrary original kernel, mark each particle of the branching process independently with probability $1-e^{-\gamma}$. Write $s$ for the probability of seeing any mark from the given starting type. We have
+\[
+ L(s)=Ks+\gamma,\qquad s\ge1-e^{-\gamma}>0,\qquad
+ \int(s-t_K)\le\sqrt{2\gamma}.
+\]
+To see the last inequality use a second marking level $0<\eta<\gamma$ and call its solution $s_\eta$. Nest marks so $s\ge s_\eta$, and put $v=s-s_\eta$. Symmetry and the arithmetic-geometric mean inequality give
+\[
+ \int vKv\le\int v^2(Ks_\eta)/s_\eta\le\int L'(s_\eta)v^2.
+\]
+The same cubic estimate as above gives $\int v\le\sqrt{2(\gamma-\eta)}$. Send $\eta$ down to zero, since exactly the infinite families retain a mark in the probability limit.
+
+\newpage
+Round $s$ upwards on the positive-rate sets. Whenever $z_a<1$, the resulting labels satisfy pointwise
+\[
+ Kz\le Ks+r_i h=L(s)-\gamma+r_i h\le L(z_a)-h\le l(z_a).
+\]
+The zero-rate set has no effect on other rows. Integration gives a feasible $X$ of cost at most $T(K)+\sqrt{2\gamma}+h$. Take the infimum.
+\end{proof}
+
+\subsection*{An exact dual for the maximum}
+Set $Z_i=[0,1-e^{-r_i}]$ and let $E$ be the disjoint union of the compact intervals $\{i\}\times Z_i$. For $a=(i,z), b=(j,w)$ define $d(a,b)=w-L(z)/r_i$. For a symmetric nonnegative measure $\mu$ on $E^2$ require
+\[
+ \mu\{(a,b):i(a)=i\}=q_i,\qquad
+ \int f(a)d(a,b)\,d\mu(a,b)=0\quad(f\in C(E)).
+\]
+The second constraint specifies the conditional mean of a neighbor's label. It also holds for bounded Borel $f$ by uniqueness of finite signed measures.
+
+\begin{theorem}\label{t:edge}
+For finite positive rate lists, allowing an extra zero-rate set,
+\[
+ V^+(r)=\max_\mu\int \frac{z}{r_i}\,d\mu(a,b)=\inf_{\alpha,f}\sum_i q_i\alpha_i ,
+\]
+where $\mu$ obeys the preceding constraints. The infimum uses real $\alpha_i$ and continuous real $f$ on $E$ subject to
+\[
+ \alpha_i+\alpha_j\ \ge\
+ \frac{z}{r_i}+\frac{w}{r_j}+f(a)d(a,b)+f(b)d(b,a)\qquad(a,b\in E).
+\]
+Attainment in edge measures does not assert attainment by an integrable kernel.
+\end{theorem}
+\begin{proof}
+Push $K(x,y)\,dx\,dy$ forward by the endpoint rates and survival values. The result is feasible with objective $T(K)$. Conversely, round both endpoint labels of a feasible measure down as in Theorem~\ref{t:grid}. Test its conditional identity on each grid cell to get the $U_n$ constraints, with objective loss at most $h$. Let $n$ tend to infinity. Weak compactness gives attainment since all constraints use continuous functions and the total mass is fixed.
+
+\newpage
+For duality first keep only the type masses and symmetry. The resulting convex compact set is nonempty. Its continuous affine image consisting of the signed moment measure $\nu(da)=\int_b d(a,b)\,\mu(da,db)$ and the objective $v$ is compact in the product of the weak measure topology with the real line. Subtract the vertical nonnegative ray to obtain a closed convex hypograph. Strictly separate $(0,V^+(r)+\epsilon)$ from this set. The coefficient of the objective must be nonnegative because the set is downward closed, and is positive by existence of a feasible zero moment. After normalization we obtain $f\in C(E)$ for which
+\[
+ \sup_\mu\int [z/r_i+f(a)d(a,b)]\,d\mu < V^+(r)+\epsilon
+\]
+under type masses and symmetry alone. Symmetrize this integrand and maximize it for each type pair over $Z_i\times Z_j$ to obtain a symmetric cost matrix. The supremum is now the ordinary transportation optimum with both margins $q$. Indeed any optimal transport table can be symmetrized and maximizing label pairs can be placed in both orientations, also on its diagonal. Finite transportation duality and averaging the two price lists give exactly the claimed constraint. Weak duality follows by integration. Let $\epsilon\downarrow0$.
+\end{proof}
+
+\subsection*{Arbitrary integrable row functions}
+For two functions $r,g$ on the same space we have
+\[
+ |V^\pm(r)-V^\pm(g)|\le (6\|r-g\|_1)^{1/3}.
+\]
+Indeed take any kernel of rows $r$. Multiply at both ends by $\min(1,g/r)$, using one where $r=0$. This removes mass at most $2\int(r-g)_+$ and makes the rows at most $g$. Add the product of the row deficits divided by their integral if nonzero. The $L^1$ change is at most $4\int(r-g)_++\int(g-r)\le3\|r-g\|_1$. Apply the cut-norm bound in the accompanying \emph{Extremal survival and stability for symmetric Poisson kernels}, Theorem~5, and interchange $r,g$.
+
+Consequently both values depend only on the distribution of $r$. Indeed truncate and round rates by the same scalar functions for equidistributed rows and use Theorem~\ref{t:grid} before passing to the limit in $L^1$. Evaluating on a quantile coupling replaces $\|r-g\|_1$ by the Wasserstein distance of order one between the two laws. Thus finite rate approximations with controlled first-moment error suffice. This determines both extremal values to prescribed accuracy given suitable input approximations. It does not classify all optimizing kernels, and the finite programs allow a prescribed type to split.

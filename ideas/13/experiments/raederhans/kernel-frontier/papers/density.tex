@@ -1,0 +1,20 @@
+\newpage
+\sect{When the simple-graph cap binds}
+Here $c$ denotes graph density, independently of the earlier price variable.
+\begin{corollary}\label{c:cap}
+If $\lambda\ge\lambda_*$ then $\Psi(\lambda,c)=\mathcal T(\lambda)$ for all $c$. If $\lambda<\lambda_*$ write $u=b/(a+b)$ with $a,b$ as in Theorem~\ref{t:allkernels}. Then
+\[
+ \Psi(\lambda,c)=\mathcal T(\lambda)
+ \quad\Longleftrightarrow\quad c\le c_0(\lambda)=2u(1-u)=\lambda/(a+b).
+\]
+For $c>c_0(\lambda)$,
+$\mathcal T(\lambda)-\Psi(\lambda,c)\ge C_\lambda^{-2}\lambda^2(1-c_0(\lambda)/c)^2$
+with the constant of Theorem~\ref{t:stable}.
+\end{corollary}
+\begin{proof}
+Use the constant kernel in the first case and the constant cross value $a+b$ when the bipartition fits. Otherwise each optimizer without the cap has mass $\lambda$ on cross rectangles of total area $2u(1-u)$. A capped competitor has mass at most $2u(1-u)\lambda/c$ there. The difference bounds $d_1$ from below. Apply Theorem~\ref{t:stable} and then take the supremum.
+\end{proof}
+By~\eqref{eq:small} and the corresponding small-side estimate, $c_0(\lambda)\sim 2\ell^2/L$ as $\lambda\downarrow0$. The constrained optimizer beyond this boundary remains to be identified in general.
+
+\paragraph{Necessary structure on the original graphs.}
+Suppose $\Psi=\mathcal T$ and $G_n$ is asymptotically optimal in Theorem~\ref{t:sim}. The upper estimate before replacing survival by its supremum gives $T(b_n K_{G_n})\to\mathcal T$. Hence $d_1(b_n K_{G_n})\to0$. Its row integrals are $b_n\beta\deg(v)$ with $b_n\beta d_n\to\lambda$. Above and at the transition the mean absolute deviation of $\deg(v)/d_n$ from one tends to zero. Below it there are vertex parts of proportions $u+o(1),1-u+o(1)$ with mean absolute errors $o(1)$ from $a/\lambda,b/\lambda$ respectively and only $o(nd_n)$ edges within parts. Indeed start with a measurable partition from an optimizer within $o(1)$ in $L^1$. Round each vertex cell to the nearer prescribed row sum. The changed set has measure $o(1)$ by the fixed separation $|a-b|$ and carries integrated degree $o(1)$ by the row estimate. This changes within-part mass by $o(1)$. These necessary conditions alone do not ensure that large retained pieces join.
