@@ -5,11 +5,11 @@
 | 方向、提交账号、实验短名 | 13 / MilkGin / finite-disclosure-costs |
 | 类型和进度 | 计算补充与复算（描述性，无新证明）；已完成（含 n=16,17 扩展与跨设置统一表） |
 | 关联任务 | `ideas/13/README.md`「下一项检验」计算部分：补充有限规模精确位数，分别计算摘要已知和从头发送的成本 |
-| 基线版本 | `10a4febae71ed4ba36f1929ba018a2268f3c3512` |
+| 基线版本 | 开始实验时为 `10a4febae71ed4ba36f1929ba018a2268f3c3512`；变基后挂在上游 main `e549c6dbd3f8bd7ae16e0c4ae4cbe55410c4cfb8` |
 | builds_on | `study/theory13/verify.py`（定义与精确色数实现）、`study/theory13/small.csv`（936 行存档）、`study/theory13/bounds.py`（构造界）、`study/decision13/`、`study/field13/` |
 | 工具与分工 | Python 3.12 标准库；`costs.py`、`summarize.py` 由 MilkGin 编写与运行 |
 
-事前计划：`PLAN.md`，提交 `47fae523237c53526df75badd08d00b717611123`。追加计划：`EXTENSION.md`，提交 `e86713e95d295435f862b4ebb233a70eb7446ecb`。
+事前计划：`PLAN.md`，提交 `1fe35a34549bba27c46073e277e7cdbad0ab6c2d`（变基前原号 `47fae523`）。追加计划：`EXTENSION.md`，提交 `db33454badf6770cb06b0d907c013656e0bad509`（变基前原号 `e86713e`）。本节结果提交 `fccb2f8eeb04ca45f8bd899f9da7b120d49c7af6`、扩展结果提交 `ec7d653258008c9452b9875b2c23b9a1fecb2462`。
 
 ## 假设与判据
 
@@ -93,7 +93,7 @@ python lab.py replay theory13 --out runs/13-baseline   # 约 75 秒，核对基�
 - n=15 子集：两阶段 vs 曲线 `<` 32、`=` 44、`>` 32；vs 布局 `<` 82、`=` 12、`>` 14。
 - n=15 的 ε>0 共 81 行：下界紧 63、上界紧 30、界宽中位数 3、最大 26、均值 7.95。
 
-### 扩展 Q5–Q6（追加，见 `EXTENSION.md` 提交 `e86713e`）
+### 扩展 Q5–Q6（追加，见 `EXTENSION.md` 提交 `db33454`）
 
 **Q5 n=16,17 扩展**（`costs.csv` 现 1260 行；n≤15 的 1044 行与前一阶段逐行一致）
 
