@@ -3,13 +3,13 @@
 | 字段 | 本次记录 |
 |---|---|
 | 方向、提交账号、实验短名 | 13 / MilkGin / finite-disclosure-costs |
-| 类型和进度 | 计算补充与复算（描述性，无新证明）；已完成 |
+| 类型和进度 | 计算补充与复算（描述性，无新证明）；已完成（含 n=16,17 扩展与跨设置统一表） |
 | 关联任务 | `ideas/13/README.md`「下一项检验」计算部分：补充有限规模精确位数，分别计算摘要已知和从头发送的成本 |
 | 基线版本 | `10a4febae71ed4ba36f1929ba018a2268f3c3512` |
 | builds_on | `study/theory13/verify.py`（定义与精确色数实现）、`study/theory13/small.csv`（936 行存档）、`study/theory13/bounds.py`（构造界）、`study/decision13/`、`study/field13/` |
 | 工具与分工 | Python 3.12 标准库；`costs.py`、`summarize.py` 由 MilkGin 编写与运行 |
 
-事前计划：`PLAN.md`，提交 `47fae523237c53526df75badd08d00b717611123`。
+事前计划：`PLAN.md`，提交 `47fae523237c53526df75badd08d00b717611123`。追加计划：`EXTENSION.md`，提交 `e86713e95d295435f862b4ebb233a70eb7446ecb`。
 
 ## 假设与判据
 
@@ -30,7 +30,9 @@ python ideas/13/experiments/MilkGin/finite-disclosure-costs/summarize.py
 python lab.py replay theory13 --out runs/13-baseline   # 约 75 秒，核对基线
 ```
 
-`costs.py` 只 import `study/theory13/verify.py` 与 `bounds.py` 的定义函数（不改共享文件），用精确整数运算重算每行；输出 `costs.csv`。本机耗时：n=5..14 约 50 秒，n=15 约 52 秒，n=5..15 合计 2 分 33 秒。与存档 `small.csv` 比对 936 行（`worst_bits`、`worst_messages`、`summaries`、`curves`、`layouts`）**0 处不一致**。`summarize.py` 从 `costs.csv` 复算本报告的全部汇总数字。
+`costs.py` 只 import `study/theory13/verify.py` 与 `bounds.py` 的定义函数（不改共享文件），用精确整数运算重算每行；输出 `costs.csv`。本机耗时：n=5..14 约 50 秒，n=15 约 52 秒，n=5..15 合计 2 分 33 秒。与存档 `small.csv` 比对 936 行（`worst_bits`、`worst_messages`、`summaries`、`curves`、`layouts`）**0 处不一致**。`summarize.py` 从 `costs.csv` 复算本报告的全部汇总数字（前段只用 n≤15 子集，扩展段用 n=16,17）。
+
+扩展复算：`costs.py --min-n 16 --max-n 16` 与 `--min-n 17 --max-n 17` 分别产出 n=16/17 行（`--no-check`），再并入 `costs.csv`（现 1260 行；也可直接 `--min-n 5 --max-n 17` 全量重跑，约 12 分钟）。`python ideas/13/experiments/MilkGin/finite-disclosure-costs/unify.py` 读取 `costs.csv`、`study/decision13/exact_bits.csv`、`study/field13/certificates.csv` 生成 `unified_costs.csv`（1138 行，逐行带 `source` 标注"本次算得 / 引用存档"）。
 
 ## 结果与差异
 
@@ -91,14 +93,38 @@ python lab.py replay theory13 --out runs/13-baseline   # 约 75 秒，核对基�
 - n=15 子集：两阶段 vs 曲线 `<` 32、`=` 44、`>` 32；vs 布局 `<` 82、`=` 12、`>` 14。
 - n=15 的 ε>0 共 81 行：下界紧 63、上界紧 30、界宽中位数 3、最大 26、均值 7.95。
 
+### 扩展 Q5–Q6（追加，见 `EXTENSION.md` 提交 `e86713e`）
+
+**Q5 n=16,17 扩展**（`costs.csv` 现 1260 行；n≤15 的 1044 行与前一阶段逐行一致）
+
+- 耗时：n=16 共 1 分 45 秒（r=1 8.1s、r=2 34.5s、r=3 62.4s）；n=17 共 8 分 35 秒（r=1 25.3s、r=2 160.4s、r=3 329.0s）。n=18 按 n=16→17 约 4.9 倍增长预计超过 20 分钟上限，按 `EXTENSION.md` 停手规则未运行。
+- n=16（108 行）：两阶段 vs 曲线 `<` 9、`=` 55、`>` 44；vs 布局 `<` 83、`=` 11、`>` 14。ε>0 共 81 行：下界紧 61、上界紧 30、界宽中位数 4、均值 8.51、最大 28。ε=0 的 27 行：vs 曲线全为 `>`；vs 布局 `<` 9、`=` 6、`>` 12。ε>0：vs 曲线 `<` 9、`=` 55、`>` 17；vs 布局 `<` 74、`=` 5、`>` 2。
+- n=17（108 行）：两阶段 vs 曲线 `<` 14、`=` 50、`>` 44；vs 布局 `<` 83、`=` 9、`>` 16。ε>0 共 81 行：下界紧 60、上界紧 30、界宽中位数 4、均值 8.67、最大 29。ε=0：vs 曲线全为 `>`；vs 布局 `<` 9、`=` 6、`>` 12。ε>0：vs 曲线 `<` 14、`=` 50、`>` 17；vs 布局 `<` 74、`=` 3、`>` 4。
+- 样本（r=1, p=4/5, ε=3/100）：n=16 path S=11 C=12 L=16 B=3 two=14 界 0–28；cycle S=9 C=9 L=16 B=2 two=11 界 0–20；comb S=11 C=12 L=16 B=2 two=13 界 0–28。n=17 path S=12 C=13 L=17 B=3 two=15 界 0–29；cycle S=9 C=10 L=17 B=2 two=11 界 0–21；comb S=12 C=13 L=17 B=2 two=14 界 0–29。
+- 模式延续：每加 1 个 n，S、C、L 各 +1（样本）；界宽中位数保持 4、最大界宽 24→28→29；两阶段相对曲线仍几乎不省（ε=0 全为 `>`），相对布局在 ε>0 多数更省。
+
+**Q6 跨设置统一表**（`unified_costs.csv` 1138 行：theory13 ε=0/1/100 各 315 行、decision13 ε=0/1/100 各 240 行、field13 ε=1/100 28 行；`source` 列区分"本次算得 / 引用存档"）
+
+| 设置 | ε | 行数 | 两阶段 vs layout `<`/`=`/`>` | message_bits 均值/最大 | two_stage 均值 |
+|---|---:|---:|---|---:|---:|
+| theory13（三族） | 0 | 315 | 105 / 120 / 90 | 1.48 / 5 | 10.97 |
+| theory13（三族） | 1/100 | 315 | 182 / 109 / 24 | 0.58 / 5 | 10.08 |
+| decision13（60 树×4 摘要） | 0 | 240 | 80 / 55 / 105 | 1.90 / 8 | 12.54 |
+| decision13（60 树×4 摘要） | 1/100 | 240 | 87 / 62 / 91 | 1.37 / 5 | 12.01 |
+| field13（4 公开图×7 摘要） | 1/100 | 28 | 8 / 2 / 18 | 5.18 / 15 | 14.29 |
+
+- 口径：theory13 的 layout_bits=n，有 curve_bits；decision13 的 layout_bits=ceil(log2 C(30,3))=12，`basebits` 为摘要类索引位数、`exact_bits`/`bits_e01` 为 ε=0 / ε=0.01 附加位数；field13 的 layout_bits=ceil(log2 C(n,3))（karate 13、florentine 9、davis 13、lesmis 17），存档 `side_free_optimal_bits`（按轨道计数）为 12、9、13、15，另列；field13 没有 ε=0 与 curve_bits。
+- 结论：跨三套设置，两阶段总位数相对直接发布局都只在部分行更省（theory13 ε=1/100 最省：182/315；field13 最差：8/28），多数行持平或更贵；message_bits 均值都 ≤5.2 位。
+
 ## 失败尝试与边界
 
 - 没有失败的参数组合；Q4 未超时。n=15 的 path/comb 在 ε=0 时出现 `two_stage=16 > L_bits=15`，即两阶段反而比直接发布局多 1 位（如实保留）。
 - **不是独立复核**：`B_eps` 重算复用了 `study/theory13/verify.py` 的定义函数和精确色数实现，未独立重写色数算法；与 `small.csv` 逐行一致只说明复跑一致，不构成 AGENTS.md 第 6 节意义上的独立复核。
 - 成本口径为**固定长度确定性消息**：`S_bits` 是摘要索引的定长编码，`C_bits` 是不同覆盖向量数的 `ceil(log2)`，`L_bits` 是布局数的 `ceil(log2)`；不含随机化协议、变长编码、调查/计算成本，也不含对特定查询分布求平均的收益。
 - 「从头发送」有两种操作化（曲线编码 `C_bits`、布局编码 `L_bits`），二者都报；`study/field13` 的 `side_free_optimal_bits` 基于轨道/不同值计数，与这里不是完全同一个量，论文中不可直接横向等同。
-- 网格限制在 n≤15、r≤3、p∈{3/10,1/2,4/5}、ε∈{0,1/100,3/100,1/10}，不外推。理论侧（二阶项、度量熵文献对照）本次未做，仅引用 `study/review13/` 的既有核对。
+- 网格限制在 n≤17（原网格 n≤14 加餐到 17）、r≤3、p∈{3/10,1/2,4/5}、ε∈{0,1/100,3/100,1/10}，不外推；n=18 因预计超 20 分钟按计划未运行。理论侧（二阶项、度量熵文献对照）本次未做，仅引用 `study/review13/` 的既有核对。
+- 扩展的 Q6 统一表只对 decision13/field13 的存档数值做算术汇总，未重跑它们的模拟；field13 的 `layout_bits` 用 `ceil(log2 C(n,3))` 计算，与存档 `side_free_optimal_bits`（按轨道计数）口径不同，两列都给出，不能互相替代。
 
 ## 交接
 
-下一步最有价值的是：由另一位复核者用独立实现重算一小部分 `B_eps` 与 `curves`（不 import `verify.py`）；并把本表与 `study/decision13/exact_bits.csv`、`study/field13/certificates.csv` 的「摘要已知 / 从头发送」列并排成论文用统一表（注意口径差异）。若要在论文中主张「摘要索引 vs 曲线编码」的节省，优先引用 Q2 的分图族表并注明固定长度假设。维护者若要收录，需另行更新 `ideas/13/README.md` 的「下一项检验」与首页索引（本实验不改共享文件）。
+下一步最有价值的是：由另一位复核者用独立实现重算一小部分 `B_eps` 与 `curves`（不 import `verify.py`）；把 `unified_costs.csv` 的三套设置口径在论文里统一说明（尤其 field13 的 `side_free_optimal_bits` 与 `layout_bits` 的区别）；并决定是否值得为 n=18 单独安排一次超过 20 分钟的运行（预计约 35–40 分钟）。维护者若要收录，需另行更新 `ideas/13/README.md` 的「下一项检验」与首页索引（本实验不改共享文件）。

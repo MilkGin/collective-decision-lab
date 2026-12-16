@@ -1,0 +1,1139 @@
+setting,scope,summary,n_vertices,epsilon,summary_bits,message_bits,two_stage_bits,layout_bits,side_free_bits,curve_bits,source,note
+theory13,path,r=1,5,0,5,0,5,5,,5,本次算得,backbone n
+theory13,path,r=1,5,1/100,5,0,5,5,,5,本次算得,backbone n
+theory13,path,r=1,5,0,5,0,5,5,,5,本次算得,backbone n
+theory13,path,r=1,5,1/100,5,0,5,5,,5,本次算得,backbone n
+theory13,path,r=1,5,0,5,0,5,5,,5,本次算得,backbone n
+theory13,path,r=1,5,1/100,5,0,5,5,,5,本次算得,backbone n
+theory13,cycle,r=1,5,0,3,0,3,5,,3,本次算得,backbone n
+theory13,cycle,r=1,5,1/100,3,0,3,5,,3,本次算得,backbone n
+theory13,cycle,r=1,5,0,3,0,3,5,,3,本次算得,backbone n
+theory13,cycle,r=1,5,1/100,3,0,3,5,,3,本次算得,backbone n
+theory13,cycle,r=1,5,0,3,0,3,5,,3,本次算得,backbone n
+theory13,cycle,r=1,5,1/100,3,0,3,5,,3,本次算得,backbone n
+theory13,comb,r=1,10,0,5,0,5,5,,5,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,10,1/100,5,0,5,5,,5,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,10,0,5,0,5,5,,5,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,10,1/100,5,0,5,5,,5,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,10,0,5,0,5,5,,5,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,10,1/100,5,0,5,5,,5,本次算得,backbone n; comb total 2n
+theory13,path,r=1,6,0,6,0,6,6,,6,本次算得,backbone n
+theory13,path,r=1,6,1/100,6,0,6,6,,6,本次算得,backbone n
+theory13,path,r=1,6,0,6,0,6,6,,6,本次算得,backbone n
+theory13,path,r=1,6,1/100,6,0,6,6,,6,本次算得,backbone n
+theory13,path,r=1,6,0,6,0,6,6,,6,本次算得,backbone n
+theory13,path,r=1,6,1/100,6,0,6,6,,6,本次算得,backbone n
+theory13,cycle,r=1,6,0,4,0,4,6,,4,本次算得,backbone n
+theory13,cycle,r=1,6,1/100,4,0,4,6,,4,本次算得,backbone n
+theory13,cycle,r=1,6,0,4,0,4,6,,4,本次算得,backbone n
+theory13,cycle,r=1,6,1/100,4,0,4,6,,4,本次算得,backbone n
+theory13,cycle,r=1,6,0,4,0,4,6,,4,本次算得,backbone n
+theory13,cycle,r=1,6,1/100,4,0,4,6,,4,本次算得,backbone n
+theory13,comb,r=1,12,0,6,0,6,6,,6,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,12,1/100,6,0,6,6,,6,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,12,0,6,0,6,6,,6,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,12,1/100,6,0,6,6,,6,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,12,0,6,0,6,6,,6,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,12,1/100,6,0,6,6,,6,本次算得,backbone n; comb total 2n
+theory13,path,r=2,6,0,6,0,6,6,,6,本次算得,backbone n
+theory13,path,r=2,6,1/100,6,0,6,6,,6,本次算得,backbone n
+theory13,path,r=2,6,0,6,0,6,6,,6,本次算得,backbone n
+theory13,path,r=2,6,1/100,6,0,6,6,,6,本次算得,backbone n
+theory13,path,r=2,6,0,6,0,6,6,,6,本次算得,backbone n
+theory13,path,r=2,6,1/100,6,0,6,6,,6,本次算得,backbone n
+theory13,cycle,r=2,6,0,4,0,4,6,,4,本次算得,backbone n
+theory13,cycle,r=2,6,1/100,4,0,4,6,,4,本次算得,backbone n
+theory13,cycle,r=2,6,0,4,0,4,6,,4,本次算得,backbone n
+theory13,cycle,r=2,6,1/100,4,0,4,6,,4,本次算得,backbone n
+theory13,cycle,r=2,6,0,4,0,4,6,,4,本次算得,backbone n
+theory13,cycle,r=2,6,1/100,4,0,4,6,,4,本次算得,backbone n
+theory13,comb,r=2,12,0,6,0,6,6,,6,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,12,1/100,6,0,6,6,,6,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,12,0,6,0,6,6,,6,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,12,1/100,6,0,6,6,,6,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,12,0,6,0,6,6,,6,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,12,1/100,6,0,6,6,,6,本次算得,backbone n; comb total 2n
+theory13,path,r=1,7,0,6,1,7,7,,7,本次算得,backbone n
+theory13,path,r=1,7,1/100,6,0,6,7,,7,本次算得,backbone n
+theory13,path,r=1,7,0,6,1,7,7,,7,本次算得,backbone n
+theory13,path,r=1,7,1/100,6,1,7,7,,7,本次算得,backbone n
+theory13,path,r=1,7,0,6,1,7,7,,7,本次算得,backbone n
+theory13,path,r=1,7,1/100,6,1,7,7,,7,本次算得,backbone n
+theory13,cycle,r=1,7,0,5,0,5,7,,5,本次算得,backbone n
+theory13,cycle,r=1,7,1/100,5,0,5,7,,5,本次算得,backbone n
+theory13,cycle,r=1,7,0,5,0,5,7,,5,本次算得,backbone n
+theory13,cycle,r=1,7,1/100,5,0,5,7,,5,本次算得,backbone n
+theory13,cycle,r=1,7,0,5,0,5,7,,5,本次算得,backbone n
+theory13,cycle,r=1,7,1/100,5,0,5,7,,5,本次算得,backbone n
+theory13,comb,r=1,14,0,6,1,7,7,,7,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,14,1/100,6,0,6,7,,7,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,14,0,6,1,7,7,,7,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,14,1/100,6,1,7,7,,7,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,14,0,6,1,7,7,,7,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,14,1/100,6,1,7,7,,7,本次算得,backbone n; comb total 2n
+theory13,path,r=2,7,0,7,0,7,7,,7,本次算得,backbone n
+theory13,path,r=2,7,1/100,7,0,7,7,,7,本次算得,backbone n
+theory13,path,r=2,7,0,7,0,7,7,,7,本次算得,backbone n
+theory13,path,r=2,7,1/100,7,0,7,7,,7,本次算得,backbone n
+theory13,path,r=2,7,0,7,0,7,7,,7,本次算得,backbone n
+theory13,path,r=2,7,1/100,7,0,7,7,,7,本次算得,backbone n
+theory13,cycle,r=2,7,0,5,0,5,7,,5,本次算得,backbone n
+theory13,cycle,r=2,7,1/100,5,0,5,7,,5,本次算得,backbone n
+theory13,cycle,r=2,7,0,5,0,5,7,,5,本次算得,backbone n
+theory13,cycle,r=2,7,1/100,5,0,5,7,,5,本次算得,backbone n
+theory13,cycle,r=2,7,0,5,0,5,7,,5,本次算得,backbone n
+theory13,cycle,r=2,7,1/100,5,0,5,7,,5,本次算得,backbone n
+theory13,comb,r=2,14,0,7,0,7,7,,7,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,14,1/100,7,0,7,7,,7,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,14,0,7,0,7,7,,7,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,14,1/100,7,0,7,7,,7,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,14,0,7,0,7,7,,7,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,14,1/100,7,0,7,7,,7,本次算得,backbone n; comb total 2n
+theory13,path,r=1,8,0,7,2,9,8,,7,本次算得,backbone n
+theory13,path,r=1,8,1/100,7,0,7,8,,7,本次算得,backbone n
+theory13,path,r=1,8,0,7,2,9,8,,7,本次算得,backbone n
+theory13,path,r=1,8,1/100,7,1,8,8,,7,本次算得,backbone n
+theory13,path,r=1,8,0,7,2,9,8,,7,本次算得,backbone n
+theory13,path,r=1,8,1/100,7,2,9,8,,7,本次算得,backbone n
+theory13,cycle,r=1,8,0,5,1,6,8,,5,本次算得,backbone n
+theory13,cycle,r=1,8,1/100,5,0,5,8,,5,本次算得,backbone n
+theory13,cycle,r=1,8,0,5,1,6,8,,5,本次算得,backbone n
+theory13,cycle,r=1,8,1/100,5,1,6,8,,5,本次算得,backbone n
+theory13,cycle,r=1,8,0,5,1,6,8,,5,本次算得,backbone n
+theory13,cycle,r=1,8,1/100,5,1,6,8,,5,本次算得,backbone n
+theory13,comb,r=1,16,0,7,2,9,8,,7,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,16,1/100,7,0,7,8,,7,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,16,0,7,2,9,8,,7,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,16,1/100,7,1,8,8,,7,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,16,0,7,2,9,8,,7,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,16,1/100,7,2,9,8,,7,本次算得,backbone n; comb total 2n
+theory13,path,r=2,8,0,8,0,8,8,,8,本次算得,backbone n
+theory13,path,r=2,8,1/100,8,0,8,8,,8,本次算得,backbone n
+theory13,path,r=2,8,0,8,0,8,8,,8,本次算得,backbone n
+theory13,path,r=2,8,1/100,8,0,8,8,,8,本次算得,backbone n
+theory13,path,r=2,8,0,8,0,8,8,,8,本次算得,backbone n
+theory13,path,r=2,8,1/100,8,0,8,8,,8,本次算得,backbone n
+theory13,cycle,r=2,8,0,5,0,5,8,,5,本次算得,backbone n
+theory13,cycle,r=2,8,1/100,5,0,5,8,,5,本次算得,backbone n
+theory13,cycle,r=2,8,0,5,0,5,8,,5,本次算得,backbone n
+theory13,cycle,r=2,8,1/100,5,0,5,8,,5,本次算得,backbone n
+theory13,cycle,r=2,8,0,5,0,5,8,,5,本次算得,backbone n
+theory13,cycle,r=2,8,1/100,5,0,5,8,,5,本次算得,backbone n
+theory13,comb,r=2,16,0,8,0,8,8,,8,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,16,1/100,8,0,8,8,,8,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,16,0,8,0,8,8,,8,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,16,1/100,8,0,8,8,,8,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,16,0,8,0,8,8,,8,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,16,1/100,8,0,8,8,,8,本次算得,backbone n; comb total 2n
+theory13,path,r=3,8,0,8,0,8,8,,8,本次算得,backbone n
+theory13,path,r=3,8,1/100,8,0,8,8,,8,本次算得,backbone n
+theory13,path,r=3,8,0,8,0,8,8,,8,本次算得,backbone n
+theory13,path,r=3,8,1/100,8,0,8,8,,8,本次算得,backbone n
+theory13,path,r=3,8,0,8,0,8,8,,8,本次算得,backbone n
+theory13,path,r=3,8,1/100,8,0,8,8,,8,本次算得,backbone n
+theory13,cycle,r=3,8,0,5,0,5,8,,5,本次算得,backbone n
+theory13,cycle,r=3,8,1/100,5,0,5,8,,5,本次算得,backbone n
+theory13,cycle,r=3,8,0,5,0,5,8,,5,本次算得,backbone n
+theory13,cycle,r=3,8,1/100,5,0,5,8,,5,本次算得,backbone n
+theory13,cycle,r=3,8,0,5,0,5,8,,5,本次算得,backbone n
+theory13,cycle,r=3,8,1/100,5,0,5,8,,5,本次算得,backbone n
+theory13,comb,r=3,16,0,8,0,8,8,,8,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,16,1/100,8,0,8,8,,8,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,16,0,8,0,8,8,,8,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,16,1/100,8,0,8,8,,8,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,16,0,8,0,8,8,,8,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,16,1/100,8,0,8,8,,8,本次算得,backbone n; comb total 2n
+theory13,path,r=1,9,0,8,2,10,9,,8,本次算得,backbone n
+theory13,path,r=1,9,1/100,8,0,8,9,,8,本次算得,backbone n
+theory13,path,r=1,9,0,8,2,10,9,,8,本次算得,backbone n
+theory13,path,r=1,9,1/100,8,1,9,9,,8,本次算得,backbone n
+theory13,path,r=1,9,0,8,2,10,9,,8,本次算得,backbone n
+theory13,path,r=1,9,1/100,8,2,10,9,,8,本次算得,backbone n
+theory13,cycle,r=1,9,0,6,1,7,9,,6,本次算得,backbone n
+theory13,cycle,r=1,9,1/100,6,0,6,9,,6,本次算得,backbone n
+theory13,cycle,r=1,9,0,6,1,7,9,,6,本次算得,backbone n
+theory13,cycle,r=1,9,1/100,6,1,7,9,,6,本次算得,backbone n
+theory13,cycle,r=1,9,0,6,1,7,9,,6,本次算得,backbone n
+theory13,cycle,r=1,9,1/100,6,1,7,9,,6,本次算得,backbone n
+theory13,comb,r=1,18,0,8,2,10,9,,8,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,18,1/100,8,0,8,9,,8,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,18,0,8,2,10,9,,8,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,18,1/100,8,1,9,9,,8,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,18,0,8,2,10,9,,8,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,18,1/100,8,2,10,9,,8,本次算得,backbone n; comb total 2n
+theory13,path,r=2,9,0,9,0,9,9,,9,本次算得,backbone n
+theory13,path,r=2,9,1/100,9,0,9,9,,9,本次算得,backbone n
+theory13,path,r=2,9,0,9,0,9,9,,9,本次算得,backbone n
+theory13,path,r=2,9,1/100,9,0,9,9,,9,本次算得,backbone n
+theory13,path,r=2,9,0,9,0,9,9,,9,本次算得,backbone n
+theory13,path,r=2,9,1/100,9,0,9,9,,9,本次算得,backbone n
+theory13,cycle,r=2,9,0,6,0,6,9,,6,本次算得,backbone n
+theory13,cycle,r=2,9,1/100,6,0,6,9,,6,本次算得,backbone n
+theory13,cycle,r=2,9,0,6,0,6,9,,6,本次算得,backbone n
+theory13,cycle,r=2,9,1/100,6,0,6,9,,6,本次算得,backbone n
+theory13,cycle,r=2,9,0,6,0,6,9,,6,本次算得,backbone n
+theory13,cycle,r=2,9,1/100,6,0,6,9,,6,本次算得,backbone n
+theory13,comb,r=2,18,0,9,0,9,9,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,18,1/100,9,0,9,9,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,18,0,9,0,9,9,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,18,1/100,9,0,9,9,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,18,0,9,0,9,9,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,18,1/100,9,0,9,9,,9,本次算得,backbone n; comb total 2n
+theory13,path,r=3,9,0,9,0,9,9,,9,本次算得,backbone n
+theory13,path,r=3,9,1/100,9,0,9,9,,9,本次算得,backbone n
+theory13,path,r=3,9,0,9,0,9,9,,9,本次算得,backbone n
+theory13,path,r=3,9,1/100,9,0,9,9,,9,本次算得,backbone n
+theory13,path,r=3,9,0,9,0,9,9,,9,本次算得,backbone n
+theory13,path,r=3,9,1/100,9,0,9,9,,9,本次算得,backbone n
+theory13,cycle,r=3,9,0,6,0,6,9,,6,本次算得,backbone n
+theory13,cycle,r=3,9,1/100,6,0,6,9,,6,本次算得,backbone n
+theory13,cycle,r=3,9,0,6,0,6,9,,6,本次算得,backbone n
+theory13,cycle,r=3,9,1/100,6,0,6,9,,6,本次算得,backbone n
+theory13,cycle,r=3,9,0,6,0,6,9,,6,本次算得,backbone n
+theory13,cycle,r=3,9,1/100,6,0,6,9,,6,本次算得,backbone n
+theory13,comb,r=3,18,0,9,0,9,9,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,18,1/100,9,0,9,9,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,18,0,9,0,9,9,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,18,1/100,9,0,9,9,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,18,0,9,0,9,9,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,18,1/100,9,0,9,9,,9,本次算得,backbone n; comb total 2n
+theory13,path,r=1,10,0,8,3,11,10,,9,本次算得,backbone n
+theory13,path,r=1,10,1/100,8,0,8,10,,9,本次算得,backbone n
+theory13,path,r=1,10,0,8,3,11,10,,9,本次算得,backbone n
+theory13,path,r=1,10,1/100,8,2,10,10,,9,本次算得,backbone n
+theory13,path,r=1,10,0,8,3,11,10,,9,本次算得,backbone n
+theory13,path,r=1,10,1/100,8,3,11,10,,9,本次算得,backbone n
+theory13,cycle,r=1,10,0,6,2,8,10,,6,本次算得,backbone n
+theory13,cycle,r=1,10,1/100,6,0,6,10,,6,本次算得,backbone n
+theory13,cycle,r=1,10,0,6,2,8,10,,6,本次算得,backbone n
+theory13,cycle,r=1,10,1/100,6,1,7,10,,6,本次算得,backbone n
+theory13,cycle,r=1,10,0,6,2,8,10,,6,本次算得,backbone n
+theory13,cycle,r=1,10,1/100,6,2,8,10,,6,本次算得,backbone n
+theory13,comb,r=1,20,0,8,3,11,10,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,20,1/100,8,0,8,10,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,20,0,8,3,11,10,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,20,1/100,8,1,9,10,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,20,0,8,3,11,10,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,20,1/100,8,2,10,10,,9,本次算得,backbone n; comb total 2n
+theory13,path,r=2,10,0,10,0,10,10,,10,本次算得,backbone n
+theory13,path,r=2,10,1/100,10,0,10,10,,10,本次算得,backbone n
+theory13,path,r=2,10,0,10,0,10,10,,10,本次算得,backbone n
+theory13,path,r=2,10,1/100,10,0,10,10,,10,本次算得,backbone n
+theory13,path,r=2,10,0,10,0,10,10,,10,本次算得,backbone n
+theory13,path,r=2,10,1/100,10,0,10,10,,10,本次算得,backbone n
+theory13,cycle,r=2,10,0,7,0,7,10,,7,本次算得,backbone n
+theory13,cycle,r=2,10,1/100,7,0,7,10,,7,本次算得,backbone n
+theory13,cycle,r=2,10,0,7,0,7,10,,7,本次算得,backbone n
+theory13,cycle,r=2,10,1/100,7,0,7,10,,7,本次算得,backbone n
+theory13,cycle,r=2,10,0,7,0,7,10,,7,本次算得,backbone n
+theory13,cycle,r=2,10,1/100,7,0,7,10,,7,本次算得,backbone n
+theory13,comb,r=2,20,0,10,0,10,10,,10,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,20,1/100,10,0,10,10,,10,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,20,0,10,0,10,10,,10,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,20,1/100,10,0,10,10,,10,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,20,0,10,0,10,10,,10,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,20,1/100,10,0,10,10,,10,本次算得,backbone n; comb total 2n
+theory13,path,r=3,10,0,10,0,10,10,,10,本次算得,backbone n
+theory13,path,r=3,10,1/100,10,0,10,10,,10,本次算得,backbone n
+theory13,path,r=3,10,0,10,0,10,10,,10,本次算得,backbone n
+theory13,path,r=3,10,1/100,10,0,10,10,,10,本次算得,backbone n
+theory13,path,r=3,10,0,10,0,10,10,,10,本次算得,backbone n
+theory13,path,r=3,10,1/100,10,0,10,10,,10,本次算得,backbone n
+theory13,cycle,r=3,10,0,7,0,7,10,,7,本次算得,backbone n
+theory13,cycle,r=3,10,1/100,7,0,7,10,,7,本次算得,backbone n
+theory13,cycle,r=3,10,0,7,0,7,10,,7,本次算得,backbone n
+theory13,cycle,r=3,10,1/100,7,0,7,10,,7,本次算得,backbone n
+theory13,cycle,r=3,10,0,7,0,7,10,,7,本次算得,backbone n
+theory13,cycle,r=3,10,1/100,7,0,7,10,,7,本次算得,backbone n
+theory13,comb,r=3,20,0,10,0,10,10,,10,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,20,1/100,10,0,10,10,,10,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,20,0,10,0,10,10,,10,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,20,1/100,10,0,10,10,,10,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,20,0,10,0,10,10,,10,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,20,1/100,10,0,10,10,,10,本次算得,backbone n; comb total 2n
+theory13,path,r=1,11,0,9,3,12,11,,9,本次算得,backbone n
+theory13,path,r=1,11,1/100,9,0,9,11,,9,本次算得,backbone n
+theory13,path,r=1,11,0,9,3,12,11,,9,本次算得,backbone n
+theory13,path,r=1,11,1/100,9,2,11,11,,9,本次算得,backbone n
+theory13,path,r=1,11,0,9,3,12,11,,9,本次算得,backbone n
+theory13,path,r=1,11,1/100,9,3,12,11,,9,本次算得,backbone n
+theory13,cycle,r=1,11,0,7,2,9,11,,7,本次算得,backbone n
+theory13,cycle,r=1,11,1/100,7,0,7,11,,7,本次算得,backbone n
+theory13,cycle,r=1,11,0,7,2,9,11,,7,本次算得,backbone n
+theory13,cycle,r=1,11,1/100,7,1,8,11,,7,本次算得,backbone n
+theory13,cycle,r=1,11,0,7,2,9,11,,7,本次算得,backbone n
+theory13,cycle,r=1,11,1/100,7,2,9,11,,7,本次算得,backbone n
+theory13,comb,r=1,22,0,9,3,12,11,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,22,1/100,9,0,9,11,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,22,0,9,3,12,11,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,22,1/100,9,1,10,11,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,22,0,9,3,12,11,,9,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,22,1/100,9,3,12,11,,9,本次算得,backbone n; comb total 2n
+theory13,path,r=2,11,0,10,1,11,11,,11,本次算得,backbone n
+theory13,path,r=2,11,1/100,10,0,10,11,,11,本次算得,backbone n
+theory13,path,r=2,11,0,10,1,11,11,,11,本次算得,backbone n
+theory13,path,r=2,11,1/100,10,0,10,11,,11,本次算得,backbone n
+theory13,path,r=2,11,0,10,1,11,11,,11,本次算得,backbone n
+theory13,path,r=2,11,1/100,10,1,11,11,,11,本次算得,backbone n
+theory13,cycle,r=2,11,0,7,0,7,11,,7,本次算得,backbone n
+theory13,cycle,r=2,11,1/100,7,0,7,11,,7,本次算得,backbone n
+theory13,cycle,r=2,11,0,7,0,7,11,,7,本次算得,backbone n
+theory13,cycle,r=2,11,1/100,7,0,7,11,,7,本次算得,backbone n
+theory13,cycle,r=2,11,0,7,0,7,11,,7,本次算得,backbone n
+theory13,cycle,r=2,11,1/100,7,0,7,11,,7,本次算得,backbone n
+theory13,comb,r=2,22,0,10,1,11,11,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,22,1/100,10,0,10,11,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,22,0,10,1,11,11,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,22,1/100,10,0,10,11,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,22,0,10,1,11,11,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,22,1/100,10,1,11,11,,11,本次算得,backbone n; comb total 2n
+theory13,path,r=3,11,0,11,0,11,11,,11,本次算得,backbone n
+theory13,path,r=3,11,1/100,11,0,11,11,,11,本次算得,backbone n
+theory13,path,r=3,11,0,11,0,11,11,,11,本次算得,backbone n
+theory13,path,r=3,11,1/100,11,0,11,11,,11,本次算得,backbone n
+theory13,path,r=3,11,0,11,0,11,11,,11,本次算得,backbone n
+theory13,path,r=3,11,1/100,11,0,11,11,,11,本次算得,backbone n
+theory13,cycle,r=3,11,0,7,0,7,11,,7,本次算得,backbone n
+theory13,cycle,r=3,11,1/100,7,0,7,11,,7,本次算得,backbone n
+theory13,cycle,r=3,11,0,7,0,7,11,,7,本次算得,backbone n
+theory13,cycle,r=3,11,1/100,7,0,7,11,,7,本次算得,backbone n
+theory13,cycle,r=3,11,0,7,0,7,11,,7,本次算得,backbone n
+theory13,cycle,r=3,11,1/100,7,0,7,11,,7,本次算得,backbone n
+theory13,comb,r=3,22,0,11,0,11,11,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,22,1/100,11,0,11,11,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,22,0,11,0,11,11,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,22,1/100,11,0,11,11,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,22,0,11,0,11,11,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,22,1/100,11,0,11,11,,11,本次算得,backbone n; comb total 2n
+theory13,path,r=1,12,0,10,4,14,12,,10,本次算得,backbone n
+theory13,path,r=1,12,1/100,10,0,10,12,,10,本次算得,backbone n
+theory13,path,r=1,12,0,10,4,14,12,,10,本次算得,backbone n
+theory13,path,r=1,12,1/100,10,2,12,12,,10,本次算得,backbone n
+theory13,path,r=1,12,0,10,4,14,12,,10,本次算得,backbone n
+theory13,path,r=1,12,1/100,10,3,13,12,,10,本次算得,backbone n
+theory13,cycle,r=1,12,0,7,2,9,12,,7,本次算得,backbone n
+theory13,cycle,r=1,12,1/100,7,0,7,12,,7,本次算得,backbone n
+theory13,cycle,r=1,12,0,7,2,9,12,,7,本次算得,backbone n
+theory13,cycle,r=1,12,1/100,7,1,8,12,,7,本次算得,backbone n
+theory13,cycle,r=1,12,0,7,2,9,12,,7,本次算得,backbone n
+theory13,cycle,r=1,12,1/100,7,2,9,12,,7,本次算得,backbone n
+theory13,comb,r=1,24,0,10,4,14,12,,10,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,24,1/100,10,0,10,12,,10,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,24,0,10,4,14,12,,10,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,24,1/100,10,1,11,12,,10,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,24,0,10,4,14,12,,10,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,24,1/100,10,3,13,12,,10,本次算得,backbone n; comb total 2n
+theory13,path,r=2,12,0,11,2,13,12,,11,本次算得,backbone n
+theory13,path,r=2,12,1/100,11,0,11,12,,11,本次算得,backbone n
+theory13,path,r=2,12,0,11,2,13,12,,11,本次算得,backbone n
+theory13,path,r=2,12,1/100,11,0,11,12,,11,本次算得,backbone n
+theory13,path,r=2,12,0,11,2,13,12,,11,本次算得,backbone n
+theory13,path,r=2,12,1/100,11,2,13,12,,11,本次算得,backbone n
+theory13,cycle,r=2,12,0,8,1,9,12,,8,本次算得,backbone n
+theory13,cycle,r=2,12,1/100,8,0,8,12,,8,本次算得,backbone n
+theory13,cycle,r=2,12,0,8,1,9,12,,8,本次算得,backbone n
+theory13,cycle,r=2,12,1/100,8,0,8,12,,8,本次算得,backbone n
+theory13,cycle,r=2,12,0,8,1,9,12,,8,本次算得,backbone n
+theory13,cycle,r=2,12,1/100,8,0,8,12,,8,本次算得,backbone n
+theory13,comb,r=2,24,0,11,2,13,12,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,24,1/100,11,0,11,12,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,24,0,11,2,13,12,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,24,1/100,11,0,11,12,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,24,0,11,2,13,12,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,24,1/100,11,2,13,12,,11,本次算得,backbone n; comb total 2n
+theory13,path,r=3,12,0,12,0,12,12,,12,本次算得,backbone n
+theory13,path,r=3,12,1/100,12,0,12,12,,12,本次算得,backbone n
+theory13,path,r=3,12,0,12,0,12,12,,12,本次算得,backbone n
+theory13,path,r=3,12,1/100,12,0,12,12,,12,本次算得,backbone n
+theory13,path,r=3,12,0,12,0,12,12,,12,本次算得,backbone n
+theory13,path,r=3,12,1/100,12,0,12,12,,12,本次算得,backbone n
+theory13,cycle,r=3,12,0,8,0,8,12,,8,本次算得,backbone n
+theory13,cycle,r=3,12,1/100,8,0,8,12,,8,本次算得,backbone n
+theory13,cycle,r=3,12,0,8,0,8,12,,8,本次算得,backbone n
+theory13,cycle,r=3,12,1/100,8,0,8,12,,8,本次算得,backbone n
+theory13,cycle,r=3,12,0,8,0,8,12,,8,本次算得,backbone n
+theory13,cycle,r=3,12,1/100,8,0,8,12,,8,本次算得,backbone n
+theory13,comb,r=3,24,0,12,0,12,12,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,24,1/100,12,0,12,12,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,24,0,12,0,12,12,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,24,1/100,12,0,12,12,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,24,0,12,0,12,12,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,24,1/100,12,0,12,12,,12,本次算得,backbone n; comb total 2n
+theory13,path,r=1,13,0,10,4,14,13,,11,本次算得,backbone n
+theory13,path,r=1,13,1/100,10,0,10,13,,11,本次算得,backbone n
+theory13,path,r=1,13,0,10,4,14,13,,11,本次算得,backbone n
+theory13,path,r=1,13,1/100,10,2,12,13,,11,本次算得,backbone n
+theory13,path,r=1,13,0,10,4,14,13,,11,本次算得,backbone n
+theory13,path,r=1,13,1/100,10,4,14,13,,11,本次算得,backbone n
+theory13,cycle,r=1,13,0,7,2,9,13,,8,本次算得,backbone n
+theory13,cycle,r=1,13,1/100,7,0,7,13,,8,本次算得,backbone n
+theory13,cycle,r=1,13,0,7,2,9,13,,8,本次算得,backbone n
+theory13,cycle,r=1,13,1/100,7,2,9,13,,8,本次算得,backbone n
+theory13,cycle,r=1,13,0,7,2,9,13,,8,本次算得,backbone n
+theory13,cycle,r=1,13,1/100,7,2,9,13,,8,本次算得,backbone n
+theory13,comb,r=1,26,0,10,4,14,13,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,26,1/100,10,0,10,13,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,26,0,10,4,14,13,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,26,1/100,10,2,12,13,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,26,0,10,4,14,13,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,26,1/100,10,3,13,13,,11,本次算得,backbone n; comb total 2n
+theory13,path,r=2,13,0,12,2,14,13,,12,本次算得,backbone n
+theory13,path,r=2,13,1/100,12,0,12,13,,12,本次算得,backbone n
+theory13,path,r=2,13,0,12,2,14,13,,12,本次算得,backbone n
+theory13,path,r=2,13,1/100,12,0,12,13,,12,本次算得,backbone n
+theory13,path,r=2,13,0,12,2,14,13,,12,本次算得,backbone n
+theory13,path,r=2,13,1/100,12,2,14,13,,12,本次算得,backbone n
+theory13,cycle,r=2,13,0,9,1,10,13,,9,本次算得,backbone n
+theory13,cycle,r=2,13,1/100,9,0,9,13,,9,本次算得,backbone n
+theory13,cycle,r=2,13,0,9,1,10,13,,9,本次算得,backbone n
+theory13,cycle,r=2,13,1/100,9,0,9,13,,9,本次算得,backbone n
+theory13,cycle,r=2,13,0,9,1,10,13,,9,本次算得,backbone n
+theory13,cycle,r=2,13,1/100,9,1,10,13,,9,本次算得,backbone n
+theory13,comb,r=2,26,0,12,2,14,13,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,26,1/100,12,0,12,13,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,26,0,12,2,14,13,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,26,1/100,12,0,12,13,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,26,0,12,2,14,13,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,26,1/100,12,2,14,13,,12,本次算得,backbone n; comb total 2n
+theory13,path,r=3,13,0,13,0,13,13,,13,本次算得,backbone n
+theory13,path,r=3,13,1/100,13,0,13,13,,13,本次算得,backbone n
+theory13,path,r=3,13,0,13,0,13,13,,13,本次算得,backbone n
+theory13,path,r=3,13,1/100,13,0,13,13,,13,本次算得,backbone n
+theory13,path,r=3,13,0,13,0,13,13,,13,本次算得,backbone n
+theory13,path,r=3,13,1/100,13,0,13,13,,13,本次算得,backbone n
+theory13,cycle,r=3,13,0,9,0,9,13,,9,本次算得,backbone n
+theory13,cycle,r=3,13,1/100,9,0,9,13,,9,本次算得,backbone n
+theory13,cycle,r=3,13,0,9,0,9,13,,9,本次算得,backbone n
+theory13,cycle,r=3,13,1/100,9,0,9,13,,9,本次算得,backbone n
+theory13,cycle,r=3,13,0,9,0,9,13,,9,本次算得,backbone n
+theory13,cycle,r=3,13,1/100,9,0,9,13,,9,本次算得,backbone n
+theory13,comb,r=3,26,0,13,0,13,13,,13,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,26,1/100,13,0,13,13,,13,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,26,0,13,0,13,13,,13,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,26,1/100,13,0,13,13,,13,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,26,0,13,0,13,13,,13,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,26,1/100,13,0,13,13,,13,本次算得,backbone n; comb total 2n
+theory13,path,r=1,14,0,10,4,14,14,,11,本次算得,backbone n
+theory13,path,r=1,14,1/100,10,0,10,14,,11,本次算得,backbone n
+theory13,path,r=1,14,0,10,4,14,14,,11,本次算得,backbone n
+theory13,path,r=1,14,1/100,10,2,12,14,,11,本次算得,backbone n
+theory13,path,r=1,14,0,10,4,14,14,,11,本次算得,backbone n
+theory13,path,r=1,14,1/100,10,4,14,14,,11,本次算得,backbone n
+theory13,cycle,r=1,14,0,8,3,11,14,,8,本次算得,backbone n
+theory13,cycle,r=1,14,1/100,8,0,8,14,,8,本次算得,backbone n
+theory13,cycle,r=1,14,0,8,3,11,14,,8,本次算得,backbone n
+theory13,cycle,r=1,14,1/100,8,2,10,14,,8,本次算得,backbone n
+theory13,cycle,r=1,14,0,8,3,11,14,,8,本次算得,backbone n
+theory13,cycle,r=1,14,1/100,8,2,10,14,,8,本次算得,backbone n
+theory13,comb,r=1,28,0,10,4,14,14,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,28,1/100,10,0,10,14,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,28,0,10,4,14,14,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,28,1/100,10,2,12,14,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,28,0,10,4,14,14,,11,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,28,1/100,10,4,14,14,,11,本次算得,backbone n; comb total 2n
+theory13,path,r=2,14,0,13,3,16,14,,13,本次算得,backbone n
+theory13,path,r=2,14,1/100,13,0,13,14,,13,本次算得,backbone n
+theory13,path,r=2,14,0,13,3,16,14,,13,本次算得,backbone n
+theory13,path,r=2,14,1/100,13,0,13,14,,13,本次算得,backbone n
+theory13,path,r=2,14,0,13,3,16,14,,13,本次算得,backbone n
+theory13,path,r=2,14,1/100,13,2,15,14,,13,本次算得,backbone n
+theory13,cycle,r=2,14,0,10,2,12,14,,10,本次算得,backbone n
+theory13,cycle,r=2,14,1/100,10,0,10,14,,10,本次算得,backbone n
+theory13,cycle,r=2,14,0,10,2,12,14,,10,本次算得,backbone n
+theory13,cycle,r=2,14,1/100,10,0,10,14,,10,本次算得,backbone n
+theory13,cycle,r=2,14,0,10,2,12,14,,10,本次算得,backbone n
+theory13,cycle,r=2,14,1/100,10,1,11,14,,10,本次算得,backbone n
+theory13,comb,r=2,28,0,13,3,16,14,,13,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,28,1/100,13,0,13,14,,13,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,28,0,13,3,16,14,,13,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,28,1/100,13,0,13,14,,13,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,28,0,13,3,16,14,,13,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,28,1/100,13,2,15,14,,13,本次算得,backbone n; comb total 2n
+theory13,path,r=3,14,0,14,0,14,14,,14,本次算得,backbone n
+theory13,path,r=3,14,1/100,14,0,14,14,,14,本次算得,backbone n
+theory13,path,r=3,14,0,14,0,14,14,,14,本次算得,backbone n
+theory13,path,r=3,14,1/100,14,0,14,14,,14,本次算得,backbone n
+theory13,path,r=3,14,0,14,0,14,14,,14,本次算得,backbone n
+theory13,path,r=3,14,1/100,14,0,14,14,,14,本次算得,backbone n
+theory13,cycle,r=3,14,0,10,0,10,14,,10,本次算得,backbone n
+theory13,cycle,r=3,14,1/100,10,0,10,14,,10,本次算得,backbone n
+theory13,cycle,r=3,14,0,10,0,10,14,,10,本次算得,backbone n
+theory13,cycle,r=3,14,1/100,10,0,10,14,,10,本次算得,backbone n
+theory13,cycle,r=3,14,0,10,0,10,14,,10,本次算得,backbone n
+theory13,cycle,r=3,14,1/100,10,0,10,14,,10,本次算得,backbone n
+theory13,comb,r=3,28,0,14,0,14,14,,14,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,28,1/100,14,0,14,14,,14,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,28,0,14,0,14,14,,14,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,28,1/100,14,0,14,14,,14,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,28,0,14,0,14,14,,14,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,28,1/100,14,0,14,14,,14,本次算得,backbone n; comb total 2n
+theory13,path,r=1,15,0,11,5,16,15,,12,本次算得,backbone n
+theory13,path,r=1,15,1/100,11,0,11,15,,12,本次算得,backbone n
+theory13,path,r=1,15,0,11,5,16,15,,12,本次算得,backbone n
+theory13,path,r=1,15,1/100,11,2,13,15,,12,本次算得,backbone n
+theory13,path,r=1,15,0,11,5,16,15,,12,本次算得,backbone n
+theory13,path,r=1,15,1/100,11,4,15,15,,12,本次算得,backbone n
+theory13,cycle,r=1,15,0,8,3,11,15,,9,本次算得,backbone n
+theory13,cycle,r=1,15,1/100,8,0,8,15,,9,本次算得,backbone n
+theory13,cycle,r=1,15,0,8,3,11,15,,9,本次算得,backbone n
+theory13,cycle,r=1,15,1/100,8,2,10,15,,9,本次算得,backbone n
+theory13,cycle,r=1,15,0,8,3,11,15,,9,本次算得,backbone n
+theory13,cycle,r=1,15,1/100,8,3,11,15,,9,本次算得,backbone n
+theory13,comb,r=1,30,0,11,5,16,15,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,30,1/100,11,0,11,15,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,30,0,11,5,16,15,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,30,1/100,11,2,13,15,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,30,0,11,5,16,15,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,30,1/100,11,4,15,15,,12,本次算得,backbone n; comb total 2n
+theory13,path,r=2,15,0,14,3,17,15,,14,本次算得,backbone n
+theory13,path,r=2,15,1/100,14,0,14,15,,14,本次算得,backbone n
+theory13,path,r=2,15,0,14,3,17,15,,14,本次算得,backbone n
+theory13,path,r=2,15,1/100,14,0,14,15,,14,本次算得,backbone n
+theory13,path,r=2,15,0,14,3,17,15,,14,本次算得,backbone n
+theory13,path,r=2,15,1/100,14,2,16,15,,14,本次算得,backbone n
+theory13,cycle,r=2,15,0,10,2,12,15,,10,本次算得,backbone n
+theory13,cycle,r=2,15,1/100,10,0,10,15,,10,本次算得,backbone n
+theory13,cycle,r=2,15,0,10,2,12,15,,10,本次算得,backbone n
+theory13,cycle,r=2,15,1/100,10,0,10,15,,10,本次算得,backbone n
+theory13,cycle,r=2,15,0,10,2,12,15,,10,本次算得,backbone n
+theory13,cycle,r=2,15,1/100,10,1,11,15,,10,本次算得,backbone n
+theory13,comb,r=2,30,0,14,3,17,15,,14,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,30,1/100,14,0,14,15,,14,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,30,0,14,3,17,15,,14,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,30,1/100,14,0,14,15,,14,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,30,0,14,3,17,15,,14,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,30,1/100,14,2,16,15,,14,本次算得,backbone n; comb total 2n
+theory13,path,r=3,15,0,14,1,15,15,,15,本次算得,backbone n
+theory13,path,r=3,15,1/100,14,0,14,15,,15,本次算得,backbone n
+theory13,path,r=3,15,0,14,1,15,15,,15,本次算得,backbone n
+theory13,path,r=3,15,1/100,14,0,14,15,,15,本次算得,backbone n
+theory13,path,r=3,15,0,14,1,15,15,,15,本次算得,backbone n
+theory13,path,r=3,15,1/100,14,1,15,15,,15,本次算得,backbone n
+theory13,cycle,r=3,15,0,11,0,11,15,,11,本次算得,backbone n
+theory13,cycle,r=3,15,1/100,11,0,11,15,,11,本次算得,backbone n
+theory13,cycle,r=3,15,0,11,0,11,15,,11,本次算得,backbone n
+theory13,cycle,r=3,15,1/100,11,0,11,15,,11,本次算得,backbone n
+theory13,cycle,r=3,15,0,11,0,11,15,,11,本次算得,backbone n
+theory13,cycle,r=3,15,1/100,11,0,11,15,,11,本次算得,backbone n
+theory13,comb,r=3,30,0,14,1,15,15,,15,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,30,1/100,14,0,14,15,,15,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,30,0,14,1,15,15,,15,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,30,1/100,14,0,14,15,,15,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,30,0,14,1,15,15,,15,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,30,1/100,14,1,15,15,,15,本次算得,backbone n; comb total 2n
+theory13,path,r=1,16,0,11,5,16,16,,12,本次算得,backbone n
+theory13,path,r=1,16,1/100,11,0,11,16,,12,本次算得,backbone n
+theory13,path,r=1,16,0,11,5,16,16,,12,本次算得,backbone n
+theory13,path,r=1,16,1/100,11,2,13,16,,12,本次算得,backbone n
+theory13,path,r=1,16,0,11,5,16,16,,12,本次算得,backbone n
+theory13,path,r=1,16,1/100,11,5,16,16,,12,本次算得,backbone n
+theory13,cycle,r=1,16,0,9,3,12,16,,9,本次算得,backbone n
+theory13,cycle,r=1,16,1/100,9,0,9,16,,9,本次算得,backbone n
+theory13,cycle,r=1,16,0,9,3,12,16,,9,本次算得,backbone n
+theory13,cycle,r=1,16,1/100,9,2,11,16,,9,本次算得,backbone n
+theory13,cycle,r=1,16,0,9,3,12,16,,9,本次算得,backbone n
+theory13,cycle,r=1,16,1/100,9,3,12,16,,9,本次算得,backbone n
+theory13,comb,r=1,32,0,11,5,16,16,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,32,1/100,11,0,11,16,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,32,0,11,5,16,16,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,32,1/100,11,2,13,16,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,32,0,11,5,16,16,,12,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,32,1/100,11,4,15,16,,12,本次算得,backbone n; comb total 2n
+theory13,path,r=2,16,0,15,3,18,16,,15,本次算得,backbone n
+theory13,path,r=2,16,1/100,15,0,15,16,,15,本次算得,backbone n
+theory13,path,r=2,16,0,15,3,18,16,,15,本次算得,backbone n
+theory13,path,r=2,16,1/100,15,0,15,16,,15,本次算得,backbone n
+theory13,path,r=2,16,0,15,3,18,16,,15,本次算得,backbone n
+theory13,path,r=2,16,1/100,15,3,18,16,,15,本次算得,backbone n
+theory13,cycle,r=2,16,0,11,2,13,16,,11,本次算得,backbone n
+theory13,cycle,r=2,16,1/100,11,0,11,16,,11,本次算得,backbone n
+theory13,cycle,r=2,16,0,11,2,13,16,,11,本次算得,backbone n
+theory13,cycle,r=2,16,1/100,11,0,11,16,,11,本次算得,backbone n
+theory13,cycle,r=2,16,0,11,2,13,16,,11,本次算得,backbone n
+theory13,cycle,r=2,16,1/100,11,2,13,16,,11,本次算得,backbone n
+theory13,comb,r=2,32,0,15,3,18,16,,15,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,32,1/100,15,0,15,16,,15,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,32,0,15,3,18,16,,15,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,32,1/100,15,0,15,16,,15,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,32,0,15,3,18,16,,15,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,32,1/100,15,2,17,16,,15,本次算得,backbone n; comb total 2n
+theory13,path,r=3,16,0,15,2,17,16,,15,本次算得,backbone n
+theory13,path,r=3,16,1/100,15,0,15,16,,15,本次算得,backbone n
+theory13,path,r=3,16,0,15,2,17,16,,15,本次算得,backbone n
+theory13,path,r=3,16,1/100,15,0,15,16,,15,本次算得,backbone n
+theory13,path,r=3,16,0,15,2,17,16,,15,本次算得,backbone n
+theory13,path,r=3,16,1/100,15,1,16,16,,15,本次算得,backbone n
+theory13,cycle,r=3,16,0,12,1,13,16,,12,本次算得,backbone n
+theory13,cycle,r=3,16,1/100,12,0,12,16,,12,本次算得,backbone n
+theory13,cycle,r=3,16,0,12,1,13,16,,12,本次算得,backbone n
+theory13,cycle,r=3,16,1/100,12,0,12,16,,12,本次算得,backbone n
+theory13,cycle,r=3,16,0,12,1,13,16,,12,本次算得,backbone n
+theory13,cycle,r=3,16,1/100,12,0,12,16,,12,本次算得,backbone n
+theory13,comb,r=3,32,0,15,2,17,16,,15,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,32,1/100,15,0,15,16,,15,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,32,0,15,2,17,16,,15,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,32,1/100,15,0,15,16,,15,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,32,0,15,2,17,16,,15,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,32,1/100,15,1,16,16,,15,本次算得,backbone n; comb total 2n
+theory13,path,r=1,17,0,12,5,17,17,,13,本次算得,backbone n
+theory13,path,r=1,17,1/100,12,0,12,17,,13,本次算得,backbone n
+theory13,path,r=1,17,0,12,5,17,17,,13,本次算得,backbone n
+theory13,path,r=1,17,1/100,12,2,14,17,,13,本次算得,backbone n
+theory13,path,r=1,17,0,12,5,17,17,,13,本次算得,backbone n
+theory13,path,r=1,17,1/100,12,5,17,17,,13,本次算得,backbone n
+theory13,cycle,r=1,17,0,9,4,13,17,,10,本次算得,backbone n
+theory13,cycle,r=1,17,1/100,9,0,9,17,,10,本次算得,backbone n
+theory13,cycle,r=1,17,0,9,4,13,17,,10,本次算得,backbone n
+theory13,cycle,r=1,17,1/100,9,2,11,17,,10,本次算得,backbone n
+theory13,cycle,r=1,17,0,9,4,13,17,,10,本次算得,backbone n
+theory13,cycle,r=1,17,1/100,9,3,12,17,,10,本次算得,backbone n
+theory13,comb,r=1,34,0,12,5,17,17,,13,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,34,1/100,12,0,12,17,,13,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,34,0,12,5,17,17,,13,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,34,1/100,12,2,14,17,,13,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,34,0,12,5,17,17,,13,本次算得,backbone n; comb total 2n
+theory13,comb,r=1,34,1/100,12,4,16,17,,13,本次算得,backbone n; comb total 2n
+theory13,path,r=2,17,0,16,3,19,17,,16,本次算得,backbone n
+theory13,path,r=2,17,1/100,16,0,16,17,,16,本次算得,backbone n
+theory13,path,r=2,17,0,16,3,19,17,,16,本次算得,backbone n
+theory13,path,r=2,17,1/100,16,0,16,17,,16,本次算得,backbone n
+theory13,path,r=2,17,0,16,3,19,17,,16,本次算得,backbone n
+theory13,path,r=2,17,1/100,16,3,19,17,,16,本次算得,backbone n
+theory13,cycle,r=2,17,0,12,2,14,17,,12,本次算得,backbone n
+theory13,cycle,r=2,17,1/100,12,0,12,17,,12,本次算得,backbone n
+theory13,cycle,r=2,17,0,12,2,14,17,,12,本次算得,backbone n
+theory13,cycle,r=2,17,1/100,12,0,12,17,,12,本次算得,backbone n
+theory13,cycle,r=2,17,0,12,2,14,17,,12,本次算得,backbone n
+theory13,cycle,r=2,17,1/100,12,2,14,17,,12,本次算得,backbone n
+theory13,comb,r=2,34,0,16,3,19,17,,16,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,34,1/100,16,0,16,17,,16,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,34,0,16,3,19,17,,16,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,34,1/100,16,0,16,17,,16,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,34,0,16,3,19,17,,16,本次算得,backbone n; comb total 2n
+theory13,comb,r=2,34,1/100,16,3,19,17,,16,本次算得,backbone n; comb total 2n
+theory13,path,r=3,17,0,16,2,18,17,,16,本次算得,backbone n
+theory13,path,r=3,17,1/100,16,0,16,17,,16,本次算得,backbone n
+theory13,path,r=3,17,0,16,2,18,17,,16,本次算得,backbone n
+theory13,path,r=3,17,1/100,16,0,16,17,,16,本次算得,backbone n
+theory13,path,r=3,17,0,16,2,18,17,,16,本次算得,backbone n
+theory13,path,r=3,17,1/100,16,2,18,17,,16,本次算得,backbone n
+theory13,cycle,r=3,17,0,12,1,13,17,,12,本次算得,backbone n
+theory13,cycle,r=3,17,1/100,12,0,12,17,,12,本次算得,backbone n
+theory13,cycle,r=3,17,0,12,1,13,17,,12,本次算得,backbone n
+theory13,cycle,r=3,17,1/100,12,0,12,17,,12,本次算得,backbone n
+theory13,cycle,r=3,17,0,12,1,13,17,,12,本次算得,backbone n
+theory13,cycle,r=3,17,1/100,12,0,12,17,,12,本次算得,backbone n
+theory13,comb,r=3,34,0,16,2,18,17,,16,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,34,1/100,16,0,16,17,,16,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,34,0,16,2,18,17,,16,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,34,1/100,16,0,16,17,,16,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,34,0,16,2,18,17,,16,本次算得,backbone n; comb total 2n
+theory13,comb,r=3,34,1/100,16,2,18,17,,16,本次算得,backbone n; comb total 2n
+decision13,prufer,r1,30,0,10,6,16,12,,,引用存档,graph 0
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 0
+decision13,prufer,r2,30,0,12,0,12,12,,,引用存档,graph 0
+decision13,prufer,r2,30,1/100,12,0,12,12,,,引用存档,graph 0
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 0
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 0
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 0
+decision13,prufer,r1D,30,1/100,12,1,13,12,,,引用存档,graph 0
+decision13,prufer,r1,30,0,10,6,16,12,,,引用存档,graph 1
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 1
+decision13,prufer,r2,30,0,12,0,12,12,,,引用存档,graph 1
+decision13,prufer,r2,30,1/100,12,0,12,12,,,引用存档,graph 1
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 1
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 1
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 1
+decision13,prufer,r1D,30,1/100,12,2,14,12,,,引用存档,graph 1
+decision13,prufer,r1,30,0,10,6,16,12,,,引用存档,graph 2
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 2
+decision13,prufer,r2,30,0,12,1,13,12,,,引用存档,graph 2
+decision13,prufer,r2,30,1/100,12,1,13,12,,,引用存档,graph 2
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 2
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 2
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 2
+decision13,prufer,r1D,30,1/100,12,2,14,12,,,引用存档,graph 2
+decision13,prufer,r1,30,0,10,6,16,12,,,引用存档,graph 3
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 3
+decision13,prufer,r2,30,0,12,1,13,12,,,引用存档,graph 3
+decision13,prufer,r2,30,1/100,12,1,13,12,,,引用存档,graph 3
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 3
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 3
+decision13,prufer,r1D,30,0,12,2,14,12,,,引用存档,graph 3
+decision13,prufer,r1D,30,1/100,12,1,13,12,,,引用存档,graph 3
+decision13,prufer,r1,30,0,10,6,16,12,,,引用存档,graph 4
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 4
+decision13,prufer,r2,30,0,12,1,13,12,,,引用存档,graph 4
+decision13,prufer,r2,30,1/100,12,1,13,12,,,引用存档,graph 4
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 4
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 4
+decision13,prufer,r1D,30,0,12,4,16,12,,,引用存档,graph 4
+decision13,prufer,r1D,30,1/100,12,2,14,12,,,引用存档,graph 4
+decision13,prufer,r1,30,0,11,6,17,12,,,引用存档,graph 5
+decision13,prufer,r1,30,1/100,11,5,16,12,,,引用存档,graph 5
+decision13,prufer,r2,30,0,12,0,12,12,,,引用存档,graph 5
+decision13,prufer,r2,30,1/100,12,0,12,12,,,引用存档,graph 5
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 5
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 5
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 5
+decision13,prufer,r1D,30,1/100,12,1,13,12,,,引用存档,graph 5
+decision13,prufer,r1,30,0,10,5,15,12,,,引用存档,graph 6
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 6
+decision13,prufer,r2,30,0,12,0,12,12,,,引用存档,graph 6
+decision13,prufer,r2,30,1/100,12,0,12,12,,,引用存档,graph 6
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 6
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 6
+decision13,prufer,r1D,30,0,11,3,14,12,,,引用存档,graph 6
+decision13,prufer,r1D,30,1/100,11,1,12,12,,,引用存档,graph 6
+decision13,prufer,r1,30,0,10,7,17,12,,,引用存档,graph 7
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 7
+decision13,prufer,r2,30,0,12,0,12,12,,,引用存档,graph 7
+decision13,prufer,r2,30,1/100,12,0,12,12,,,引用存档,graph 7
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 7
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 7
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 7
+decision13,prufer,r1D,30,1/100,12,2,14,12,,,引用存档,graph 7
+decision13,prufer,r1,30,0,10,7,17,12,,,引用存档,graph 8
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 8
+decision13,prufer,r2,30,0,12,2,14,12,,,引用存档,graph 8
+decision13,prufer,r2,30,1/100,12,2,14,12,,,引用存档,graph 8
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 8
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 8
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 8
+decision13,prufer,r1D,30,1/100,12,2,14,12,,,引用存档,graph 8
+decision13,prufer,r1,30,0,9,7,16,12,,,引用存档,graph 9
+decision13,prufer,r1,30,1/100,9,5,14,12,,,引用存档,graph 9
+decision13,prufer,r2,30,0,12,1,13,12,,,引用存档,graph 9
+decision13,prufer,r2,30,1/100,12,1,13,12,,,引用存档,graph 9
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 9
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 9
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 9
+decision13,prufer,r1D,30,1/100,12,2,14,12,,,引用存档,graph 9
+decision13,prufer,r1,30,0,10,7,17,12,,,引用存档,graph 10
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 10
+decision13,prufer,r2,30,0,12,2,14,12,,,引用存档,graph 10
+decision13,prufer,r2,30,1/100,12,2,14,12,,,引用存档,graph 10
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 10
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 10
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 10
+decision13,prufer,r1D,30,1/100,12,1,13,12,,,引用存档,graph 10
+decision13,prufer,r1,30,0,10,5,15,12,,,引用存档,graph 11
+decision13,prufer,r1,30,1/100,10,4,14,12,,,引用存档,graph 11
+decision13,prufer,r2,30,0,11,1,12,12,,,引用存档,graph 11
+decision13,prufer,r2,30,1/100,11,1,12,12,,,引用存档,graph 11
+decision13,prufer,r3,30,0,11,0,11,12,,,引用存档,graph 11
+decision13,prufer,r3,30,1/100,11,0,11,12,,,引用存档,graph 11
+decision13,prufer,r1D,30,0,11,2,13,12,,,引用存档,graph 11
+decision13,prufer,r1D,30,1/100,11,1,12,12,,,引用存档,graph 11
+decision13,prufer,r1,30,0,9,7,16,12,,,引用存档,graph 12
+decision13,prufer,r1,30,1/100,9,5,14,12,,,引用存档,graph 12
+decision13,prufer,r2,30,0,12,1,13,12,,,引用存档,graph 12
+decision13,prufer,r2,30,1/100,12,1,13,12,,,引用存档,graph 12
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 12
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 12
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 12
+decision13,prufer,r1D,30,1/100,12,1,13,12,,,引用存档,graph 12
+decision13,prufer,r1,30,0,10,7,17,12,,,引用存档,graph 13
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 13
+decision13,prufer,r2,30,0,12,1,13,12,,,引用存档,graph 13
+decision13,prufer,r2,30,1/100,12,1,13,12,,,引用存档,graph 13
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 13
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 13
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 13
+decision13,prufer,r1D,30,1/100,12,2,14,12,,,引用存档,graph 13
+decision13,prufer,r1,30,0,9,8,17,12,,,引用存档,graph 14
+decision13,prufer,r1,30,1/100,9,5,14,12,,,引用存档,graph 14
+decision13,prufer,r2,30,0,12,3,15,12,,,引用存档,graph 14
+decision13,prufer,r2,30,1/100,12,2,14,12,,,引用存档,graph 14
+decision13,prufer,r3,30,0,12,1,13,12,,,引用存档,graph 14
+decision13,prufer,r3,30,1/100,12,1,13,12,,,引用存档,graph 14
+decision13,prufer,r1D,30,0,12,4,16,12,,,引用存档,graph 14
+decision13,prufer,r1D,30,1/100,12,2,14,12,,,引用存档,graph 14
+decision13,prufer,r1,30,0,10,6,16,12,,,引用存档,graph 15
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 15
+decision13,prufer,r2,30,0,12,0,12,12,,,引用存档,graph 15
+decision13,prufer,r2,30,1/100,12,0,12,12,,,引用存档,graph 15
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 15
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 15
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 15
+decision13,prufer,r1D,30,1/100,12,1,13,12,,,引用存档,graph 15
+decision13,prufer,r1,30,0,10,6,16,12,,,引用存档,graph 16
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 16
+decision13,prufer,r2,30,0,12,0,12,12,,,引用存档,graph 16
+decision13,prufer,r2,30,1/100,12,0,12,12,,,引用存档,graph 16
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 16
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 16
+decision13,prufer,r1D,30,0,12,2,14,12,,,引用存档,graph 16
+decision13,prufer,r1D,30,1/100,12,2,14,12,,,引用存档,graph 16
+decision13,prufer,r1,30,0,10,7,17,12,,,引用存档,graph 17
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 17
+decision13,prufer,r2,30,0,12,2,14,12,,,引用存档,graph 17
+decision13,prufer,r2,30,1/100,12,2,14,12,,,引用存档,graph 17
+decision13,prufer,r3,30,0,12,1,13,12,,,引用存档,graph 17
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 17
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 17
+decision13,prufer,r1D,30,1/100,12,1,13,12,,,引用存档,graph 17
+decision13,prufer,r1,30,0,10,5,15,12,,,引用存档,graph 18
+decision13,prufer,r1,30,1/100,10,4,14,12,,,引用存档,graph 18
+decision13,prufer,r2,30,0,12,0,12,12,,,引用存档,graph 18
+decision13,prufer,r2,30,1/100,12,0,12,12,,,引用存档,graph 18
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 18
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 18
+decision13,prufer,r1D,30,0,11,3,14,12,,,引用存档,graph 18
+decision13,prufer,r1D,30,1/100,11,1,12,12,,,引用存档,graph 18
+decision13,prufer,r1,30,0,10,7,17,12,,,引用存档,graph 19
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 19
+decision13,prufer,r2,30,0,12,2,14,12,,,引用存档,graph 19
+decision13,prufer,r2,30,1/100,12,2,14,12,,,引用存档,graph 19
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 19
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 19
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 19
+decision13,prufer,r1D,30,1/100,12,1,13,12,,,引用存档,graph 19
+decision13,prufer,r1,30,0,10,6,16,12,,,引用存档,graph 20
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 20
+decision13,prufer,r2,30,0,12,1,13,12,,,引用存档,graph 20
+decision13,prufer,r2,30,1/100,12,0,12,12,,,引用存档,graph 20
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 20
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 20
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 20
+decision13,prufer,r1D,30,1/100,12,2,14,12,,,引用存档,graph 20
+decision13,prufer,r1,30,0,10,6,16,12,,,引用存档,graph 21
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 21
+decision13,prufer,r2,30,0,12,1,13,12,,,引用存档,graph 21
+decision13,prufer,r2,30,1/100,12,1,13,12,,,引用存档,graph 21
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 21
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 21
+decision13,prufer,r1D,30,0,12,2,14,12,,,引用存档,graph 21
+decision13,prufer,r1D,30,1/100,12,1,13,12,,,引用存档,graph 21
+decision13,prufer,r1,30,0,10,7,17,12,,,引用存档,graph 22
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 22
+decision13,prufer,r2,30,0,12,3,15,12,,,引用存档,graph 22
+decision13,prufer,r2,30,1/100,12,2,14,12,,,引用存档,graph 22
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 22
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 22
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 22
+decision13,prufer,r1D,30,1/100,12,2,14,12,,,引用存档,graph 22
+decision13,prufer,r1,30,0,11,5,16,12,,,引用存档,graph 23
+decision13,prufer,r1,30,1/100,11,4,15,12,,,引用存档,graph 23
+decision13,prufer,r2,30,0,12,1,13,12,,,引用存档,graph 23
+decision13,prufer,r2,30,1/100,12,1,13,12,,,引用存档,graph 23
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 23
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 23
+decision13,prufer,r1D,30,0,11,3,14,12,,,引用存档,graph 23
+decision13,prufer,r1D,30,1/100,11,1,12,12,,,引用存档,graph 23
+decision13,prufer,r1,30,0,10,7,17,12,,,引用存档,graph 24
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 24
+decision13,prufer,r2,30,0,12,0,12,12,,,引用存档,graph 24
+decision13,prufer,r2,30,1/100,12,0,12,12,,,引用存档,graph 24
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 24
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 24
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 24
+decision13,prufer,r1D,30,1/100,12,2,14,12,,,引用存档,graph 24
+decision13,prufer,r1,30,0,10,6,16,12,,,引用存档,graph 25
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 25
+decision13,prufer,r2,30,0,12,1,13,12,,,引用存档,graph 25
+decision13,prufer,r2,30,1/100,12,1,13,12,,,引用存档,graph 25
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 25
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 25
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 25
+decision13,prufer,r1D,30,1/100,12,1,13,12,,,引用存档,graph 25
+decision13,prufer,r1,30,0,10,6,16,12,,,引用存档,graph 26
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 26
+decision13,prufer,r2,30,0,12,0,12,12,,,引用存档,graph 26
+decision13,prufer,r2,30,1/100,12,0,12,12,,,引用存档,graph 26
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 26
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 26
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 26
+decision13,prufer,r1D,30,1/100,12,2,14,12,,,引用存档,graph 26
+decision13,prufer,r1,30,0,10,7,17,12,,,引用存档,graph 27
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 27
+decision13,prufer,r2,30,0,12,0,12,12,,,引用存档,graph 27
+decision13,prufer,r2,30,1/100,12,0,12,12,,,引用存档,graph 27
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 27
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 27
+decision13,prufer,r1D,30,0,12,3,15,12,,,引用存档,graph 27
+decision13,prufer,r1D,30,1/100,12,1,13,12,,,引用存档,graph 27
+decision13,prufer,r1,30,0,10,5,15,12,,,引用存档,graph 28
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 28
+decision13,prufer,r2,30,0,12,0,12,12,,,引用存档,graph 28
+decision13,prufer,r2,30,1/100,12,0,12,12,,,引用存档,graph 28
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 28
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 28
+decision13,prufer,r1D,30,0,12,2,14,12,,,引用存档,graph 28
+decision13,prufer,r1D,30,1/100,12,1,13,12,,,引用存档,graph 28
+decision13,prufer,r1,30,0,10,6,16,12,,,引用存档,graph 29
+decision13,prufer,r1,30,1/100,10,5,15,12,,,引用存档,graph 29
+decision13,prufer,r2,30,0,12,1,13,12,,,引用存档,graph 29
+decision13,prufer,r2,30,1/100,12,1,13,12,,,引用存档,graph 29
+decision13,prufer,r3,30,0,12,0,12,12,,,引用存档,graph 29
+decision13,prufer,r3,30,1/100,12,0,12,12,,,引用存档,graph 29
+decision13,prufer,r1D,30,0,12,2,14,12,,,引用存档,graph 29
+decision13,prufer,r1D,30,1/100,12,1,13,12,,,引用存档,graph 29
+decision13,pa,r1,30,0,10,2,12,12,,,引用存档,graph 30
+decision13,pa,r1,30,1/100,10,2,12,12,,,引用存档,graph 30
+decision13,pa,r2,30,0,10,0,10,12,,,引用存档,graph 30
+decision13,pa,r2,30,1/100,10,0,10,12,,,引用存档,graph 30
+decision13,pa,r3,30,0,10,0,10,12,,,引用存档,graph 30
+decision13,pa,r3,30,1/100,10,0,10,12,,,引用存档,graph 30
+decision13,pa,r1D,30,0,10,1,11,12,,,引用存档,graph 30
+decision13,pa,r1D,30,1/100,10,1,11,12,,,引用存档,graph 30
+decision13,pa,r1,30,0,10,4,14,12,,,引用存档,graph 31
+decision13,pa,r1,30,1/100,10,3,13,12,,,引用存档,graph 31
+decision13,pa,r2,30,0,11,0,11,12,,,引用存档,graph 31
+decision13,pa,r2,30,1/100,11,0,11,12,,,引用存档,graph 31
+decision13,pa,r3,30,0,11,0,11,12,,,引用存档,graph 31
+decision13,pa,r3,30,1/100,11,0,11,12,,,引用存档,graph 31
+decision13,pa,r1D,30,0,10,2,12,12,,,引用存档,graph 31
+decision13,pa,r1D,30,1/100,10,1,11,12,,,引用存档,graph 31
+decision13,pa,r1,30,0,9,4,13,12,,,引用存档,graph 32
+decision13,pa,r1,30,1/100,9,3,12,12,,,引用存档,graph 32
+decision13,pa,r2,30,0,10,0,10,12,,,引用存档,graph 32
+decision13,pa,r2,30,1/100,10,0,10,12,,,引用存档,graph 32
+decision13,pa,r3,30,0,10,0,10,12,,,引用存档,graph 32
+decision13,pa,r3,30,1/100,10,0,10,12,,,引用存档,graph 32
+decision13,pa,r1D,30,0,10,2,12,12,,,引用存档,graph 32
+decision13,pa,r1D,30,1/100,10,1,11,12,,,引用存档,graph 32
+decision13,pa,r1,30,0,10,4,14,12,,,引用存档,graph 33
+decision13,pa,r1,30,1/100,10,3,13,12,,,引用存档,graph 33
+decision13,pa,r2,30,0,11,0,11,12,,,引用存档,graph 33
+decision13,pa,r2,30,1/100,11,0,11,12,,,引用存档,graph 33
+decision13,pa,r3,30,0,11,0,11,12,,,引用存档,graph 33
+decision13,pa,r3,30,1/100,11,0,11,12,,,引用存档,graph 33
+decision13,pa,r1D,30,0,11,3,14,12,,,引用存档,graph 33
+decision13,pa,r1D,30,1/100,11,2,13,12,,,引用存档,graph 33
+decision13,pa,r1,30,0,10,4,14,12,,,引用存档,graph 34
+decision13,pa,r1,30,1/100,10,4,14,12,,,引用存档,graph 34
+decision13,pa,r2,30,0,11,0,11,12,,,引用存档,graph 34
+decision13,pa,r2,30,1/100,11,0,11,12,,,引用存档,graph 34
+decision13,pa,r3,30,0,11,0,11,12,,,引用存档,graph 34
+decision13,pa,r3,30,1/100,11,0,11,12,,,引用存档,graph 34
+decision13,pa,r1D,30,0,10,3,13,12,,,引用存档,graph 34
+decision13,pa,r1D,30,1/100,10,2,12,12,,,引用存档,graph 34
+decision13,pa,r1,30,0,8,3,11,12,,,引用存档,graph 35
+decision13,pa,r1,30,1/100,8,3,11,12,,,引用存档,graph 35
+decision13,pa,r2,30,0,9,0,9,12,,,引用存档,graph 35
+decision13,pa,r2,30,1/100,9,0,9,12,,,引用存档,graph 35
+decision13,pa,r3,30,0,9,0,9,12,,,引用存档,graph 35
+decision13,pa,r3,30,1/100,9,0,9,12,,,引用存档,graph 35
+decision13,pa,r1D,30,0,9,2,11,12,,,引用存档,graph 35
+decision13,pa,r1D,30,1/100,9,1,10,12,,,引用存档,graph 35
+decision13,pa,r1,30,0,10,4,14,12,,,引用存档,graph 36
+decision13,pa,r1,30,1/100,10,3,13,12,,,引用存档,graph 36
+decision13,pa,r2,30,0,10,0,10,12,,,引用存档,graph 36
+decision13,pa,r2,30,1/100,10,0,10,12,,,引用存档,graph 36
+decision13,pa,r3,30,0,10,0,10,12,,,引用存档,graph 36
+decision13,pa,r3,30,1/100,10,0,10,12,,,引用存档,graph 36
+decision13,pa,r1D,30,0,10,2,12,12,,,引用存档,graph 36
+decision13,pa,r1D,30,1/100,10,1,11,12,,,引用存档,graph 36
+decision13,pa,r1,30,0,7,0,7,12,,,引用存档,graph 37
+decision13,pa,r1,30,1/100,7,0,7,12,,,引用存档,graph 37
+decision13,pa,r2,30,0,7,0,7,12,,,引用存档,graph 37
+decision13,pa,r2,30,1/100,7,0,7,12,,,引用存档,graph 37
+decision13,pa,r3,30,0,7,0,7,12,,,引用存档,graph 37
+decision13,pa,r3,30,1/100,7,0,7,12,,,引用存档,graph 37
+decision13,pa,r1D,30,0,7,0,7,12,,,引用存档,graph 37
+decision13,pa,r1D,30,1/100,7,0,7,12,,,引用存档,graph 37
+decision13,pa,r1,30,0,9,2,11,12,,,引用存档,graph 38
+decision13,pa,r1,30,1/100,9,1,10,12,,,引用存档,graph 38
+decision13,pa,r2,30,0,9,0,9,12,,,引用存档,graph 38
+decision13,pa,r2,30,1/100,9,0,9,12,,,引用存档,graph 38
+decision13,pa,r3,30,0,9,0,9,12,,,引用存档,graph 38
+decision13,pa,r3,30,1/100,9,0,9,12,,,引用存档,graph 38
+decision13,pa,r1D,30,0,9,2,11,12,,,引用存档,graph 38
+decision13,pa,r1D,30,1/100,9,1,10,12,,,引用存档,graph 38
+decision13,pa,r1,30,0,8,0,8,12,,,引用存档,graph 39
+decision13,pa,r1,30,1/100,8,0,8,12,,,引用存档,graph 39
+decision13,pa,r2,30,0,8,0,8,12,,,引用存档,graph 39
+decision13,pa,r2,30,1/100,8,0,8,12,,,引用存档,graph 39
+decision13,pa,r3,30,0,8,0,8,12,,,引用存档,graph 39
+decision13,pa,r3,30,1/100,8,0,8,12,,,引用存档,graph 39
+decision13,pa,r1D,30,0,8,0,8,12,,,引用存档,graph 39
+decision13,pa,r1D,30,1/100,8,0,8,12,,,引用存档,graph 39
+decision13,pa,r1,30,0,10,5,15,12,,,引用存档,graph 40
+decision13,pa,r1,30,1/100,10,4,14,12,,,引用存档,graph 40
+decision13,pa,r2,30,0,11,0,11,12,,,引用存档,graph 40
+decision13,pa,r2,30,1/100,11,0,11,12,,,引用存档,graph 40
+decision13,pa,r3,30,0,11,0,11,12,,,引用存档,graph 40
+decision13,pa,r3,30,1/100,11,0,11,12,,,引用存档,graph 40
+decision13,pa,r1D,30,0,11,3,14,12,,,引用存档,graph 40
+decision13,pa,r1D,30,1/100,11,1,12,12,,,引用存档,graph 40
+decision13,pa,r1,30,0,9,3,12,12,,,引用存档,graph 41
+decision13,pa,r1,30,1/100,9,3,12,12,,,引用存档,graph 41
+decision13,pa,r2,30,0,10,0,10,12,,,引用存档,graph 41
+decision13,pa,r2,30,1/100,10,0,10,12,,,引用存档,graph 41
+decision13,pa,r3,30,0,10,0,10,12,,,引用存档,graph 41
+decision13,pa,r3,30,1/100,10,0,10,12,,,引用存档,graph 41
+decision13,pa,r1D,30,0,9,2,11,12,,,引用存档,graph 41
+decision13,pa,r1D,30,1/100,9,1,10,12,,,引用存档,graph 41
+decision13,pa,r1,30,0,9,2,11,12,,,引用存档,graph 42
+decision13,pa,r1,30,1/100,9,1,10,12,,,引用存档,graph 42
+decision13,pa,r2,30,0,9,0,9,12,,,引用存档,graph 42
+decision13,pa,r2,30,1/100,9,0,9,12,,,引用存档,graph 42
+decision13,pa,r3,30,0,9,0,9,12,,,引用存档,graph 42
+decision13,pa,r3,30,1/100,9,0,9,12,,,引用存档,graph 42
+decision13,pa,r1D,30,0,9,2,11,12,,,引用存档,graph 42
+decision13,pa,r1D,30,1/100,9,1,10,12,,,引用存档,graph 42
+decision13,pa,r1,30,0,9,3,12,12,,,引用存档,graph 43
+decision13,pa,r1,30,1/100,9,3,12,12,,,引用存档,graph 43
+decision13,pa,r2,30,0,10,0,10,12,,,引用存档,graph 43
+decision13,pa,r2,30,1/100,10,0,10,12,,,引用存档,graph 43
+decision13,pa,r3,30,0,10,0,10,12,,,引用存档,graph 43
+decision13,pa,r3,30,1/100,10,0,10,12,,,引用存档,graph 43
+decision13,pa,r1D,30,0,9,1,10,12,,,引用存档,graph 43
+decision13,pa,r1D,30,1/100,9,1,10,12,,,引用存档,graph 43
+decision13,pa,r1,30,0,9,2,11,12,,,引用存档,graph 44
+decision13,pa,r1,30,1/100,9,2,11,12,,,引用存档,graph 44
+decision13,pa,r2,30,0,9,0,9,12,,,引用存档,graph 44
+decision13,pa,r2,30,1/100,9,0,9,12,,,引用存档,graph 44
+decision13,pa,r3,30,0,9,0,9,12,,,引用存档,graph 44
+decision13,pa,r3,30,1/100,9,0,9,12,,,引用存档,graph 44
+decision13,pa,r1D,30,0,9,2,11,12,,,引用存档,graph 44
+decision13,pa,r1D,30,1/100,9,1,10,12,,,引用存档,graph 44
+decision13,pa,r1,30,0,10,3,13,12,,,引用存档,graph 45
+decision13,pa,r1,30,1/100,10,3,13,12,,,引用存档,graph 45
+decision13,pa,r2,30,0,10,0,10,12,,,引用存档,graph 45
+decision13,pa,r2,30,1/100,10,0,10,12,,,引用存档,graph 45
+decision13,pa,r3,30,0,10,0,10,12,,,引用存档,graph 45
+decision13,pa,r3,30,1/100,10,0,10,12,,,引用存档,graph 45
+decision13,pa,r1D,30,0,10,2,12,12,,,引用存档,graph 45
+decision13,pa,r1D,30,1/100,10,1,11,12,,,引用存档,graph 45
+decision13,pa,r1,30,0,10,5,15,12,,,引用存档,graph 46
+decision13,pa,r1,30,1/100,10,4,14,12,,,引用存档,graph 46
+decision13,pa,r2,30,0,11,0,11,12,,,引用存档,graph 46
+decision13,pa,r2,30,1/100,11,0,11,12,,,引用存档,graph 46
+decision13,pa,r3,30,0,11,0,11,12,,,引用存档,graph 46
+decision13,pa,r3,30,1/100,11,0,11,12,,,引用存档,graph 46
+decision13,pa,r1D,30,0,11,2,13,12,,,引用存档,graph 46
+decision13,pa,r1D,30,1/100,11,1,12,12,,,引用存档,graph 46
+decision13,pa,r1,30,0,9,3,12,12,,,引用存档,graph 47
+decision13,pa,r1,30,1/100,9,3,12,12,,,引用存档,graph 47
+decision13,pa,r2,30,0,9,0,9,12,,,引用存档,graph 47
+decision13,pa,r2,30,1/100,9,0,9,12,,,引用存档,graph 47
+decision13,pa,r3,30,0,9,0,9,12,,,引用存档,graph 47
+decision13,pa,r3,30,1/100,9,0,9,12,,,引用存档,graph 47
+decision13,pa,r1D,30,0,9,2,11,12,,,引用存档,graph 47
+decision13,pa,r1D,30,1/100,9,2,11,12,,,引用存档,graph 47
+decision13,pa,r1,30,0,10,3,13,12,,,引用存档,graph 48
+decision13,pa,r1,30,1/100,10,2,12,12,,,引用存档,graph 48
+decision13,pa,r2,30,0,10,0,10,12,,,引用存档,graph 48
+decision13,pa,r2,30,1/100,10,0,10,12,,,引用存档,graph 48
+decision13,pa,r3,30,0,10,0,10,12,,,引用存档,graph 48
+decision13,pa,r3,30,1/100,10,0,10,12,,,引用存档,graph 48
+decision13,pa,r1D,30,0,10,1,11,12,,,引用存档,graph 48
+decision13,pa,r1D,30,1/100,10,1,11,12,,,引用存档,graph 48
+decision13,pa,r1,30,0,9,4,13,12,,,引用存档,graph 49
+decision13,pa,r1,30,1/100,9,3,12,12,,,引用存档,graph 49
+decision13,pa,r2,30,0,10,0,10,12,,,引用存档,graph 49
+decision13,pa,r2,30,1/100,10,0,10,12,,,引用存档,graph 49
+decision13,pa,r3,30,0,10,0,10,12,,,引用存档,graph 49
+decision13,pa,r3,30,1/100,10,0,10,12,,,引用存档,graph 49
+decision13,pa,r1D,30,0,10,2,12,12,,,引用存档,graph 49
+decision13,pa,r1D,30,1/100,10,1,11,12,,,引用存档,graph 49
+decision13,pa,r1,30,0,10,6,16,12,,,引用存档,graph 50
+decision13,pa,r1,30,1/100,10,5,15,12,,,引用存档,graph 50
+decision13,pa,r2,30,0,11,0,11,12,,,引用存档,graph 50
+decision13,pa,r2,30,1/100,11,0,11,12,,,引用存档,graph 50
+decision13,pa,r3,30,0,11,0,11,12,,,引用存档,graph 50
+decision13,pa,r3,30,1/100,11,0,11,12,,,引用存档,graph 50
+decision13,pa,r1D,30,0,11,3,14,12,,,引用存档,graph 50
+decision13,pa,r1D,30,1/100,11,2,13,12,,,引用存档,graph 50
+decision13,pa,r1,30,0,10,5,15,12,,,引用存档,graph 51
+decision13,pa,r1,30,1/100,10,4,14,12,,,引用存档,graph 51
+decision13,pa,r2,30,0,11,0,11,12,,,引用存档,graph 51
+decision13,pa,r2,30,1/100,11,0,11,12,,,引用存档,graph 51
+decision13,pa,r3,30,0,11,0,11,12,,,引用存档,graph 51
+decision13,pa,r3,30,1/100,11,0,11,12,,,引用存档,graph 51
+decision13,pa,r1D,30,0,11,2,13,12,,,引用存档,graph 51
+decision13,pa,r1D,30,1/100,11,1,12,12,,,引用存档,graph 51
+decision13,pa,r1,30,0,10,5,15,12,,,引用存档,graph 52
+decision13,pa,r1,30,1/100,10,4,14,12,,,引用存档,graph 52
+decision13,pa,r2,30,0,11,0,11,12,,,引用存档,graph 52
+decision13,pa,r2,30,1/100,11,0,11,12,,,引用存档,graph 52
+decision13,pa,r3,30,0,11,0,11,12,,,引用存档,graph 52
+decision13,pa,r3,30,1/100,11,0,11,12,,,引用存档,graph 52
+decision13,pa,r1D,30,0,11,3,14,12,,,引用存档,graph 52
+decision13,pa,r1D,30,1/100,11,2,13,12,,,引用存档,graph 52
+decision13,pa,r1,30,0,10,4,14,12,,,引用存档,graph 53
+decision13,pa,r1,30,1/100,10,3,13,12,,,引用存档,graph 53
+decision13,pa,r2,30,0,11,0,11,12,,,引用存档,graph 53
+decision13,pa,r2,30,1/100,11,0,11,12,,,引用存档,graph 53
+decision13,pa,r3,30,0,11,0,11,12,,,引用存档,graph 53
+decision13,pa,r3,30,1/100,11,0,11,12,,,引用存档,graph 53
+decision13,pa,r1D,30,0,11,2,13,12,,,引用存档,graph 53
+decision13,pa,r1D,30,1/100,11,2,13,12,,,引用存档,graph 53
+decision13,pa,r1,30,0,9,0,9,12,,,引用存档,graph 54
+decision13,pa,r1,30,1/100,9,0,9,12,,,引用存档,graph 54
+decision13,pa,r2,30,0,9,0,9,12,,,引用存档,graph 54
+decision13,pa,r2,30,1/100,9,0,9,12,,,引用存档,graph 54
+decision13,pa,r3,30,0,9,0,9,12,,,引用存档,graph 54
+decision13,pa,r3,30,1/100,9,0,9,12,,,引用存档,graph 54
+decision13,pa,r1D,30,0,9,0,9,12,,,引用存档,graph 54
+decision13,pa,r1D,30,1/100,9,0,9,12,,,引用存档,graph 54
+decision13,pa,r1,30,0,10,4,14,12,,,引用存档,graph 55
+decision13,pa,r1,30,1/100,10,3,13,12,,,引用存档,graph 55
+decision13,pa,r2,30,0,11,0,11,12,,,引用存档,graph 55
+decision13,pa,r2,30,1/100,11,0,11,12,,,引用存档,graph 55
+decision13,pa,r3,30,0,11,0,11,12,,,引用存档,graph 55
+decision13,pa,r3,30,1/100,11,0,11,12,,,引用存档,graph 55
+decision13,pa,r1D,30,0,10,2,12,12,,,引用存档,graph 55
+decision13,pa,r1D,30,1/100,10,1,11,12,,,引用存档,graph 55
+decision13,pa,r1,30,0,9,3,12,12,,,引用存档,graph 56
+decision13,pa,r1,30,1/100,9,3,12,12,,,引用存档,graph 56
+decision13,pa,r2,30,0,10,0,10,12,,,引用存档,graph 56
+decision13,pa,r2,30,1/100,10,0,10,12,,,引用存档,graph 56
+decision13,pa,r3,30,0,10,0,10,12,,,引用存档,graph 56
+decision13,pa,r3,30,1/100,10,0,10,12,,,引用存档,graph 56
+decision13,pa,r1D,30,0,9,2,11,12,,,引用存档,graph 56
+decision13,pa,r1D,30,1/100,9,1,10,12,,,引用存档,graph 56
+decision13,pa,r1,30,0,11,5,16,12,,,引用存档,graph 57
+decision13,pa,r1,30,1/100,11,4,15,12,,,引用存档,graph 57
+decision13,pa,r2,30,0,12,0,12,12,,,引用存档,graph 57
+decision13,pa,r2,30,1/100,12,0,12,12,,,引用存档,graph 57
+decision13,pa,r3,30,0,12,0,12,12,,,引用存档,graph 57
+decision13,pa,r3,30,1/100,12,0,12,12,,,引用存档,graph 57
+decision13,pa,r1D,30,0,11,3,14,12,,,引用存档,graph 57
+decision13,pa,r1D,30,1/100,11,1,12,12,,,引用存档,graph 57
+decision13,pa,r1,30,0,9,3,12,12,,,引用存档,graph 58
+decision13,pa,r1,30,1/100,9,3,12,12,,,引用存档,graph 58
+decision13,pa,r2,30,0,10,0,10,12,,,引用存档,graph 58
+decision13,pa,r2,30,1/100,10,0,10,12,,,引用存档,graph 58
+decision13,pa,r3,30,0,10,0,10,12,,,引用存档,graph 58
+decision13,pa,r3,30,1/100,10,0,10,12,,,引用存档,graph 58
+decision13,pa,r1D,30,0,10,1,11,12,,,引用存档,graph 58
+decision13,pa,r1D,30,1/100,10,1,11,12,,,引用存档,graph 58
+decision13,pa,r1,30,0,10,3,13,12,,,引用存档,graph 59
+decision13,pa,r1,30,1/100,10,3,13,12,,,引用存档,graph 59
+decision13,pa,r2,30,0,11,0,11,12,,,引用存档,graph 59
+decision13,pa,r2,30,1/100,11,0,11,12,,,引用存档,graph 59
+decision13,pa,r3,30,0,11,0,11,12,,,引用存档,graph 59
+decision13,pa,r3,30,1/100,11,0,11,12,,,引用存档,graph 59
+decision13,pa,r1D,30,0,10,2,12,12,,,引用存档,graph 59
+decision13,pa,r1D,30,1/100,10,1,11,12,,,引用存档,graph 59
+field13,karate,none,34,1/100,0,12,12,13,12,,引用存档,low_bits==high_bits
+field13,karate,S0,34,1/100,8,8,16,13,12,,引用存档,low_bits==high_bits
+field13,karate,S1,34,1/100,11,6,17,13,12,,引用存档,low_bits==high_bits
+field13,karate,S2,34,1/100,12,0,12,13,12,,引用存档,low_bits==high_bits
+field13,karate,S3,34,1/100,12,0,12,13,12,,引用存档,low_bits==high_bits
+field13,karate,D,34,1/100,8,8,16,13,12,,引用存档,low_bits==high_bits
+field13,karate,S2D,34,1/100,12,0,12,13,12,,引用存档,low_bits==high_bits
+field13,florentine,none,15,1/100,0,9,9,9,9,,引用存档,low_bits==high_bits
+field13,florentine,S0,15,1/100,5,6,11,9,9,,引用存档,low_bits==high_bits
+field13,florentine,S1,15,1/100,8,5,13,9,9,,引用存档,low_bits==high_bits
+field13,florentine,S2,15,1/100,9,2,11,9,9,,引用存档,low_bits==high_bits
+field13,florentine,S3,15,1/100,9,1,10,9,9,,引用存档,low_bits==high_bits
+field13,florentine,D,15,1/100,6,6,12,9,9,,引用存档,low_bits==high_bits
+field13,florentine,S2D,15,1/100,9,2,11,9,9,,引用存档,low_bits==high_bits
+field13,davis,none,32,1/100,0,13,13,13,13,,引用存档,low_bits==high_bits
+field13,davis,S0,32,1/100,8,8,16,13,13,,引用存档,low_bits==high_bits
+field13,davis,S1,32,1/100,11,6,17,13,13,,引用存档,low_bits==high_bits
+field13,davis,S2,32,1/100,13,1,14,13,13,,引用存档,low_bits==high_bits
+field13,davis,S3,32,1/100,13,1,14,13,13,,引用存档,low_bits==high_bits
+field13,davis,D,32,1/100,7,8,15,13,13,,引用存档,low_bits==high_bits
+field13,davis,S2D,32,1/100,13,1,14,13,13,,引用存档,low_bits==high_bits
+field13,lesmis,none,77,1/100,0,15,15,17,15,,引用存档,low_bits==high_bits
+field13,lesmis,S0,77,1/100,11,9,20,17,15,,引用存档,low_bits==high_bits
+field13,lesmis,S1,77,1/100,13,8,21,17,15,,引用存档,low_bits==high_bits
+field13,lesmis,S2,77,1/100,15,1,16,17,15,,引用存档,low_bits==high_bits
+field13,lesmis,S3,77,1/100,15,0,15,17,15,,引用存档,low_bits==high_bits
+field13,lesmis,D,77,1/100,12,8,20,17,15,,引用存档,low_bits==high_bits
+field13,lesmis,S2D,77,1/100,15,1,16,17,15,,引用存档,low_bits==high_bits
