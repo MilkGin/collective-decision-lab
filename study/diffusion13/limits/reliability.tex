@@ -1,0 +1,274 @@
+\section{Two-terminal reliability and the first bit}\label{sec:reliability}
+
+We use the block characterization of Theorem~7 in~\cite{frontiers}.
+Fix $p\in(0,1)$, an observation radius $r\ge1$ and
+$\alpha=1-p$. Write $\kappa(x)=-\ln(1-x)$ and
+$\kappa_j=\kappa(p^j)$. All logarithms in this section are natural.
+
+\subsection{The price of a path to a second terminal}
+
+Consider a connected loopless graph with distinct terminals $h,o$.
+Assume that each internal vertex has at most one edge to $h$.
+Parallel edges away from $h$ are allowed. Write
+$B=|E|-|V|+2$, one more than the cycle rank. For an integer $m\ge2$ put
+\[
+ g_m=\alpha^{\lfloor m/2\rfloor}+\alpha^{\lceil m/2\rceil}-\alpha^m,
+ \qquad
+ K_j(p)=\max\left\{\frac{2\kappa_1}{j+1},\
+         \max_{2\le m\le j}\frac{-\ln g_m}{m-1}\right\}
+ \quad(j\ge 2).
+\]
+The following bound is in terms of total redundancy, with no bound on
+the number of vertices. It is useful even when the admissible paths
+share edges.
+
+\begin{theorem}\label{thm:two-terminal}
+Suppose $h,o$ are nonadjacent. For every $j\ge2$,
+\[
+ -\ln\Pr\{h\text{ is disconnected from }o\}\le K_j(p)B .
+\]
+For $1/2\le p<1$ the optimal coefficient is
+$K_4(p)=\kappa_2$. Equality holds exactly when the union of simple
+terminal paths consists of $B$ internally disjoint paths of length
+two. Every $B\ge1$ admits such a simple graph.
+\end{theorem}
+
+\begin{proof}
+Let $K=K_j(p)$. Prune the graph to the union of simple paths between
+the terminals before each step. This leaves the probability unchanged
+and does not increase the cycle rank. In particular the internal
+vertices all have degree at least two.
+
+Induct on the number of internal vertices. Suppose an internal vertex
+$x$ has degree $m\le j$. In the graph with $x$ deleted, if the terminals
+remain in the same deterministic component, every vertex is in that
+component. Indeed, a simple terminal path passing through any remaining
+vertex connects it to at least one terminal without using $x$.
+The new budget is $B-(m-1)$. If deletion separates the terminals,
+the two deterministic components each contain a terminal, so the
+remaining failure probability is one and $B\ge m-1$ by edge counting.
+Thus in either case the probability of failure after deletion is
+at least $\exp[-K(B-m+1)]$.
+
+Condition on all remaining edge states with the two terminals in
+different open components. Let $a,b$ count incidences from $x$ into
+these two components. The conditional failure probability upon
+restoring $x$ is
+$\alpha^a+\alpha^b-\alpha^{a+b}\ge g_m$.
+Indeed $a+b\le m$, increasing either count cannot increase failure,
+and the minimum at fixed sum is attained at the most balanced split.
+Since $g_m\ge\exp[-K(m-1)]$, the induction step follows.
+
+If every internal degree is at least $j+1$, let $u$ count internal
+vertices and $d$ be the smaller terminal degree. We have $u\ge d$
+by simplicity at $h$. The degree sum gives
+$2B\ge2d+(j-1)u\ge(j+1)d$. Closing the $d$ edges at the smaller
+terminal suffices, proving the bound also in this case.
+
+For $p\ge1/2$, $g_2=1-p^2$. Direct expansion gives
+\[
+ g_3-g_2^2=\alpha(1-\alpha)^3,\qquad
+ g_4-g_2^3=\alpha^2(1-\alpha)^2(2-4\alpha+\alpha^2).
+\]
+Both are nonnegative. Also $\alpha^3(2-\alpha)^5\le243/256$
+by monotonicity on $[0,1/2]$, so $2\kappa_1/5\le\kappa_2$.
+For equality, pruning must preserve the budget. Both comparisons
+for $m=3,4$ are strict, as is the high-degree bound
+$2\kappa_1/5<\kappa_2$. Thus the deletion step must use $m=2$.
+The event that all remaining edges are closed has positive probability,
+and equality in the conditional estimate there requires $a=b=1$.
+Consequently $x$ has one edge to each terminal, so the only simple
+terminal path using $x$ has length two. The remaining paths must again
+give equality if any remain. This proves necessity by induction.
+Conversely the stated family fails with probability $(1-p^2)^B$.
+\end{proof}
+
+If there are $\ell$ direct edges from $h$ to $o$, the corresponding
+bound is $\ell\kappa_1+K(B-\ell)$ by first closing them. This also
+holds if removing them disconnects the terminals, when $B\ge\ell$.
+
+\subsection{Accounting for redundant arrivals}
+
+A block is a connected simple graph of rank $Q$ with marked layouts
+$A,B'$ having the same radius-$r$ histogram, a vertex $h$ and a deadline
+$t\ge2r+1$. Deterministic graph distances satisfy
+$2r\le\operatorname{dist}(A,h)\le t-1$ and
+$\operatorname{dist}(B',h)\ge t$. Let $L$ be minus the log probability
+that $A$ fails to reach $h$ by $t-1$. Denote the difference of expected
+counts by time $t$ on the vertices other than $h$, minus $p(|V|-1)$,
+by $D$. In the notation of~\cite{frontiers}, for $\lambda\ge0$,
+\[
+ C(\lambda)=\inf_{D+\lambda L>0}\frac{Q}{L},
+ \qquad \Lambda=\inf_{Q=0}\frac{-D}{L}.
+\]
+Here $C(\lambda)$ is the limiting least necessary rank divided by
+$\ln N$ for a nonzero bit cost at $2\eps=p-\lambda\ln N/N$.
+The tree constant $\Lambda$ describes the deficit from $p$ in the
+largest same-histogram gap, in units of $\ln N/N$.
+
+Let $H$ be the graph induced off $A$. For $v$ in $H$, write $s_v$
+for its number of neighbors in $A$, $f_s=1-\alpha^s$, and $x_v$
+for the probability of open connection to $h$ in $H$ without a time
+limit. Set $Z_v=x_v f_{s_v}$, $Z=\sum_v Z_v$ and $d=\sum_v s_v$.
+Let $e_A$ count edges internal to $A$ and let
+$U=\{v\in H:1\le s_v<\deg_G(v)\}$.
+
+\begin{lemma}\label{lem:rank-spend}
+Every block satisfies
+\[
+ -D\ge p(d+e_A-Q)+Z+p^2\sum_{v\in U}\alpha^{s_v}.
+\]
+\end{lemma}
+\begin{proof}
+Reveal the edges crossing from $A$ to $H$. The time-one nonseed
+activations are independent marks in $H$ with probabilities $f_{s_v}$.
+The vertex $h$ is unmarked. The total expected count at time one
+is public, so we only need to compare arrivals after that time.
+For an upper bound in $A$, force $h$ active for free and allow
+unlimited propagation. In an open component with $b$ vertices and
+$k$ initial marks, not containing $h$, at most $b-1$ new arrivals
+are possible. In the component containing $h$, at most $b-1-k$
+new arrivals outside $h$ are possible. Each component has at least
+$b-1$ open edges, and the expected $k$ in the component of $h$ is
+$Z$ by independence. The expected number of new arrivals outside
+$h$ in $A$ is therefore at most $p|E(H)|-Z$.
+
+For $B'$, call a nonseed with at least one seed neighbor a support.
+Consider the supports with at least one nonseed neighbor, and denote
+their seed counts by $s$. If such a support has another support as
+a neighbor, its own gain after time one is at least $\alpha^s p^2$.
+Indeed all its seed edges can fail while an edge from a seed to that
+neighbor and the edge between the supports both open.
+
+Assign each remaining support under consideration to one nonseed
+neighbor $y$, which necessarily has no seed neighbor. Group them by
+$y$, writing $s_i$ for their seed counts and
+$P_i=\prod_{j\ne i}(1-pf_{s_j})$ within a group. The routes from a
+seed to $y$ through each of the grouped supports use disjoint edge
+sets, even if some seeds coincide. The gain at $y$ by time two is
+at least the probability of exactly one such route succeeding,
+$\sum_i pf_{s_i}P_i$, counting the routes by their last support.
+The gain at support $i$ by time three is at least
+$\alpha^{s_i}p(1-P_i)$ via one of the other supports and $y$.
+As $f_{s_i}\ge p$, these gains together cover
+$\sum_i p^2\alpha^{s_i}$. Groups charge distinct vertices, and no
+center $y$ was charged as a support. All charged vertices are within
+distance two of a seed, hence distinct from $h$.
+
+The histogram gives the same counts of nonseeds with each degree
+and number of seed neighbors in $A$ and $B'$. Thus the expected
+number of new arrivals in $B'$ outside $h$ is at least
+$p^2\sum_{v\in U}\alpha^{s_v}$. Subtracting the two estimates and
+using $|E(H)|=|V|-1+Q-d-e_A$ gives the result.
+\end{proof}
+
+For trees this gives a general bound with an optimization over integers.
+\begin{equation}\label{eq:tree-cut}
+ \Lambda\ \ge\
+ \min_{s\ge1}
+ \frac{ps+p^2\alpha^s+p^{2r-1} f_s}{\kappa(p^{2r-1} f_s)} .
+\end{equation}
+Indeed each $v$ with $s_v>0$ has $x_v\le p^{2r-1}$ by uniqueness of
+tree paths. Failure of each route from a time-one mark to $h$ is a
+decreasing event, so positive association gives $L\le\sum_v\kappa(Z_v)$.
+Every support with $x_v>0$ belongs to $U$, as a path in $H$ to
+$h$ needs a nonseed neighbor. The ratio
+$(ps+p^2\alpha^s+z)/\kappa(z)$ decreases in $z>0$ by convexity of
+$\kappa$, proving the claim. Only finitely many $s$ need checking,
+since the ratio is at least $ps/\kappa_{2r-1}$. At $p=1/2,r=1$
+the minimum is $7/(8\ln(4/3))$, as is seen by checking $s=1,2,3,4$.
+
+\subsection{Splitting the incident edges}
+
+A direct application of Theorem~\ref{thm:two-terminal} after
+identifying $A$ would charge all its incident edges. We can instead
+retain some and charge the rest according to their conditional effect.
+Set $K=K_j(p)$ for a fixed $j\ge2$ and define
+\[
+ T_s(x)=\min\left\{\kappa_1,\
+   \min_{0\le i\le s}
+   \left[iK+\kappa(x f_s)-\kappa(x f_i)\right]\right\}.
+\]
+
+\begin{lemma}\label{lem:split-support}
+For every block,
+\[
+ L\le KQ+\sum_{v:s_v>0} T_{s_v}(x_v).
+\]
+\end{lemma}
+
+\begin{proof}
+Relax the deadline. In $H$ connect each support $v$ with $s_v>0$
+to an auxiliary terminal $o$ by $s_v$ independent edges. This
+represents connection to any seed. Only the deterministic component
+of $h$ in $H$ matters. For each support independently choose either
+to identify it with $o$ or to keep just $i_v$ of its incident edges
+to $o$. Identifying a vertex increases connectivity, so we may
+maintain all such identifications when adding back discarded edges.
+
+If $b$ vertices were identified and the kept edges total $a$, the
+resulting budget of the two-terminal graph is at most $Q+b+a$
+when it is connected. To see this, start with the component of $h$,
+add an isolated $o$, then count the loss of $b$ vertices and the
+addition of $a$ edges. Remove loops. Only identified vertices can
+produce direct edges, at most $b$ by simplicity. As $K\le\kappa_1$
+(the bounds $g_m\ge\alpha^{m-1}$ and $j\ge2$ suffice), the
+failure exponent is at most $KQ+b\kappa_1+aK$. If the terminals
+are disconnected the same bound holds.
+
+Restore each remaining bundle, one vertex at a time. Immediately
+before restoring at $v$, suppress its $i_v$ retained edges temporarily.
+In the original component of $H$ the event that $h$ reaches $v$
+is increasing and the event that $h$ fails to reach $o$ through all
+other supports is decreasing. The latter event includes avoidance of
+the identified vertices. Conditional on this failure, the chance of
+reaching $v$ is therefore $y\le x_v$ by association. This uses
+ordinary paths in $H$ up to the first encounter with $o$, so no
+shortcut through identified vertices is involved.
+Replacing the $i_v$ edges by $s_v$ multiplies the failure probability
+by $(1-y f_{s_v})/(1-y f_{i_v})$. Its negative log is increasing in
+$y$. The exponent increase is thus at most
+$\kappa(x_v f_{s_v})-\kappa(x_v f_{i_v})$.
+Minimize over the choices to obtain the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:ranklower}
+At $p=1/2$, for every fixed radius $r\ge1$,
+\[
+ C(\lambda)\ge
+ \max\left(0,\frac{25}{41\ln(4/3)}-\frac{32}{41}\lambda\right).
+\]
+In particular $C(0)\ge 2.11954$.
+\end{theorem}
+\begin{proof}
+Take $K=\ln(4/3)$. We show that
+\[
+ T_s(x)\le \tfrac{16K}{25}(s+2xf_s+2^{-s-1}) .
+\]
+For $s=1$ take the smaller of $\kappa(x/2)$ and $K$. These meet
+at $x=1/2$, and convexity below that point proves the estimate.
+For $s=2$ and $x\le 2/3$ take
+$K+\kappa(3x/4)-\kappa(x/2)$, a convex function of $x$.
+The claimed affine bound dominates it at both endpoints, with equality
+at $2/3$. For larger $x$ take $2K$. For $s\ge3$ take
+$\min(\kappa(z),\ln2)$ with $z=xf_s$. Its ratio to $s+2z$ peaks at
+$z=1/2$ by convexity, giving at most $(\ln2)/4<5K/8<16K/25$.
+Since $T_s(0)=0$, the final term $2^{-s-1}$ need only be used
+at supports in $U$. Put $W=\sum_{v\in U}2^{-s_v-1}$. Consequently
+\[
+ L\le KQ+\tfrac{16K}{25}(d+2Z+W),\qquad d+2Z+W<Q+2\lambda L
+\]
+for any block with $D+\lambda L>0$ by Lemma~\ref{lem:rank-spend}.
+Taking the infimum proves the bound.
+\end{proof}
+
+For $r\ge2$ no support is adjacent to $h$, so identifying a support
+with $o$ in Lemma~\ref{lem:split-support} costs only $K$.
+For $z=xf_s$ we can therefore use $\min\{K,\kappa(z)\}$.
+Its ratio to $s+2z+2^{-s-1}$ peaks at $z=1/4$ and $s=1$,
+giving $4K/7$. The same proof now yields
+\[
+ C(\lambda)\ge
+ \max\left(0,\frac{7}{11\ln(4/3)}-\frac8{11}\lambda\right)
+ \qquad (p=1/2,\ r\ge2).
+\]

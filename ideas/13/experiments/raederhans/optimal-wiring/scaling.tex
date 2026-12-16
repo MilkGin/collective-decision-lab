@@ -1,0 +1,202 @@
+\newpage
+\sect{A variational limit without a degree bound}\label{s:var}
+We now let $p$ vary. Use $F_d=z_d^d$ with $z_d=1$ in the subcritical and critical cases. For $0<c<1$ put
+\[
+ h_c(u)=\frac{(c-u)_+}{-\ln u}\quad(0<u<1),\qquad h_c(0)=h_c(1)=0.
+\]
+Write $h=h_c$ for short. Parametrize one edge by its opposite branch products $s,t\in[0,1]$, taking zero for a root branch. Then the two messages are $x=r+ps$, $y=r+pt$ and the full endpoint failures in the message calculation are $f=xt$, $g=ys$. Define
+\[
+ E_{p,c}(s,t)=\frac{(-\ln x)h(xt)+(-\ln y)h(ys)}{p}.
+\]
+This uses the edge allocation of the \prtwo. The log weights sum to $-\ln f_v$ at each nonroot, so its total charge in $pE_{p,c}$ is $(c-f_v)_+$. The formula also holds for product one. The root contributes zero. Thus
+\begin{equation}\label{eq:edge}
+ s(G)\le 1-c+\frac{p}{m}\sum_e E_{p,c}(s_e,t_e),\qquad
+ M_p(\dd)\le 1-c+\frac{dp}{2}\max E_{p,c}.
+\end{equation}
+For a rootless base with all failures below $c$ the first inequality is an identity for covering-tree survival. We will use that identity even for $c\ge1$ when all products are interior, without applying the global bound in that case.
+
+For fixed $c$, as $p\to0$, uniform continuity gives uniform convergence to
+\[
+ J_c(s,t)=(1-s)h_c(t)+(1-t)h_c(s),\qquad
+ K(c)=\max_{[0,1]^2} J_c .
+\]
+Convergence also holds when $c$ tends to an interior parameter, and locally in all derivatives on $(0,c)^2$.
+\begin{theorem}\label{t:var}
+If $d\to\infty$ and $dp\to\lambda\in(0,\infty)$, then
+\[
+ \lim M_p(\dd)=\min_{0<c<1}\left\{1-c+\tfrac12\lambda K(c)\right\}.
+\]
+At most two bipartite degree pairs suffice in the limit, allowing a vanishing fraction of sites to correct the budget.
+\end{theorem}
+\begin{proof}
+Equation~\eqref{eq:edge} gives the upper bound. Each maximizing pair is in $(0,c)^2$. A coordinate at or above $c$ can be lowered for a gain when its partner has positive $h$, and both terms cannot vanish. At zero a small inward move gains order $1/|\ln s|$ at cost $O(s)$, since the partner must be strictly below $c$.
+
+\newpage
+The function $K$ is convex as a maximum of convex functions of $c$. At zero, $K(c)\le 2c/|\ln c|=o(c)$. At the other end extend $h_1$ by $h_1(1)=1$. Since $h_1(u)=\int_0^1 u^v\,dv\le(1+u)/2$ by convexity in $v$, we have $J_1\le1-st$, with maximum one only at $(0,1),(1,0)$. Fixed interior pairs approaching those corners give $K(c)\to1$ as $c\uparrow1$. Since $J_c\le J_1$, maximizers approach that two-point set. Their active slopes
+\[
+ P(s,t)=\frac{1-s}{-\ln t}+\frac{1-t}{-\ln s}
+\]
+therefore diverge. At any interior $c$ the left and right derivatives of $K$ are the smallest and largest active slopes. Indeed nearby maximizers remain in a compact subset of $(0,c)^2$ by continuity. Bound difference quotients using maximizers at the two endpoints and take convergent subsequences. Thus neither endpoint minimizes the continuous extension of the objective. At a minimizer there are active pairs with slopes bracketing $2/\lambda$.
+
+\paragraph{Realizing an active pair.}
+For any $0<s,t<1$ set
+\[
+ a=\frac{-\ln t}{1-s},\quad b=\frac{-\ln s}{1-t},\quad
+ \mu=\frac{2ab}{a+b}=\frac2{P(s,t)} .
+\]
+Use a complete bipartite base with degrees $\lfloor a/p\rfloor,\lfloor b/p\rfloor$. The scaled mean degree tends to $\mu$. Its two branch product equations have limiting form
+\[
+ t=e^{-a(1-s)},\qquad s=e^{-b(1-t)}.
+\]
+Indeed the first finite equation raises $1-p+ps$ to $\lfloor a/p\rfloor-1$, and likewise for the second. In survival coordinates the two limiting maps are strictly increasing and strictly concave, fixing zero. Their composition has a unique positive fixed point because the ratio to the argument decreases strictly. Every fixed fraction in $(0,1)$ of the positive survival vector is a strict subsolution, also for all sufficiently small $p$. The largest finite survival vector therefore converges to the positive solution by compactness. Full vertex failures have the same limits as the branch products.
+
+The degree-$\lfloor a/p\rfloor$ proportion tends to $b/(a+b)$. Thus if $s,t<c$, the limiting success is
+\[
+ 1-\frac{bt+as}{a+b}=1-c+\frac{J_c(s,t)}{P(s,t)}.
+\]
+For the two active pairs mix their vertex proportions across bases to average $\mu$ to $\lambda$. Both values lie on the same affine line of slope $K(c)/2$ in scaled mean degree. Lemma~\ref{l:compare} and concavity implement the mixture at each $p$. Any overshoot in scaled mean is $o(1)$ and can be removed by an $o(1)$ weight at budget zero, of scaled degree $2p$. This proves the matching bound.
+\end{proof}
+
+\newpage
+\sect{When the maximizing pair is symmetric}\label{s:global}
+Let $W_*$ solve
+\[
+ (e^W-1)(e^W-3)=2W,\quad W>\ln 3,
+ \qquad F_*=e^{-W_*},\qquad \lambda_*=\frac{W_*}{1-F_*}.
+\]
+The left side minus $2W$ is strictly increasing there, from a negative value to infinity. For $\lambda>1$ let $F\in(0,1)$ solve $F=e^{-\lambda(1-F)}$ and put
+\[
+ W=-\ln F,\qquad c(F)=F+\frac{FW}{1-\lambda F},\qquad c_*=c(F_*).
+\]
+Here $\lambda=W/(1-e^{-W})$ increases strictly in $W$. For $\lambda\ge\lambda_*$, $0<c(F)\le c_*<1$ since $FW$ and $\lambda F=W/(e^W-1)$ increase with $F$ on this range.
+
+\begin{lemma}\label{l:global}
+For $\lambda\ge\lambda_*$ the unique maximizer of $J_{c(F)}$ is $(F,F)$. Its Hessian is negative definite for $\lambda>\lambda_*$. For $1<\lambda<\lambda_*$ the same stationary point has positive curvature in the direction $(1,-1)$, using the local formula even when $c(F)\ge1$.
+\end{lemma}
+\begin{proof}
+At an interior maximizer, $h'(s)=Q(t)$ and $h'(t)=Q(s)$ where $Q(u)=h(u)/(1-u)$. Write $w=-\ln u$ and
+\[
+ U=\frac{e^w-1}{w},\qquad V=\frac{1-u}{c-u},\qquad
+ A(w)=\frac{h'(u)}{Q(u)}=U-V .
+\]
+For $0<c<1$, $A$ increases strictly from $-\infty$ to $+\infty$ as $w$ increases from $-\ln c$ to infinity. For $c=c(F)$, $A(W)=1$ by substitution. At the symmetric point the eigenvalues along $(1,\pm1)$ are $(1-F)h''(F)\mp2h'(F)$. Using
+\[
+ h'=\frac{h/u-1}{w},\qquad h''=\frac{2h'-h/u}{uw},
+\]
+the antisymmetric eigenvalue divided by $h'(F)>0$ is
+\[
+ 2-\frac{(e^W-1)(e^W-3)}{W}.
+\]
+This gives all the asserted local signs. It remains to rule out a distant competing pair, including at the zero of this expression.
+
+Put $a=A(w)>0$ and $H=U(e^w-1-2a)$. Differentiation gives
+\[
+ (e^w-1)A'(w)=a^2+a+H,\qquad
+ R(a)=-\frac{d\ln Q}{d\ln A}=\frac{a(1+a)}{a^2+a+H}.
+\]
+\newpage
+We use the following bound, proved below, with a constant $0<\alpha<1$ independent of $c\le c_*$.
+\begin{equation}\label{eq:tangent}
+ H\ge (1+a)[1+\alpha(a-1)] .
+\end{equation}
+It gives $R(a)\le a/[1-\alpha+(1+\alpha)a]$. Adding the bounds at $a$ and $1/a$ gives a sum strictly below one for $a\ne1$, since the numerator of the difference from one over the common denominator is $\alpha(1-\alpha)(a-1)^2$. At an asymmetric stationary point, after interchanging coordinates, $A(-\ln s)=a>1$, $A(-\ln t)=1/a$ and $Q(t)/Q(s)=a$. But
+\[
+ \ln\frac{Q(t)}{Q(s)}
+ =\int_0^{\ln a}\big[R(e^v)+R(e^{-v})\big]\,dv<\ln a.
+\]
+The contradiction proves uniqueness.
+
+\paragraph{Proof of the bound.}
+At fixed $a$, lowering $c$ increases $w$ since $A$ increases with $c$. Once $H$ is positive it increases in $w$ at fixed $a$. It suffices to prove~\eqref{eq:tangent} for $c=c_*$. Here $A>0$ implies $w>1/2$ since $1.5e^{-1/2}>c_*$. Take derivatives along this fixed $c$, and set
+\[
+ \alpha=\tfrac12\big[H'(W_*)/A'(W_*)-1\big],\qquad
+ D(w)=H-1-A-\alpha(A^2-1).
+\]
+Then $D(W_*)=D'(W_*)=0$, since $A=1,H=2$ there. In terms of $x_*=F_*$, substitution of the equation for $W_*$ gives
+\[
+ c_*=\frac{8x_*^2-5x_*+1}{5x_*-1},\qquad
+ \alpha=\frac{2x_*^2+3x_*-1}{2x_*(3x_*-1)} .
+\]
+We use $.907<c_*<.908$ and $.895<\alpha<.896$. These follow by bracketing $1.36957782714250<W_*<1.36957782714251$ using the exponential series through order 32, with the remaining positive terms bounded by the first omitted term times $(1-w/34)^{-1}$. See \texttt{phase.py}.
+
+Put $q=e^{-w}/c$, $b=(1-c)/c$, $T=V-1/c=bq/(1-q)$. Up to a constant,
+\[
+ \begin{aligned}
+ D&=D_0+(2+2\alpha)UT+(1-2\alpha/c)T-\alpha T^2,\\
+ D_0&=(w-2-\alpha)U^2+L U,\qquad L=(2+2\alpha)/c-1>3.174 .
+ \end{aligned}
+\]
+\newpage
+For $n\ge0$, the coefficient of $w^n$ in $D_0''$ is
+\[
+ (n+1)(n+2)\left[
+ \frac{2^{n+3}-2+L}{(n+3)!}-(2+\alpha)\frac{2^{n+4}-2}{(n+4)!}\right].
+\]
+This is positive for $n\ge2$ since $L>2$ and $n+4>2(2+\alpha)$. Using the first five coefficients gives
+\[
+ D_0''\ge -.33-.06w+.319w^2+.36w^3+.22w^4 .
+\]
+The polynomial increases from above $-.222$ on $[.5,\infty)$ and is positive from $.75$ on.
+
+For the other terms,
+\[
+ T''=\frac{bq(1+q)}{(1-q)^3},\quad (T^2)''\le4TT'',\quad
+ (UT)''\ge T''\left[\frac13+\frac14\left(1-\frac{(1-q)^3}{1+q}\right)\right].
+\]
+Indeed $T=b\sum_{j\ge1}q^j$ gives $(T')^2\le TT''$ by Cauchy--Schwarz. Use $U=\int_0^1 e^{vw}\,dv$. For term $j$ the ratio of the second derivatives after and before multiplying by $U$ is $\int_0^1(1-v/j)^2 e^{vw}\,dv$. It is at least $1/3$ for $j=1$ and $7/12$ thereafter. The first term's share of $T''$ is $(1-q)^3/(1+q)$. All series and their differentiated versions converge locally uniformly here.
+
+Calling the last bracket $B$, we have
+\[
+ D''-D_0''\ge T''(3.79 B-.99-3.584 T).
+\]
+Since $.101<b<.103$ and $q<.669$, the following three estimates finish the proof.
+\begin{itemize}
+\item For $q\ge.519$ we have $T<.21$, $T''>.71$ and $B>.56$, giving a correction greater than $.26$.
+\item For $.25\le q<.519$ we have $T<.112$ and $B>.49$, giving a positive correction.
+\item For $q<.25$ we have $T<.035$ and $B\ge1/3$, again giving a positive correction.
+\end{itemize}
+In the last two cases $w>.75$. Thus $D''>0$ throughout and $D\ge0$.
+\end{proof}
+
+\noindent The global step matters here. A local change of curvature alone gives no assurance that a remote asymmetric maximum did not overtake the diagonal earlier.
+
+\newpage
+\sect{From the limit to exact finite-degree optimality}\label{s:sparse}
+For integer $d\ge3$ define
+\[
+ \mathcal P_d=\{p\in(0,1):M_p(\dd)=1-F_d\},\quad p_-(d)=\inf\mathcal P_d,
+ \qquad p_+(d)=\inf\{p\in(0,1):[p,1)\subseteq\mathcal P_d\}.
+\]
+The sets defining these endpoints are nonempty by Proposition~\ref{p:windows} and Section 4. A priori, the first occurrence and the onset of permanent optimality could be different.
+
+\begin{theorem}\label{t:phase}
+Along every sequence $d\to\infty$ with $dp\to\lambda\in[0,\infty]$, if $\lambda>\lambda_*$ then eventually $p\in\mathcal P_d$ and the budget curve has a strict corner at $\dd$. If $\lambda<\lambda_*$ then eventually $p\notin\mathcal P_d$. At $\lambda=\lambda_*$ the limiting optimum equals $1-F_*$.
+\end{theorem}
+\begin{proof}
+When $dp\to\lambda\in(0,\infty)$, limiting regular survival is zero for $\lambda\le1$ and $1-F$ otherwise. This follows from the regular product recursion by the same positive-subsolution argument as in Theorem~\ref{t:var} above one and uniqueness of the zero survival solution at or below one. For $0<\lambda\le1$, mixing a positive fraction of sites of degree $\lfloor 2/p\rfloor$ with a zero-budget network gives positive limiting success. When $dp\to0$ the regular survival is eventually zero and a rooted star gives $p>0$.
+
+For $1<\lambda<\lambda_*$, consider the level set $P(s,t)=2/\lambda$ through $(F,F)$, with $P$ from Theorem~\ref{t:var}. It is smooth there since $2(1-u)/(-\ln u)$ has positive derivative. Its tangent is $(1,-1)$. By Lemma~\ref{l:global}, $J_{c(F)}$ is stationary there and increases strictly along the level curve for a small nonzero displacement. Realizing this nearby pair as in Theorem~\ref{t:var} gives a strict limiting improvement at the same cost. Only the local identity $1-c+J_c/P$ is needed. At $\lambda=\lambda_*$ the upper bound at $c_*$ is attained in the limit by the regular pair.
+
+\paragraph{Exact contact for $\lambda_*<\lambda<\infty$.}
+Write $z=z_d$, $q=pz^{d-2}$ and choose
+\[
+ c_d=F_d+\frac{F_d(-\ln F_d)}{1-dq/(1+q)},\qquad u_d=z^{d-1}.
+\]
+Since $dq\to\lambda F$, $c_d\to c(F)\in(0,1)$. The point $(u_d,u_d)$ is stationary for $E_{p,c_d}$. Indeed $h'(F_d)/h(F_d)=dq/[(1+q)F_d(-\ln F_d)]$ and substitution cancels the first derivatives. There $E_{p,c_d}=2(c_d-F_d)/(dp)$.
+
+\newpage
+Uniform convergence and Lemma~\ref{l:global} force every global maximizer into any fixed neighborhood of $(F,F)$ eventually. On a sufficiently small convex neighborhood the Hessian stays negative definite by convergence in two derivatives. Hence the finite stationary point is the unique maximizer. Equation~\eqref{eq:edge} and Lemma~\ref{l:compare} give exact equality. A strict unique interior contact of this form implies a corner by the bad-edge argument in Proposition~\ref{p:windows} below, which only requires compactness for each fixed $d,p$.
+
+\paragraph{Excluding a gap when $dp\to\infty$.}
+It suffices by subsequences and Corollary~\ref{c:scale} to consider $p\to0$. Eventually $z\le1-p/2$ by substitution, hence $F_d,dq\to0$. Define $u\in(0,1)$ by $u(1-\ln u)=c_d$. Then $u\sim F_d$. At any fixed multiple $kF_d$ the ratio of the defining left side to $c_d$ tends to $k$. The maximum of $h_{c_d}$ is $u$, achieved there. The center charge is asymptotic to $2u$, since $-\ln z\sim p$. Each term is bounded by $(-\ln r)u/p\sim u$. Thus both terms are positive at a maximizer, which is interior with $0<f,g<c_d$.
+
+Set $a=-\ln x$, $b=-\ln y$, $L=-\ln f$. The first derivative equation in $s$ gives
+\[
+ h'(g)=\frac{p}{xy b}\left[\left(1-\frac aL\right)h(f)+\frac aL f\right]>0
+\]
+and the other gives $h'(f)>0$. Thus $f,g<u$, $s,t\le u/r$, $a,b\sim p$ and both derivatives are at most $(1+o(1))u$. On $(0,u]$ the function $h$ is strictly concave since $2h'<h/f$ there (with argument $f$ and $-\ln f>2$). As $h'(u/2)\sim 1/|\ln u|$, every maximizer lies in $[u/2,2u]^2$.
+
+Throughout this square both product arguments lie between $u/3$ and $2u$ and are below $c_d$. Uniformly there, $h\sim u$, $h'=O(1/|\ln u|)$ and $h''=-\Theta(1/(u|\ln u|))$ by the derivative formulas. The diagonal Hessian entries of $E$ are $-\Theta(1/(u|\ln u|))$ and the mixed entry is $O(1/|\ln u|)$. Indeed $f_t=x$, $g_s=y$ are near one, $f_s,g_t=O(pu)$, $f_{st}=g_{st}=p$ and the weights $a/p,b/p$ tend to one with bounded first and second derivatives. Strict concavity again leaves only the regular center in the square. This proves exact contact and the corner.
+\end{proof}
+
+\noindent In particular $dp_-(d),dp_+(d)\to\lambda_*$ by subsequence compactness in $[0,\infty]$. The next argument controls even sequences converging to the borderline.

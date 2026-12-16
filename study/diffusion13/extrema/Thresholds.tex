@@ -1,0 +1,132 @@
+\newcommand{\shorttitle}{Deadlines and local information in diffusion}
+\input{preamble}
+\begin{document}
+\heading{Deadlines and local information in diffusion}{Sharp tree asymptotics and the cycle rank needed for one bit}
+
+\noindent\textbf{Abstract.}
+Two seed sets on the same graph can give identical marked
+one-neighborhood counts yet very different influence.
+With independent bond probability one half, we determine the
+largest gap on $N$-vertex trees to additive $O(1/N)$, uniformly
+from deadline three through eventual connection. In expected
+vertex counts the deficit from $N/2$ is
+\[
+ \frac{2\ln N}{\ln(8/5)}+
+ \frac{\ln\ln N}{2\ln2}+\frac12\min\{t,\log_2N\}+O(1).
+\]
+At deadline two the gap as a fraction is at most $3/16$.
+On arbitrary graphs, the smallest cycle rank allowing a gap
+strictly above one half is $(C(0)+o(1))\ln N$. We prove
+$3\le C(0)<4.977368023$. For a family built from two cones we
+compute the sharp constant, the interval over which it varies
+linearly with the tolerance parameter, and necessary conditions
+on every optimizing sequence.
+
+\section{Information and decisions}
+The graph is finite, simple, connected and public. Every edge opens
+independently once, with probability $1/2$. For a private seed set
+$X$, the payoff of acceptance at deadline $t$ and cost $c\in[0,1]$
+is $F_t(X)-c$, where $F_t$ is the expected fraction reachable within
+$t$ open edges. Rejection pays zero. The public data consist of the
+multiset of rooted induced radius-one balls, with a mark on each
+seed. They include no vertex identities or external degrees at the
+boundary. This is a specific distance-based influence
+functional~\cite{cohen}. We vary the hidden layout within the class
+that produces the observed counts.
+
+The receiver must achieve regret at most $\eps$ for every subsequent
+choice of $t,c$. Zero extra bits suffice exactly when the range of
+$F_t$ inside the class is at most $2\eps$ for every $t$. Using the
+midpoint of each range as the decision threshold proves sufficiency.
+If a range is wider, taking its midpoint as cost forces different
+actions at the two extremes. This explains the strict inequalities
+in Section~\ref{sec:reduction}.
+
+\paragraph{Organization.}
+Section~\ref{sec:tree} gives the tree argument independently of the
+block reduction. It extends the optimized-deadline formula
+in~\cite{limits} by charging a single path. Sections~\ref{sec:reduction}
+to~\ref{sec:comparison} address the first bit on general graphs.
+The lower estimate uses positive association~\cite{harris} and
+directed percolation messages~\cite{knz}. All logarithms denoted
+by $\ln$ are natural. Notation is local to each section.
+\draftnote
+\input{tree}
+\input{reduction}
+\input{upper}
+\input{lower}
+\input{comparison}
+
+\paragraph{Verification and limitations.}
+The supplement includes exact enumerations, the interval
+certificates for the two supporting inequalities, and Lean proofs of
+selected parts of Lemmas~\ref{lem:tree-local} and~\ref{lem:tree-path}.
+The independent polynomial checker also verifies specified induction
+steps and nonnegative combinations. These proofs require the
+probabilistic interpretation, incidence counts and allocation of
+terms in the graph argument to be checked separately.
+The exact deadline-two extremum, the bounded fluctuations in
+Theorem~\ref{thm:tree} and the unrestricted value of $C(0)$ remain
+open in this analysis.
+
+\clearpage
+\section*{Interface to the proof supplement}
+\addcontentsline{toc}{section}{Interface to the proof supplement}
+
+Here we spell out one set of finite constants for the last step
+of Section~\ref{sec:tree}. This allows the formal inequalities to be
+checked against the asymptotic argument. Use $S$ after removing
+the path charges, and $X$ as in the proof. Put $r_v=\sum_i w_i$,
+let $M$ count the children of $h$ with $b=c=2$ and let $R$ count
+the retained matching terminals in $B$.
+
+The depth-one bound in \texttt{Parent.lean} allows $1/64$ both
+on $r_v$ and on $b\mathbf1_{b\ne2}$, in addition to $W_v$.
+Each child with $c>b=2$ costs at least $1/128$. Indeed either
+$r_v>1/2$ or one summand in $W_v$ is at least $3/128$. Thus
+\[
+ L/\ln2\le\sum_{v\sim h}u_v\le 3M/4+224 S .
+\]
+The expensive pairs cost at most $V/8+S$ including all other
+pairs, since each expensive pair supplies an additional $1/8$
+off the path. Hence $V\le16S$. Discarding vertices in $A$,
+children of seeds, and vertices failing the local tests
+$b=0,\ r_v\le1/2$ costs at most $V/2+(V+4S)+24S$.
+For the last term use $1-\prod_i(1-w_i)\ge r_v/(1+r_v)$.
+Consequently $R\ge M-52S$ and
+\[
+ L\le(\ln2)(3R/4+263S),\qquad
+ X+\frac{R}{8192\exp(2X\ln2)}\le S.
+\]
+The second inequality uses $W_v\ge1/4$ at each retained site.
+The formal statement in \texttt{Deadline.lean} allows $335$ in
+place of $263$, so it also accommodates a separate deleted-edge
+estimate. Its input for the remaining terms, with $a,c>0$, is
+\[
+ KL+S+aNe^{-L}+d/2+cN2^{-d}\mathbf1_{d<t}\le\mathcal D+q .
+\]
+Here $q$ absorbs bounded endpoint costs. It suffices to take
+$t\le N$ since the gap is constant beyond $N-1$ and $t=N$
+has the required saturated minimum. The conclusion is an explicit
+one-sided constant in~\eqref{eq:tree-time}. The graph-to-inequality
+steps on this page remain mathematical proof obligations outside Lean.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{cohen} E. Cohen, D. Delling, T. Pajor and R. F. Werneck.
+Distance-based influence in networks: computation and maximization.
+\arx{1410.6976}.
+\bibitem{limits} Collective Decision Lab.
+\emph{Precision and thresholds in diffusion disclosure}.
+Internal notes, \texttt{study/diffusion13/limits/limits.tex},
+revision \texttt{32d5697}.
+\bibitem{frontiers} Collective Decision Lab. \emph{How many bits determine a
+diffusion decision?} Internal manuscript,
+\texttt{study/diffusion13/frontiers/frontiers.tex}, revision \texttt{0f21638}.
+\bibitem{harris} T. E. Harris. A lower bound for the critical probability in
+a certain percolation process. \emph{Proc. Cambridge Philos. Soc.} 56
+(1960), 13--20. \href{https://doi.org/10.1017/S0305004100034241}{doi:10.1017/S0305004100034241}.
+\bibitem{knz} B. Karrer, M. E. J. Newman and L. Zdeborov\'a.
+Percolation on sparse networks. \emph{Physical Review Letters}
+113 (2014), 208702. \arx{1405.0483}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,28 @@
+SciPy 1.17.0 LP estimates and rational dual outer bounds
+rates ['3/2'] weights ['1']
+n= 16   LP ~ 0.6250000   Vmax <= 0.687501   columns=136
+n= 16   LP ~ 0.6250000   Vmin >= 0.003483   columns=136
+n= 32   LP ~ 0.6250000   Vmax <= 0.656251   columns=528
+n= 32   LP ~ 0.5937500   Vmin >= 0.167215   columns=528
+n= 64   LP ~ 0.5937500   Vmax <= 0.609376   columns=2080
+n= 64   LP ~ 0.5937500   Vmin >= 0.298616   columns=2080
+n=128   LP ~ 0.5937500   Vmax <= 0.601563   columns=8256
+n=128   LP ~ 0.5859375   Vmin >= 0.380482   columns=8256
+rates ['1001/1000', '101/100'] weights ['1/2', '1/2']
+n= 16   LP ~ 0.3125000   Vmax <= 0.375001   columns=528
+n= 16   LP ~ 0.0625000   Vmin >= 0.000000   columns=528
+n= 32   LP ~ 0.2187500   Vmax <= 0.250001   columns=2080
+n= 32   LP ~ 0.0312500   Vmin >= 0.000000   columns=2080
+n= 64   LP ~ 0.1640625   Vmax <= 0.179688   columns=8256
+n= 64   LP ~ 0.0234375   Vmin >= 0.000000   columns=8256
+n=128   LP ~ 0.1210938   Vmax <= 0.128907   columns=32896
+n=128   LP ~ 0.0129159   Vmin >= 0.000000   columns=32896
+rates ['1/2', '2'] weights ['1/2', '1/2']
+n= 16   LP ~ 0.5411451   Vmax <= 0.603646   columns=528
+n= 16   LP ~ 0.3436714   Vmin >= 0.000000   columns=528
+n= 32   LP ~ 0.5237283   Vmax <= 0.554979   columns=2080
+n= 32   LP ~ 0.3240325   Vmin >= 0.000000   columns=2080
+n= 64   LP ~ 0.5098600   Vmax <= 0.525485   columns=8256
+n= 64   LP ~ 0.3085079   Vmin >= 0.000000   columns=8256
+n=128   LP ~ 0.5029393   Vmax <= 0.510752   columns=32896
+n=128   LP ~ 0.3036593   Vmin >= 0.079340   columns=32896

@@ -1,0 +1,261 @@
+\section{A seven-type construction at rank density one}\label{sec:networks}
+
+Write $M_{1/2}(1)$ for the supremum of the expected fraction of
+$m$ nonroots connected to a distinguished root by open edges.
+The graph is finite and connected, with at most $2m$ edges, no loops,
+and no parallel edges except at the root. Each edge opens independently
+with probability $1/2$. The earlier lower construction in~\cite{limits}
+alternates degrees three and six. We first improve its value and then
+show that even arbitrary mixtures of components with two equitable
+types cannot match the improvement.
+
+\begin{theorem}\label{thm:network}
+There are admissible simple graphs with a vanishing proportion of
+root edges whose mean success converges to $S_7$, where
+\[
+ 0.85501831745182<S_7<0.85501831745183.
+\]
+In particular $M_{1/2}(1)>0.85501831745182$.
+The analogous limiting success $S_{36}$ of the alternating
+degree-three and degree-six tree satisfies
+\[
+ 0.85500773130501<S_{36}<0.85500773130502.
+\]
+\end{theorem}
+
+\paragraph{Specifying the construction.}
+A type $i$ of weight $w_i$ has $n_{ij}$ neighbors of type $j$.
+Rows satisfy $w_i n_{ij}=w_j n_{ji}$. The following base has
+89 vertices and 178 edges.
+\begin{center}
+\begin{minipage}[c]{.48\linewidth}
+\[
+\begin{array}{c|r|r|l}
+ i&w_i&\deg&\text{neighbors}\\ \hline
+ A&40&3&E,E,E\\
+ B&12&3&D,E,E\\
+ C&4&4&D,F,G,G\\
+ D&4&5&B,B,B,C,G\\
+ E&24&6&A,A,A,A,A,B\\
+ F&1&4&C,C,C,C\\
+ G&4&4&C,C,D,G
+\end{array}
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{.51\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  site/.style={circle,draw=navy,fill=navy!5,minimum size=7mm,inner sep=0pt,
+      font=\small\sffamily\bfseries,text=navy},
+  count/.style={fill=white,inner sep=1pt,text=sea,font=\scriptsize\sffamily}]
+\node[site] (A) at (0,1.8) {A};
+\node[site] (E) at (1.6,1.8) {E};
+\node[site] (B) at (1.6,0) {B};
+\node[site] (D) at (3.3,0) {D};
+\node[site] (C) at (5.0,1.8) {C};
+\node[site] (F) at (3.3,1.8) {F};
+\node[site] (G) at (5.0,0) {G};
+\foreach \a/\b/\w in {A/E/120,B/E/24,B/D/12,D/C/4,C/F/4,C/G/8,D/G/4}
+  \draw[muted,line width=.75pt] (\a)--node[count]{\w}(\b);
+\draw[muted,line width=.75pt] (G.35) ..controls +(1.35,.85) and +(1.35,-.85).. node[count]{2} (G.-35);
+\end{tikzpicture}
+
+{\footnotesize\color{muted}Edge totals between types in the base.
+The loop counts two edges between distinct $G$ sites.\par}
+\end{minipage}
+\end{center}
+This splits the degree-three sites according to whether they see a
+degree-five site, and separates three roles at degree four.
+To realize the base, index each type from zero. Join $A_i$ to
+$E_{(3i+j)\bmod 24}$ for $j=0,1,2$, and $B_i$ to $E_{2i},E_{2i+1}$
+and $D_{\lfloor i/3\rfloor}$. Join $C_i$ to $F$, $D_i$, $G_i$
+and $G_{(i+1)\bmod4}$. Join $G_i$ to $D_i$ and add the matching
+$G_0G_1,G_2G_3$. This gives precisely
+the displayed rows. The alternating comparison uses $K_{6,3}$.
+
+\paragraph{The limiting objective.}
+For each ordered type pair with $n_{ij}>0$ write $z_{ij}$ for a
+failure message from $i$ to $j$. Define
+\[
+ (\Phi z)_{ij}=\frac{1+\prod_k z_{ki}^{n_{ik}-{\bf1}_{k=j}}}{2},
+ \qquad S(z)=1-\frac{\sum_i w_i\prod_k z_{ki}^{n_{ik}}}{\sum_i w_i},
+\]
+omitting zero exponents. Let $z^*$ be the increasing limit of
+iteration from all messages $1/2$. This is the least fixed point
+in $[1/2,1]$ coordinatewise. The quantities $S_7$ and $S_{36}$ are
+$S(z^*)$ for their respective bases.
+
+On the tree of walks these messages have the following meaning.
+With success forced on the boundary, the failure along one edge
+is initially $1/2$. Taking the boundary one step farther gives
+$\Phi$ by branch independence. Thus $S(z^*)=\tau_{1/2}(H)$
+by decreasing convergence. Both bases are connected. In the larger
+one all $D$ sites connect via $C$ and $F$, then $B,E,A,G$ attach.
+The construction in Theorem~\ref{thm:cover} therefore realizes
+both limits with vanishing root-edge density.
+
+\paragraph{Integer certificate.}
+Use scale $P=10^{18}$. Starting with $P/2$ on all arcs, take 100
+rounds of $\Phi$ in this scale rounding down at each round. Call
+the final integer vector $l$ and put $u=l+100\mathbf1$.
+Then $l/P\le z^*$ by monotonicity. For each base, on every arc,
+the certificate checks $u_{ij}<P$ and
+\[
+ (2u_{ij}-P)P^{d_i-2}
+       >\prod_k u_{ki}^{n_{ik}-{\bf1}_{k=j}},\qquad d_i=\sum_k n_{ik}.
+\]
+Thus $\Phi(u/P)\le u/P$, so $z^*\le u/P$. Substitution into
+$S(u/P)\le S(z^*)\le S(l/P)$ gives the two strict intervals of
+Theorem~\ref{thm:network}. The program \texttt{networks\_check.py}
+uses integer products and rational comparisons throughout.
+
+\paragraph{Reproducing the search.}
+Exploratory edge switches among small graphs suggested varying the
+numbers of degree-five neighbors and the mixing between roles at
+degree four. The following deterministic search recovers the base
+without those exploratory runs. Keep rows $A,F$ fixed. In row $B$
+take $b$ neighbors of type $D$ and $3-b$ of type $E$. In row $E$
+take $r$ of type $B$ and $6-r$ of type $A$. In row $D$ keep three
+neighbors of type $B$, then take $c$ of type $C$ and $2-c$ of type $G$.
+Both $C,G$ keep one $D$ neighbor. Row $C$ takes $j$ neighbors of
+type $F$, $t$ of type $G$ and $3-j-t$ of its own type. Row $G$
+takes $h$ neighbors of type $C$ and $3-h$ of its own type.
+
+Use $1\le b\le2$, $1\le r\le6$, $0\le c\le2$ and nonnegative
+integers $j,t,h$ with $j+t,h\le3$ and $ct=(2-c)h$.
+Take $w_D=4br$ and solve for the other weights by balancing
+incidences. Delete zero-weight types, setting $j=t=0$ if $c=0$
+and $h=0$ if $c=2$. This gives 180 parameter settings, possibly
+with repeated tree values. The displayed base comes from
+$(b,r,c,j,t,h)=(1,1,1,1,2,2)$. Every other setting has tree success
+below $0.85501823$, verified by 55 downward-rounded message steps.
+This comparison is confined to the stated family.
+
+\subsection{A sharp obstruction for two equitable types}
+
+Call a component of the graph induced by the nonroots
+\emph{two-type} if its vertices can be colored with at most two
+colors so that vertices of the same color have identical counts
+of neighbors of each color within the component. Components may
+choose these counts independently. Neither multiplicities nor
+degrees need be bounded.
+
+\begin{theorem}\label{thm:twotype}
+In any sequence of admissible networks with $m\to\infty$, $o(m)$
+root edges, and all internal components two-type, the limit superior
+of the mean success probability is at most $S_{36}$. This bound is
+sharp. If the means converge to $S_{36}$, all but $o(m)$ vertices
+lie in alternating degree-three and degree-six components.
+\end{theorem}
+
+\begin{proof}
+At a site of internal degree $d$ subtract $\sigma(d-4)$ from its
+success probability, with $\sigma=27/160$. The mean adjusted value
+bounds the original mean above since the total internal degree
+is at most $4m$. Isolated internal sites number $o(m)$ because
+each needs a root edge. A regular component of positive degree
+can use a single message for all its internal edges. For any
+connected component with two colors order the degrees $a\le b$,
+and let $u,v$ be the positive numbers of opposite-color neighbors.
+The rows and relative frequencies are
+\[
+   \begin{pmatrix}a-u&u\\ v&b-v\end{pmatrix},
+   \qquad (v,u).
+\]
+This parametrization of the message bound also covers the regular
+case by taking $a=b=u=v$.
+
+If $a\ge5$, the adjusted value is at most $1-\sigma<0.855$.
+Suppose $1\le a\le4$ and $b\ge47$. A low-degree site and its
+low-degree neighbors have no root edge except at a total of $o(m)$
+exceptional sites across all these components. This uses only the
+low degree bound four. Success through a high-degree neighbor
+requires an open edge. Through a low-degree neighbor the edge must
+open and at least one of its other $a-1$ edges must open.
+Failure of all alternatives has probability at least the product
+of their failure probabilities, by positive association of
+decreasing events. Thus the two adjusted values are bounded above by
+\[
+ A=1-2^{-u}(1/2+2^{-a})^{a-u}-\sigma(a-4),
+ \qquad B=1-\sigma(b-4),
+\]
+apart from the stated exceptions, each costing at most one extra.
+For the ten choices $1\le u\le a\le4$ direct rational substitution
+gives
+\[
+ A>0.855,\qquad
+ 47(A-0.855-u\sigma)+u(1+4\sigma-0.855)<0.
+\]
+Using $v\le b$ and then $b\ge47$ yields
+$v(A-0.855)+u(B-0.855)<0$.
+
+Finally consider $1\le a\le4$, $a\le b\le46$. For any fixed
+depth, all but $o(m)$ sites of these components have no root
+edge in their internal neighborhoods to that depth. For such
+sites bound success above by forcing success at the boundary
+of the corresponding tree. This is valid even on a graph with
+cycles. At each step delete the present site in computing the
+possible continuations through its neighbors. Their failure
+events are decreasing, so their joint probability is at least
+the product. Ignoring all previous deletions other than excluding
+the immediately reversed edge only increases the resulting bound
+on success. Induction in the depth gives the same message iteration
+from $1/2$ as above. In particular $s$ iterations followed by the
+site product require depth only $s+1$.
+
+The finite check in \texttt{networks\_check.py} enumerates all
+$10\,774$ tuples in these ranges with $1\le u\le a$, $1\le v\le b$,
+excluding $(3,6,3,6)$. At $s=2,8$ or $32$ the messages rounded
+down in scale $10^{18}$ give an upper bound on adjusted success
+strictly below $0.855$ in every case. Specifically the program
+tests
+\[
+ S(l_s/P)-\sigma\left(\frac{av+bu}{v+u}-4\right)<0.855 .
+\]
+For the one excluded tuple the adjustment averages to zero.
+Using any larger fixed depth and then taking its limit bounds
+that component class by $S_{36}$. All other classes have a uniform
+gap of at least $S_{36}-0.855>0$ apart from vanishing errors.
+This proves the bound and the asserted necessity. The alternating
+lifts in Theorem~\ref{thm:network} attain it, with the added leaves
+appearing as isolated internal sites.
+\end{proof}
+
+\subsection{A finite obstruction by revealing the root edges}
+
+\begin{corollary}\label{cor:finite-density}
+Any admissible finite graph with mean success at least
+$L_0=0.85501831745182$ has at least $14$ root edges and at least
+$12\,841$ nonroots.
+\end{corollary}
+
+\begin{proof}
+Use the degree-dependent certificate of
+Theorem~\ref{thm:density}. Write $d_0$ for the number of root
+edges, $r_0=d_0/m$, $q=0.335119$, $U=0.1848+2q=0.855038$ and
+$\delta=0.018053$. The root-edge correction gives
+\[
+  r_0\le R:=(U-L_0)/\delta < 0.001091 .
+\]
+Now reveal just the root edges, of which $K$ are open. If $K=0$
+success is zero. Otherwise contract their $s\le K$ distinct nonroot
+endpoints into the root, discarding all original root edges and
+loops. Internal edge states remain independent, and any new parallel
+edges are incident only to the root. Discarding disconnected
+components loses no successes. Thus at most $m-s$ sites remain to
+be served through at most $2m-d_0$ edges. The same certificate,
+without its root correction, bounds the conditional expected
+number served including the contracted sites by
+\[
+ s+0.1848(m-s)+q(2m-d_0)\le mU-qd_0+0.8152K .
+\]
+This also holds if no sites remain.
+Using $\Pr(K=0)=2^{-d_0}$ and $\mathbb E K=d_0/2$, the mean
+success is at most
+\[
+ (1-2^{-d_0})(U-qr_0)+0.4076r_0 .
+\]
+The expression increases in both arguments $d_0,r_0$ on
+$0\le r_0\le R$, since $U-qR>0$ and $0.4076>q$.
+At $d_0=13$ and $r_0=R$ it is less than $0.855013<L_0$.
+Consequently $d_0\ge14$ and $m\ge\lceil14/R\rceil=12\,841$.
+\end{proof}

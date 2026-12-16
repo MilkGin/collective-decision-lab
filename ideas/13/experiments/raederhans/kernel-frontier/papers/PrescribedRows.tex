@@ -1,0 +1,205 @@
+\def\papertitle{Optimal symmetric mixing with prescribed row sums}
+\def\shorttitle{Prescribed row sums}
+\input{style}
+\begin{document}
+\raggedbottom
+\opening{EXTREMAL PROBABILITY \enspace / \enspace PRESCRIBED MARGINALS}{Optimal symmetric mixing\\[3pt] with prescribed row sums}
+\noindent\textbf{Abstract.}
+For a reversible matrix with prescribed type weights and row sums, we study the mean of the greatest solution of $t=1-\exp(-Mt)$. If every surviving type of a global maximizer has a positive diagonal entry, a known scalar upper bound is exact. We give a linear feasibility test for equality, bounds on the deficit and a flow description of achievable vectors. For any fixed distinct positive row sums scaled sufficiently far upwards, the maximizer is the oppositely sorted coupling and the minimizer is diagonal. Splitting a type without changing the row-sum distribution can strictly increase the maximum. We distinguish an interior converse from the boundary face in a recent conjecture. For a prescribed integrable row function on an atomless space we give finite linear programs with explicit errors for both extrema and an exact moment dual for the maximum. General fixed-list boundary optima remain open.
+
+\sect{A scalar benchmark and its equality case}
+Fix $k$ positive masses $\pi_i$ summing to one, $r_i>0$, $q_i=\pi_i r_i$, and $D=\diag(\pi)$. The variable is
+\[
+ W=W^{\mathsf T}\ge0,\qquad W\mathbf 1=q,\qquad M=D^{-1}W.
+\]
+Inequalities on entries are coordinatewise. Write $L(u)=-\ln(1-u)$, and $t=t(W)$ for the greatest solution of $L(t)=Mt$. This is the survival vector of a multitype Poisson branching process with mean matrix $M$. Iterating $1-\exp(-Mu)$ down from $\mathbf 1$ gives $t$. We optimize $S(W)=\pi^{\mathsf T}t$.
+
+We allow zero entries and reducibility. For positive $r$ this gives the same supremum and infimum as restricting to irreducible matrices, by continuity below and mixing with $qq^{\mathsf T}/\sum_i q_i$. Zero rows would be isolated and can be removed with a change of normalization.
+
+\paragraph{Scope.}
+Bizzotto, Ball and Britton \cite[Theorems 3.5--3.7]{bbb} give the scalar benchmark, the two-type analysis under detailed balance and a sufficient condition for equality. Their Conjecture 3.1 is a conditional converse. We treat the full-interior question, a broader diagonal condition and the specific support face separately. The scalar bound itself is prior work. Here the entire row vector is fixed. Optimizing it at a fixed mean gives a different feasible class.
+
+\newpage
+\paragraph{Elementary properties.}
+Each connected component of the support of $W$ has either positive survival everywhere or zero survival everywhere. On a positive component the positive solution is unique. If one positive solution exceeds another somewhere, scale the second by the maximum coordinate ratio above one and use strict sublinearity of $1-e^{-x}$ at positive $x$ to contradict equality at a maximizing coordinate. A component has positive survival exactly when its spectral radius exceeds one. For necessity use $Mt=L(t)>t$ and a positive left Perron vector. For sufficiency a small positive multiple of a Perron vector is a strict subsolution.
+
+In particular, $t(W)$ is continuous. Every subsequential limit solves the limiting equation and lies below the greatest solution. Conversely, for $0<\alpha<1$, $\alpha t(W)$ is a strict subsolution on positive coordinates and is automatically a subsolution on the others. This persists for nearby matrices. Take $\alpha\uparrow1$. Extrema exist by compactness.
+
+If $R=\max_i r_i\le1$, every value is zero. Henceforth $R>1$, so the diagonal matrix gives positive mean. Define
+\[
+ \Gamma(u)=\sum_i\pi_i[L(u_i)-r_i u_i].
+\]
+Every survival vector satisfies $\Gamma(t)=0$ by symmetry. Let $c$ solve
+\[
+ \Gamma(t^*)=0,\qquad t_i^*=\left(1-\frac1{r_i+c}\right)_+,\qquad c>0 .
+\]
+Indeed $t^*(0)$ minimizes $\Gamma$ and $\Gamma(t^*(0))<0$. On intervals of fixed positive support the derivative of $\Gamma(t^*(c))$ is $c\sum_{i:t_i^*>0}\pi_i/(r_i+c)^2>0$ for $c>0$. The function is continuous and tends to infinity. Thus $c$ exists uniquely. Write $S^*=\pi^{\mathsf T}t^*$.
+
+At positive coordinates of $t^*$ we have $L'(t_i^*)-r_i=c$, and at zero coordinates $1-r_i\ge c$. Since $L''\ge1$, for every feasible $W$,
+\begin{equation}\label{eq:strong}
+ c(S^*-S(W))\ge\tfrac12\sum_i\pi_i(t_i-t_i^*)^2 .
+\end{equation}
+The benchmark is attained only at $t=t^*$. This estimate also applies to any nonnegative fixed point. Thus a feasible $W$ with $Wt^*=DL(t^*)$ attains the bound even without checking maximality separately. Its greatest fixed point dominates $t^*$ and cannot have larger mean.
+
+\newpage
+\sect{Positive diagonals force equality}
+Let $A=\{i:t_i>0\}$. On this set put
+\[
+ B=\diag(\pi_i L'(t_i))_{i\in A}-W_{AA},\qquad h=B^{-1}\pi_A .
+\]
+The matrix $B$ is positive definite. Indeed $Bt_A>0$ since $uL'(u)>L(u)$ for $u>0$. Conjugating by $\diag(t_A)$ gives a symmetric strictly diagonally dominant matrix with positive diagonal and nonpositive off-diagonal entries. Its inverse is nonnegative by the minimum principle. Thus $h_i>0$. On the inactive block the corresponding matrix is positive semidefinite by the spectral criterion.
+
+For small feasible variations within the positive block, implicit differentiation gives
+\begin{equation}\label{eq:deriv}
+ dS=h^{\mathsf T}\,dW_{AA}\,t_A .
+\end{equation}
+Moving equal mass from entries $ii,jj$ to $ij,ji$ has derivative $(h_i-h_j)(t_j-t_i)$ per unit moved from each diagonal.
+
+\begin{theorem}\label{t:diag}
+Suppose $W$ is a global maximizer and $W_{ii}>0$ for every $i\in A$. Then $S(W)=S^*$ and $t=t^*$. No positivity assumption on the off-diagonal entries is needed.
+\end{theorem}
+\begin{proof}
+There are no active-inactive edges. On the inactive block replace all rows by isolated diagonals. No inactive $r_j$ can exceed one, as this replacement would strictly improve the value. On the active block replace every edge $ij$, $i\ne j$, with $t_i=t_j$ by its contributions to the two diagonals. This preserves the fixed point and it remains greatest by positivity on every resulting active component. The modified matrix is still optimal. Recompute $B,h$ for this matrix.
+
+Each remaining positive off-diagonal entry between active types admits variations in both directions. Its endpoints have unequal $t$ and hence equal $h$ by~\eqref{eq:deriv}. Consequently $h$ is constant, say $h_C$, on each connected active component $C$, including singleton components. The equation $Bh=\pi_A$ gives
+\[
+ L'(t_i)-r_i=c_C:=1/h_C,\qquad i\in C .
+\]
+It remains to compare these constants across disconnected components. This is where the positive diagonal hypothesis matters.
+\newpage
+The identity $\Gamma(t)=0$ holds separately on each component. Hence
+\[
+ c_C=\frac{\sum_{i\in C}\pi_i t_i\,g(t_i)}{\sum_{i\in C}\pi_i t_i},
+ \qquad g(t)=L'(t)-L(t)/t=\sum_{n\ge1}\frac{n}{n+1}t^n .
+\]
+The function $g$ is strictly increasing. If $h_C<h_{C'}$, then $c_C>c_{C'}$, so there exist $i\in C$, $j\in C'$ with $t_i>t_j$. Moving mass from the two diagonals to this pair gives a strictly positive derivative, a contradiction. All active constants equal some $c_0>0$.
+
+\paragraph{An inactive coordinate.}
+Take $i\in A$ and an isolated inactive $j$. Move an amount $\epsilon$ off both diagonals into the two cross entries. If $r_j<1$, the extra scalar block of the implicit derivative is $\pi_j(1-r_j)>0$. Formula~\eqref{eq:deriv} on the enlarged set gives the right derivative
+\[
+ t_i\left(\frac1{1-r_j}-\frac1{c_0}\right).
+\]
+It must be nonpositive. In particular $r_j+c_0\le1$.
+
+If $r_j=1$, write $y$ for its new survival and $x_i$ for the perturbed survival at $i$. By continuity $y\to0$ and $x_i\to t_i>0$. The scalar equation reads
+\[
+ L(y)-y=\frac{\epsilon}{\pi_j}(x_i-y).
+\]
+It implies $y\sim\sqrt{2\epsilon t_i/\pi_j}$. The loss on the original active block is at most $O(\epsilon)$, by deleting the new cross edge and applying the implicit function theorem on that block with its reduced diagonal. This contradicts maximality. Thus $r_j=1$ is excluded.
+
+We have the scalar benchmark conditions at all coordinates with parameter $c_0$. Uniqueness implies $c_0=c$ and $t=t^*$. The original matrix has the same vector as the modified one.
+\end{proof}
+
+\begin{corollary}
+If the reversible optimum is strictly below $S^*$, every maximizer has a surviving type with zero diagonal. In particular a maximizer in the relative interior of the whole polytope always attains $S^*$.
+\end{corollary}
+This applies to any number of types. A face with missing diagonals raises a different question.
+
+\newpage
+\sect{A test at fixed data and a quantitative gap}
+Write $\mathcal W$ for the polytope and use the unweighted vector $1$-norm on the residual. With $C=\max(e^R,R+c)$ set
+\[
+ \delta=\min_{W\in\mathcal W}\|DL(t^*)-Wt^*\|_1,\qquad
+ \Delta=S^*-\max_{W\in\mathcal W} S(W).
+\]
+The first problem is a linear program once the scalar $c$ is fixed.
+\begin{theorem}\label{t:resid}
+For every finite type list,
+\[
+ \frac{\delta^2}{2c(C+R)^2}\le \Delta\le (2\delta)^{1/3}.
+\]
+Thus equality with the unrestricted scalar benchmark is decidable by a linear feasibility condition in real arithmetic. In case of equality, the maximizing set is exactly $\{W\in\mathcal W:Wt^*=DL(t^*)\}$.
+\end{theorem}
+\begin{proof}
+At a maximizer write $t=t(W)$. Since $L(t_i)\le R$, $L'$ is bounded by $C$ on the interval between $t_i,t_i^*$. Subtract the fixed point equation and use the column sums to get
+\[
+ \delta\le (C+R)\sum_i\pi_i |t_i-t_i^*|
+ \le (C+R)\sqrt{2c\Delta}
+\]
+by~\eqref{eq:strong}. Conversely let $W$ minimize the residual, $t=t(W)$, and $u=(t^*-t)_+$. By the positive semidefinite property on both blocks,
+\[
+ \begin{aligned}
+ \tfrac12\sum_i\pi_i u_i^3
+ &\le u^\top D[L(t^*)-L(t)]-\sum_i\pi_i L'(t_i)u_i^2\\
+ &\le u^\top[DL(t^*)-Wt^*]+u^\top Wu-\sum_i\pi_i L'(t_i)u_i^2
+ \le\delta .
+ \end{aligned}
+\]
+The first step uses $L''\ge1$ on coordinates with $u_i>0$, the second $t^*-t\le u$ and $W\ge0$ entrywise. Jensen gives $\Delta\le\pi^\top u\le(2\delta)^{1/3}$. The equality statement follows from the scalar argument.
+\end{proof}
+
+\paragraph{Interpretation.}
+A positive residual certifies that every maximizing matrix has a missing active diagonal. The small-residual estimate is uniform near reducible or critical blocks. Numerical tolerances alone cannot certify an exact zero.
+
+\newpage
+\sect{Which survival vectors can occur?}
+There is a smaller feasibility test. For a proposed $x\in[0,1)^k$ put $A=\{i:x_i>0\}$, $O=A^c$ and $b_i=\pi_i[L(x_i)-r_i x_i]$. On $A$ write $P=\{b_i>0\}$ and $N=\{b_i<0\}$, using index-set notation.
+
+\begin{theorem}\label{t:flow}
+The vector $x$ is some $t(W)$ if and only if the following two tests pass.
+\begin{enumerate}
+\item Ship nonnegative amounts $F_{ij}$ from $i\in P$ to $j\in N$ only where $x_i<x_j$, exhausting supplies $b_i$ and meeting demands $-b_j$. For each incident index $k$ require
+\[
+ \sum_{ij:\,k\in\{i,j\}}\frac{F_{ij}}{x_j-x_i}\le q_k .
+\]
+\item On $O$ there exists a symmetric entrywise nonnegative matrix $Z$ with row sums $q_O$ and $\diag(\pi_O)-Z$ positive semidefinite.
+\end{enumerate}
+Empty tests are vacuous. At $x=t^*$ the second test holds automatically. There each supply type is below every demand type in $x$, so no ordering restrictions need be enumerated.
+\end{theorem}
+\begin{proof}
+Active and zero types cannot communicate. On $O$ the spectral criterion gives exactly the second requirement by symmetric conjugation. On $A$, subtract the row-sum term from $Wx=DL(x)$. Each pair $x_i<x_j$ carries directed flow $W_{ij}(x_j-x_i)$ from $i$ to $j$, with net outgoing amount $b_i$. This flow is acyclic. Decompose it into paths from positive to negative balances by adjoining a supersource and supersink and repeatedly extracting a path of positive flow. Replace each path by a single shipment between its ends. The new denominator is the sum of all increments on the path, so the cost at each end weakly decreases and intermediate costs disappear.
+
+Conversely use $W_{ij}=W_{ji}=F_{ij}/(x_j-x_i)$ on shipping pairs, and put leftover mass on the diagonal. This realizes $x$ on $A$ by its balances. Positivity ensures maximality there. Append $Z$. At $x=t^*$ the inactive row sums of $M$ are below one, so diagonal $Z$ works. For $i\in A$ and $z=r_i+c>1$,
+\[
+ b_i/\pi_i=\ln z-z+1+c-c/z.
+\]
+The function vanishes at one, starts with derivative $c>0$, is strictly concave and tends to $-\infty$. Hence its signs are ordered as claimed.
+\end{proof}
+
+\newpage
+\paragraph{Consequences for three types.}
+If $|A|\le3$, either every $b_i$ vanishes or one side of the shipping problem is a singleton. At $x=t^*$ the balances sum to zero. When $P=\{i\}$ the required shipments are simply $F_{ij}=-b_j$ for all $j\in N$. When $N=\{j\}$ use $F_{ij}=b_i$. Thus a list of scalar capacity comparisons completely characterizes attainment for three types, including the boundary. For general $k$ this remains a transportation problem with local costs. The criterion fixes $x$ first, so optimization over all $x$ is still nonlinear.
+
+\paragraph{A nonempty regime of strict feasibility.}
+Write $x=t^*$ and let $y_i=L(x_i)/r_i$. If $y_i$ is nondecreasing in $r_i$ on the active set, every matching of supplies and demands meets the capacity conditions strictly. Indeed for any shipping pair,
+\[
+ x_i<y_i\le y_j<x_j,\qquad b_i=q_i(y_i-x_i).
+\]
+Thus the total charge at $i$ is strictly smaller than $b_i/(y_i-x_i)=q_i$, and likewise at $j$. If there is no shipment, use only diagonals. For example, for every fixed $r\in(1,2\ln2)$ this applies to all sufficiently small perturbations of the constant row list $r$. At the constant list the common positive solution $t$ satisfies $t<1/2$ and $r+c=1/(1-t)$. For $c$ held fixed, the derivative of $\ln(r+c)/r$ in $r$ is $(1-2t)/r>0$ there. The claim follows by continuity of the scalar root and of this derivative.
+
+\paragraph{An obstruction.}
+Conversely $y_i=\sum_j W_{ij}x_j/q_i$ at equality. Thus Jensen gives $\sum_i q_i\phi(y_i)\le\sum_i q_i\phi(x_i)$ for every convex $\phi$. For constant $r>1$ with $2t-1>r(1-t)^2$, every sufficiently small nonconstant perturbation fails the variance test. Indeed the derivative of $y$ in $r$ at fixed $c$ is negative with magnitude strictly greater than $(1-t)^2$, the derivative of $x$. By continuity all pairwise distances between distinct $y_i$ are strictly larger than their counterparts for $x_i$ in this neighborhood. The weighted means agree, so this contradicts Jensen with $\phi(z)=z^2$.
+
+\newpage
+\sect{Both extrema at sufficiently separated row sums}\label{s:monge}
+Index the rows so $r_1<\cdots<r_k$. Lay consecutive intervals $I_i$ of lengths $q_i$ on $[0,Q]$, $Q=\sum_i q_i$. Define
+\[
+ W^-_{ij}=|I_i\cap(Q-I_j)|,\qquad W^+_{ij}=q_i\mathbf1_{\{i=j\}} .
+\]
+Here $Q-I_j$ denotes reflection. These are the oppositely sorted and identically sorted couplings of the two marginal measures.
+
+\begin{theorem}\label{t:monge}
+Suppose there is $\alpha\in(0,1)$ with $1-e^{-\alpha r_1}\ge\alpha$. Put $G=\min_i(e^{\alpha r_i}-r_i)$. If $G>0$ and
+\[
+ \alpha r_{i+1}-r_i>\ln(1+r_{i+1}/G)\qquad(1\le i<k),
+\]
+then $W^-$ uniquely maximizes $S$ and $W^+$ uniquely minimizes it. In particular these conclusions hold under every sufficiently large common scaling of any fixed strictly increasing positive row list.
+\end{theorem}
+\begin{proof}
+For every feasible $W$, $\alpha\mathbf1$ is a subsolution. Thus $e^{-r_i}\le 1-t_i\le e^{-\alpha r_i}$. From the adjoint equation $h_i=(1-t_i)(1+(M h)_i)$ a maximum coordinate gives $\max h_i\le1/G$. Consequently
+\[
+ e^{-r_i}\le h_i\le e^{-\alpha r_i}(1+r_i/G).
+\]
+Our conditions ensure strictly increasing $t$ and strictly decreasing $h$, simultaneously for every $W$.
+
+For a symmetric direction the linear functional in~\eqref{eq:deriv} has cost $C_{ij}=(h_i t_j+h_j t_i)/2$. Its cross-difference $C_{ij}+C_{kl}-C_{il}-C_{kj}$ is strictly negative whenever $i<k$, $j<l$. Therefore no maximizing coupling for this linear functional can give positive mass to both $(i,j)$ and $(k,l)$, by exchanging their common mass. This forces the oppositely sorted coupling, since for prefix masses $u,v$ their overlap must be $\max(0,u+v-Q)$. Similarly a minimizing coupling has prefix overlap $\min(u,v)$. Both are symmetric. At any global extremum the first variation towards every feasible coupling has the required sign, hence that extremum solves this linear problem. Finally under common scaling take fixed $\alpha<1$ so close to one that $\alpha r_{i+1}>r_i$ for each original pair. The left sides grow linearly and $G$ grows exponentially.
+\end{proof}
+
+\input{faces}
+\input{refinement}
+\input{law}
+\begin{thebibliography}{9}
+\bibitem{bbb} A. Bizzotto, F. Ball and T. Britton.
+\href{https://arxiv.org/abs/2602.23885v2}{Bounds on $R_0$ and final epidemic size when the next-generation matrix $M$ is only partially known}. arXiv:2602.23885v2, 2026. See pp.~8 and 13.
+\end{thebibliography}
+\end{document}

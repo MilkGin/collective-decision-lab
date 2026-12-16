@@ -1,0 +1,59 @@
+{
+  "clipping": {
+    "both_at_one_site": 43899,
+    "cases": 55248,
+    "discarded_spine_seeds": 29229,
+    "shortened": 7935
+  },
+  "cycles": [
+    {
+      "graphs": 1,
+      "max_per_pair": 2,
+      "n": 3,
+      "oriented_simple_paths": 12,
+      "q": 1
+    },
+    {
+      "graphs": 15,
+      "max_per_pair": 2,
+      "n": 4,
+      "oriented_simple_paths": 336,
+      "q": 1
+    },
+    {
+      "graphs": 222,
+      "max_per_pair": 2,
+      "n": 5,
+      "oriented_simple_paths": 7980,
+      "q": 1
+    },
+    {
+      "graphs": 3660,
+      "max_per_pair": 2,
+      "n": 6,
+      "oriented_simple_paths": 192600,
+      "q": 1
+    },
+    {
+      "graphs": 6,
+      "max_per_pair": 4,
+      "n": 4,
+      "oriented_simple_paths": 228,
+      "q": 2
+    },
+    {
+      "graphs": 205,
+      "max_per_pair": 4,
+      "n": 5,
+      "oriented_simple_paths": 12420,
+      "q": 2
+    },
+    {
+      "graphs": 5700,
+      "max_per_pair": 4,
+      "n": 6,
+      "oriented_simple_paths": 503160,
+      "q": 2
+    }
+  ]
+}

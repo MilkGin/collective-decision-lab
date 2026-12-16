@@ -1,0 +1,175 @@
+\newpage
+\sect{Sharp continuity bounds for survival}\label{s:cut}
+Let $\kappa$ be any nonnegative symmetric integrable kernel on the unit square with Lebesgue measure. A particle of type $x$ has children given by a Poisson process of intensity $\kappa(x,y)\,dy$, independently at different particles. The initial type is uniform. Denote by $t_\kappa(x)$ the survival probability from type $x$, by $T(\kappa)=\int t_\kappa$ its mean and by $N_\kappa$ the total progeny including the initial particle. Finite row integrals almost everywhere suffice, since all generations then have finite size almost surely. We use the branching formulation of \cite{bjr}. Write $\kappa f(x)=\int\kappa(x,y)f(y)\,dy$ and set
+\[
+ \|W\|_{\square}=\sup_{A,B}\left|\int_{A\times B}W\right|,
+\]
+where $A,B$ are measurable. The same bound applies to $|\int f Wg|$ whenever $0\le f,g\le1$, by integration over their level sets.
+
+Qualitative continuity of $T$ in the cut metric is Theorem 1.9 of \cite{brcut}. Here we give a direct quantitative bound, uniform up to criticality, with two different optimal exponents. The scalar estimates also hold with cut distance, by taking the infimum over measure-preserving rearrangements of the types.
+
+\begin{theorem}\label{t:cut}
+For kernels $K,L$ as above and $\epsilon=\|L-K\|_{\square}$,
+\[
+ \int (t_L-t_K)_+^3\le 2\epsilon,\qquad
+ |T(L)-T(K)|\le (2\epsilon)^{1/3}.
+\]
+If $K\le R$ almost everywhere, then
+\[
+ \int(t_L-t_K)_+\le 2\epsilon+\sqrt{32R\epsilon}.
+\]
+In particular, uniformly bounded kernels admit a scalar H\"older bound with exponent $1/2$. Neither scalar exponent can be increased, even with two types. Moreover, for every integer $k\ge1$,
+\[
+ \sup_K \Pr(k\le N_K<\infty)\le
+ \frac{\sqrt{2/k}}{1-e^{-1}} .
+\]
+\end{theorem}
+\begin{proof}
+Mark each particle independently with probability $1-e^{-a}$, $a>0$. Let $s=s_a(K)$ be the probability, conditional on the starting type, of at least one mark anywhere. Conditioning on the first generation gives
+\[
+ F(s)=Ks+a,\qquad F(v)=-\ln(1-v).
+\]
+Here $1-e^{-a}\le s<1$ almost everywhere. As $a\downarrow0$, $s_a(K)\downarrow t_K$, since an infinite family is marked almost surely and a finite one has vanishing probability of a mark.
+
+\newpage
+\emph{Energy inequality.}
+For $0\le v\le1-s$ the weighted arithmetic-geometric mean inequality and symmetry give
+\begin{equation}\label{eq:cutenergy}
+ \langle v,Kv\rangle
+ \le \int v^2\frac{Ks}{s}
+ \le \int\frac{v^2}{1-s}.
+\end{equation}
+Indeed $2v(x)v(y)\le v(x)^2s(y)/s(x)+v(y)^2s(x)/s(y)$, and $Ks\le F(s)\le s/(1-s)$. All terms are integrable since $v\le1-s$. This estimate does not require a bounded operator on $L^2$.
+
+Take $b\ge a$, $t=s_b(L)$, $u=(t-s)_+$ and $e=(L-K)t$. On $\{u>0\}$, $F''\ge1$ and nonnegativity of $K$ imply
+\[
+ \frac{u}{1-s}+\frac{u^2}{2}
+   \le F(t)-F(s)\le Ku+e+(b-a).
+\]
+Multiplication by $u$ and integration cancel the linear terms by~\eqref{eq:cutenergy}, yielding
+\begin{equation}\label{eq:cutcubic}
+ \frac12\int u^3\le \int u e+(b-a)\int u\le\epsilon+(b-a)\int u.
+\end{equation}
+Set $b=a$ and send $a\downarrow0$ by bounded convergence. Jensen's inequality and interchange of $K,L$ give the scalar bound.
+
+\paragraph{A bounded reference kernel.}
+Keep $b=a$ and suppose $K\le R$. Put $m=\int u$, $v=\min(u,Rm)$ and $w=u-v$. The pointwise inequality gives $u\le Rm+e_+$, hence
+\[
+ \int w\le\int e_+=\int\mathbf{1}_{\{e>0\}}(L-K)t\le\epsilon .
+\]
+If $Rm=0$ this already suffices. Otherwise replace $u$ on the left of the pointwise inequality by $v$, multiply by $v$ and integrate, again using~\eqref{eq:cutenergy}. Thus
+\[
+ \tfrac12\Big(\int v\Big)^3\le \int v e+\langle v,Kw\rangle
+ \le Rm\epsilon+R\Big(\int v\Big)\Big(\int w\Big)
+ \le 2Rm\epsilon .
+\]
+The first term uses the cut norm with test $v/(Rm)$. If $m\ge2\epsilon$ then $\int v\ge m/2$, giving $m^2\le32R\epsilon$ for $m>0$. The complementary case gives the other term of the bound. Pass to the limit as before.
+
+\paragraph{Progeny tail.}
+In~\eqref{eq:cutcubic} take $L=K$, fix $b>0$ and let $a\downarrow0$. Jensen gives $\int(s_b(K)-t_K)\le\sqrt{2b}$. This integral equals $\E[(1-e^{-bN_K})\mathbf{1}_{\{N_K<\infty\}}]$. Taking $b=1/k$ gives the claimed uniform estimate.
+
+\newpage
+\emph{Sharpness for integrable kernels.}
+For a finite type law $\pi$ write $A_{ij}=\kappa_{ij}\pi_j$ for the mean offspring matrix, so $\pi_iA_{ij}=\pi_jA_{ji}$. Take $0<z\le1/2$ and set
+\[
+ \pi=\frac{(1,z^3)}{1+z^3},\qquad
+ A=\begin{pmatrix}1-z&z^2\\1/z&0\end{pmatrix},
+ \qquad B=A+\begin{pmatrix}0&0\\0&2\end{pmatrix}.
+\]
+Both matrices obey the balance condition, defining symmetric kernels $K,L$. The vector $(z,1)$ is a positive right eigenvector of $A$ with eigenvalue one. Multiplying its entries by $\pi_i$ gives a positive left eigenvector. Thus $F(t_K)=A t_K$ forces $t_K=0$ by $F(v)>v$ for $v>0$. For $y=(z/3,1/2)$ we have
+\[
+ (By)_1=z/3+z^2/6\ge F(z/3),\qquad (By)_2=4/3>\ln 2.
+\]
+The first bound uses $F(v)-v\le v^2/[2(1-v)]$. Hence $y\le1-e^{-By}$ componentwise. Iteration of the survival map from the all-ones vector decreases to survival by considering successive generations, so $t_L\ge y$. In particular
+\[
+ T(L)-T(K)\ge \frac{z}{3(1+z^3)},\qquad
+ \|L-K\|_{\square}=\frac{2z^3}{1+z^3}.
+\]
+The mean intensities remain bounded. No uniform exponent larger than $1/3$ holds on this class.
+
+\paragraph{Sharpness for bounded kernels.}
+Take equal masses and mean matrices
+\[
+ A=\begin{pmatrix}1&0\\0&2\end{pmatrix},\qquad
+ B=\begin{pmatrix}1&h\\h&2\end{pmatrix},\qquad 0<h\le1 .
+\]
+The kernels are bounded by four and their cut norm difference is $h$. The first type has zero survival under $A$. Under $B$, $y=(\sqrt h/2,1/2)$ satisfies $F(y)\le By$ by the same scalar estimate. The second type cannot lose survival when entries increase. Thus $T(L)-T(K)\ge\sqrt h/4$. Both examples have $L\ge K$, so the integral difference already forces the same cut distance under arbitrary rearrangements.
+\end{proof}
+
+\noindent In particular a small cut perturbation can create a comparatively large survival probability, even though no change to the mean kernel on the majority block is needed in the first example.
+
+\newpage
+\sect{Joint limits of order, degree budget and retention}\label{s:sim}
+For $\lambda>0$ and $0\le c\le1$ define
+\[
+ \Psi(\lambda,c)=\sup_{\kappa}\left\{T(\kappa):
+       \iint\kappa\le\lambda,\quad \kappa\le\lambda/c\right\}.
+\]
+Here $\kappa$ ranges over nonnegative symmetric integrable kernels and the pointwise cap is omitted at $c=0$. For $c=1$ the constant kernel $\lambda$ dominates every competitor and is optimal. A positive $c$ imposes the simple-graph constraint in the following simultaneous limit.
+
+\begin{theorem}\label{t:sim}
+Suppose $d_n\to\infty$, $d_n/n\to c\in[0,1]$, $0<p_n<1$ and $d_np_n\to\lambda\in(0,\infty)$. For each $n$ allow all deterministic connected simple graphs $G$ with $n$ vertices and at most $nd_n/2$ edges. Let $L_1$ denote the largest component order after independent retention with probability $p_n$. Then
+\[
+ \lim_{n\to\infty}\max_G \E_{p_n}[L_1/n]=\Psi(\lambda,c),
+ \qquad
+ \lim_{n\to\infty}\max_G \E_{p_n}[(L_1/n-\Psi(\lambda,c))_+]=0.
+\]
+Consequently every sequence attaining the limiting optimum in expectation converges to it in $L^1$.
+\end{theorem}
+
+Theorem 1.2 of \cite{brcut} treats cut-convergent arrays, with convergence of the giant fraction to survival for irreducible limits. In this optimization problem the graph may change arbitrarily with $n$. In particular when $c=0$ we will use no cut compactness. Reducible kernels are allowed in the formula, with a separate connection step in the lower bound.
+
+\begin{proof}
+\emph{A finite upper estimate.}
+Write $p=p_n$, $d=d_n$, $\beta=-\ln(1-p)$, and divide the unit interval into $n$ equal parts. Give each edge of $G$ kernel value $n\beta$ in both orientations, and use zero elsewhere, defining $K_G$. The integral is at most $d\beta$. Explore the retained component of a uniform vertex in breadth-first order. From a processed vertex $i$, the branching process has an independent Poisson number of children of mean $\beta$ of each neighboring type $j$. For each as yet undiscovered neighbor, the event of at least one such child has probability $p$. Use this event to test the edge, keeping only one child and discarding repeated discoveries. All tests are fresh since the edges to undiscovered sites have never been exposed from the current vertex or their other endpoints. Complete discarded subtrees independently. Thus the component order is dominated by total progeny.
+
+\newpage
+Let $S_k$ count sites in retained components of size at least $k$. By Theorem~\ref{t:cut},
+\[
+ \frac{\E S_k}{n}\le\Pr(N_{K_G}\ge k)
+ \le T(K_G)+\frac{\sqrt{2/k}}{1-e^{-1}}.
+\]
+Set $b_n=\min\{1,\lambda/(d\beta),\lambda/(cn\beta)\}$, dropping the last entry when $c=0$. Then $b_n\to1$ and $b_nK_G$ is feasible for $\Psi$. Thus
+\[
+ T(K_G)\le \Psi(\lambda,c)+[2(1-b_n)d\beta]^{1/3}.
+\]
+Changing one edge affects $S_k$ by at most $2k$. The conditional expectation martingale exposing edges one at a time has conditional increment variances at most $4k^2p(1-p)$ by coupling all remaining edges identically. Since $L_1\le S_k+k$, uniformly in $G$,
+\[
+ \begin{aligned}
+ \E[(L_1/n-\Psi(\lambda,c))_+]
+ &\le [2(1-b_n)d\beta]^{1/3}+\frac{\sqrt{2/k}}{1-e^{-1}}\\
+ &\quad+\frac{k}{n}+k\sqrt{2dp(1-p)/n}.
+ \end{aligned}
+\]
+Choose $k=\lceil n^{1/3}\rceil$ to prove the second limit.
+
+\paragraph{Realizing a prescribed kernel.}
+Fix $\xi>0$. Choose a kernel within $\xi$ of the supremum. Averaging on products of cells of a common dyadic partition preserves the mean and the cap and converges in $L^1$, by density of dyadic step functions and contractivity of averaging. Thus by Theorem~\ref{t:cut} we can choose a bounded finite-type kernel $W$ whose survival is within $2\xi$ of $\Psi$. Multiplying by a factor slightly below one gives $W_0$ with survival at least $\Psi-3\xi$. We may now choose a constant $\eta>0$ such that
+\[
+ \iint W_0+\eta<\lambda,\qquad
+ \max W_0+\eta<\lambda/c\quad\text{if } c>0 .
+\]
+Use deterministic type counts $n_i$ with $n_i/n\to\pi_i$, the partition masses. Independently include each unordered pair of distinct sites of types $i,j$ in a ground graph with probability
+\[
+ q_{ij}=\frac{1-(1-(W_0)_{ij}/n)(1-\eta/n)}{p_n}.
+\]
+These probabilities belong to $[0,1]$ for large $n$, since $np_n\to\lambda/c$ if $c>0$ and $np_n\to\infty$ otherwise.
+
+\newpage
+The expected ground edge count is $n(\iint W_0+\eta+o(1))/(2p_n)$, below $nd_n/2$ by a fixed positive fraction for large $n$. The variance is at most the mean. Consequently with probability tending to one there is room to add a spanning path, which costs at most $n-1=o(nd_n)$ further edges. Use only absent edges in doing so. This ensures connectedness without lowering the retained largest component under the natural coupling.
+
+Before adding that path, averaging over the ground graph and retention gives exactly the law of the union of two independent layers with respective pair probabilities $(W_0)_{ij}/n$ and $\eta/n$. In the first layer let $S_k^0$ count sites in components of size at least a fixed $k$. Then
+\[
+ \lim_{n\to\infty} \E S_k^0/n=\Pr(N_{W_0}\ge k)\ge T(W_0).
+\]
+Indeed the search from a uniform site stops on extinction or discovery of $k$ vertices. Before stopping, an exposed type $i$ site has independent binomial counts of new type $j$ neighbors with $n_j-O(k)$ trials and probabilities $(W_0)_{ij}/n$. These converge uniformly over the possible histories to independent Poisson counts of means $\pi_j(W_0)_{ij}$. Truncate counts when the search reaches $k$. There are only finitely many type histories and at most $k$ exposures, proving the limit.
+
+\paragraph{Connecting large pieces.}
+Fix $\varepsilon>0$. Choose $k$ so large that $(\ln 2)/k<\eta\varepsilon^2$. There are at most $n/k$ first-layer components counted by $S_k^0$. Conditional on this layer, the probability that some split of these components into two groups of at least $\varepsilon n$ sites each has no second-layer edge across it is at most
+\[
+ 2^{n/k}e^{-\eta\varepsilon^2 n}=o(1).
+\]
+In the absence of such a split, $L_1\ge S_k^0-3\varepsilon n$. Indeed if $S_k^0\ge3\varepsilon n$, group the counted components by their final components. Any group of at least $\varepsilon n$ must contain all but fewer than $\varepsilon n$ counted sites. If no such group exists, greedily accumulate groups to a size in $[\varepsilon n,2\varepsilon n)$, obtaining a forbidden split.
+
+Hence the expected retained fraction is at least $\Psi-3\xi-3\varepsilon-o(1)$. Discarding ground graphs without room for the path costs $o(1)$ because the fraction is at most one. Averaging the conditional expectations selects a deterministic feasible graph for each sufficiently large $n$. Let $\xi,\varepsilon\downarrow0$. This proves the first limit. The $L^1$ claim follows by applying $|u|=2u_+-u$ to the centered fraction.
+\end{proof}

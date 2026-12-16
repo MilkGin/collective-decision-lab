@@ -1,0 +1,54 @@
+{
+  "terminal-group": {
+    "fixed": {},
+    "item": "x",
+    "input": {"x0": "x", "gap": "1/2-x"},
+    "start": {"P": "1", "E": "0"},
+    "step": {"P": "P*(1+x)/2", "E": "E*(1+x)/2+P*x/2"},
+    "invariants": {
+      "p": ["P", "1", "p*(1+x0)/2"],
+      "e": ["E", "0", "(e*(1+x0)+p*x0)/2"],
+      "spare": ["1-P-E", "0", "(1+x0)*spare/2+x0*(spare+e)/2+gap"]
+    }
+  },
+  "cavity": {
+    "fixed": {"B0": "B", "B1": "1-B"},
+    "item": "w",
+    "input": {"w0": "w", "w1": "1-w"},
+    "start": {"P": "B", "W": "0", "R": "0", "Y": "1", "M": "1"},
+    "step": {
+      "P": "P*(1-w/2)", "W": "W*(1-w/2)+P*(1-w)/4",
+      "R": "R+w", "Y": "Y*(1-w)", "M": "M*(1-w/4)"
+    },
+    "invariants": {
+      "p": ["P", "B0", "p*(1+w1)/2"],
+      "loss": ["B-P", "0", "loss+p*w0/2"],
+      "credit": ["W", "0", "credit*(1+w1)/2+p*w1/4"],
+      "sumw": ["R", "0", "sumw+w0"],
+      "miss": ["Y", "1", "miss*w1"],
+      "mass": ["1-Y*(1+R)", "0", "mass+miss*w0*(sumw+w0)"],
+      "spread": ["R/2-B+P", "0", "spread+w0*(B1+loss)/2"],
+      "factor": ["M", "1", "factor*(3+w1)/4"],
+      "split": ["1+P-(1+B)*M", "0", "(3+w1)*split/4+w0*(B1+loss)/4"]
+    }
+  },
+  "incidence": {
+    "fixed": {},
+    "item": "x",
+    "input": {"bounded": "1-x"},
+    "start": {"d": "0", "e": "0"},
+    "step": {"d": "d+1", "e": "e+x"},
+    "invariants": {"unused": ["d-e", "0", "unused+bounded"]}
+  },
+  "natural-exponent": {
+    "fixed": {},
+    "item": "unused",
+    "input": {},
+    "start": {"n": "0", "Z": "1"},
+    "step": {"n": "n+1", "Z": "4*Z"},
+    "invariants": {
+      "lower": ["n", "0", "lower+1"],
+      "growth": ["Z-1-n", "0", "4*growth+3*lower+2"]
+    }
+  }
+}

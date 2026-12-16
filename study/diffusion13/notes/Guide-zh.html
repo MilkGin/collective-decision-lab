@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><title>第 13 号问题 | 论文导读与证明复核</title><style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#162f42;--soft:#486172;--line:#cfdbdb;--teal:#00685f;--tint:#ebf5f1;--warm:#994819}
+body{font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif;font-size:14.45px;font-weight:400;color:var(--ink);margin:0;background:#edf1f1;line-height:1.63;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-numeric:tabular-nums}
+.page{position:relative;width:210mm;min-height:297mm;background:white;break-after:page;padding:20mm 17mm 18mm;margin:10mm auto;box-shadow:0 3px 14px #14344b12}
+.page:last-child{break-after:auto}
+header,footer{position:absolute;left:17mm;right:17mm;height:8mm;font:600 11px 'DejaVu Sans',sans-serif;color:var(--soft);letter-spacing:1px;display:flex;justify-content:space-between;align-items:center}
+header{top:8.4mm;border-bottom:1px solid var(--line)}
+footer{bottom:7mm;border-top:1px solid var(--line)}
+header b{color:var(--teal)}
+h1,h2,h3,p,figure{margin:0}
+h1{font-family:'Noto Serif CJK SC','SimSun',serif;font-size:30px;letter-spacing:-.5px;line-height:1.36;margin:6px 0 13px}
+h2{font:700 18px/1.42 'Noto Sans CJK SC','Microsoft YaHei',sans-serif;margin:18px 0 6px;letter-spacing:-.25px}
+h3{font:700 15.5px/1.45 'Noto Sans CJK SC',sans-serif;color:var(--teal);margin:13px 0 5px}
+p{margin-bottom:8px;text-align:justify;line-break:strict}
+span.eyebrow{font-size:12.7px;letter-spacing:.6px;font-weight:700;color:var(--teal)}
+a{color:var(--teal);text-decoration:none;border-bottom:.8px solid #a0c7bb}
+b,strong{font-weight:700}
+.lead{font-size:16.2px;line-height:1.69;margin:4px 0 12px}
+.small{color:var(--soft);font-size:12.6px;line-height:1.62}
+.note{border-left:3px solid var(--teal);background:var(--tint);padding:11px 15px;margin:11px 0 13px}
+.note p:last-child,.sub p:last-child{margin:0}
+.warn{background:#fdf5ec;border-left-color:#b86127}
+.warn b{color:var(--warm)}
+table{border-collapse:collapse;width:100%;margin:8px 0 12px;line-height:1.55;font-size:13.7px}
+td,th{text-align:left;padding:7px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:#19394c;color:white;font-weight:600;white-space:nowrap}
+tr:nth-child(even) td{background:#f6f9f8}
+td:first-child{font-weight:bold;color:var(--teal);white-space:nowrap}
+.tight td,.tight th{padding:5.6px 7px}
+.nums td:not(:first-child),.nums th:not(:first-child){text-align:center}
+.math{font-family:'DejaVu Serif','Cambria Math',serif;font-size:.99em;letter-spacing:-.2px}
+sub,sup{line-height:0}
+.eq{margin:9px 0;text-align:center;line-height:1.6;font-size:17px;font-family:'DejaVu Serif','Cambria Math',serif}
+.eq.large{font-size:21px;color:var(--teal);font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:9px 0}
+.sub{padding:10px 13px;background:#f1f5f6;font-size:13.6px;line-height:1.56}
+.sub b{color:var(--teal)}
+.row{display:flex;align-items:baseline;gap:10px;margin-bottom:9px}
+.row b{flex:0 0 74px;color:var(--teal)}
+hr{border:none;border-top:1px solid var(--line);margin:13px 0}
+.compact{font-size:14px;line-height:1.57}
+.compact p{margin-bottom:6px}
+.compact h2{margin-top:13px}
+.compact h3{margin-top:10px}
+.compact .note{padding:9px 13px}
+.s{font-family:'DejaVu Sans Mono',monospace;font-size:.89em}
+figure{margin:8px 0}
+svg{display:block;max-width:100%}
+@media print{body{background:white}.page{box-shadow:none;margin:0}}
+
+body{font-size:15px;line-height:1.68}
+p{margin:0 0 9px}
+h1{margin:6px 0 13px;font-size:30px;letter-spacing:-.3px}
+h2{font-size:18.2px;margin:19px 0 7px}
+.eq{font-family:'DejaVu Serif',serif;font-size:18px}
+h3{margin:15px 0 7px}
+.note{padding:12px 15px}
+header,footer{font-size:11.3px}
+.page{padding:23mm 18mm 18mm}
+header,footer{left:18mm;right:18mm}
+footer{font-weight:400;letter-spacing:0}
+.small{font-size:13.4px}
+table{font-size:14.3px}
+td,th{padding:7px 9px}
+em{font-style:normal;color:var(--teal);font-weight:bold}
+</style><body><section class="page"><header><b>COLLECTIVE DECISION LAB</b><span>PROBLEM 13　 /　 THEOREM 9</span></header>
+<div class="content">
+<span class="eyebrow">13B　 /　 固定误差下的精确首项</span>
+<h1>树能分多少叉，决定要多传多少位</h1>
+<p class="lead">先读英文稿第 10 至 11 页的定理 9。它回答一个具体问题。如果种子位置保密，决策者要等到以后才知道截止时间和成本，现在最少还得告诉他多少信息？</p>
+<p>每条边独立地以概率 <i>p</i> 开通一次，此后保持原状。种子从第 0 步开始沿开边扩散。双方已知整棵树和各类带标记局部邻域的出现次数，半径 <i>r</i> 固定且至少为 1。批准的收益是截止时的期望覆盖比例减去成本，拒绝的收益为零。容许损失 ε 是相对于了解布局后的最佳决策而言。</p>
+<div class="note"><b>固定任意 ε &gt; 0，最大度上限 Δ 不断增大时</b>
+<div class="eq">B = (⌈p / (2ε)⌉ − 1) log₂ ln Δ + O(1).</div>
+<p>这里 B 取所有合规树、所有公共摘要中的最坏值。若 ε ≥ p/2，则每棵树都只需 <b>0 位</b>。若 0 &lt; ε &lt; p/2，通信量随 Δ 无界增长。去掉度数限制就相当于取 Δ = N − 1。</p></div>
+<h2>为什么系数会逐级跳变</h2>
+<p>如果两种布局在某个期限的覆盖率差超过 2ε，把成本定在两者中点，它们就不能共用一条消息。反过来，每个期限上只要极差都不超过 2ε，按中点决策就足够。</p>
+<p>树上每个新增激活都要用一条不同的开边，所以期望覆盖比例总共最多增加 <i>p</i>。按 2ε 分档，最多需要记录 ⌈<i>p</i> / (2ε)⌉ − 1 个越档时刻。论文再用多组带长臂的星形树，把这些时刻独立编码，从而证明这个系数确实必要。</p>
+<table class="tight"><tr><th>开边率</th><th>容许损失</th><th>首项系数</th><th>核查重点</th></tr>
+<tr><td>1/2</td><td>1/4</td><td>0</td><td>正好达到零通信的界线。</td></tr>
+<tr><td>1/2</td><td>1/8</td><td>1</td><td>两次严格超过 1/4 的增加无法同时发生。</td></tr>
+<tr><td>1/2</td><td>1/16</td><td>3</td><td>四次严格超过 1/8 的增加会超出总量。</td></tr>
+<tr><td>1/2</td><td>略低于 1/16</td><td>4</td><td>刚跨过临界值，第四个时刻变得可用。</td></tr></table>
+<p><em>如果希望一位消息都不传</em>　固定 0 &lt; ε &lt; p/2 时，最坏情形下需要把公共摘要的观察半径增至 Θ(ln Δ) 跳。这是定理 9 的第二个结论。</p><p class="small">这是一条渐近定理。系数 3 不表示只需发 3 位。常数项依赖开边率、误差和观察半径，不能将公式直接当作有限网络的比特报价。</p>
+</div><footer><span>内部讨论稿　 /　 2026 年 12 月 14 日</span><span>01　 /　 03</span></footer></section><section class="page"><header><b>COLLECTIVE DECISION LAB</b><span>PROBLEM 13　 /　 THEOREM 4</span></header>
+<div class="content">
+<span class="eyebrow">13A　 /　 改变允许放置种子的位置</span>
+<h1>同一把梳子，信息量能从平方根升到线性</h1>
+<p class="lead">把 <i>n</i> 个点连成一条脊柱，每个点再挂一片叶。脊柱可以任意播种，另外最多允许 <i>k</i> 片叶成为种子，整棵树共 2<i>n</i> 个点。对所有布局都要求完全正确时，最坏附加位数为</p>
+<div class="eq large">Θ(√n + k ln(1 + n/k)).</div>
+<p>约定 <i>k</i> = 0 时第二项为零。叶片预算达到 √<i>n</i> / ln <i>n</i> 的量级时，两项开始相当。若允许固定比例的叶片成为种子，就达到线性量级。完整证明见英文稿第 13 至 14 页。</p>
+<h2>一个能手算的反例</h2>
+<p>下图绿色实心点是种子。取 <i>p</i> = 1/2。两种布局的一跳直方图、脊柱间隔长度的多重集、叶片种子所在位置都相同。只把脊柱上的一个种子从第 5 位挪到第 4 位，结果已经不同。</p>
+<figure><svg width="650" height="159" viewBox="0 0 650 159" xmlns="http://www.w3.org/2000/svg" aria-label="两个一跳统计相同的十六节点梳状树布局。"><text x="3" y="40" fill="#142f42" font-size="18" font-weight="bold">A</text><path d="M57 50h413" stroke="#516778" stroke-width="2"/><path d="M57 50v-29" stroke="#516778" stroke-width="1.7"/><circle cx="57" cy="50" r="6.4" fill="#00685f" stroke="#00685f" stroke-width="1.7"/><circle cx="57" cy="21" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><text x="57" y="73" text-anchor="middle" font-size="12" fill="#536c7a">1</text><path d="M116 50v-29" stroke="#516778" stroke-width="1.7"/><circle cx="116" cy="50" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><circle cx="116" cy="21" r="6.4" fill="#00685f" stroke="#00685f" stroke-width="1.7"/><text x="116" y="73" text-anchor="middle" font-size="12" fill="#536c7a">2</text><path d="M175 50v-29" stroke="#516778" stroke-width="1.7"/><circle cx="175" cy="50" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><circle cx="175" cy="21" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><text x="175" y="73" text-anchor="middle" font-size="12" fill="#536c7a">3</text><path d="M234 50v-29" stroke="#516778" stroke-width="1.7"/><circle cx="234" cy="50" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><circle cx="234" cy="21" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><text x="234" y="73" text-anchor="middle" font-size="12" fill="#536c7a">4</text><path d="M293 50v-29" stroke="#516778" stroke-width="1.7"/><circle cx="293" cy="50" r="6.4" fill="#00685f" stroke="#00685f" stroke-width="1.7"/><circle cx="293" cy="21" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><text x="293" y="73" text-anchor="middle" font-size="12" fill="#536c7a">5</text><path d="M352 50v-29" stroke="#516778" stroke-width="1.7"/><circle cx="352" cy="50" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><circle cx="352" cy="21" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><text x="352" y="73" text-anchor="middle" font-size="12" fill="#536c7a">6</text><path d="M411 50v-29" stroke="#516778" stroke-width="1.7"/><circle cx="411" cy="50" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><circle cx="411" cy="21" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><text x="411" y="73" text-anchor="middle" font-size="12" fill="#536c7a">7</text><path d="M470 50v-29" stroke="#516778" stroke-width="1.7"/><circle cx="470" cy="50" r="6.4" fill="#00685f" stroke="#00685f" stroke-width="1.7"/><circle cx="470" cy="21" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><text x="470" y="73" text-anchor="middle" font-size="12" fill="#536c7a">8</text><text x="535" y="30" fill="#536c7a" font-size="12">第 2 步覆盖率</text><text x="531" y="57" font-size="21" font-family="DejaVu Serif" fill="#00685f">297/512</text><text x="3" y="117" fill="#142f42" font-size="18" font-weight="bold">B</text><path d="M57 127h413" stroke="#516778" stroke-width="2"/><path d="M57 127v-29" stroke="#516778" stroke-width="1.7"/><circle cx="57" cy="127" r="6.4" fill="#00685f" stroke="#00685f" stroke-width="1.7"/><circle cx="57" cy="98" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><text x="57" y="150" text-anchor="middle" font-size="12" fill="#536c7a">1</text><path d="M116 127v-29" stroke="#516778" stroke-width="1.7"/><circle cx="116" cy="127" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><circle cx="116" cy="98" r="6.4" fill="#00685f" stroke="#00685f" stroke-width="1.7"/><text x="116" y="150" text-anchor="middle" font-size="12" fill="#536c7a">2</text><path d="M175 127v-29" stroke="#516778" stroke-width="1.7"/><circle cx="175" cy="127" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><circle cx="175" cy="98" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><text x="175" y="150" text-anchor="middle" font-size="12" fill="#536c7a">3</text><path d="M234 127v-29" stroke="#516778" stroke-width="1.7"/><circle cx="234" cy="127" r="6.4" fill="#00685f" stroke="#00685f" stroke-width="1.7"/><circle cx="234" cy="98" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><text x="234" y="150" text-anchor="middle" font-size="12" fill="#536c7a">4</text><path d="M293 127v-29" stroke="#516778" stroke-width="1.7"/><circle cx="293" cy="127" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><circle cx="293" cy="98" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><text x="293" y="150" text-anchor="middle" font-size="12" fill="#536c7a">5</text><path d="M352 127v-29" stroke="#516778" stroke-width="1.7"/><circle cx="352" cy="127" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><circle cx="352" cy="98" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><text x="352" y="150" text-anchor="middle" font-size="12" fill="#536c7a">6</text><path d="M411 127v-29" stroke="#516778" stroke-width="1.7"/><circle cx="411" cy="127" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><circle cx="411" cy="98" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><text x="411" y="150" text-anchor="middle" font-size="12" fill="#536c7a">7</text><path d="M470 127v-29" stroke="#516778" stroke-width="1.7"/><circle cx="470" cy="127" r="6.4" fill="#00685f" stroke="#00685f" stroke-width="1.7"/><circle cx="470" cy="98" r="6.4" fill="#ffffff" stroke="#567280" stroke-width="1.7"/><text x="470" y="150" text-anchor="middle" font-size="12" fill="#536c7a">8</text><text x="535" y="107" fill="#536c7a" font-size="12">第 2 步覆盖率</text><text x="531" y="134" font-size="21" font-family="DejaVu Serif" fill="#00685f">294/512</text></svg></figure>
+<p>差值为 3/512。取成本 591/1024，两边的最优决策相反。若要保证损失小于 3/1024，就必须区分它们。稿中给出的可行编码会额外记录叶片种子两侧最近的脊柱种子。下界则只在左半段的叶片播种，依次读出右半段最后几次激活的期望增量，就能从远到近反推出种子位置。</p>
+<h2>允许误差以后，解码为何更难</h2>
+<p>零误差证明可以利用非常微弱的末期激活信号。允许误差后，这种信号可能被忽略。第 9 节把排列写进多段梳子，每个排列做两个版本，第二个版本只把辅助标记平移一格。将两版的激活增量之差再作比较，较早位置产生的干扰项恰好消失。由此得到同时含有 <i>n</i>、<i>k</i> 和 ε 的匹配界，详见公式 (6) 和 (27)。</p>
+<div class="note"><p><b>一个可检验的推论</b>　令 L = ln(1/ε)，取 <i>n</i> ≈ L³。没有叶片种子时，消息长度为 Θ(L ln L)。只需允许约 L² / ln L 片叶成为种子，消息长度就能达到 Θ(L²)。此时允许播种的叶片比例仍趋于零。</p></div>
+</div><footer><span>内部讨论稿　 /　 2026 年 12 月 14 日</span><span>02　 /　 03</span></footer></section><section class="page"><header><b>COLLECTIVE DECISION LAB</b><span>PROBLEM 13　 /　 CHECKS AND LIMITS</span></header>
+<div class="content">
+<span class="eyebrow">论文复核　 /　 证据与适用条件</span>
+<h1>哪些地方最值得请导师先检查</h1>
+<p class="lead">我会先核查定理 9 的整数临界点，再核查引理 13 的平移恒等式。前者便于在组会上从头讲完，后者承担了梳状树正误差下界中最困难的一步。</p>
+<h2>三处证明的风险</h2>
+<p><em>第 4 至 5 页，平均尾界。</em>　固定最大度至少为 3，允许小误差时，最坏附加位数为 Θ(min{N, ln²(1/ε)})。这里用的是均匀随机起点的平均概率。若从特定高分支节点出发，长开路的概率可以很大。还要检查加上固定数量的额外边后，按第一条非树边拆分路径的论证。</p>
+<p><em>第 10 至 11 页，首项系数。</em>　按 2ε 分档时，最右端点要计入最后一档。截断时间以后的误差用单独的常数位字段控制。下界则要检查不同组的信号不会相互抵消。</p>
+<p><em>第 15 至 17 页，双版本计数。</em>　证明要求两条消息组成的有序对能区分排列。因此消息位数的下界必须除以二。式 (27) 中的概率幂次、右端种子的反向传播、每组的第一列差异都值得独立重算。</p>
+<h2>复算结果与边界</h2>
+<table class="tight"><tr><th>核查对象</th><th>已执行的检查</th></tr>
+<tr><td>树上递推</td><td>2 到 8 个点的 47 棵无标号树，枚举所有种子子集和开边状态。三档概率共核对 23,460 条曲线。</td></tr>
+<tr><td>梳状树</td><td>87,376 种布局检验精确编码。另做 55,248 次截短修正量检查，覆盖脊柱与叶片同时播种。</td></tr>
+<tr><td>式 (27)</td><td>五组缩小构造，三档概率，共 504,120 次成对比较，精确分数均符合恒等式。</td></tr>
+<tr><td>临界值</td><td>四个分界点，两侧及等号处，共 36 个参数组合。大树按整数不等式核验，未展开所有节点。</td></tr>
+</table>
+<p class="small">解压研究包后在根目录执行 <span class="s">python verify.py</span>，需要 Python 3.10 或更高版本。脚本用标准库在临时目录中重算七份结果，原文件保持不变。</p>
+<div class="note warn"><p><b>投稿判断仍需独立复审。</b> 题目、直径判据和路径上的既有结果来自项目原稿。新稿属于 AI 独立推导，有限核查无法证明所有参数，也不能确立首创性。未上传预印本，未向期刊投稿。</p></div>
+<p class="small">最接近的对照包括 <a href="https://arxiv.org/abs/1410.6976">距离型网络影响力查询</a>、<a href="https://arxiv.org/abs/2204.02586">最大失真下的函数压缩</a>、<a href="https://doi.org/10.1103/PhysRevE.111.054310">单种子时变影响力</a>。文献定位和检索边界见研究包。</p>
+</div><footer><span>内部讨论稿　 /　 2026 年 12 月 14 日</span><span>03　 /　 03</span></footer></section></body></html>

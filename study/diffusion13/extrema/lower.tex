@@ -1,0 +1,291 @@
+\section{A universal lower bound on the first rank threshold}\label{sec:rank-lower}
+
+\begin{theorem}\label{thm:universal-rank}
+At $p=1/2$ and observation radius one, every block satisfies
+\[
+ Q\ge 3L+\frac{26}{19}D.
+\]
+In particular $C(0)\ge3$ and $C(\lambda)\ge 3-26\lambda/19$.
+\end{theorem}
+
+The proof uses two estimates for different parts of the graph.
+A seed can contribute to reliability only through vertices far from
+the seeds of the other layout. The public histogram forces a second
+collection of vertices of matching degrees in that other region.
+Their edges either contribute rank outside the first region or
+produce additional coverage in the second layout.
+
+Throughout this section let $\kappa=\ln(4/3)$, $c=0.88$, $\beta=0.38$,
+$f_s=1-2^{-s}$, and $a=|A|=|B|$. A support of a layout is a nonseed
+with at least one seed neighbor. Its type $(s,d)$ records the counts
+of seed and nonseed neighbors in that layout. The multisets of
+support types agree by the histogram. Write $S$ for all supports of
+$B$. Let $G$ be the expected number of arrivals in $B$ strictly after
+step one and by step $t$, excluding $h$. The expected coverage in
+$B$ outside $h$ is exactly $a+\sum_{v\in S} f_{s_v}+G$.
+
+\subsection{The region useful for reliability}
+
+Let $R$ be the component of $h$ after removing $B\cup S$.
+Let $H$ be the component of $h$ after also removing $A$, and denote
+the cycle rank of $H$ by $q$. Let $U$ be the supports of $A$ lying in
+$H$, and put $d_U=\sum_{v\in U}s_v$. For each such support, let
+$i_v$ indicate an edge to $h$ and let $x_v$ be its probability of
+open connection to $h$ in $H$ without a deadline. Define
+\[
+ t_{s,0}=1,\qquad t_{s,1}=\min\{s,2.41\}.
+\]
+Then
+\begin{equation}\label{eq:core-exponent}
+ L\le \kappa\bigg(q+\sum_{v\in U}t_{s_v,i_v}\bigg),
+ \qquad L\le\sum_{v\in U}-\ln(1-f_{s_v}x_v).
+\end{equation}
+
+Indeed, on a successful route take the last seed of $A$ before $h$.
+All subsequent vertices have ordinary distance at most $t-2$ from
+$h$, so none is in $B\cup S$. The first vertex after that seed is in
+$U$. The second estimate follows by positive association of the
+decreasing events that each support fails to give a route. The
+incident seed edges of one support are independent of the edges in $H$.
+
+For the first estimate, attach a terminal $o$ to each support in $U$
+by $s_v$ parallel edges. Alternatively, for any subset of the supports
+we may identify them with $o$ instead. This only increases reliability.
+We use the two-terminal bound from~\cite{limits}. With no direct
+edge and at most one edge from $h$ to each internal vertex, the
+failure exponent is at most $\kappa(|E|-|V|+2)$, allowing parallel edges
+away from $h$. For completeness, prune to simple terminal paths.
+Deleting a vertex of degree $m=2,3,4$ costs $m-1$ units of this
+budget if connectedness persists. Otherwise the budget was at least
+$m-1$, since each surviving component contains a terminal.
+Conditional on separated open terminal components after deletion,
+restoration fails to connect them with probability at least
+\[
+ 2^{-\lfloor m/2\rfloor}+2^{-\lceil m/2\rceil}-2^{-m}
+ \ge (3/4)^{m-1},
+\]
+by balancing the incidences into those components. This gives
+induction. If all internal degrees are at least five, the budget
+is at least $5/2$ times the smaller terminal degree by summing
+degrees and using simplicity at $h$. Closing that terminal suffices,
+since $2\ln 2/5<\kappa$. Each direct edge can separately be closed at
+cost $\ln 2$ in place of $\kappa$.
+
+Starting from $H$ and an isolated $o$, each identification adds
+at most one budget unit and each inserted edge adds one.
+Discard loops. Only identifications adjacent to $h$ can give
+direct edges. Thus we can pay $\kappa$ for each nonadjacent identification,
+and $\min(s_v \kappa,\ln 2)$ for each adjacent support. This proves
+\eqref{eq:core-exponent} since $\ln 2/\kappa<2.41$.
+
+\subsection{Rank outside the region}
+
+Write $Y=\{v\in S:d_v\ge1\}$ and $W_s=2^{-s-1}$.
+We claim
+\begin{align}
+ 2G&\ge\sum_{v\in Y}W_{s_v},\label{eq:outside-gain}\\
+ Q-q+2G&\ge \tfrac12(d_U-a)_+
+       +\sum_{v\in Y}(d_v/2-1+W_{s_v}).\label{eq:outside-rank}
+\end{align}
+
+First, a support with another support as neighbor gains at least
+$2^{-s-2}$ beyond step one, via a two-edge route and failure of its
+own seed edges. For supports without such a neighbor choose one
+nonseed neighbor $y$ each and group by $y$. This center has no
+seed neighbor. Write $s_j$ for the seed counts in a group and put
+$P_j=\prod_{l\ne j}(1-f_{s_l}/2)$. By step two the gain at $y$
+is at least $\sum_j(f_{s_j}/2)P_j$, by counting exactly one
+successful incoming branch. Distinct branches use disjoint edge sets
+even if some seeds coincide. By step three the gain at support $j$
+is at least $2^{-s_j-1}(1-P_j)$ via another branch and $y$.
+Together these gains pay $\sum_j W_{s_j}/2$. Groups use distinct
+vertices and none is $h$ since $B$ is at distance at least three.
+This proves~\eqref{eq:outside-gain}.
+
+For the second inequality, consider the components after deleting
+$B\cup S$. For a component $J$, let $k_J$ count edges from $Y$ into
+$J$. Call an edge to $J\ne R$ with $k_J=1$ a single attachment.
+Omit from $Y$ any vertex whose $d_v$ edges to nonseeds are all
+single attachments, forming a remaining set $Y'$. No omitted vertex
+is adjacent to another support. Let $z$ count the single attachments
+at $Y'$.
+
+Start with $R$, the vertices of $Y'$ and the other components meeting
+$Y'$, then add the edges among $Y'$ and from $Y'$ to those components
+and $R$. Each new vertex of $Y'$ and each other component can use
+at most one edge to join components. Thus, writing $q_R$ for the
+rank of $R$, we have
+\[
+ Q-q_R\ge
+ \sum_{v\in Y'}(d_v/2-1)+k_R/2-z/2.
+\]
+Indeed internal edges of $Y'$ are counted twice in the degree sum.
+Each component other than $R$ with $k_J\ge2$ contributes at least
+$k_J-1\ge k_J/2$ rank after accounting for the vertices of $Y'$.
+All $k_R$ edges give their full count in this estimate.
+
+Among the $d_U$ edges, say $b$ end at seeds of $A$ inside $R$.
+Adding just these edges and their seed endpoints to $H$ shows that
+$q_R-q\ge(b-a)_+$. The other $d_U-b$ edges must end in $S$, since
+no vertex of $U$ is adjacent to $B$. They are included in $k_R$.
+Consequently $q_R-q+k_R/2\ge (d_U-a)_+/2$.
+
+At each of the $z$ distinct external endpoints there is gain
+$f_{s_v}/2\ge1/4$ by step two, from its incident support $v$.
+We can also pay $W_s/2$ for every vertex of $Y'$ exactly as above,
+choosing only neighbors on edges other than single attachments.
+The centers used are then distinct from those external endpoints.
+For each omitted vertex its own distinct external endpoints give
+gain at least $d_v/4$, sufficient for
+$(d_v/2-1+W_{s_v})/2$. Combining these estimates proves
+\eqref{eq:outside-rank}.
+
+\subsection{A bound on coverage with specified root edges}
+
+Force $h$ active, identify it with all seeds of $A$ to make a root,
+and discard loops. The resulting graph has $m=|V|-a-1$ nonroots
+and at most $|V|-1+Q$ edges. Start directed edge messages at $1/2$.
+Those sent by the root stay fixed. Every other message is updated
+to one half plus half the product of incoming messages except along
+the recipient edge. These iterations increase to a limit. At a
+nonroot $v$ let $F_v$ be the product of all incoming limits, and
+set $F_{\rm root}=0$.
+
+As in~\cite{limits}, $F_v$ lower bounds actual failure to reach the
+root. Indeed for a continuation through a neighbor, first delete
+the current vertex. The events of a closed edge or failed continuation
+are decreasing, so their joint probability is at least the product.
+Repeating after each step only deletes further vertices, whereas the
+recursion excludes just the reverse edge. Starting with forced
+success at the boundary gives the indicated lower bound on failure
+once the depth exceeds the length of every simple path. Take the
+limit in depth.
+
+For $0<z<1$ put $h_c(z)=(c-z)_+/(-\ln z)$ and use value zero at
+both endpoints. On an edge with opposing messages $x,y$, directed
+into $v,u$ respectively, we have $F_v=x(2y-1)$ and $F_u=y(2x-1)$.
+We verify below that
+\begin{equation}\label{eq:rank-edge}
+ h_c(x(2y-1))(-\ln x)+h_c(y(2x-1))(-\ln y)\le\beta
+ \qquad(1/2\le x,y\le1).
+\end{equation}
+Summing a vertex's own terms gives $(c-F_v)_+$ at each nonroot,
+by additivity of the logarithms. At the root the terms vanish.
+
+Write $I$ for the supports of $A$, and for each $v\in I$ let $i_v$
+again indicate adjacency to $h$. Its $s_v+i_v$ root edges contribute
+exactly $\gamma_v=(s_v+i_v)h_c(F_v)\ln 2$ in total.
+Use this amount instead of the generic edge bound there.
+The expected coverage in $A$ excluding $h$ is at most
+\[
+ a+(1-c)m+\beta(|V|-1+Q)
+ -\sum_{v\in I}\big[(s_v+i_v)\beta-\gamma_v\big].
+\]
+Subtract the expected coverage in $B$ and $(|V|-1)/2$.
+As the support types match, this gives
+\begin{equation}\label{eq:rank-coverage}
+ Q\ge\frac{D+G}{\beta}+\frac{6a}{19}
+   +\sum_{v\in I}\left[s_v+i_v+\frac{f_{s_v}-\gamma_v}{\beta}\right].
+\end{equation}
+Here $h_c$ increases on $(0,1/2]$, since
+$c-z+z\ln z\ge c-(1+\ln2)/2>0$. Thus $F_v\le2^{-s_v-i_v}$
+gives $\gamma_v\le c-2^{-s_v-i_v}$.
+
+For $v\in U$, abbreviate $s=s_v$, $d=d_v$, $i=i_v$ and write
+$F_v=2^{-s}r$, where $2^{-d}\le r\le2^{-i}$.
+A failure to reach the forced root requires failure both on the
+direct seed edges and on all paths to $h$ within $H$. By independence
+$F_v\le2^{-s}(1-x_v)$. Consequently, writing
+\[
+ \ell(s,r)=-\ln(2^{-s}+f_s r),\qquad
+ \gamma(s,i,r)=\frac{(s+i)(c-2^{-s}r)\ln2}{-\ln(2^{-s}r)},
+\]
+we have $L\le\sum_{v\in U}\ell(s_v,r_v)$ by
+\eqref{eq:core-exponent}, and $\gamma_v=\gamma(s,i,r_v)$.
+
+\subsection{Combining the estimates}
+
+Use weights $13/25$ on~\eqref{eq:rank-coverage} and $12/25$
+on~\eqref{eq:outside-rank}. The coefficient left on $2G$ on the
+right is $13/19-12/25>0$. Apply~\eqref{eq:outside-gain}.
+The terms in $a$ and $(d_U-a)_+$ together pay at least
+$(13/25)(6/19)d_U$. Match $I$ to $S$ by support type.
+Terms for $v\notin U$ may be discarded, since
+$i_v+(f_{s_v}-\gamma_v)/\beta\ge0$, $s_v\ge1$, and the outside
+rank term costs at most $6/25$ per support. Using
+$q\ge L/\kappa-\sum_{v\in U}t_{s_v,i_v}$ now gives
+\[
+ Q\ge\frac{26}{19}D+\frac{12}{25\kappa}L+\sum_{v\in U}P(s_v,d_v,i_v,r_v),
+\]
+where
+\[
+ P=\frac{13s}{19}+\frac{6d}{25}+\frac{13i}{25}
+ +\frac{26}{19}\left(1-\frac34 2^{-s}-\gamma(s,i,r)\right)
+ -\frac{12}{25}(1+t_{s,i}).
+\]
+The remaining scalar estimate is
+\begin{equation}\label{eq:rank-scalar}
+ P\ge 1.332\,\ell(s,r)
+ \quad (s,d\ge1,\ i\in\{0,1\},\ 2^{-d}\le r\le 2^{-i}).
+\end{equation}
+Since $1.332>3-12/(25\kappa)$, this finishes the theorem subject to
+\eqref{eq:rank-edge} and~\eqref{eq:rank-scalar}.
+
+\subsection{Verification of the two inequalities}
+
+For~\eqref{eq:rank-scalar} put $k=-\log_2 r$, $u=\min(s,k)$ and
+$w=|s-k|$. Then
+\[
+ \ell=u\ln2-\ln(1+(1-2^{-u})2^{-w}).
+\]
+Since $13/19+6/25>1.332\ln2$, the first two terms of $P$ cover
+$1.332\ell$ with room at least
+\[
+ \frac{13}{19}(s-u)+\frac6{25}(d-u)
+ +1.332\ln(1+(1-2^{-u})2^{-w}).
+\]
+The remaining terms of $P$ are at least $-1.13$ using
+$\gamma\le c-2^{-s-i}$. This settles $d\ge s+6$ or $s-k\ge2$.
+For $s\ge16$ and $k>s-2$,
+$\gamma\le0.88(s+1)/(2s-2)<1/2$, so the remaining terms exceed
+$-0.44$. The displayed room is at least $0.48$ for $w\ge2$.
+For $1\le w<2$ use $6/25+1.332\ln(1+15/64)>0.48$, and for
+$w<1$ use $1.332\ln(1+15/32)>0.48$.
+
+For $1\le s\le15$ and $1\le d\le s+5$, the accompanying
+\texttt{lower\_check.py} subdivides the permitted interval of $r$.
+On each part it evaluates $\gamma$ at the upper endpoint and
+$\ell$ at the lower, both upper bounds by monotonicity.
+It certifies 517 intervals with at most five bisections.
+
+For~\eqref{eq:rank-edge}, take $x\le y$ by symmetry. In the corner
+$x\le1/2+2^{-18}$, $y=1-v\ge1-2^{-18}$ put $f=x(1-2v)$.
+The first term is
+\[
+ c-x+2xv-(c-f)\frac{-\ln(1-2v)}{-\ln f}
+ \le\beta+1.001v-\frac{0.379\cdot2v}{0.694}
+ \le\beta-0.09v .
+\]
+The other term is at most $cv/[(1-2^{-18})17\ln2]<0.08v$
+when $v>0$, and zero otherwise, since $y(2x-1)\le2^{-17}$.
+Elsewhere subdivide the square dyadically. If $f_-,f_+$ bound
+$x(2y-1)$ and $x_-$ bounds $x$ below on a square, the first term
+is bounded by
+\[
+ (c-f_-)_+\min\{1,(-\ln x_-)/(-\ln f_+)\},
+\]
+using just the factor one when $f_+\ge c$. Indeed $x(2y-1)\le x$.
+Use the transposed bound for the second term. The certificate covers
+36258 squares plus the corner, checking the reflected area exactly.
+
+All logarithm bounds use integer scale $P_0=100\cdot2^{60}$. After
+doubling into $[1/2,1]$, approximate $-\ln z$ from below by
+$2\sum_{j=1,3,\ldots,59}t^j/j$, $t=(1-z)/(1+z)\le1/3$.
+The tail is at most $9/(4\cdot61\cdot3^{61})<1/P_0$.
+Downward rounding costs at most one unit for $t$, two for $t^2$
+and three for each odd power by induction
+($3/9+2/3+1<3$). Each divided term loses at most four units.
+Thus the total error is below 250 units before rescaling.
+At most 67 doublings suffice, so 100000 units cover all errors
+including the copies of $\ln2$. The remaining comparisons use
+outward rounding or exact rational arithmetic.

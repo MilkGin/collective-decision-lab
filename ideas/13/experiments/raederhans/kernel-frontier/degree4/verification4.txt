@@ -1,0 +1,46 @@
+Python 3.12.16
+$ python -B dual.py
+{
+  "contact": {
+    "K_p": 1000,
+    "center_diagonal_upper": "-4",
+    "center_eigenvalue_upper": "-1.6",
+    "center_mixed_abs_upper": "2.4",
+    "contact_identities": true,
+    "table_sha256": "b876a1938a5499dfa9075cdcdd564f56386f572d9bfcd989ab67a297ee655f9e"
+  },
+  "cover": {
+    "coarse": 135461,
+    "interpolation": 23333,
+    "max_depth": 24
+  },
+  "p_1e8": [
+    50870000,
+    51150000
+  ]
+}
+$ python -B attack.py
+{
+  "mean_excess_scale": "1e-31",
+  "at_0506762964": [
+    24907452081037502,
+    24907452081046407
+  ],
+  "at_050677": [
+    -972131142932241754862,
+    -972131142932241745957
+  ],
+  "bad_H_gain_lower": "1.2e-13",
+  "rejected": [
+    "d=5 pair test at p=.4",
+    "degree-4 cap minus 1e-9",
+    "H plus 1e-6",
+    "coefficient table mutation",
+    "degree-7 slope .49 at f=.130"
+  ]
+}
+$ python -B mutate4.py
+PASS rejected: regular corner
+PASS rejected: regular H enclosure
+PASS rejected: central knot enclosure
+PASS rejected: degree-table digest

@@ -1,0 +1,228 @@
+\section{A sharper remainder from filtered conjugate counts}\label{sec:filtered}
+
+A second term can be recovered in the algebraic envelope when the
+budget is a fixed fraction of the spine length and the conjugates
+avoid a circle. The pointwise bounds of Lemma~\ref{lem:conj} lose
+powers of $t$. We remove those losses by counting intervals of
+consecutive equal site types and filtering their contributions in time.
+
+\begin{theorem}\label{thm:filtered}
+Suppose $p$ is algebraic irrational of degree $d$ and
+$|1-z|\ne1$ for every conjugate $z$ of $p$. Write
+\[
+ U=\big(L-d\ln n+2(d-1)\ln L\big)_+ .
+\]
+For fixed $0<c\le1$, if $n\ge k\ge\max\{cn,C_p L^3\}$ with
+$C_p$ sufficiently large, then
+\[
+ b_p=E_p(L)-\frac{U^2}{2(\lambda+h_p)}+O_{p,r,c}(L).
+\]
+The upper bound holds for $n\ge L^2$ with arbitrary $k$.
+The lower bound holds without the condition on the conjugates.
+\end{theorem}
+
+\subsection{A common filter}
+
+Let $D$ denote the backward shift in time, setting counts at negative
+times to zero. Use the polynomial
+\[
+ Q_z(D)=(1-D)^2\prod_{b\in\{z,z(1-z)\}}(1-bD)^2(1-b^2D)^2 .
+\]
+Write $I_t(z)$ for the expected count polynomial evaluated at $z$,
+and regard $Q_z(D)I_t(z)$ as the filtered sequence at time $t$.
+
+\begin{lemma}\label{lem:filtered}
+Under the conjugate condition in Theorem~\ref{thm:filtered},
+for each conjugate $z$, including $p$, every layout satisfies
+\begin{equation}\label{eq:filter-sum}
+ \sum_{t\ge1}(t+1)\frac{|Q_z(D)I_t(z)|}{(|z|R_z)^t}\le C_z n.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $z$ and write $A=1-z$, $B=|A|$. A site has type $S$ if the
+spine vertex is a seed, type $M$ if only its leaf is a seed, and
+type $N$ otherwise. For a target spine site $x$ of type $M$ or $N$,
+the probability polynomial of arrival from the left by $t$ is
+\[
+ H^-_{x,t}
+   =\sum_{l\ge1,\ l+u\le t} z^{l+u} A^{m(x-l,x)} .
+\]
+Here $x-l$ must be an existing site of type $S$ ($u=0$) or $M$
+($u=1$), with no $S$ strictly between the endpoints, and $m$ counts
+strictly intervening $M$ sites. This follows by taking the nearest
+source on that side whose pendant, if needed, is open. Any closer
+such source arrives no later along the open path. The right polynomial
+$H^+_{x,t}$ is analogous, with distance $r$ and delay $v$. The two
+sides are independent. Thus for type $N$ the spine contribution is
+\[
+ J_{x,t}=H^-_{x,t}+H^+_{x,t}-H^-_{x,t}H^+_{x,t},
+\]
+and the leaf contributes $z J_{x,t-1}$. For type $M$ the spine
+contributes $z{\bf1}_{t\ge1}+A J_{x,t}$, and the leaf is a seed.
+Type $S$ gives only steps at times zero and one. These identities at
+complex $z$ follow by polynomial equality from real open probabilities.
+Steps at bounded times have bounded cost in~\eqref{eq:filter-sum},
+and a fixed delay multiplies that cost by at most a constant.
+It remains to treat the single directions and their product in
+$J_{x,t}$ summed over type $N$, and in $A J_{x,t}$ summed over
+type $M$.
+
+For $B<1$ call $N$ the ordinary type and $M$ a defect. For $B>1$
+call $M$ ordinary and $N$ a defect. Define
+\[
+ b=\begin{cases}z&B<1,\\ zA&B>1,\end{cases}
+ \qquad \beta=\min(B,B^{-1})<1,\qquad
+ W=|z|R_z=\max(|b|,|b|^2).
+\]
+We have $b\ne1$, since neither $X-1$ nor $X(1-X)-1$ can vanish
+at a conjugate of $p\in(0,1)$. Fix the two endpoint types of a
+route or pair of routes. For a single direction the endpoints are the
+source and target. For the product they are the two sources, and
+the target lies strictly inside. In both cases the interval of span
+$s$ has no strictly interior $S$. If it has $h$ strictly interior
+defects, its weight is a fixed multiple of $b^s$, with multiplier
+of modulus at most $C_z\beta^h$. Indeed the number of interior $M$
+sites is $h$ or $s-1-h$. In the product the central site is excluded
+from both directional exponents. When that site is of type $M$,
+the prefactor in $A J_{x,t}$ restores exactly its missing factor $A$.
+Thus after assigning this prefactor the interval weight is independent
+of the center. We first allow any central site and separately count
+defect centers. Their difference gives the ordinary centers.
+
+\paragraph{Interval counts.}
+List the sites of type $S$ or defect in order, adjoining two virtual
+boundary sites at $0,n+1$ for a spine indexed by $1,\ldots,n$.
+For $h\ge1$ fix a block of $h$ consecutive entries of this list
+all of which are defects. Each endpoint ranges independently over
+the adjacent ordinary run on its side or is the next listed site,
+as specified by its type. Virtual endpoints are disallowed.
+For $h=0$ use each pair of consecutive listed sites and the ordinary
+run between them, requiring the two endpoints to be in increasing
+order. Let $a$ be the distance between the two outer listed sites
+for this block, allowing virtual sites. At fixed $h$,
+\[
+ \sum_{\rm blocks} a\le(h+1)(n+1),
+\]
+because each gap of the list occurs in at most $h+1$ spans.
+
+Within one block let $N_s$ count endpoint pairs at span $s\ge1$.
+For $h\ge1$ this is a convolution of two interval indicators,
+allowing singletons and reflection. Its second finite difference
+has at most four unit terms, by differencing each indicator once.
+For $h=0$ with both endpoints ordinary, a run of length $w$ gives
+$N_s=(w-s)_+$ for $s\ge1$. The remaining cases use an interval
+indicator or singleton. Thus whenever the arguments stay positive,
+the second differences of $N_s$ with step one or two have bounded
+size and bounded support cardinality, supported at $s\le a+4$.
+For step two use $(1-D^2)^2=(1+D)^2(1-D)^2$ in the span variable.
+We may ignore bounded initial times below, since for each such time
+the original polynomial at any target has bounded size by locality.
+
+\paragraph{Single directions and unrestricted centers.}
+For one direction apply $1-D$ to $\sum_{1\le s\le t-u} b^sN_s$,
+obtaining $b^{t-u}N_{t-u}$, and then apply $(1-bD)^2$.
+After division by $W^t$, only boundedly many terms of bounded size
+remain at times $t\le a+O(1)$.
+For the product with unrestricted centers the number of admissible
+splits $l+r=s$ with $l,r\ge1$ is
+\[
+ (s-1)-(s-1-t+u)_+-(s-1-t+v)_+
+           +(s-1-2t+u+v)_+ .
+\]
+Multiply by $b^sN_s$ and sum over $s\ge2$. Applying $(1-D)^2$
+leaves a bounded linear combination of terms
+$b^{et+j}N_{et+j}$ with $e=1,2$ and bounded integer shifts $j$,
+since only the breakpoints of the positive parts contribute.
+Apply $(1-b^eD)^2$ to each respective term. As above there are
+boundedly many nonzero terms of size $O_z(W^t)$ at times
+$t\le a+O(1)$. In either calculation the remaining factors of $Q_z$
+only take fixed linear combinations of bounded shifts, so the block
+cost in~\eqref{eq:filter-sum} is $O_z(a\beta^h)$.
+
+\paragraph{Defect centers.}
+For each of the $h$ specified defects as center, the left and right
+distances now range independently over two fixed integer intervals
+$J_1,J_2\subset[1,a]$. The contribution apart from its multiplier is
+\[
+ \left(\sum_{l\in J_1,\ l\le t-u} b^l\right)
+ \left(\sum_{r\in J_2,\ r\le t-v} b^r\right).
+\]
+By geometric summation it is piecewise in the span of
+$1,b^t,b^{2t}$ with boundedly many breaks at times $\le a+2$.
+The filter kills each piece away from its breaks. At every time
+the first difference of the product is $O_z(W^t)$. Indeed for
+$|b|<1$ each changed sum adds just a term of size $O_z(|b|^t)$
+and both sums are bounded. For $|b|>1$ each sum is $O_z(|b|^t)$,
+and for $|b|=1$ both are bounded since $b\ne1$.
+The remaining filter factors preserve this estimate.
+Consequently these centers cost $O_z(ha\beta^h)$ for the block.
+Summing gives $O_z(n\sum_{h\ge0}(h+1)^2\beta^h)=O_z(n)$,
+which proves the lemma.
+\end{proof}
+
+\subsection{Volume of the filtered prefix}
+
+\begin{proof}[Proof of Theorem~\ref{thm:filtered}]
+For $t\ge1$ the quantity
+$Y_t(z)=z^{1-t}Q_z(D)I_t(z)$ is an integer polynomial in $z$ of
+degree at most $3t+1$. Indeed write $Q_z=(1-D)\sum_j q_j(z)D^j$.
+Each $q_j$ has degree at most $4j$ and is divisible by $z^{j-1}$
+for $j\ge1$, since the product after removing $1-D$ contains only
+one further factor $1-D$. The increment of $I$ at $t-j\ge0$ is
+divisible by $z^{t-j}$ with quotient degree $\le3(t-j)$ by the
+ball argument, also valid at time zero. This proves the assertion.
+Knowing $F_0$ and the $Y_t(p)$ recovers the exact prefix recursively.
+
+Set $q=\lfloor U/(\lambda+h_p)\rfloor\le T$ for large $L$.
+By Lemma~\ref{lem:filtered}, each real coordinate of the conjugate
+tuples, using real and imaginary parts for complex pairs, satisfies
+\[
+ \sum_{t=1}^q(t+1)R_z^{-t}|Y_t(z)|\le C_z n .
+\]
+The coset calculation of Lemma~\ref{lem:lattice} gives at most
+$O_p(a^{3t})$ translates of a fixed lattice per time.
+For each choice of translates tile with products of the fixed cells.
+Their bounded displacements increase the radius in each coordinate
+bound by $O_p(q^2)=O_p(n)$. Thus the count per choice is bounded by
+the product of $d$ weighted $\ell^1$ ball volumes divided by the
+cell volume in dimension $dq$. Including the translates, the log
+count is at most
+\begin{align*}
+ &\sum_{t=1}^q\big(d\ln n+h_pt-d\ln(t+1)\big)-d\ln(q!)+O_p(q)\\
+ &\hspace{18mm}=\sum_{t=1}^q\big(d\ln n+h_pt-2d\ln L\big)+O_p(L).
+\end{align*}
+Adding the suffix cost~\eqref{eq:suffix} saves
+$U^2/(2(\lambda+h_p))+O_p(L)$ by summing the linear profile.
+
+For the lower bound use the reservation of Theorem~\ref{thm:algebraic}
+and retain the logarithmic terms in its estimate. When $k\ge cn$,
+\[
+ A_t=(d-1)\ln(k/T^2)+h_pt+O_p(1)
+     =(d-1)(\ln n-2\ln L)+h_pt+O_{p,c}(1).
+\]
+Hence the positive parts in~\eqref{eq:combined} sum to
+$U^2/(2(\lambda+h_p))+O_{p,c}(L)$, as desired. The case
+$n\ge e^L$ again uses the spine-only packing.
+\end{proof}
+
+\paragraph{When the conjugate condition fails.}
+The condition holds in every odd degree and in degree two.
+Indeed if $x=1-p$ has a conjugate on the unit circle, that
+conjugate is nonreal, since $x\in(0,1)$ rules out conjugates
+$\pm1$. Its complex conjugate is its reciprocal. Thus the
+irreducible polynomial of $x$ and its reciprocal polynomial have
+a common root and must be proportional. The roots come in distinct
+reciprocal pairs, including both the pair on the circle and
+$x,1/x$. This requires even degree at least four.
+
+For a quartic example, take $y=(5+\sqrt5)/2$ and choose the unique
+$x\in(0,1)$ with $x+1/x=y$. The conjugate
+$y'=(5-\sqrt5)/2$ belongs to $(1,2)$, so $y^2-4$ has a negative
+real conjugate and cannot be a square in $\mathbb Q(y)$.
+Hence $x$ has degree four, with minimal polynomial
+$X^4-5X^3+7X^2-5X+1$, obtained by eliminating $y$ from
+$y^2-5y+5=0$. The two roots corresponding to $y'$ lie on the
+unit circle. For $p=1-x$ the general envelope still applies but
+the geometric sum over defect counts in Lemma~\ref{lem:filtered}
+no longer converges by that estimate.

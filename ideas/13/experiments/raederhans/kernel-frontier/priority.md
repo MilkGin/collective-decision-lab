@@ -1,0 +1,41 @@
+# Literature and priority audit for Problem 13
+
+The references below are grouped by the part of the argument they actually support. This is a targeted search of accessible papers and bibliographic records, not an exhaustive novelty assessment.
+
+## A. What the 2026 conjecture asks
+
+[Bizzotto, Ball and Britton, arXiv:2602.23885](https://arxiv.org/abs/2602.23885) lists v1 on 27 February and v2 on 9 March 2026. In the [current PDF](https://arxiv.org/pdf/2602.23885#page=13), Table 1 leaves sharp general bounds under detailed balance open for more than two types. Theorem 3.6 handles two types. Theorem 3.7 gives a sufficient condition for tightness of the earlier unrestricted upper bound. Conjecture 3.1 is a **conditional converse** for an optimizer in a specified interior. It is narrower than the entire optimization over prescribed rows.
+
+For a symmetric matrix $S=\operatorname{diag}(\pi)M$ the printed face sets the $A^c\times A^c$ block to zero. Theorem 3.7, however, requires a fixed point positive on $A$ and zero on $A^c$. Nonnegativity of the fixed-point equations forces the cross block to vanish. If the printed face restriction also holds, every outside row has zero sum. This distinction disappears at $A=\{1,\ldots,k\}$. State the full-support theorem, any corrected block version, and any refutation of the literal proper-face claim separately. Specify positive survival and relative interior in the appropriate affine hull. A maximizer need not be unique.
+
+A [public problem listing](https://lefttosolve.com/biology/p/multitype-final-size-detailed-balance-k3) identifies the three-type full-interior case as a first target and suggests a first-order calculation. Treat this as a discovery pointer. A listing cannot certify that no proof exists. No indexed subsequent solution was located in targeted searches by title, authors, arXiv ID, conjecture number and detailed balance. The version-specific PDF URLs were unavailable through this search interface, so no comparison with the wording of v1 is claimed.
+
+## B. What changes from rank one
+
+[Britton and Trapman (2012)](https://doi.org/10.1239/jap/1354716664), [Theorem 3.1 in the preprint](https://arxiv.org/pdf/1010.0524#page=6), treats the Poisson rank-one class $\kappa(x,y)=X(x)X(y)/\mu$ with nonnegative $X$ of mean $\mu$. It identifies an optimizer supported at zero and $\max(\mu,\mu_c)$, where $\mu_c$ is the larger solution of $2\mu=e^{\mu-1/2}$, about $1.756$. Their Theorem 4.1 instead concerns a thinned configuration model. The two results answer different benchmark questions.
+
+**Comparison from OptimalKernels.pdf, Theorem 3 and Section 5.** Let $V(\lambda)$ be optimal survival for symmetric kernels of integral $\lambda$, and let $R(\lambda)$ denote the corresponding rank-one optimum. Then $V>R$ for every $0<\lambda<\lambda_*$ and $V=R$ above and at $\lambda_*$. For $\mu_c\le\lambda<\lambda_*$ the optimal rank-one kernel is represented by a constant and loses by the asymmetric variation. For $\lambda<\mu_c$ the rank-one optimizer above has a fraction $1-\lambda/\mu_c$ of zero rows. In the loss identity (1), every zero row incurs slack $1-c$ at any interior dual minimizer $c$. Consequently $V-R\ge(1-\lambda/\mu_c)(1-c)>0$. At and above $\lambda_*$ both classes contain the optimal constant kernel. This compares survival probabilities. Reducible kernels need not place all surviving mass in a single component.
+
+## C. An exact local linear program for rooted percolation
+
+- [Davies, Jenssen, Perkins and Roberts, p. 7](https://arxiv.org/pdf/1508.04675#page=7) optimize distributions of local views by linear programming for occupancy fractions. This is methodological precedent for a local relaxation and its dual.
+- [Bordenave and Caputo, Proposition 1.1 and Sections 4, 4.7](https://arxiv.org/pdf/1308.5725) use admissibility, colored directed edge pairing and unimodular Galton–Watson extensions to relate tree neighborhood laws to finite networks.
+- [Ramanan and Yasodharan, Definitions 4.8–4.9 and Section 7.5](https://arxiv.org/pdf/2312.16103#page=14) give a close analogue of the balance condition via a symmetric size-biased edge distribution, with finite directed edge and vertex mark spaces. They use the full unimodular extension to identify a rate-function minimizer. The letter denoting their depth-one mark space is unrelated to the budget.
+- [Benjamini, Lyons and Schramm, Proposition 2.2 and Theorem 5.1](https://arxiv.org/pdf/1207.1752#page=10) relate involution invariance to unimodularity and prove finite local approximability of unimodular random trees. Marks may range in a complete separable metric space. This already covers a broad part of the conceptual passage from local laws to finite marked graphs.
+- [Van der Hofstad, Theorem 2.2 and Remark 2.3](https://arxiv.org/pdf/2103.11733#page=4) isolate the additional condition needed for the largest component to recover a local survival limit. This warns against relying on local convergence alone.
+
+The distinctive claim to examine is **value recovery with explicit finite error** under a mean edge budget, a designated source and a connectivity requirement. The useful mechanism is to convert a small fraction of internal edges to source incidences, use the concavity of success along rays to absorb rounding error, and pay for any detached components. An argument for escaping degree mass and a precise dual class are essential in the uncapped case. A generic claim to have introduced symmetric matching of marked stars, soficity of trees, or strong LP duality would overlap known work.
+
+## D. Projection onto a target vector
+
+[Brualdi, Hwang and Pyo (1997)](https://doi.org/10.1016/S0024-3795(96)00042-0) recall the symmetric doubly stochastic realization of ordinary majorization for vectors ordered the same way. The fixed-row problem uses weights $w_i=\pi_i r_i$ and seeks a reversible stochastic map taking $x_i$ to $y_i=-\ln(1-x_i)/r_i$ for positive rows. The coordinates of $x$ and $y$ need not have the same order. Generic majorization with no reversibility condition cannot directly settle that projection. [Behrend's fractional perfect b-matching polytopes](https://arxiv.org/abs/1301.7356) are related to the symmetric fixed-margin feasible domain. Additional equations prescribing a nonconstant vector image must also be met here.
+
+The reduction by path shortcutting is elementary once $b_i=w_i(y_i-x_i)$ is written as a divergence. An edge of increasing $x$ carries nonnegative mass $S_{ij}(x_j-x_i)$. Shortcutting a directed path lowers its cost per unit at both ends. The resulting shipments only connect positive to negative $b_i$, and every unused row budget can be placed on the diagonal. This formulation should be distinguished from any claim to solve all nonlinear outer extrema. No directly equivalent shortcut theorem was located in targeted searches on reversible matrices, majorization and fixed-margin transportation polytopes.
+
+## E. Quantitative cut continuity and the simultaneous limit
+
+[Bollobás, Janson and Riordan (2010), Theorem 1.9](https://arxiv.org/pdf/0901.2091#page=11) gives qualitative continuity of mean survival under cut convergence. The discussion preceding Theorem 1.10 concerns a direct proof with the stronger hypothesis of convergence in the integral norm. The comparison to make in OptimalKernels.pdf is with the two uniform quantitative estimates of Theorem 5, including examples for sharpness, and their use on graphs without a prescribed convergent sequence. Theorems 1.1 and 1.2 of that prior paper concern prescribed cut-converging sequences. The exact loss identity and the local expansion at the optimizer address a different stability question.
+
+## F. Specific checks still needed
+
+The targeted searches for extremal survival, assortativity and continuity bounds were nonexhaustive. In particular the edge-measure formulation in Section 8 of PrescribedRows.pdf may have analogues in transport with moment restrictions. Directed rounding, positive supersolutions and preservation of every prescribed row are the statements to compare. Check the published versions, forward citations, MathSciNet and zbMATH before any claim of priority. The interpretation of the support restriction in the 2026 conjecture needs an independent reading of the authors' notation.

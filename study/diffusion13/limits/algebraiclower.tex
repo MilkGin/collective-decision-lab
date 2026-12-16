@@ -1,0 +1,135 @@
+\subsection{Integer coefficients from conjugate coordinates}\label{sec:alg-grid}
+
+The next lemma controls the number of different fine adjustments at
+one deadline and their separation on the real axis. Coefficient bounds
+matter here, since a large coefficient requires many copies of a graph.
+
+\begin{lemma}\label{lem:lattice}
+Let $p\in(0,1)$ have primitive irreducible polynomial
+$P\in\mathbb Z[X]$ of degree $d$ and positive leading coefficient $a$.
+For its roots $z$ put
+\[
+ R_z=\max\{1,|1-z|,|z|,|z||1-z|^2\},\qquad
+ h_p=3\ln a+\sum_{z\ne p}\ln R_z .
+\]
+The sum counts both members of each complex pair. For every sufficiently
+large integer $m$, set
+\[
+ D'_m=\{(i,0):0\le i\le m\}\cup\{(0,j):1\le j\le m\}
+          \cup\{(m,j):1\le j\le 2m\}.
+\]
+These $4m+1$ integer pairs belong to $D_m$ of Section~\ref{sec:combine}.
+There is a set $S_m\subset D'_m$ of at most $4d$ indices such that for
+every $M\ge1$, at least $c_p M^{d-1}e^{m h_p}$ distinct values
+\[
+ x=\sum_{(i,j)\in D'_m} b_{ij}p^i(1-p)^j,\qquad b_{ij}\in\mathbb Z,
+\]
+satisfy simultaneously
+\begin{align*}
+ |x|&\le 1,\qquad
+ \left|\sum b_{ij}z^i(1-z)^j\right|\le C_p M R_z^m
+       \quad(z\ne p),\\
+ |b_{ij}|&\le C_p M\quad ((i,j)\in S_m),\qquad
+ |b_{ij}|\le C_p\quad ((i,j)\notin S_m).
+\end{align*}
+Any two of the selected values differ by at least
+$c_p M^{-(d-1)}e^{-m h_p}$. One may replace the real bound $1$ by any
+fixed positive radius, allowing the constants to depend on it.
+\end{lemma}
+
+\begin{proof}
+Let $V$ be the real vector space of conjugate-symmetric tuples indexed
+by the $d$ roots, using one real coordinate per real root and two per
+complex pair. For a polynomial $f$ write $[f]=(f(z))_z$.
+The images $[X^i(1-X)^j]$ generate the same integer lattice as
+$[1],[X],\ldots,[X^{3m}]$. Indeed the following list has one
+polynomial of every degree from $0$ to $3m$, with leading coefficient
+$\pm1$:
+\[
+  1,X,\ldots,X^m,\quad X^m(1-X),\ldots,X^m(1-X)^{2m}.
+\]
+Denote the lattice of powers through degree $\ell$ by $\Lambda_\ell$.
+The Vandermonde matrix gives a full lattice at $\ell=d-1$.
+For $\ell\ge d$, the quotient $\Lambda_\ell/\Lambda_{\ell-1}$ has
+order $a$. The relation $X^{\ell-d}P(X)$ shows that the order
+divides $a$. Conversely, an integer relation with nonzero leading
+term at degree $\ell$ is divisible by $P$ in $\mathbb Z[X]$ by
+Gauss's lemma, so its leading coefficient is a multiple of $a$.
+In particular $\Lambda_{3m}$ consists of $a^{3m-d+1}$ translates
+of $\Lambda_{d-1}$.
+
+\paragraph{Counting lattice points.}
+In $V$ use the box $|y_p|\le A$ and $|y_z|\le A M R_z^m$ for
+$z\ne p$, where $A$ is a sufficiently large constant depending
+on $p$. Complex coordinates use disks. Its volume is a constant
+times $M^{d-1}\prod_{z\ne p}R_z^m$. For each translate above,
+tile $V$ by its translates of the fixed fundamental parallelepiped of
+$\Lambda_{d-1}$, centered at the points of that coset. Take $A$ larger
+than twice the diameter of that cell. All cells meeting the half-sized
+box have centers in the box, so each coset contributes at least a
+constant times the box volume. This proves the claimed count with
+$|y_p|\le A$. The projection to coordinate $p$ is injective on the
+lattice, since equality at $p$ implies equality at every conjugate.
+
+\paragraph{Real interpolation at four corners.}
+Each $R_z^m$ is attained at a corner of $D_m$. Assign every root to
+one maximizing corner, using the same assignment for conjugate pairs.
+For each corner take a block of $d$ consecutive indices from $D'_m$
+using the four starts
+\[
+ (i_0,j_0)\in\{(0,0),(m-d+1,0),(0,m-d+1),(m,2m-d+1)\}.
+\]
+Increase $i$ at the first two starts and $j$ at the last two.
+Their union is $S_m$. For a root assigned to a block, the magnitude
+$|z^{i_0}(1-z)^{j_0}|$ is within fixed positive factors of $R_z^m$,
+since $z\notin\{0,1\}$ and the displacement from the corner is bounded.
+Interpolate a polynomial of degree less than $d$ in $X$ for the first
+two blocks and in $1-X$ for the last two, with values
+$y_z/(z^{i_0}(1-z)^{j_0})$ at the assigned roots and zero at the
+others. Its coefficients are real by conjugate symmetry and $O_p(M)$
+by fixed inverse Vandermonde matrices. Multiplying each interpolant
+by $X^{i_0}(1-X)^{j_0}$ and summing gives a real representation of $y$
+supported on $S_m$.
+
+\paragraph{Rounding without leaving the lattice point.}
+Write $e_{ij}$ for the digit vectors in $\mathbb R^{D'_m}$, mapped to
+$[X^i(1-X)^j]$ by the evaluation map. Its real kernel has an integer
+basis in the sense of a real basis consisting of integer vectors.
+We show this basis has uniformly bounded entries and each digit
+occurs in at most $O_p(1)$ basis vectors.
+First eliminate the indices $(0,j)$, $1\le j\le m$, in decreasing
+order of $j$. For $j\ge d$ use $(1-X)^{j-d}P(X)$ in powers of $1-X$.
+For $j<d$ expand $(1-X)^j$ in powers of $X$. These relations eliminate
+exactly the indices outside the displayed list of powers and shifted
+powers. On that list use one
+relation for each degree $\ell=d,\ldots,3m$. For $\ell\le m$ use
+$X^{\ell-d}P(X)$. For $\ell\ge m+d$ use
+$X^m(1-X)^{\ell-m-d}P(X)$, expanding $P(X)$ in powers of $1-X$.
+For $m<\ell<m+d$ take $X^{\ell-d}P(X)$ and replace powers above $m$
+using $X^{m+s}=X^m(1-(1-X))^s$, $1\le s<d$.
+Each relation has a nonzero coefficient at its highest degree,
+is supported on a bounded range of degrees around it, and has entries
+bounded in terms of $P$. Together with the first relations this is a
+triangular independent family of size $|D'_m|-d$, proving the assertion.
+
+For a lattice point $y$, choose any integer representative $u$ and
+the real representative $v$ obtained by interpolation. Expand $u-v$
+in this kernel basis. Subtract the basis combination with coefficients
+rounded to nearest integers from $u$. The result is still integral and
+still maps to $y$. Each coordinate differs from $v$ by $O_p(1)$ by
+the bounded overlap, giving the desired digit bounds. Finally partition
+$[-A,A]$ into intervals of length at most one, keep a most populated
+interval, and subtract the same one of its points from every retained
+point. This gives $|x|\le1$ with at most a constant-factor loss in
+count and a doubling of the other bounds.
+
+\paragraph{Separation.}
+A nonzero difference is $Q(p)$ for an integer polynomial $Q$ of
+degree at most $3m$. Its nonzero resultant with $P$ gives
+\[
+ 1\le a^{\deg Q}\prod_z |Q(z)|
+ \le a^{3m}|Q(p)|\prod_{z\ne p}(2C_p M R_z^m).
+\]
+This yields the claimed spacing. Shortening the final partition
+intervals gives the version with a smaller real radius.
+\end{proof}

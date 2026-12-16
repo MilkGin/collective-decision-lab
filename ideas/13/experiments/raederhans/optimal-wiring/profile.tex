@@ -1,0 +1,108 @@
+\newpage
+\sect{A second family of corners}\label{s:pair}
+
+At noninteger mean degree, combining two regular trees is strictly suboptimal in the following regime. The adjacent degrees should instead be joined directly. Fix $0<p<1$. All constants below may depend on $p$ but are uniform over network size and maximum degree.
+
+\begin{theorem}\label{t:pair}
+For every sufficiently large integer $d$, put $D=d+1$, $\theta_*=d/(2d+1)$ and
+\[
+ \rho_*=\frac{d+\theta_*}{2}-1=\frac{dD}{d+D}-1.
+\]
+Let $(x,y)$ be the least solution in $[r,1]^2$ of $x=r+p y^{d-1}$, $y=r+p x^{D-1}$. Then
+\[
+ 1-M_p(\rho_*)=\frac{D y^d+d x^D}{d+D},\qquad
+ M'_{p,-}(\rho_*)-M'_{p,+}(\rho_*)\sim 2(2d+1)p^3 r^{2d-2}.
+\]
+The only optimizing connected simple bases for covering-tree survival are the $(d,D)$-biregular bipartite graphs. No finite rooted network is optimal.
+\end{theorem}
+
+\begin{proof}
+\emph{Messages and defects.}
+Call a nonroot good if its degree is $d$ or $D$. The root and remaining vertices are exceptional. Freeze messages from exceptional vertices at $r$ and iterate the other updates from $r$ to their least fixed point $u$. This can only decrease the messages, so at good sites $v$ the incoming product $F_v$ still lower bounds failure by Lemma~\ref{l:compare}. At exceptional nonroots use $r^{k_v}$, where $k_v$ denotes degree.
+
+The modified messages and the target pair lie in $[r,Z]$ for $Z=r+2p r^{d-1}$, since $(Z/r)^{d-1}=1+O(d r^d)$ and $r+pZ^{d-1}\le Z$ eventually. Thus
+\[
+ x-y=p^2 r^{d-1}(1+O(d r^d))>0.
+\]
+Write $X_d=x$, $X_D=y$, $Y_d=y$, $Y_D=x$. At degree $k$ the targets for outgoing and incoming messages are respectively $X_k,Y_k$.
+
+Let $n_d,n_D$ count incoming incidences at good vertices from another of the same degree, by common degree. Let $n_0$ count incidences into good vertices from exceptional ones and put $n=n_d+n_D+n_0$. Write
+\[
+ S=\sum_{v\ {\rm good}}\ \sum_{a\to v}|u_{a\to v}-Y_{k_v}|,\qquad
+ R=\sum_{v\ {\rm good}}\ \sum_{v\to a}|u_{v\to a}-X_{k_v}|.
+\]
+Telescope the outgoing products around their targets. Each incoming error occurs in at most $d$ products with coefficient at most $pZ^{d-2}$. At good vertices the incoming target matches the outgoing target at the source except at the $n$ defective incidences. Hence
+\[
+ R\le dpZ^{d-2}S,\qquad S\le R+(Z-r)n.
+\]
+Since $dpZ^{d-2}=o(1)$, we obtain $S=O(r^d)n$ and $R=O(d r^{2d})n$.
+
+\newpage
+\emph{Error proportional to defects.}
+Set $G_k=Y_k^k$, $A=r^{d-1}(x-y)$, $B=r^d(x-y)$. Telescope the full product at each good site around $G_k$. The multiplier on each incoming error is between $r^{k-1}$ and $Z^{k-1}$, so replacing it by $r^{k-1}$ costs at most $O(d r^{2d})S$ in total. Replacing the messages from good sources by their outgoing targets in the linear part costs at most $r^{d-1}R$. Each exceptional source contributes a message $r$. This gives
+\begin{equation}\label{eq:pairerr}
+ \sum_{v\ {\rm good}}(F_v-G_{k_v})\ge
+ A n_d-B n_D-O(d r^{3d})n-O(r^{2d})n_0 .
+\end{equation}
+In particular, the first error scales with the number of defects. A uniform per-site error would not establish exact optimality.
+
+\emph{Supporting lines.} Since $A-B=p^3r^{2d-2}(1+O(d r^d))$, choose a large fixed $K$ and let
+\[
+ B+K d r^{3d}\le c\le A-K d r^{3d}.
+\]
+Define an affine function of degree by $\ell_c(d)=G_d+dc$, $\ell_c(D)=G_D-Dc$. In the sum over good sites, the change from $G$ to $\ell_c$ assigns each incidence $c$ at degree $d$ and $-c$ at degree $D$. These cancel on mixed good edges. The remaining coefficients $A-c$ and $c-B$ absorb the same-degree errors in~\eqref{eq:pairerr} by the choice of $K$. Thus for constants $a_1,a_2>0$,
+\[
+ \sum_{v\ {\rm good}}(F_v-\ell_c(k_v))\ge
+ a_1 d r^{3d}(n_d+n_D)-a_2 r^{2d}n_0 .
+\]
+
+For $k\notin\{d,D\}$ put $h_k=\operatorname{dist}(k,\{d,D\})$. The line through $(d,r^d),(D,r^D)$ lies below $r^k$ by at least $p^2r^d h_k$, by consecutive differences. The perturbation to $\ell_c$ is $O(d r^{2d})$ at $d,D$, hence $O(d r^{2d})(1+2h_k)$ at $k$. Consequently
+\[
+ r^k-\ell_c(k)\ge p^2r^d h_k/2,\qquad k\le(d+2)h_k .
+\]
+Let $\mathcal I$ be the exceptional nonroots. Then $n_0\le D_0+\sum_{v\in\mathcal I}k_v$, where $D_0$ is the root degree. The slope of $\ell_c$ is $-b_c$ with
+\[
+ b_c=G_d-G_D+(2d+1)c=pr^d+O(d r^{2d})>0.
+\]
+Since $\sum_{v\ne o}k_v=2e-D_0$, summing gives the extra term $b_c D_0$. Together with the exceptional margins this absorbs the entire negative term involving $n_0$. For some $a_3>0$,
+\[
+ m(1-s(G))\ge m\ell_c(2e/m)+a_1d r^{3d}(n_d+n_D)
+ +a_3 r^d\left(D_0+\sum_{v\in\mathcal I}h_{k_v}\right).
+\]
+The same proof applies to survival on a rootless base with no root term.
+
+\newpage
+\emph{Exact value and jump.}
+We have shown $1-M_p(\rho)\ge\ell_c(2+2\rho)$ for every budget. At $\rho_*$ the adjustment in $c$ vanishes. The covering tree of $K_{d,D}$ attains equality since each vertex has all neighbors of the opposite degree and the two class proportions are $D/(d+D)$ and $d/(d+D)$. Apply Lemma~\ref{l:compare}. The strict terms above force the same degree structure on every optimizing connected base and exclude every finite rooted network.
+
+The interval of supporting slopes has length
+\[
+ 2(2d+1)(A-B-2K d r^{3d})=2(2d+1)p^3r^{2d-2}+O(d^2 r^{3d}),
+\]
+giving a lower bound on the derivative jump. To bound it above we record the full second-order approximation on the intervening budget interval. Uniformly for $0\le\theta\le1$, put $a=d(1-\theta)$ and $b=D\theta$. Then
+\begin{equation}\label{eq:profile}
+\begin{aligned}
+ 1-M_p(\dd+\theta/2)={}&r^d(1-p\theta)\\
+ &+p r^{2d-2}\left[a+r^2 b-p^2\min(a,b)\right]+O(d^2 r^{3d}).
+\end{aligned}
+\end{equation}
+
+For the upper bound on failure, interpolate the survival values on the covering trees of $K_{d+1}$, $K_{d,D}$ and $K_{D+1}$ at $\theta=0,\theta_*,1$, using concavity. On each tree the message from a degree $k$ vertex is $r+p r^{k-1}+O(d r^{2d})$ by the same $Z$ bound. Expanding the site product through its linear term gives
+\[
+ r^k+p r^{k-1}\sum_{u\sim v}r^{k_u-1}+O(d^2 r^{3d}).
+\]
+The main term in~\eqref{eq:profile} agrees at all three specified points and is affine on each side of $\theta_*$.
+
+For the reverse bound take the two extreme supporting lines. At $c=A-K d r^{3d}$, the line evaluated at $d$ agrees with the regular failure value up to $O(d^2 r^{3d})$. At $c=B+K d r^{3d}$ the same holds at $D$. Indeed
+\[
+ \begin{aligned}
+ G_d&=r^d+d p r^{2d-1}+O(d^2 r^{3d}),&
+ A&=p^2 r^{2d-2}+O(d r^{3d}),\\
+ G_D&=r^D+D p r^{2d-1}+O(d^2 r^{3d}),&
+ B&=rA.
+ \end{aligned}
+\]
+Both lines give the exact biregular value at $d+\theta_*$. This proves~\eqref{eq:profile}.
+
+By concavity the derivative jump at $\rho_*$ is at most the difference between the slopes of the adjacent chords through these three budgets. From~\eqref{eq:profile} this difference equals $2(2d+1)p^3r^{2d-2}+O(d^2 r^{3d})$, matching the lower estimate.
+\end{proof}

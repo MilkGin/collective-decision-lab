@@ -1,0 +1,200 @@
+\newpage
+\sect{An exact dual for the rooted edge budget}\label{s:complete-dual}
+
+Consider finite connected loopless networks with one root and $m\ge1$ other sites. Parallel edges are allowed only at the root. Edges open independently with probability $0<p<1$. Write $r=1-p$ and let $V_D(B)$ be the supremum of the expected fraction of nonroots connected to the root under $|E|\le Bm$, $B\ge1$. The degree of each nonroot is at most $D\in\{1,2,\ldots,\infty\}$, counting root incidences. The root has no cap. In particular $V_\infty(B)=M_p(B-1)$.
+
+\paragraph{Local data.}
+A star has $1\le k\le D$ slots, always finitely many. Each slot is either terminal, with incoming failure $x_i=r$, or internal, with two labels $x_i,y_i\in[r,1]$. Write $I$ for the internal slots. The incoming label is $x_i$ and the outgoing one is $y_i$. Require
+\begin{equation}\label{eq:star-feasible}
+ y_i\ge r+p\prod_{j\ne i}x_j\quad(i\in I).
+\end{equation}
+For this star put
+\[
+ S=1-\prod_i x_i,\qquad C=k-|I|/2,\qquad
+ \nu=\sum_{i\in I}\delta_{(x_i,y_i)} .
+\]
+Internal edges cost half at each end, terminal edges one at the site. Write $\nu^\top$ for the measure with coordinates interchanged. A probability law on stars is balanced when its mean $\nu$ is symmetric. All laws below have finite mean $C$, hence finite mean $k$.
+
+\begin{theorem}\label{t:complete-dual}
+For every $D,B,p$ as above,
+\begin{align*}
+ V_D(B)&=\max\big\{\mathbb E S:\ \mathbb E C\le B,\ %
+                     \mathbb E\nu=\mathbb E\nu^\top\big\}\\
+       &=\inf\big\{\alpha+\beta B:\ \beta\ge0,\ %
+       S\le\alpha+\beta C+\textstyle\int \phi\,d\nu\ \text{on every star}\big\}.
+\end{align*}
+Here $\alpha\in\mathbb R$ and $\phi$ is any continuous antisymmetric function on $[r,1]^2$. The maximum is attained over laws. No attainment of the infimum or of the finite-network supremum is asserted. Every optimal law has equality throughout~\eqref{eq:star-feasible} almost surely, and requiring those equalities in the dual also leaves its value unchanged.
+\end{theorem}
+
+No connectivity mark or spanning-tree constraint appears. This is special to the objective and costs. A detached component can be attached at a gain that pays for its additional edge. Another issue is that local convergence alone need not preserve root connection. We address this by replacing a small fraction of edges with terminal incidences. The same construction gives effective bounds in both directions.
+
+\newpage
+\subsection*{Finite linear programs with an error bound}
+Fix integers $D\ge2$ and $n\ge1$. Partition the branch-product range $[r^{D-1},1]$ by subdividing each $[r^{j+1},r^j]$, $0\le j\le D-2$, into $n$ equal intervals. Each of the $(D-1)n$ labels $a$ records one such interval $[l_a,u_a]$. Fix any common convention for assigning endpoints. For
+\[
+ \eta=\frac{p}{nr+p}
+ \qquad\text{we have}\qquad
+ (1-\eta)u_a\le l_a
+\]
+because the width divided by the lower endpoint is at most $p/(nr)$.
+
+A finite star uses ordered pairs of interval labels $(a_i,b_i)$ on its internal slots. Write $\underline x_i=r+p l_{a_i}$ on these slots and $\underline x_i=r$ on terminal slots. Keep precisely those stars for which
+\[
+ u_{b_i}\ge\prod_{j\ne i}\underline x_j\qquad(i\in I).
+\]
+Let $U_{D,n}(B)$ maximize $\mathbb E[1-\prod_i\underline x_i]$ over probability vectors on the retained stars of mean cost $\mathbb E C\le B$, with the expected count of $(a,b)$ equal to that of $(b,a)$ for each pair. This is a finite linear program and is rational for rational $p,B$.
+
+\begin{proposition}\label{p:finite-lp}
+For $D\ge2$ we have the following bounds.
+\[
+ U_{D,n}(B)-pB\eta\ \le\ V_D(B)\ \le\ U_{D,n}(B),
+ \qquad
+ 0\le V_\infty(B)-V_D(B)
+ \le\frac{2B(1-p+pB)}{D+1}.
+\]
+In particular the same finite program bounds the unrestricted value from both sides with total width $O_{p,B}(1/n)$ on taking $D=n\ge2$. No assertion of computational efficiency is made.
+\end{proposition}
+
+\begin{proof}
+Identifying roots averages success and cost with weights proportional to site counts. Approximate a desired weight by ratios of integer copy counts from the feasible side. Hence $V_D$ is concave and nondecreasing. Each reached nonroot uses a distinct open edge on a breadth-first tree, so $V_D(B)\le pB$. A rooted star gives $V_D(1)=p$. Concavity implies, including at $B=1$,
+\begin{equation}\label{eq:dual-cost}
+ 0\le V_D(B+h)-V_D(B)\le ph\qquad(h\ge0).
+\end{equation}
+
+For the degree truncation, identify all nonroots of degree exceeding $D$ with the root, deleting loops. Their fraction is $\delta\le2B/(D+1)$, and the other sites keep their degrees. Their success probabilities cannot decrease since open paths may stop sooner. If $\delta<1$, the original success is at most
+\[
+ \delta+(1-\delta)V_D(B/(1-\delta))
+ \le V_D(B)+\delta(1-p+pB).
+\]
+For $\delta=1$ the final bound is immediate as well.
+
+\newpage
+\paragraph{Networks give balanced stars.}
+Give each oriented edge a message initialized at $r$. Keep root messages fixed. Update each nonroot outgoing message by the right side of~\eqref{eq:star-feasible}, excluding the reverse slot. The iterations increase to a fixed point. At each nonroot, the product of the incoming limits lower bounds true failure. Here is a direct verification. For any set of previously visited vertices, delete those vertices and test failure to connect to the root from the present site. Failure is the intersection of the failures of all eligible first steps. Each such event is decreasing in the independent edge indicators. Their intersection probability is at least the product by positive association, obtained by conditioning on one edge and inducting on the number of edges. After any first step delete the departure site, making continuation independent of the first edge. A step to the root fails with probability $r$. By induction on the number of remaining nonroots, each remaining first-step failure probability is at least its fixed-point incoming message. Indeed the induction gives the product of continuation messages excluding all deleted sites, which is at least the product excluding just the reverse slot. Missing slots have factor one. This proves the claim, including separate parallel terminal edges.
+
+A uniform site therefore gives a balanced star law with $\mathbb E C=|E|/m$ and score at least the network success. The incoming messages in internal slots and their reverse messages all have $(x-r)/p\ge r^{D-1}$. More generally this holds almost surely on internal slots of every balanced law at cap $D$, since the inequality holds on outgoing slots by~\eqref{eq:star-feasible}. Rounding the branch products to their interval labels preserves balance and feasibility and can only increase the score when lower endpoints are used. This proves the upper bound, even for the star relaxation.
+
+\paragraph{Rational matching and lifts.}
+Take a feasible finite-program law. Approximate it by rational probability vectors satisfying the count equalities exactly, since the simplex cut out by those equalities is a rational polytope. We impose the budget again at the end. For a rational vector write $B_0$ for its cost and $W$ for its score. Make copies of the stars according to a common even multiple of their denominators. Pair internal slots with their reverses, including arbitrary pairings within each diagonal class. The internal multigraph may have loops. Keep the terminal slots unpaired.
+
+For any integer $T\ge2$, take a finite lift of the internal multigraph with no nonbacktracking closed walk of length at most $2T+2$. This preserves the proportions of stars and their labels, including terminal slots. To construct it, give each such base walk of length $l$ a separate permutation coordinate on $\{0,\ldots,l\}$. In that coordinate prescribe each successive oriented edge to carry the preceding letter to the next, using inverse maps for reverse orientations. A conflict among these partial bijections would require immediate reversal at a shared letter. This works with the two distinct orientations of a loop as well. Extend to permutations and lift by right multiplication on the product of the permutation groups, in traversal order. Each listed word moves zero in its coordinate, so its product is nonidentity and has no fixed sheet. The lifted graph is simple with tree neighborhoods to depth $T$.
+
+\newpage
+\paragraph{Absorbing the rounding error.}
+Attach all terminal slots to one root. Independently mark each internal edge with probability $\eta$. Replace a marked edge by two root incidences, one at each endpoint. This preserves all nonroot degrees. Open each remaining edge and each root incidence independently with probability $p$.
+
+Fix a site. Examine paths away from it of length at most $T$ to the root, averaging over both marks and openings. Until hitting the root these paths run in the lifted tree neighborhood. At an internal slot a marked edge can give immediate success, and an unmarked open edge can give continuation through the opposite slot's site. Distinct continuing branches use independent variables because a root contact is terminal. Write $q_i=1-\underline x_i$. With zero initial success, the directed recursion sends the constant $p$ on a terminal slot at each positive step. From a nonroot along its internal slot $i$ the update in the other incoming success values $s_j$ is
+\[
+ F_i(s)=p\left[\eta+(1-\eta)
+                \left(1-\prod_{j\ne i}(1-s_j)\right)\right].
+\]
+The label $q_{\rm rev}$ at the opposite endpoint is $p(1-l_{b_i})$. Thus $F_i(q)\ge q_{\rm rev}$ by the finite star constraint and the definition of $\eta$.
+
+For $0\le t\le1$, the function $1-\prod_j(1-tq_j)$ is concave in $t$, as seen by two differentiations. Hence
+\[
+ F_i(tq)\ge t q_{\rm rev}+(1-t)p\eta
+            \ge [t+(1-t)\eta]q_{\rm rev}.
+\]
+The terminal rule satisfies the same lower estimate. By monotonicity, after $T$ steps each incoming success is at least $[1-(1-\eta)^T]q_i$. The same ray concavity for the full product implies that mean success averaged over the markings is at least $[1-(1-\eta)^T]W$. This estimate avoids taking a limit of least fixed points on changing graphs.
+
+\paragraph{Paying for connectivity.}
+After marking, an internal component without a terminal edge has success zero. It contains an edge since every site has positive degree. Replace one such edge by two root edges. Even for a bridge both fragments then reach the root in the underlying graph. This costs one additional edge and gains at least $2p$ in the sum of connection probabilities. All other components retain their success probabilities. Let $Q$ be the random number of such repairs divided by the number of sites. The expected final density is at most $(1+\eta)B_0+\mathbb E Q$. Concavity, followed by~\eqref{eq:dual-cost}, gives
+\[
+ [1-(1-\eta)^T]W+2p\mathbb E Q
+ \le V_D\big((1+\eta)B_0+\mathbb E Q\big)
+ \le V_D(B)+p\big[((1+\eta)B_0-B)_++\mathbb E Q\big].
+\]
+The first argument of $V_D$ here is at least one by connectivity. Drop the net gain, let $T$ diverge and pass to rational approximations of an optimal vector. Its limiting cost is at most $B$, proving the lower bound even at $B=1$.
+\end{proof}
+
+\newpage
+\subsection*{Compactness, escape to high degree and duality}
+\begin{proof}[Proof of Theorem~\ref{t:complete-dual}]
+The network construction and the upper and lower bounds just proved show that the supremum over balanced laws equals $V_D(B)$ for every finite $D\ge2$, by letting $n$ tend to infinity. This also holds when all local inequalities are required to be equalities since networks give such laws. For $D=1$, write $a$ for the mass of internal slots. The cost is $1-a/2$ and by balance their incoming failures must all be one, since a degree-one outgoing message on such a slot is one. The maximum score $p$ is attained by terminal slots only.
+
+\paragraph{Compactifying stars.}
+Write $K=[r,1]^2$ and code each star by
+\[
+       v=1/k,\qquad c=C/k,\qquad s=S/k,\qquad \mu=\nu/k
+\]
+together with its list of slots, padded to infinite length with a separate blank symbol. One slot takes values in the compact space given by $K$ and two isolated symbols for a root incidence and a blank. Take the closure $X$ of these codes in the product of $[0,1]^3$, the weak topology on subprobability measures on $K$, and the compact space of lists. This is compact metrizable. Each fixed degree is a compact family, so every point with $v>0$ codes a genuine star. At all points $0\le s\le v$, $c\ge1/2$ and $c=1-\mu(K)/2$. For $D<\infty$ there are no points with $v=0$.
+
+Consider nonnegative finite measures $\Gamma$ on $X$ satisfying
+\[
+ \int v\,d\Gamma=1,\qquad
+ \int c\,d\Gamma\le B,\qquad
+ \int(\mu-\mu^\top)\,d\Gamma=0 .
+\]
+These form a compact family since total mass is at most $2B$ and the constraints are closed. The objective $\int s\,d\Gamma$ therefore has a maximum. A balanced star law gives such a measure by multiplying its mass by the degree at each star.
+
+\paragraph{Removing the zero-vertex part.}
+Conversely let $\Gamma$ be feasible. On $v>0$ the measure $v\,d\Gamma$ is a probability law on actual stars. Put
+\[
+ A=\int_{\{v>0\}}\mu\,d\Gamma,\qquad
+ H=\int_{\{v=0\}}\mu\,d\Gamma .
+\]
+Then $A$ is the actual expected internal slot measure of that law. Its sum with $H$ is symmetric. The common part $J=A\wedge A^\top$, obtained by taking the smaller of the densities with respect to $A+A^\top$, is symmetric. Since
+$A-A^\top=H^\top-H$, we have $A-J\le H^\top$.
+
+\newpage
+Keep each internal slot with probability $(dJ/dA)(x_i,y_i)$, independently conditional on its star. A Borel version suffices, with any values on a null set. Turn each other internal slot into a terminal slot, reducing its incoming failure to $r$. All retained outgoing labels remain valid by~\eqref{eq:star-feasible}. This explains why the relaxed inequality is convenient. The new expected internal measure is $J$, and the score can only increase. The extra cost is at most
+\[
+ \tfrac12(A-J)(K)\le\tfrac12 H(K)\le\int_{\{v=0\}}c\,d\Gamma .
+\]
+Thus the new law is feasible at budget $B$ and achieves at least $\int s\,d\Gamma$. This argument handles mass escaping through a vanishing fraction of arbitrarily large vertices.
+
+For $D=\infty$, apply exactly the same thinning with $\{k\le L\}$ and $\{k>L\}$ in place of the two sets, now starting with a balanced law of actual stars weighted by degree. Write $\delta$ for the probability of $k>L$. Before renormalizing, the retained cost is at most $B$ and the lost score at most $\delta$. For $L$ large, $\delta\le2B/(L+1)<1$. By the finite-cap case and~\eqref{eq:dual-cost}, the original score is at most
+\[
+ \delta+(1-\delta)V_L(B/(1-\delta))\le V_\infty(B)+\delta(1-p+pB).
+\]
+Let $L$ tend to infinity. The compact maximum thus equals the rooted value and is attained by an actual balanced law.
+
+\paragraph{An optimum has no local slack.}
+Under an optimal law let $A=\mathbb E\nu$. If $A=0$ there is nothing to show. Otherwise disintegrate the finite measure $\mathbb E\sum_{i\in I}\delta_{(x_i,y_i,z_i)}$, where $z_i=r+p\prod_{j\ne i}x_j$, as $A(dx,dy)P_{x,y}(dz)$. These are standard Borel spaces. Update each slot to $(x'_i,y'_i)$ by setting $y'_i=z_i$ and sampling $x'_i$ independently from $P_{y_i,x_i}$ conditional on the star. Since $A$ is symmetric, $x'_i\le x_i$ almost surely and the new expected internal measure is
+\[
+ \int A(dx,dy)\, P_{y,x}\otimes P_{x,y}.
+\]
+This is symmetric again. All outgoing inequalities remain valid and cost is unchanged. If any strict outgoing inequality had positive probability then some incoming failure would strictly decrease with positive probability by symmetry. As every other factor is positive and the star finite, this would strictly improve the score.
+
+\paragraph{Separation.}
+In $\mathbb R^3$ times the signed measures on $K$ with the weak-star topology take the convex cone of
+\[
+ \left(\int v\,d\Gamma,\ \int c\,d\Gamma+u,\ %
+ \int s\,d\Gamma-w,\ \int(\mu-\mu^\top)\,d\Gamma\right),
+ \qquad \Gamma\ge0,\quad u,w\ge0 .
+\]
+It is closed. On any bounded range of the three real coordinates, $c\ge1/2$ bounds the mass and hence both slack variables. Compactness then applies. For $t>V_D(B)$ strictly separate $(1,B,t,0)$ from this cone by a continuous linear functional nonnegative on the cone. Its coefficients on cost and score have signs $\ge0$ and $\le0$ by the slacks. The score coefficient is strictly negative by comparison with $(1,B,p,0)$ from terminal stars of degree one. Normalize it to $-1$. The measure functional is integration against some continuous $h$ on $K$. Testing individual stars and multiplying by $k$ gives the claimed bound with $\phi(x,y)=h(x,y)-h(y,x)$ and $\alpha+\beta B<t$. Weak duality follows by averaging. Let $t$ decrease to $V_D(B)$. Restricting to exact local equalities cannot lower the infimum below the network value, so the last assertion follows as well.
+\end{proof}
+
+\newpage
+\subsection*{Consequences and scope}
+
+\paragraph{A sharp price at zero excess.}
+Take $\phi(x,y)=(y-x)/2$. This gives $S\le pC+\int\phi\,d\nu$ on \emph{every} star. Indeed put $q_i=1-x_i$ and let $L$ count successes among independent trials of probabilities $q_i$. By the outgoing inequalities and $q_i\le p$,
+\[
+ 2pC+2\int\phi\,d\nu
+ \ \ge\ \sum_i\left(q_i+p\prod_{j\ne i}x_j\right)
+ \ \ge\ \mathbb E L+\Pr(L=1)\ \ge\ 2\Pr(L\ge1)=2S .
+\]
+A terminal slot contributes $2p$ on the left, enough for its summand. This matches the rooted star at $B=1$ without any degree bound.
+
+\paragraph{An exact capped example.}
+If $p\le1/2$ and $D=2$, the same price yields
+\[
+ V_2(B)=p+pr\min(B-1,1).
+\]
+For $1\le B\le2$ use the line $p+pr(C-1)$. At $k=2$ with both slots internal the previous bound suffices since $C=1$. If both are terminal there is equality. For one terminal and an internal incoming success $q=1-x$, the required bound follows from $rq\le pr/2+(q-p^2)/2$, since $0\le q\le p$ and $r\ge1/2$. At $k=1$ a terminal gives equality and an internal slot requires just $q\le p-pr/2+q/2$. The upper bound for $B\ge2$ follows from $S\le1-r^2$. Mixing sites with one and two terminal incidences attains these values in the supremum.
+
+\paragraph{Why the least fixed point causes no gap.}
+Local constraints allow failure messages larger than their updates. This might include fixed points distinct from the least one. In the finite approximation an independent replacement probability $\eta$ turns the local inequalities into inequalities for successes propagated from zero, with a geometric lower estimate valid at every depth. The cost of that modification tends to zero, uniformly over the finite stars at the chosen cap. No global tree with those exact labels needs to exist. This also shows why a proof based only on matching the labels or on convergence of finite neighborhoods would leave an essential step open.
+
+\paragraph{Relation to local approximation.}
+Finite approximation of unimodular random trees is classical. See, for example, the proof of soficity by
+\href{https://arxiv.org/abs/1207.1752}{Benjamini, Lyons and Schramm}
+(Theorem 5.1), the study of empirical neighborhood laws by
+\href{https://arxiv.org/abs/1308.5725}{Bordenave and Caputo}, and the admissibility and extension rules of
+\href{https://arxiv.org/abs/2312.16103}{Ramanan and Yasodharan} (Definitions 4.8--4.9).
+Here the variables specify just a single star with paired directed labels. The proof is self-contained apart from standard separation and measure theory. It gives a quantitative relation to the rooted objective, including the cost of repairing disconnected components. It makes no claim of a new general local approximation or functional-analytic separation theorem.
+
+\paragraph{Remaining question.}
+For rational inputs one may approximate the value to prescribed additive tolerance by choosing $D,n$ in Proposition~\ref{p:finite-lp} and solving a rational linear program. The number of stars grows rapidly. Moreover uniform additive accuracy does not decide equality to a candidate tree value, nor determine one-sided derivatives at a corner. Those questions require additional structure.

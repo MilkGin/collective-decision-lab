@@ -1,0 +1,99 @@
+\newpage
+\sect{From finite networks to covering trees}\label{s:graphcomparison}
+Fix $0<p<1$ and write $r=1-p$. All edges, including parallel copies, are independently open with probability $p$. A rooted network $G$ is finite, connected, loopless and undirected, with $m\ge1$ vertices besides its root $o$. Only edges incident with $o$ may be repeated. Put
+\[
+ s(G)=\frac1m\sum_{v\ne o}\Pr_p(v\leftrightarrow o),\qquad
+ M_p(\rho)=\sup_{|E(G)|\le (1+\rho)m}s(G)\quad (\rho\ge0).
+\]
+For a finite connected simple graph $H$ let $\tau_p(H)$ be the average, over its vertices $v$, of the survival probability on the tree of walks from $v$. The empty walk is its root. Each step extends the walk by one edge, forbidding only the immediate reversal of the last step. Each tree edge has its own independent percolation variable, even for repeated visits to the same base edge. Survival means an infinite open ray from the empty walk.
+
+For a directed copy $e=u\to v$, write $\bar e$ for its exact reverse, and $I(u)$ for the incidences directed into $u$. Start at $x^{[1]}_e=r$ and set
+\[
+ x_e^{[h+1]}=r+p\prod_{b\in I(u)\setminus\{\bar e\}}x_b^{[h]}
+\]
+when $u\ne o$, leaving messages from $o$ fixed at $r$. Empty products equal one. These iterates increase by monotonicity and converge to the least fixed point in $[r,1]^{2|E|}$ by continuity and comparison to any fixed point. Use the same rule everywhere on a rootless base. Write $x_e$ for the limit and $f_v=\prod_{e\in I(v)}x_e$.
+
+\begin{lemma}[Network and tree comparisons]\label{l:compare}
+For a rooted network, $\Pr_p(v\not\leftrightarrow o)\ge f_v$ for each $v\ne o$. For a rootless base $H$, $\tau_p(H)=1-|V(H)|^{-1}\sum_v f_v$. Whenever $\rho>0$ and $|E(H)|\le(1+\rho)|V(H)|$, one has $\tau_p(H)\le M_p(\rho)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Deleting visited sites.}
+For any set $B$ of forbidden nonroots and $v\notin B$ let $F_h(B,v)$ denote the probability of no open path of length at most $h$ from $v$ to $o$ in $G-B$. Then $F_h(B,o)=0$, and $F_0(B,v)=1$ for $v\ne o$. For $h\ge1$ and $v\ne o$, a successful path may be taken simple. Thus the failure event is the intersection, over $e=u\to v$ with $u\notin B$, of the events that $e$ is closed or that continuation from $u$ fails in $G-(B\cup\{v\})$ within $h-1$ steps.
+
+\newpage
+Each continuation test is independent of its own first edge because $v$ has been deleted. Different failure events can share other edges. They are decreasing in the independent edge indicators and are positively associated. Indeed for two such indicators, conditioning on a single edge leaves the conditional covariance nonnegative by induction on the number of edges. Their conditional means are both nonincreasing in that edge, so their covariance is also nonnegative. Iteration with the indicator of a partial intersection gives
+\[
+ F_h(B,v)\ge
+ \prod_{\substack{e=u\to v\in I(v)\\u\notin B}}
+ \big[r+pF_{h-1}(B\cup\{v\},u)\big].
+\]
+Define $y^{[1]}_{u\to v}=1$ if $u\ne o$ and $r$ otherwise, and iterate the same message update. We claim
+\[
+ F_h(B,v)\ge\prod_{\substack{e=u\to v\in I(v)\\u\notin B}} y_e^{[h]}
+ \quad (h\ge1,\ v\ne o).
+\]
+This holds at $h=1$ by the initial conditions. In the induction step a terminal incidence contributes $r$, separately for each parallel copy. Otherwise use the claim at $u$ with forbidden set $B\cup\{v\}$. Restoring factors from deleted vertices other than the reverse incidence can only decrease the product, since all factors lie in $[0,1]$. This gives exactly the asserted lower bound.
+
+With $B=\varnothing$ the right side is failure to reach a copy of $o$ by depth $h$ on the independent tree of walks stopped at its first root contacts. Every simple path in $G$ has length at most $m$. Hence for every $h\ge m$ the left side is true failure and the right side is at least $\prod_{e\in I(v)}x_e^{[h]}$, by $y^{[1]}\ge x^{[1]}$. Taking limits proves the first assertion. On $H$ the product of the $x^{[h]}$ gives exactly failure to reach depth $h$, by independence in the tree. The events of reaching depth $h$ decrease to survival, since every infinite locally finite rooted tree contains an infinite ray. This proves the second assertion.
+
+\paragraph{Finite covers.}
+We give details to avoid any local convergence assumption on the competing graphs. For every integer $L\ge1$ a finite connected simple base has a finite connected cover of girth greater than $L$. To construct one, list all its nonempty closed walks of length at most $L$ without immediate reversal. Choose one orientation of each edge. For each listed walk of length $l$, prescribe a permutation of $\{0,\ldots,l\}$ for each chosen orientation, so that step $j$ carries $j-1$ to $j$ in the walk direction, using the inverse in the opposite direction. Each partial permutation has distinct inputs and distinct outputs. A conflict would need two steps sharing a letter, necessarily consecutive traversals of the same edge in opposite directions. Complete each partial bijection arbitrarily.
+
+\newpage
+Let $\Gamma$ be the product of these finite symmetric groups, trivial for the empty list. Write $\gamma_e$ for the tuple attached to a directed edge, with $\gamma_{\bar e}=\gamma_e^{-1}$. Use right actions. Join $(u,a)$ to $(v,a\gamma_e)$ for all $a\in\Gamma$ and each chosen $e=u\to v$. This gives one lift of every incident edge at every site, hence a simple cover. A short simple cycle would project to a listed walk, but the corresponding product moves letter zero to $l$ in its own coordinate and thus cannot fix a sheet under right multiplication. In any connected component the edge bijections identify neighboring fibers, so all fibers have equal positive size by connectivity of the base. The edge density and the uniform average of tree survival are unchanged, the latter by unique lifting of walks.
+
+\paragraph{Installing a root.}
+If $H$ is a tree, survival is zero. Otherwise take covers as above with $L=2T+2$ and orders $n=n(T)$. Each cover contains a cycle by edge density, hence $n>2T+2$. Every ball of radius $T$ is a tree, since an extra edge beyond a breadth-first spanning tree would give a cycle of length at most $2T+1$.
+
+Fix also any target girth $g\ge3$ and take $T>g$. Mark vertices independently with probability $\theta=T^{-1/2}$. Install one edge to a new root at each marked site with no other mark within distance $g$, independently of the percolation states. This ensures girth at least $g$ even through the root. Let $b$ bound the sizes of all radius-$2g$ balls, uniformly since $H$ and $g$ are fixed. If an internal open path reaches depth $T$, choose one before inspecting marks. A greedy selection on it gives at least $(T+1)/b$ sites at mutual distances greater than $2g$. At these sites the events of an isolated mark and an open installation are independent, each of probability at least $p\theta(1-\theta)^b$. Thus the missed-path probability is at most
+\[
+ \exp\big(-p\theta(1-\theta)^b(T+1)/b\big)=o(1).
+\]
+Averaged over marks and percolation the expected fraction reached among old sites is at least $\tau_p(H)-o(1)$ by the tree calculation. The probability of more than $2n\theta$ marks is at most $1/(n\theta)=o(1)$ by the variance bound. Since the fraction lies in $[0,1]$, some deterministic admissible marking meets the count cap and loses only $o(1)$ from the lower bound. Install one edge if none survived, preserving girth and ensuring connectivity.
+
+For $h\le2n\theta+1$ installations add $b'=\lceil h/\rho\rceil$ pendant root leaves. The total edge count is at most $(1+\rho)n+h+b'\le(1+\rho)(n+b')$. Since $b'=o(n)$, the success fraction is still at least $\tau_p(H)-o(1)$ and the root degree is $o(n)$. This proves the lemma.
+\end{proof}
+
+\newpage
+\sect{A largest-component formulation at fixed budget}\label{s:giantfixed}
+For any connected simple graph $H$ write $L_i(H)$ for the order of its $i$th largest open component, zero when absent. Set
+\[
+ B_n(p,\rho)=\max\left\{\E_p L_1(H)/n:\ |V(H)|=n,\ |E(H)|\le(1+\rho)n\right\},
+\]
+with the maximum over deterministic connected simple graphs. We record the equivalence from the earlier \href{https://github.com/raederhans/collective-decision-lab/tree/cc8b435fcb388467958d8561fac3e2c64759df75/study/diffusion13/extrema}{project manuscript} and strengthen the concentration conclusion.
+
+\begin{theorem}\label{t:graphexact}
+Fix $p\in(0,1)$ and $\rho>0$. For every fixed girth lower bound $g$,
+\[
+ M_p(\rho)=\sup_{H}\tau_p(H)=\lim_{n\to\infty}B_n(p,\rho),
+\]
+where the supremum uses the same budget on connected simple bases of arbitrary order and also requires girth at least $g$. Every asymptotically maximizing sequence for $B_n$ satisfies $L_1/n\to M_p(\rho)$ in $L^1$. One can choose such a sequence with girth tending to infinity, maximum degree $o(n)$ and, for any prescribed $b_n\to\infty$, $L_2\le b_n$ for every edge configuration at all sufficiently large orders.
+\end{theorem}
+
+\begin{proof}
+\emph{Replacing the root.}
+The bound $\sup_H\tau_p(H)\le M_p(\rho)$ follows from Lemma~\ref{l:compare}. For the reverse fix any admissible $G$ with $m$ nonroots. Make $N$ copies of its internal graph $G-o$. Use a common clique of size $s\to\infty$ with $s^2=o(N)$ in place of the root. Assign each original root incidence its own distinct clique vertex, reused across copies. This is possible for all sufficiently large $s$. Restore the incidence at its assigned vertex in each copy. The resulting graph is simple even for parallel terminal edges. Each internal component had a root incidence, so the result is connected. Add $\lceil\binom s2/\rho\rceil$ pendant leaves at one clique vertex. As in the preceding proof this pays for all clique edges. The $Nm$ old sites form a $1-o(1)$ fraction of the vertices.
+
+From each old site explore the tree of walks to depth $m$, stopping each branch at first clique contact. This has exactly the law of the stopped exploration in Lemma~\ref{l:compare}. The probability of at least one contact is therefore at least the original site's success probability. Choose a contact by a fixed rule depending only on that exploration. Its fresh clique descendants contain a tree with $s-2$ children per vertex. Conditional on the exploration this tree survives with probability tending to one. Indeed $a=1-p/2$ satisfies $r+pa^{s-2}\le a$ eventually, so iteration bounds failure by $a^{s-2}$. Averaging and imposing girth by the cover construction proves the reverse bound.
+
+\newpage
+\emph{All orders.}
+For each integer $g\ge3$, choose a base with survival above $M_p(\rho)-1/(2g)$. For large $g$ this is positive by the rooted star, so the base contains a cycle. The installation construction yields a simple rooted network with $m_g$ nonroots, girth at least $g$, success above $M_p(\rho)-1/g$ and root degree at most $m_g/g$. At order $n$ identify the roots of $\lfloor(n-1)/m_g\rfloor$ copies, filling the remainder with root leaves. Edges number at most $(1+\rho)(n-1)$, every simple cycle stays within a copy, and maximum degree is at most $n/g+2m_g$. Every component avoiding the common root lies within a single copy or is a singleton. Thus $L_2\le m_g$ even if the root component is small. Let $g=g(n)$ increase so slowly that $m_g\le\min(b_n,\sqrt n)$ eventually, possible by waiting at each stage until both inequalities hold at every subsequent order. The expected fraction reached by the common root is at least $M_p(\rho)-1/g-O(m_g/n)$, giving the required lower limit.
+
+\paragraph{A uniform upper tail.}
+Let $S_k$ count vertices of $H$ in open components of size at least $k$. Independently at each site install $\lfloor a\rfloor$ edges to a new root and one more with probability $a-\lfloor a\rfloor$, where $a>0$. A site misses all its open installations with probability at most $e^{-pa}$. Conditional on the internal open graph, the expected number of old sites reached is therefore at least $(1-e^{-pak})S_k$. Conversely, conditional on $h>0$ installed edges and their locations, padding by $\lceil h/\rho\rceil$ leaves bounds this expectation by $M_p(\rho)(n+h/\rho+1)$. The bound also holds at $h=0$ since no site is reached. Hence
+\[
+ (1-e^{-pak})\E S_k/n\le M_p(\rho)\big(1+a/\rho+1/n\big).
+\]
+Toggling one edge changes $S_k$ by at most $2k$, since only previously small components can enter the count upon addition. Expose the edge states in a fixed order. Each increment of the conditional expectation martingale has conditional variance at most $p(1-p)(2k)^2$, by coupling the remaining edges identically for both outcomes. Orthogonality gives $\mathrm{Var}(S_k)\le4k^2p(1-p)|E(H)|$.
+
+Now $L_1\le S_k+k$. Taking $k=\lceil n^{1/4}\sqrt{\ln n}\rceil$ and $a=(\ln n)/(pk)$ gives, uniformly over the graph,
+\[
+ \E\big[(L_1/n-M_p(\rho))_+\big]
+   =O_{p,\rho}(n^{-1/4}\sqrt{\ln n}).
+\]
+Indeed the mean excess is controlled by the installation bound and the expected absolute deviation of $S_k/n$ by its standard deviation. The lower limit already proved implies convergence of expectations at the optimum. Since $|u|=2u_+-u$, all asymptotically maximizing sequences converge in $L^1$ as claimed.
+\end{proof}
+
+\noindent At $\rho=0$ the rooted and largest-component limits both equal $p$ by the star and the bound of one plus the number of open edges on component size. Every connected base is then a tree or unicyclic, so its covering tree has zero survival.

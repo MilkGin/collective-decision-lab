@@ -1,0 +1,120 @@
+\newpage
+\sect{Explicit thresholds for adjacent degrees}\label{s:pairprice}
+At a biregular optimum the incoming messages have two distinct target values. Assigning separate prices below each target yields a local proof and explicit sufficient thresholds. Keep $D=d+1$, $\rho_*$ and the least solution $(x,y)$ from Theorem~\ref{t:pair}.
+
+\begin{theorem}\label{t:pairprice}
+For $d\ge3$ the identity
+\[
+ 1-M_p(\rho_*)=\frac{D y^d+d x^D}{d+D}
+\]
+and the strict corner and optimizer conclusions of Theorem~\ref{t:pair} hold if $dr^{d-2}\le1/8$ or if $p$ is at least the corresponding $p_{\min}$ below.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+$d$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
+\midrule
+$p_{\min}$ & .732 & .581 & .486 & .422 & .380 & .346 & .319 & .297 & .278 & .261 \\
+End of check & .959 & .824 & .708 & .621 & .553 & .500 & .458 & .422 & .392 & .367 \\
+Slabs & 9 & 9 & 13 & 11 & 11 & 12 & 14 & 14 & 16 & 16 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent In particular this holds whenever $p\ge1/2$ and $d\ge5$, since $d/2^{d-2}\le1/8$ for $d\ge8$.
+\end{theorem}
+
+\begin{proof}
+\emph{Local criterion.} Suppose $r<y<x<D/(D+2)$ and
+\[
+ a=(d-1)p y^{d-2}<1,\qquad A=\frac{y^d}{r(1-a)}<r^{d-2},\qquad
+ B_0=x^d+d p A x^{d-1}<B_1=\frac{y^d}{x}.
+\]
+Choose $B_0<B<B_1$. Define a continuous price $\phi$ on $[r,1]$ with slopes $-A,-B,0$ in the successive intervals cut out by $y,x$, and $\phi(x)=0$. Thus $A>B>0$. Put
+\[
+ \begin{aligned}
+ g&=\phi(y)=B(x-y),& C&=\phi(r)=A(y-r)+g,\\
+ L&=y^d+dg,& U&=x^D-Dg,\quad b=L-U,\quad \ell(k)=L+(d-k)b .
+ \end{aligned}
+\]
+Require three more strict inequalities
+\begin{equation}\label{eq:pricetests}
+ \begin{aligned}
+ r^{d-1}+(d-1)C&>L+b,\qquad p r^{d-2}>b+C,\\
+ b&>(1-x)\big[x^D+(D+1)A(y-r)\big]+g .
+ \end{aligned}
+\end{equation}
+For incoming messages $u_i$ at a nonroot of degree $k$ we claim
+\[
+ J=\prod_i u_i+\sum_i\phi(u_i)-\sum_i\phi\left(r+p\prod_{j\ne i}u_j\right)\ge\ell(k).
+\]
+First clip inputs above $x$ to $x$. This preserves incoming prices and strictly decreases $J$ if any input changes.
+
+\newpage
+\emph{Degree $d$.} The target input $y$ gives output $x$. Clipping inputs above $y$ just to bound outgoing deficits, telescoping and using the Lipschitz constant $A$ gives
+\[
+ \sum_i\phi\left(r+p\prod_{j\ne i}u_j\right)\le Aa\sum_i(y-u_i)_+.
+\]
+The residual price below $y$ is $A(1-a)=y^d/r$. Also
+\[
+ \prod_i u_i\ge y^d\left(1+\sum_i\ln(u_i/y)\right),\qquad
+ \ln(u_i/y)\ge(u_i-y)/u_i .
+\]
+The last ratio is at least $(u_i-y)/r$ for $u_i<y$ and at least $(u_i-y)/x$ otherwise. Since $B<y^d/x$, this proves $J\ge L$ with equality only for all inputs $y$.
+
+\emph{Degrees $k\ge D$.} All outgoing messages lie in $[r,y]$, so
+\[
+ J=\prod_i u_i+pA\sum_i\prod_{j\ne i}u_j+\sum_i\phi(u_i)-kC .
+\]
+In each variable the first two terms have slope at most $x^{k-1}+(k-1)pA x^{k-2}\le B_0$, since $x<d/(d+1)$. Thus $J$ decreases strictly up to $x$ in each input. Its minimum is $f_k=x^k+k pA x^{k-1}-kC$. We have $f_D=U$. This sequence is convex from $D$ on since the second forward difference of $k x^{k-1}$ is $x^{k-1}(1-x)[k(1-x)-2x]>0$. The last test in~\eqref{eq:pricetests} gives $b>f_D-f_{D+1}>C$, the latter inequality using $D(1-x)>x$. Hence $f_k>\ell(k)$ for $k>D$.
+
+\emph{Degrees $k<d$.} All outputs exceed $x$ since $r^{d-2}>A>y^{d-1}$. Each product slope is at least $r^{d-2}>A$, so $J$ has minimum $r^k+kC$. The first two tests in~\eqref{eq:pricetests} give strictness at $d-1$ and all smaller degrees by successive differences.
+
+\emph{Summation.} Internal prices cancel. The root contributes at most $C D_0$ in extra incoming charges, so Lemma~\ref{l:compare} and $\sum_{v\ne o}k_v=2e-D_0$ give
+\[
+ m(1-s(G))\ge m\ell(2e/m)+(b-C)D_0 .
+\]
+Thus $1-M_p(\rho)\ge\ell(2+2\rho)$. At $\rho_*$ the terms in $g$ cancel and $K_{d,D}$ attains equality on its covering tree. The strict terms exclude finite rooted optimizers and force each edge of an optimizing base to join degrees $d,D$ by the distinct input and output targets. Every such base works. The strict tests allow an interval of $B$ values, and the supporting slope $2b$ increases strictly in $B$.
+
+\emph{Normalized tests.} Put $t=p r^{d-2}$, $X=x/r=1+tY^{d-1}$, $Y=y/r=1+r t X^d$, $u=Y-1$, $v=X-Y$. Then $a=(d-1)tY^{d-2}$. Whenever $x,y<1$ we have $x>y$ since $x\le y$ would imply $y^{d-1}>x^d$. In units of $r^{d-1}$ the prices $A,B_0,B_1,B$ become
+\[
+ \alpha=Y^d/(1-a),\quad \beta_0=r(X^d+d t\alpha X^{d-1}),\quad
+ \beta_1=Y^d/X,\quad \beta\in(\beta_0,\beta_1).
+\]
+
+\newpage
+Divide the margins in~\eqref{eq:pricetests} by $r^{d-1},r^{d-2},r^d$, respectively. We require
+\begin{equation}\label{eq:pairmargin}
+ \begin{aligned}
+ P&=1+(d-1)r\alpha u+r^2X^D-2rY^d-2D r\beta v>0,\\
+ Q&=p+r^3X^D-r^2(Y^d+2D\beta v+\alpha u)>0,\\
+ R&=Y^d+2d\beta v-r(2-x)X^D-(1-x)(D+1)\alpha u>0 .
+ \end{aligned}
+\end{equation}
+
+\emph{Analytic range.} Suppose $dr^{d-2}\le1/8$, so $s=dt\le p/8$. Then $dp>2$, since otherwise $r^{d-2}\ge(1-2/d)^{d-2}\ge e^{-2}>1/8$. As $(1+2t)^d\le e^{1/4}<4/3$, iteration from $(1,1)$ stays below $(1+2t,1+2t)$ and $r(1+2t)<1$. Hence
+\[
+ X^d,Y^d\le4/3,\quad X-1\le4t/3,\quad u\le4rt/3,\quad
+ v\le p(X-1)\le4pt/3 ,
+\]
+where $u=rtX^d\ge r(X-1)$. Thus $1-x\ge p(1-1/(6d))>2/(d+3)$, $a\le4s/3\le1/6$ and $\alpha\le8/5$. Since $Y^d-1\le d uY^{d-1}\le16s/9$, we have $\alpha-1\le(16/9+4/3)(6/5)s<4s$, giving $r\alpha<1$. Using $X^D-1\le D(X-1)X^d\le64s/27$ gives
+\[
+ \frac{\beta_0}{\beta_1}=r\frac{X^D}{Y^d}+\frac{du}{1-a}
+ \le r+(64/27+8/5)s<1.
+\]
+Take any $\beta$ in the open interval. In particular $\beta\le4/3$. Use $\alpha\ge Y^{d-1}$, $X^D-1\ge D(X-1)$ and $uY^{d-1}=r(X-1)X^d$ to retain the first-order cancellation in $P$. For $Q$ use $Y^d-rX^D\le pY^d$ and $1-r^2\ge p$. For $R$ use $r(2-x)\le1-p^2$ and $X^D-Y^d\le(X-1)X^d+dvX^{d-1}\le8ps/3$. With $t<ps/2$ this yields
+\[
+ \begin{aligned}
+ P&\ge p^2-Dr^2(X-1)(X^d-1)-2Dr\beta v
+      \ge p^2-\tfrac{256}{81}s^2-\tfrac{128}{27}ps>0,\\
+ Q&\ge p^2-p(Y^d-1)-2D\beta v-\alpha u
+      \ge p^2-(\tfrac{16}{9}+\tfrac{128}{27}+\tfrac{16}{15})ps>0,\\
+ R&\ge p^2-(X^D-Y^d)-p(D+1)\alpha u
+      \ge p^2-(\tfrac83+\tfrac{32}{9})ps>0 .
+ \end{aligned}
+\]
+
+\emph{Finite intervals.} Run \texttt{python pair.py} with assertions enabled. Each closed interval runs from $p_{\min}$ to the first thousandth with $8dr^{d-2}\le1$. Since $p>1/(d-1)$, both $r,t$ decrease with $p$, hence so do $X,Y$ by iteration. At each rational endpoint check $Z=1+3t$ satisfies $rZ<1$ and $Z^{d-1}\le3$. Iterate 32 times from below at $1$ and from above at $Z$ rounded up, rounding each update out to multiples of $2^{-96}$. The starting bounds enclose the least solution and each iteration preserves enclosure.
+
+On a parameter slab use the endpoint bounds for $r,t,X,Y$. Check $x<D/(D+2)$, $a<1$, $r\alpha<1$ and $\sup\beta_0<\inf\beta_1$ by rational interval arithmetic. Test~\eqref{eq:pairmargin} throughout $(3\beta_0+\beta_1)/4\le\beta\le(\beta_0+\beta_1)/2$, using $v\in[\max(0,X_{\rm lo}-Y_{\rm hi}),X_{\rm hi}-Y_{\rm lo}]$ and taking lower factors for gains and upper factors for losses. Bisect failed slabs. Exact width checks cover all ten intervals in 125 slabs at depth at most ten.
+\end{proof}

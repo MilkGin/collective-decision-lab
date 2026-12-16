@@ -1,0 +1,81 @@
+\newpage
+\sect{A distinction between support faces}\label{s:faces}
+
+Here $A$ denotes a candidate face index set, and $D$ denotes a direction. In Conjecture 3.1 of \cite[p.~13, v2]{bbb}, read the condition on the two indices literally, and interpret interior relative to the affine hull of the indicated face. With $O=A^c$, this gives
+\[
+ \mathcal F_A=\{W=W^\top\ge 0:\ W\mathbf 1=(\pi_i r_i)_i,\ W_{OO}=0\},
+ \qquad W=\operatorname{diag}(\pi)M .
+\]
+This face permits edges between $A$ and $O$. The condition $W_{AO}=0$ would define a different face, as would requiring $A$ to be the set of positive coordinates of the solution. The examples below address only the first reading. Both are irreducible with every permitted entry positive.
+
+Write $L(u)=-\ln(1-u)$, let $t$ be the greatest solution of $L(t)=Mt$ coordinatewise and put $S=\pi^\top t$. Symmetry gives
+\[
+ \Gamma(t)=\sum_i\pi_i\big[L(t_i)-r_i t_i\big]=0,\qquad
+ f_i=L'(t_i)-r_i.
+\]
+The upper bound of \cite[Theorem 3.5]{bbb} maximizes $\pi^\top x$ on $0\le x<1$, $\Gamma(x)\le0$. Indeed, for $\max_i r_i>1$ take
+$x_i(c)=(1-1/(r_i+c))_+$, with $c>0$ chosen so $\Gamma(x(c))=0$. This scalar function starts negative at zero, increases strictly to infinity, and the tangent inequality for $\Gamma$ gives $\pi^\top x\le\pi^\top x(c)$ for all feasible $x$. Here the gradient at $x(c)$ equals $c\pi_i$ on positive coordinates and is at least $c\pi_i$ on the others. This is the formula of that theorem with multiplier $1/c$. Strict convexity gives uniqueness. In particular an all-positive $t$ attains this bound exactly when the $f_i$ are equal. Their common value must be positive since $\sum_i\pi_i t_i f_i=\sum_i\pi_i[t_iL'(t_i)-L(t_i)]>0$.
+
+\paragraph{First variation.}
+For $t>0$ set $B=\operatorname{diag}(\pi_i L'(t_i))-W$ and $h=B^{-1}\pi$. The symmetric matrix $B$ is positive definite since $Bt>0$ and $\operatorname{diag}(t) B\operatorname{diag}(t)$ is strictly diagonally dominant with positive diagonal. A positive solution is unique by strict concavity of $1-\exp(-u)$, comparing two solutions at a maximal coordinate ratio above one. The implicit function theorem therefore gives, for symmetric feasible directions $D$ with zero row sums,
+\[
+ Bt'=Dt,\qquad S'=h^\top Dt.
+\]
+One-sided feasible directions suffice at a boundary. The positive solution stays positive locally, hence coincides with the greatest one.
+
+\newpage
+\begin{proposition}\label{p:faceneed}
+Suppose $A$ is nonempty, $W\in\mathcal F_A$ has all permitted entries positive, and $t>0$. If $W$ locally maximizes $S$ over the full symmetric feasible set, then either the upper bound is attained or the $r_i$ on $A$ are all equal. In the latter case of strict slack and $|A|\ge2$, the maximizer cannot be unique.
+\end{proposition}
+\begin{proof}
+For $i,j\in A$ varying $W_{ij},W_{ji}$ against the two diagonals gives $(h_i-h_j)(t_i-t_j)=0$. If $t_A$ is nonconstant, this forces $h_i=H$ on $A$, including for pairs with equal $t_i$ by comparison to a third index. Transfer an incidence at $o\in O$ from $j$ to $i$, with the symmetric change and compensating diagonal entries at $i,j$. Stationarity gives
+\[
+ (h_o-h_i)(t_i-t_j)+(h_i-h_j)(t_o-t_j)=0 .
+\]
+Selecting two distinct values in $A$ forces $h_o=H$ for all $o$. Then $Bh=\pi$ implies $H f_i=1$ for all $i$, giving the bound.
+
+It remains to consider $t_i=T$ throughout $A$. If all $t_i=T$ then all $r_i=L(T)/T$ and the bound holds. Suppose $|A|\ge2$ and $y=(t_o-T)_{o\in O}\ne0$. The same incidence transfers show $h_i=H$ on $A$. We claim that
+\[
+ (h_o-H)_{o\in O}=-\kappa y\qquad\text{for some }\kappa\ge0 .
+\]
+Choose $i\ne j$ in $A$ and any $b\perp y$. Add $b_o$ to the $io$ slot and subtract it from the $jo$ slot for every $o$, reflecting these changes and balancing on the $ii,jj$ diagonals. This direction $D$ has $Dt=0$, so $W+\epsilon D$ has exactly the same positive solution and objective for small $|\epsilon|$. Each such matrix is still a local maximizer. Consequently $h_i=h_j$ persists. Differentiating $Bh=\pi$ gives
+\[
+ 0=(e_i-e_j)^\top B^{-1}(e_i-e_j)\sum_o b_o(h_o-H).
+\]
+Positive definiteness proves proportionality. Increasing the $ii,oo$ diagonals at the expense of $io,oi$ gives $(h_o-H)(t_o-T)\le0$, proving the sign.
+
+For every $i\in A$, the equations for $h,t$ now give
+\[
+ H L'(T)=1+r_i H-\kappa[L(T)-r_i T].
+\]
+Here $H>0$ since $B^{-1}$ is nonnegative (or use a minimum of $h_i/t_i$ in $Bh=\pi$). Thus $H+\kappa T>0$ and $r_i$ is constant on $A$. Varying an $AA$ off-diagonal against two diagonals preserves this $t$, ruling out uniqueness. For $|A|=1$ constancy is automatic.
+\end{proof}
+
+\newpage
+\begin{proposition}\label{p:faceexamples}
+Under the stated reading, a global maximizer in the relative interior of $\mathcal F_A$ need not attain the upper bound. This holds both with a unique maximizer and with a face of positive dimension and $|A|=3$.
+\end{proposition}
+\begin{proof}
+Both examples have $5\le r_i\le7$. Uniformly in $W$, $t_i\ge.99$ by the constant subsolution $1-e^{-4.95}>.99$. On this cube the update contracts with constant at most $.07$, so maxima exist by continuity and compactness. Put $b_i=1-t_i$. Since $h_i=b_i(1+(Mh)_i)$, we obtain
+\[
+ e^{-r_i}\le b_i\le e^{-.99 r_i},\qquad
+ b_i\le h_i\le b_i/(1-.07).
+\]
+Thus $t_i,f_i$ increase and $h_i$ decreases strictly between the distinct integer row sums used here. For a low pair $i,j$ and a high pair $a,b$, all low rates below all high rates, replace $ij,ab$ by $ia,jb$, symmetrically in $W$. Count a diagonal twice. The derivative
+\[
+ (h_i-h_b)(t_a-t_j)+(h_j-h_a)(t_b-t_i)
+\]
+is strictly positive. In each example the total high row mass of $W$ exceeds the low mass, so any positive low-low entry permits such an improvement.
+
+\emph{Distinct rates, unique optimizer.}
+Take $\pi=(1/4,1/4,1/2)$, $r=(5,6,7)$ and $A=\{3\}$. The two low types cannot pair with one another or themselves at a maximum. Thus $W_{13}=5/4$, $W_{23}=3/2$, $W_{33}=3/4$ and symmetry specify the unique optimizer. The indicated face is a singleton.
+
+\emph{A five-dimensional face.}
+Take equal masses on four types, $r=(5,6,6,6)$ and $A=\{2,3,4\}$. Every maximizer has $M_{11}=0$. Within this face let $y=t_1$, $T=\sum_{i\in A}t_i/3$, $\delta=t_A-T\mathbf 1$ and $u=(M_{i1})_{i\in A}$. Then
+\[
+ L(t_A)=6T\mathbf 1+(y-T)u+M_{AA}\delta.
+\]
+Taking the inner product with $\delta$ gives $100\|\delta\|^2\le(y-T)u^\top\delta+6\|\delta\|^2$ by $L'\ge100$ and symmetry. Since $y<T$, $u^\top\delta\le0$, so $L(y)\le5T$.
+
+Take $M_{1i}=M_{i1}=5/3$ for $i\in A$ and all $AA$ entries $13/9$. This has constant $t_A$ and $L(y_*)=5T_*$. If $T\le T_*$ then $y\le y_*$. Otherwise convexity at this candidate gives $3 f_A^*(T-T_*)+f_1^*(y-y_*)\le0$ with $f_A^*>f_1^*>0$, so $3T+y<3T_*+y_*$. This proves global optimality. In both examples $t>0$ and the $f_i$ differ, giving strict slack.
+\end{proof}

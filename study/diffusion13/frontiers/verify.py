@@ -1,0 +1,39 @@
+"""Recompute all finite witnesses and compare with the versioned JSON."""
+import argparse
+import difflib
+import json
+from pathlib import Path
+
+import comb_check
+import core_check
+import design_check
+import gadget_check
+import residual_check
+import row_check
+import window_check
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("Run with assertions enabled.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--print", action="store_true", dest="emit",
+                        help="Print recomputed JSON to stdout instead of comparing.")
+    args = parser.parse_args()
+    modules = (comb_check, row_check, design_check, residual_check,
+               core_check, window_check, gadget_check)
+    results = {module.__name__: module.check() for module in modules}
+    actual = json.dumps(results, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
+    if args.emit:
+        print(actual, end="")
+        return
+    expected = Path(__file__).with_name("certificate.json").read_text(encoding="utf-8")
+    if actual != expected:
+        print("".join(difflib.unified_diff(expected.splitlines(True), actual.splitlines(True),
+                                           fromfile="certificate.json", tofile="recomputed")))
+        raise SystemExit("Certificate mismatch")
+    print(f"Matched all {len(modules)} frontier checks.")
+
+
+if __name__ == "__main__":
+    main()

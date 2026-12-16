@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,tikz,fancyhdr}
+\definecolor{navy}{HTML}{182F46}
+\definecolor{sea}{HTML}{006B61}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A54520}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Precision and thresholds in diffusion disclosure},pdfauthor={Internal research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Precision and thresholds in diffusion disclosure}
+\fancyhead[R]{\small\sffamily\color{sea}Collective Decision Lab \enspace / \enspace 13}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}15 December 2026 \quad / \quad Internal research draft}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\newtheoremstyle{main}{9pt}{7pt}{\itshape}{}{\bfseries\color{navy}}{.}{.55em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\B}{\mathsf B}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\small\sffamily\bfseries\color{sea}COLLECTIVE DECISION LAB \hfill PROBLEM 13 \ \ / \ \ 15 DEC 2026\par}
+\vspace{3pt}\hrule\vspace{15pt}
+{\noindent\color{navy}\LARGE\bfseries Precision and thresholds in diffusion disclosure\par}
+\vspace{6pt}
+\noindent{\large\color{muted}An extremal tree, a certified density interval and the arithmetic of combs\par}
+\vspace{12pt}
+\noindent\textbf{Abstract.}
+We study how many extra bits determine every cost and deadline decision
+when the receiver knows marked local neighborhoods. For edge probability
+one half and observation radius one, the largest indistinguishable
+gap on trees is
+$\tfrac12-[2\ln N/\ln(8/5)+\ln\ln N/(2\ln 2)+O(1)]/N$.
+At the first-order threshold the least cycle rank forcing a bit is
+$\Theta(\ln\ln N)$. We also enclose a related fixed-density
+optimum in an interval of width below $0.0002$.
+For paths and cycles we interpolate between partition counts and a
+two-term entropy law. On combs we construct perturbations supported
+at a single deadline within the reading window. With sufficiently
+many marked leaves this yields matching asymptotics for rational
+probabilities, a degree-dependent transition for algebraic ones,
+and different behavior for typical and exceptional real probabilities.
+All communication bounds concern deterministic codes with no
+computational restriction.
+
+\section{Decision problem}
+A finite connected simple graph on $N$ vertices is known. Each edge
+is independently open with fixed probability $0<p<1$, once for the
+entire process. For the private seed set $S$, let $F_t(S)$ be the
+expected fraction of vertices at open distance at most $t$ from $S$.
+Write $F_\infty=F_{N-1}$ and extend the curve constantly thereafter.
+Both parties know the multiset $\sigma_r$ of rooted induced balls
+of fixed integer radius $r\ge1$ in the original graph, marked by
+membership in $S$, up to rooted isomorphism. This determines $F_0$
+and $F_1$. No degree beyond a ball's boundary is reported.
+
+After one fixed-length deterministic message, an arbitrary deadline
+$1\le t<N$ and cost $c\in[0,1]$ are announced. Accepting pays $F_t-c$
+and rejecting pays zero. Regret is the difference from the better
+payoff. A group within a histogram class can share a message exactly
+when its range at each time is at most $2\eps$, for regret tolerance
+$\eps$. Indeed a larger difference forces opposite actions at the
+midpoint cost, while thresholding at the midpoint of the group's
+extrema at each deadline suffices. This is the diameter criterion
+of the original study~\cite{second,baseline}. The charged bits $\B$ are
+the maximum over classes of the ceiling of the binary log of the
+minimum number of messages, also maximized over graphs when specified.
+The code may depend on the class. Neither the histogram nor computation
+is charged.
+
+
+This paper continues~\cite{frontiers}. We give the new arguments in
+full, invoking its reductions at the points indicated. Throughout,
+$\ln$ denotes the natural logarithm. Costs in nats are bits times
+$\ln 2$. Rounding the bit count costs less than $\ln 2$ nats.
+\medskip
+
+\noindent{\sffamily\bfseries\color{sea}13B}\enspace
+Start with Sections~\ref{sec:stars}--\ref{sec:reliability} for the
+first bit and Section~\ref{sec:density} for a positive rank density.
+The rank of a connected graph is $|E|-|V|+1$.
+
+\noindent{\sffamily\bfseries\color{sea}13A}\enspace
+Sections~\ref{sec:path}--\ref{sec:budget} treat intermediate precision
+and sparse leaf seeds. Sections~\ref{sec:pulse}--\ref{sec:equality}
+study the dependence on $p$. Notation is local to each part.
+\vfill
+\noindent\rule{\linewidth}{.35pt}\par
+{\footnotesize\color{muted}\noindent AI-generated research draft.
+No human proof review, authorship determination or claim of priority.
+Previous proofs and numerical evidence are preserved at revision
+\texttt{0f21638}.\par}
+\clearpage
+\input{map}
+\input{constructions}
+\input{finite}
+\input{reliability}
+\input{density}
+\clearpage
+\input{path}
+\input{budget}
+\input{pulse}
+\input{upper}
+\input{filtered}
+\input{arithmetic}
+\input{equality}
+\input{review}
+\end{document}

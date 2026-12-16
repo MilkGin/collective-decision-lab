@@ -1,0 +1,30 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,xcolor,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{ink}{HTML}{172F48}
+\definecolor{teal}{HTML}{006D68}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={\papertitle}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}COLLECTIVE DECISION LAB\enspace / \enspace PROBLEM 13}
+\fancyhead[R]{\footnotesize\sffamily\color{teal}REVIEW DRAFT\enspace 15 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}\shorttitle}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\rho_d}
+\newcommand{\cover}{\mathcal T}
+\newcommand{\prone}{\href{https://github.com/raederhans/collective-decision-lab/tree/cc8b435fcb388467958d8561fac3e2c64759df75/study/diffusion13/extrema}{project manuscript}}
+\newcommand{\prtwo}{\href{https://github.com/raederhans/collective-decision-lab/blob/70cbe1a5db12d6d23ca7cad88708234f936a0e8c/ideas/13/experiments/raederhans/pr1-audit/REPORT.md}{companion audit}}
+\newcommand{\opening}[2]{\noindent{\sffamily\bfseries\color{teal}#1}\par\vspace{8pt}\noindent{\color{ink}\sffamily\bfseries\LARGE #2}\par\vspace{10pt}}
+\newcommand{\diag}{\operatorname{diag}}

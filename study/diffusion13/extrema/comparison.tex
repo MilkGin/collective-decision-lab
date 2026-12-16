@@ -1,0 +1,98 @@
+\section{Interpolation and the critical scale}\label{sec:comparison}
+
+Use the constants $K,H$ of Theorem~\ref{thm:tree} and
+$U,\theta,\lambda_0$ of Section~\ref{sec:cones}. Put
+\[
+ a_*=\frac{U-\theta\lambda_0}{K-\lambda_0}<1.14812.
+\]
+The number follows already from the bounds in
+Section~\ref{sec:cones} and $K>4.25528$ (use the same series).
+The block estimates give
+\begin{equation}\label{eq:summary}
+ \max(0,3-26\lambda/19)\le C(\lambda)\le
+ \begin{cases}
+ U-\theta\lambda & 0\le\lambda\le\lambda_0,\\
+ a_*(K-\lambda)_+ & \lambda\ge\lambda_0 .
+ \end{cases}
+\end{equation}
+In particular $3\le C(0)<4.977368023$. A complementary lower
+bound from the spanning-tree reduction of~\cite{limits} is
+$C(\lambda)\ge(K-\lambda)/3$, by $3Q-D\ge KL$.
+We use no part of that reduction for~\eqref{eq:summary}.
+
+\begin{center}
+\begin{tikzpicture}[x=2.5cm,y=.62cm,
+ every node/.style={font=\footnotesize\sffamily,text=navy}]
+\fill[sea!8] (0,4.97737)--(.201815,4.653844)--(4.255286,0)--(1.527959,0.909109)--(0,3)--cycle;
+\foreach \i in {1,2,3,4,5}{
+ \draw[muted!18] (0,\i)--(4.32,\i);
+ \node[left] at (0,\i) {\i};
+}
+\draw[->,muted] (0,0)--(4.55,0) node[right] {$\lambda$};
+\draw[->,muted] (0,0)--(0,5.7) node[left] {$C$};
+\foreach \i in {0,1,2,3,4}{\node[below] at (\i,0) {\i};}
+\draw[sea,line width=1.3pt] (0,4.97737)--(.201815,4.653844)--(4.255286,0);
+\draw[rust,line width=1.3pt] (0,3)--(1.527959,0.909109)--(4.255286,0);
+\fill[sea] (.201815,4.653844) circle(1.7pt);
+\draw[muted,thin] (.201815,4.653844)--(.47,5.2) node[right] {$\lambda_0$};
+\node[above,text=sea] at (2.2,2.65) {upper bound};
+\node[below,text=rust] at (1.04,.99) {lower bound};
+\node[below] at (4.255286,0) {$K$};
+\end{tikzpicture}
+
+{\footnotesize\color{muted}The shaded region includes both lower bounds.
+Only the two-cone problem has a proved linear interval.\par}
+\end{center}
+
+\begin{proof}[Proof of the upper interpolation]
+Use the cone blocks approaching $\lambda_0$ with deadline six.
+As tree blocks use the two hubs of Section~\ref{sec:tree} six
+edges apart with $m$ main branches per side, $l=\lceil\log_2 m\rceil$
+common leaves and no padding. The distance from $B$ to $h$ exceeds
+six. Their parameters are
+\[
+ Q=0,\qquad L=m\ln(8/5),\qquad
+ D\ge-KL-H\ln L-O(1).
+\]
+This follows from the same branch count. Join the two kinds of
+blocks with a fraction $x$ of total exponent coming from cones,
+approximating $x$ by integer repetitions. Normalized surplus is
+asymptotically at least $-x\lambda_0-(1-x)K$ and normalized
+rank approaches $x(U-\theta\lambda_0)$. For
+$\lambda_0<\lambda\le K$ take $x$ just above
+$(K-\lambda)/(K-\lambda_0)$, then let it decrease to that ratio.
+For larger $\lambda$ use tree blocks alone.
+\end{proof}
+
+\begin{corollary}\label{cor:critical}
+At width $2\eps=1/2-(K\ln N+\mu\ln\ln N)/N$, let $Q_N^*$ be
+the least rank forcing a bit. Then for each fixed real $\mu$,
+\[
+ \limsup_{N\to\infty}\frac{Q_N^*}{\ln\ln N}\le a_*(H-\mu)_+ .
+\]
+At $\mu=H$ bounded rank suffices, and at $\mu>H$ rank zero
+suffices eventually.
+\end{corollary}
+\begin{proof}
+Fix one qualifying cone block at $\lambda_0$, with data
+$(Q_c,L_c,D_c)$. For $\mu\le H$ use
+\[
+ k=\left\lceil\frac{(H-\mu)\ln\ln N+C}{D_c+K L_c}\right\rceil
+\]
+copies. The denominator is positive. Add one tree block above
+with $m=\lceil(\ln N-k L_c)/\ln(8/5)\rceil$ and pad to order $N$.
+Its exponent is $\ln N-k L_c+O(1)$. The joining inequality gives
+total deficit at most
+$K\ln N+H\ln\ln N-k(D_c+K L_c)+O(1)$.
+Take $C$ sufficiently large for a strict witness. Divide $kQ_c$
+by $\ln\ln N$ and finally send the cone blocks to their limiting
+mixture. Theorem~\ref{thm:cone-stability} and its supporting
+line give $D_c/L_c\to-\lambda_0$. For $\mu>H$ use
+Theorem~\ref{thm:tree} directly.
+\end{proof}
+
+The upper coefficient here refines the order estimate
+in~\cite{limits}. No matching coefficient is known from these
+arguments. In particular, equality in the cone problem imposes an
+incidence constraint within that family. There is no reduction
+forcing an arbitrary block to have that form.

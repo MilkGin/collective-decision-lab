@@ -1,0 +1,458 @@
+\section{The effect of arithmetic on the comb}\label{sec:arith}
+
+The final arrival in a seeded interval gives access to powers of
+$\alpha=1-p$. At a fixed deadline the corresponding integer combinations
+can form a fine net, even with a vanishing proportion of marked leaves.
+This distinguishes a typical real open probability from a rational one.
+The distinction between rational and transcendental probabilities alone
+does not describe all cases.
+
+Use natural units in this section. Write
+\[
+ L=\ln(1/\eps),\qquad \lambda=\ln(1/p),\qquad
+ b_p=(\ln 2)\,\B_{\eps}(C_n,r;k),\qquad
+ E_p(L)=\frac{L^2}{2\lambda}-\frac{2L\ln L}{\lambda}.
+\]
+We work as $L\to\infty$ with fixed $p\in(0,1)$ and fixed radius $r\ge1$.
+We use the general upper bound $b_p\le E_p(L)+O_p(L)$ and the matching
+lower bound for $n\ge e^L$ from the proof of Theorem~3 in~\cite{frontiers}.
+The upper bound there counts rounded residuals with a weighted volume
+bound and imposes no lower limit on $n$. All leaf budgets are allowed in
+those two bounds.
+
+\begin{theorem}\label{thm:arith}
+For each fixed $c>0$ the following statements hold.
+\begin{enumerate}
+\item Suppose $p$ is algebraic of degree $d\ge2$, $n\ge e^{cL}$
+and $1\le k\le n$. With $s=(L-\ln n-(d-1)\ln k)_+$,
+\begin{equation}\label{eq:alg-lower}
+ b_p\ge E_p(L)-\frac{s^2}{2\lambda}-O_{p,r,c}(L+s\ln L).
+\end{equation}
+In particular, with $k=n$ and any fixed $a>0$, the expansion
+$b_p=E_p(L)+O_{p,r,a}(L)$ holds for $n\ge \exp((L-a\sqrt L)/d)$.
+\item For Lebesgue-almost every $p$,
+\begin{equation}\label{eq:generic}
+ b_p=E_p(L)+O_{p,r,c}(L)
+ \quad\text{whenever}\quad n\ge k\ge e^{cL}.
+\end{equation}
+The same full-measure set works for all $c>0$.
+\end{enumerate}
+\end{theorem}
+The algebraic threshold for $k=n$ is complemented by
+Theorem~\ref{thm:algebraic}. For comparison, Theorem~\ref{thm:rational}
+gives the rational cost in a regime of sufficiently many leaf seeds.
+In particular, for $k=n=\lceil e^{3L/4}\rceil$
+the deficit $E_p(L)-b_p$ has order $L^2$ at every rational $p$,
+while it is $O_{p,r}(L)$ at all algebraic irrationals and almost
+every real $p$.
+
+\subsection{A triangular family of weighted counts}
+
+It suffices to work with $n<e^L$. Put
+$T=\lfloor (L-2\ln L)/\lambda\rfloor$. A row of $j\ge3$ edges
+has its spine endpoints seeded and has $K$ marked leaves at positions
+$2,\ldots,K+1$ from its left endpoint, with $0\le K\le j-3$.
+Its last possible nonzero increment occurs at $j$. The expected
+count newly reached at $j$ is
+\begin{equation}\label{eq:rowlast}
+ 2p^j\alpha^{K+1}.
+\end{equation}
+Indeed, the only possible targets are the first and last interior
+leaves. Each can be reached then from the far endpoint if the long
+route opens, the near spine edge closes and all $K$ marked pendant
+edges close. A marked leaf itself has distance at most $j-1$ to every
+interior target, and endpoint leaves can only first activate at time one.
+
+Concatenate rows sharing their seeded endpoints, in a fixed order by
+$j,K$, and fill any leftover sites with spine seeds. The endpoints
+separate contributions and add no late increments. Write $m_K$ for
+the multiplicity of type $K$ at the current length $j$. Choose a set
+of count vectors whose scalar values
+\begin{equation}\label{eq:polygrid}
+ Z_j=\sum_K m_K\alpha^K
+ \qquad\text{are pairwise separated by more than}\qquad
+ \Delta_j=\frac{4n\eps}{\alpha p^j}.
+\end{equation}
+Independent choices at different lengths give a packing. At the
+largest differing $j$, longer rows cancel and shorter ones are finished.
+The resulting difference in the count increment exceeds $8n\eps$,
+so at least one of the two neighboring coverage fractions differs by
+more than $2\eps$. For fixed $r$ the number of possible marked rooted
+ball types on a comb is bounded, hence the histogram has only
+$n^{O_r(1)}$ possibilities. Restriction to one class loses $O_r(L)$
+in the log count.
+
+First fix an integer $d\ge2$ and use $d+2\le j\le T$.
+The following ranges respect both budgets for large $L$:
+\[
+ 0\le m_0\le M_0=\left\lfloor\frac{n}{4dT^2}\right\rfloor,\qquad
+ 0\le m_K\le M=\min\left\{M_0,\left\lfloor\frac{k}{d^2T}\right\rfloor
+                              \right\},\quad 1\le K<d.
+\]
+Indeed there are at most $dT M_0$ rows of length at most $T$ and at
+most $T M\sum_{K=1}^{d-1}K$ seeded leaves. Uniformly in $j$,
+\begin{equation}\label{eq:arithsize}
+ \ln(M_0/\Delta_j)=L-\lambda j-2\ln L+O_{p,d}(1).
+\end{equation}
+Summing the right side gives $E_p(L)+O_{p,d}(L)$, by direct summation
+of the arithmetic progression. We now bound how much of this count
+can be realized.
+
+\subsection{Algebraic spacing}
+
+If $\alpha$ has degree $d$, all $(M_0+1)(M+1)^{d-1}$ values are distinct.
+Their minimum spacing is at least $c_p(M+1)^{-(d-1)}$. To see this,
+a difference $P(\alpha)$ of absolute value at most one comes from
+an integer polynomial of degree at most $d-1$ with constant term
+bounded by $1+(d-1)M$, even when $M_0\gg M$. If $a$ is the leading
+coefficient of the minimal primitive polynomial of $\alpha$, the
+product $a^{\deg P}\prod_{\alpha'}P(\alpha')$ over the conjugates
+is a nonzero integer by the resultant formula. Every other conjugate
+factor is $O_p(1+M)$. This proves the spacing bound.
+
+Select the smallest remaining value, discard all values within
+$\Delta_j$ to its right, and repeat. Each selection discards at most
+$1+O_p(\Delta_j(1+M)^{d-1})$ values including itself. The log count
+is therefore at least
+\[
+ \ln(M_0/\Delta_j)-
+ \big(-\ln\Delta_j-(d-1)\ln(1+M)\big)_+-O_p(1).
+\]
+Since $\ln(1+M)\ge\ln k-O_{p,d}(\ln L)$, the positive part is at most
+$(s-\lambda j+O_{p,d}(\ln L))_+$. Its sum is bounded by
+$s^2/(2\lambda)+O_p(s\ln L+(\ln L)^2)$ by integration.
+This proves~\eqref{eq:alg-lower}, including the case $M=0$.
+
+\subsection{Almost every open probability}
+
+A direct spacing estimate with a small loss in the exponent can lose
+more than the second term in the expansion. Instead, we construct a net
+by repeatedly reducing the approximation error.
+
+\begin{lemma}\label{lem:arithnet}
+Let $m\ge1$, $0<\alpha<1$, and suppose that for every $\eta>0$
+there is $c_{\alpha,m,\eta}>0$ such that every nonzero integer
+polynomial $P$ of degree at most $m$ satisfies
+\begin{equation}\label{eq:extremal}
+ |P(\alpha)|\ge c_{\alpha,m,\eta}\,H(P)^{-m-\eta},
+ \qquad H(P)=\max_i|[X^i]P|.
+\end{equation}
+Fix $0<\beta<m$. For all sufficiently large $M$, and $M_0\ge M$,
+the values $\sum_{i=0}^m h_i\alpha^i$, with integer $0\le h_0\le M_0$
+and $0\le h_i\le M$ for $i>0$, form an $M^{-\beta}$-net of some
+interval of length at least $M_0/2$.
+\end{lemma}
+
+\begin{proof}
+For every integer $H\ge2$ there is a positive
+$\theta=P(\alpha)$ with $H(P)\le(m+1)H$ and
+\[
+ c' H^{-m-\eta}\le\theta\le H^{-m}.
+\]
+In fact, partition $[0,1)$ into $H^m$ equal cells and compare the
+fractional parts of $\sum_{i=1}^m h_i\alpha^i$ with $0\le h_i\le H$.
+Two of the $(H+1)^m$ choices lie in one cell. Subtract, adjust the
+integer constant and choose sign. The lower estimate follows from
+\eqref{eq:extremal}.
+
+Choose $\eta>0$ and $0<\tau<1$ small enough that
+$m(1-\tau)/(1+\eta)>\beta$. Let $x_0=0$ and
+\[
+ x_i=\frac{1-\tau+m x_{i-1}}{m+1+\eta}.
+\]
+This sequence increases to $(1-\tau)/(1+\eta)$, so fix $b$ with
+$m x_b>\beta$. Start with any remainder in $[0,1)$. At stage $i$
+use $H=\lfloor M^{x_i}\rfloor$ and subtract the largest integer
+multiple of the corresponding $\theta$ that does not exceed the
+remainder. The new remainder is $O(M^{-m x_i})$. The coefficient
+cost at this step is bounded by
+\[
+ O\big(M^{-m x_{i-1}}H^{m+1+\eta}\big)=O(M^{1-\tau}).
+\]
+Thus the fractional part of any real number can be approximated
+to error at most $M^{-\beta}$ by a signed combination whose coefficients
+are $o(M)$, uniformly in the target. Add the integer part for targets
+in $[M_0/4,3M_0/4]$. Finally shift each nonconstant coefficient by
+$\lfloor M/2\rfloor$, translating this entire interval by a common
+amount. All coefficients now lie in their prescribed ranges.
+\end{proof}
+
+By the resolution of Mahler's conjecture by Sprind\v{z}uk, also a
+consequence of Kleinbock and Margulis~\cite[Theorem A]{km},
+\eqref{eq:extremal} holds for Lebesgue-almost every $\alpha$,
+simultaneously for all $m$. Indeed the curve
+$(\alpha,\ldots,\alpha^m)$ is nondegenerate by its triangular
+derivative matrix of orders $1$ through $m$. Ordinary extremality
+excludes infinitely many exceptions at each positive rational
+$\eta$, and the finite exceptions are absorbed into the constant
+after excluding exact polynomial roots. The map $\alpha=1-p$
+preserves null sets.
+
+Given $k\ge e^{cL}$ choose $m>\beta>1/c$ and put $d=m+1$.
+Now $M\ge \exp(cL-O_{p,d}(\ln L))$, so $M^{-\beta}=o(e^{-L})$.
+Apply Lemma~\ref{lem:arithnet} at each $j$. Approximate targets
+spaced by $4\Delta_j$ along its interval. The resulting values are
+separated by more than $\Delta_j$ and there are at least
+$M_0/(8\Delta_j)$ of them. Summing~\eqref{eq:arithsize} proves
+\eqref{eq:generic} and completes Theorem~\ref{thm:arith}. \hfill$\square$
+
+\begin{corollary}\label{cor:arithbudget}
+On the same full-measure set, for any fixed $c>0$, the expansion
+\eqref{eq:generic} holds whenever
+\[
+ n\ge k\ge L\exp(c s_*),\qquad s_*=(L-\ln n)_+ .
+\]
+\end{corollary}
+\begin{proof}
+For $s_*\le\sqrt L$ the spine-only estimate
+of~\cite[Theorem~3]{frontiers} suffices. Otherwise choose
+$m>\beta>2/c$ and use the same ranges with $d=m+1$.
+Since $n\ge k$, both terms defining $M$ are at least
+$\exp(c s_*/2)$ for large $L$. Thus $M^{-\beta}=o(e^{-s_*})$,
+while $\Delta_j\ge 4e^{-s_*}$ for each $j$. This gives the same
+net argument.
+\end{proof}
+
+\subsection{A leading term for every transcendental probability}
+
+\begin{theorem}\label{thm:alltrans}
+Let $p$ be any fixed transcendental probability and $c>0$ fixed.
+For $n\ge k\ge L\exp(c s_*)$, with $s_*=(L-\ln n)_+$, every
+fixed $\delta>0$ admits a bound
+\[
+ |b_p-E_p(L)|\le \delta s_*^2+C_{p,r,c,\delta}L .
+\]
+In particular $b_p=L^2/(2\lambda)+o_{p,r,c}(L^2)$ whenever
+$n\ge k\ge e^{cL}$.
+\end{theorem}
+
+\begin{proof}
+Only the lower bound with $s_*>\sqrt L$ needs proof. Fix an
+integer $a>4/c$. Choose an arbitrarily large integer $H$, fixed
+before taking $L\to\infty$. The pigeonhole argument in
+Lemma~\ref{lem:arithnet} gives an integer polynomial $P$ with
+\[
+ 0<\theta=P(\alpha)\le H^{-a},\quad \deg P\le a,\quad
+ \|P\|_1\le (2a+1)H=:B ,
+\]
+where the norm is the sum of absolute coefficients. Here
+transcendence rules out zero and we require no lower bound on
+$\theta$. Put $\rho=\ln(1/\theta)$,
+$J=\lceil s_*/\rho\rceil$ and $D=aJ$. Then
+\[
+ D\le s_*/\ln H+a,\qquad
+ \frac{\ln B}{\rho}\le\frac{\ln((2a+1)H)}{a\ln H}<c/3
+\]
+for all sufficiently large fixed $H$.
+
+For any $y\in[0,1)$, subtract at stage $i=1,\ldots,J$ the largest
+nonnegative integer multiple $b_i\theta^i$ not exceeding the
+remainder. Inductively the remainder is less than $\theta^i$
+and $0\le b_i<1/\theta$. Thus
+$\sum_{i=1}^J b_i P(\alpha)^i$ approximates $y$ within
+$\theta^J\le e^{-s_*}$. As a polynomial in $\alpha$ it has degree
+at most $D$, with sum of absolute coefficients at most
+\[
+ \theta^{-1}\sum_{i=1}^J B^i
+ \le 2\theta^{-1}B^J
+ \le 2\theta^{-1}B\exp(c s_*/3)
+ \le R:=\lceil\exp(c s_*/2)\rceil
+\]
+for large $L$. Even if $\theta$ is extremely small, its reciprocal
+is fixed at this stage.
+
+Use all row lengths $3\le j\le T$, with
+$0\le m_0\le M_0'=\lfloor n/(4T^2)\rfloor$.
+For $j\ge D+3$ allow also $0\le m_i\le2R$, $1\le i\le D$.
+This costs at most $O_p(T^2 D R)$ additional edges and
+$O_p(T D^2 R)$ leaf seeds. Both are $o(k)$ because
+$s_*>\sqrt L$, $D=O_{p,c,H}(L)$ and $k\ge L e^{c s_*}$.
+Also $R=o(M_0')$. For any target in $[M_0'/4,3M_0'/4]$ add its
+integer part to the constant coefficient of the approximation of
+its fractional part. Shift each nonconstant coefficient by $R$,
+translating this interval by the same amount for every target.
+All coefficients now lie within their allowed ranges. Since
+$e^{-s_*}\le\Delta_j/4$, the separated count argument gives
+log cardinality at least $\ln(M_0'/\Delta_j)-O(1)$ at these lengths.
+
+At the remaining lengths use only $m_0$ in steps of
+$1+\lfloor\Delta_j\rfloor$. The log cardinality is at least
+$\ln(M_0'/\Delta_j)-s_*-O(1)$, since
+$\Delta_j\ge4e^{-s_*}$. The sum of the first terms over all lengths
+is $E_p(L)+O_p(L)$. At most $D$ lengths pay the extra $s_*$,
+so after histogram restriction the total loss is at most
+\[
+ s_*^2/\ln H+O_{p,r,c,H}(L).
+\]
+For any prescribed $\delta$ fix $H$ with $1/\ln H\le\delta$ and
+then let $L$ grow. The final assertion uses the theorem with $c/2$
+in place of $c$ and lets $\delta$ tend to zero.
+\end{proof}
+
+\begin{corollary}\label{cor:haus}
+Outside a set of Hausdorff dimension zero, the full expansion
+$b_p=E_p(L)+O_{p,r,c}(L)$ holds simultaneously for every fixed $c>0$
+under $n\ge k\ge L\exp(c s_*)$.
+\end{corollary}
+\begin{proof}
+It suffices that for each integer $a\ge1$ there exist
+$w_a>0$ and $c_a>0$ such that
+$|P(\alpha)|\ge c_a H(P)^{-w_a}$ for every nonzero integer
+polynomial of degree at most $a$. This is weaker than
+\eqref{eq:extremal}. In the proof of Theorem~\ref{thm:alltrans}
+use instead $H=\lfloor\exp(\eta s_*)\rfloor$ with
+$0<\eta<c/(12(w_a+1))$. Then $D\le 2/\eta+a$ and
+$2\theta^{-1} B=O_{p,a}(H^{w_a+1})\le\exp(c s_*/6)$ for large $L$.
+The coefficient estimate still gives the same $R$, while the loss
+on short rows is now at most $(2/\eta+a)s_*=O_{p,c}(L)$.
+
+For completeness, exclude exact algebraic roots, a countable set.
+If the stated condition fails at $a$, then for every $w>0$ there
+are arbitrarily large dyadic $H$ with some polynomial of height
+in $[H,2H)$ and degree at most $a$ satisfying $|P(\alpha)|<H^{-w}$.
+By factorization and the nonzero integer leading coefficient,
+$\alpha$ is within $H^{-w/a}$ of a root. For each such scale,
+intervals of radius $H^{-w/a}$ about real parts of the roots suffice,
+with $O_a(H^{a+1})$ intervals by coefficient counting. For any $u>0$
+choose $w>a(a+1)/u$. The sum of the $u$th powers of the interval
+diameters converges over dyadic scales. Its tails cover the exceptional
+set at $a$ with arbitrarily small total $u$-cost. Taking the countable
+union over $a$ and reflecting by $p=1-\alpha$ proves the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:exception}
+For transcendental $p$, let $m$ be the least positive integer $a$
+at which the finite-exponent condition in the proof of
+Corollary~\ref{cor:haus} fails, and put $m=\infty$ if it never
+fails. Fix $\gamma>0$ and take $k=n=\lceil e^{\gamma L}\rceil$,
+with $1/\infty=0$. If $\gamma>1/m$ then
+$b_p=E_p(L)+O_{p,r,\gamma}(L)$. If $\gamma<1/m$ then
+$(E_p(L)-b_p)/L$ is unbounded above. In particular, the full
+order-$L$ remainder holds at every positive exponential rate
+exactly when $m=\infty$.
+\end{theorem}
+\begin{proof}
+It remains to consider $m<\infty$ and $\gamma<1$.
+For $\gamma>1/m$ use $a=m-1$ in the power construction, choosing
+$1/a<c_1<c_2<\gamma/(1-\gamma)$. With
+$H=\lfloor e^{\eta s_*}\rfloor$, one has
+$\ln B/\rho\le 1/a+o(1)<c_1$. Since the finite-exponent condition
+holds at $a$, choose $\eta$ so small that
+$2\theta^{-1}B\le e^{(c_2-c_1)s_*}$ for large $L$.
+The coefficient bound becomes $R=\lceil e^{c_2s_*}\rceil$ and
+$D=O_{p,\gamma}(1)$. The strict inequality
+$c_2(1-\gamma)<\gamma$ leaves room for all polynomial factors
+in the row budgets. This gives the claimed remainder.
+
+Now let $\gamma<1/m$. There are integer polynomials of degree at
+most $m$, of unbounded height $H$, with
+$|P(\alpha)|<H^{-W}$ for exponents $W\to\infty$.
+Indeed finitely many polynomials have bounded height and none
+vanishes at $\alpha$. Some root $x$ satisfies
+$|x-\alpha|\le H^{-W/m}$ by factorization. Its primitive minimal
+polynomial has degree $l\le m$ and positive leading coefficient
+$a\le H$ by Gauss's lemma. Every root has modulus at most $1+H$
+by the elementary root bound for $P$. For $l\ge2$ the nonzero
+integer discriminant
+$a^{2l-2}\prod_{i<j}(x_i-x_j)^2$
+then bounds every root separation below by $H^{-O_m(1)}$.
+Consequently $x$ is real for large $W$, since otherwise its
+complex conjugate would be too close. Thus $q=1-x$ lies in
+$(0,1)$ eventually, has the same degree and leading coefficient
+in absolute value, and all its conjugates have modulus at most
+$2+H$.
+
+Take $L=\lfloor W\ln H/(4m)\rfloor$. Then
+$(2n-1)|p-q|\le\eps/2$ for large $W$. For any layout, let
+$I_t(X)$ denote the expected count polynomial at open probability
+$X$. It has degree at most $4t$ and coefficient norm at most
+$2n\,3^{4t}$, by expanding all states of each target's ball,
+where an open edge contributes norm one and a closed edge two.
+For two distinct values at $q$, the difference polynomial $Q$
+has a nonzero integer resultant with the minimal polynomial of $q$.
+For $t\ge1$ this gives, uniformly for $H\ge2$,
+\[
+ 1\le H^{4t}|Q(q)|
+     \big[4n\,3^{4t}(2+H)^{4t}\big]^{l-1}.
+\]
+All counts lie in $[0,2n]$, so the log number of possible values
+of $I_t(q)$ is at most $m\ln n+C_m t\ln H$.
+
+Set $\xi=1-m\gamma>0$ and
+$u=\lfloor\xi L/(4C_m\ln H)\rfloor$. Then $u\to\infty$ and
+$u=o(L)$. Send the $q$-counts exactly through $u$.
+Coupling all edges by shared uniforms bounds
+$|F_t(p)-F_t(q)|$ by $(2n-1)|p-q|$. Hence $O(1)$ further nats
+per time suffice to specify the true rounded prefix at $p$
+in units of $\eps$. This is all the decoder uses to start the
+suffix code~\eqref{eq:suffix}, which is run at the fixed $p$.
+For each $1\le t\le u$ the prefix cost is at most
+$(1-3\xi/4)L+O_m(1)$, compared with
+$L-\lambda t-2\ln L=L-o(L)$ in the unrestricted sum.
+Thus $E_p(L)-b_p\ge u\xi L/2-O_p(L)$, proving the converse.
+\end{proof}
+
+\subsection{Exceptional transcendental probabilities}
+
+\begin{theorem}\label{thm:oscillation}
+Fix $r$ and let $L$ run through positive integers, with $\eps=e^{-L}$,
+$k=n=\lceil e^{3L/4}\rceil$. Fix any positive function $g$ with
+$L=o(g(L))$ and $g(L)=o(L^2)$. There is a dense $G_\delta$ set of
+transcendental $p\in(0,1)$ such that for the \emph{same} $p$,
+\[
+ b_p=E_p(L)+O_{p,r}(L)\quad\text{along one subsequence},\qquad
+ E_p(L)-b_p\ge g(L)\quad\text{along another}.
+\]
+This set has Hausdorff dimension zero.
+\end{theorem}
+\begin{proof}
+Write $b_p(\xi)$ for the cost at tolerance $\xi$ with $n,k$ unchanged.
+Couple the $2n-1$ edge states by common independent uniform variables.
+If $(2n-1)|p-q|\le\eps/2$, every coverage coordinate changes by at
+most $\eps/2$, uniformly over layouts. Histograms remain the same.
+The diameter criterion gives
+\[
+ b_q(2\eps)\le b_p(\eps)\le b_q(\eps/2).
+\]
+
+Work on any nondegenerate compact interval $I\subset(0,1)$ with
+rational endpoints. Uniformly for $p,q\in I$ in this coupling range,
+$|E_p(L)-E_q(L\pm\ln2)|=O_I(L)$ by differentiation.
+For each rational $q\in I$, the rational upper bound in
+Theorem~\ref{thm:rational}, at $\eps/2$, gives a deficit at least
+$c_q L^2$ for large $L$. Thus a relative open neighborhood of $q$
+has deficit at least $g(L)$ at each sufficiently large $L$,
+where the neighborhood may shrink with $L$.
+
+For each quadratic irrational $q\in I$, apply Lemma~\ref{lem:arithnet}
+with $m=1,\beta=1/2$ at tolerance $2\eps$.
+The algebraic spacing proof gives~\eqref{eq:extremal}.
+Here $M=M_0=\exp(3L/4-O_I(\ln L))$ while the smallest required
+$\Delta_j$ is bounded below by a constant times $e^{-L/4}$.
+Consequently the net argument gives
+$b_q(2\eps)\ge E_q(L-\ln 2)-C_{I,r} L$ once $L$ is large enough
+depending on $q$. Importantly the constant is uniform, because the net
+gives the absolute count $M_0/(8\Delta_j)$ and the rounding, sum
+and histogram bounds in~\eqref{eq:arithsize} are uniform on $I$.
+Only the starting threshold depends on the number-theoretic constant.
+Hence relative neighborhoods of these $q$ satisfy
+$b_p(\eps)\ge E_p(L)-C'_{I,r}L$.
+
+For either conclusion and each integer $J$, the union of the
+corresponding neighborhoods for $L\ge J$ is open dense in $I$,
+since both rationals and quadratic irrationals are dense.
+The complements of these unions are closed nowhere dense in $I$
+and also in $(0,1)$. Remove all these complements for a countable
+cover by such intervals, and remove the countably many algebraic
+probabilities. Baire's theorem gives a dense $G_\delta$ remainder.
+For each of its points use one fixed interval containing it,
+and apply the general upper bound along the first subsequence.
+The dimension claim follows from Corollary~\ref{cor:haus}, since
+$g(L)/L\to\infty$.
+\end{proof}
+
+For instance one may take $g(L)=L^2/\ln(L+1)$. The dense set can
+depend on $g$. A countable list of such rates works simultaneously
+by another countable intersection. A positive constant times $L^2$
+is impossible at any fixed transcendental probability by
+Theorem~\ref{thm:alltrans}.

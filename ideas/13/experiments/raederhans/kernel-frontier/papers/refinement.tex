@@ -1,0 +1,57 @@
+\newpage
+\sect{A gain from splitting one type}\label{s:refine}
+Prescribing the finite list of types can differ from prescribing the law $\sum_i\pi_i\delta_{r_i}$ of a row sum. Splitting a type into two with identical row sums preserves this law. A second variation detects when the optimal value must increase.
+
+\begin{theorem}\label{t:refinement}
+Let $W$ be an optimizer with $t>0$ and fix $i$. If the points $(t_j,h_j)$ over $N=\{j: W_{ij}>0\}$ are not collinear, then replacing $i$ by equal halves of the same rate strictly increases the optimum. Even for collinear points of finite slope, the same holds if two abscissas differ and the slope exceeds $h_i/[2(1-t_i)]$.
+\end{theorem}
+\begin{proof}
+Write $+, -$ for the two new types of mass $\pi_i/2$. Divide each incidence of $i$ equally between them, so the $2\times2$ block has entries $W_{ii}/4$. The lifted solution and adjoint copy the old $t_i,h_i$ on both twins, by substitution. Write $B$ for the lifted matrix from Section~\ref{s:faces}. For $v=e_+-e_-$,
+\[
+ Bv=\ell^{-1}v,\qquad \ell=2/(\pi_i L'(t_i)).
+\]
+Given $b$ on $N$ with $\sum b_j=0$, set $D_{+j}=b_j$, $D_{-j}=-b_j$ for $j\ne i$ in $N$ and reflect by symmetry. If $i\in N$, set $D_{++}=b_i$, $D_{--}=-b_i$. All other entries are zero. This preserves row sums and is feasible in both directions for small steps.
+
+Let $X=\sum_{j\in N} b_j t_j$, $Y=\sum_{j\in N} b_j h_j$ in the original coordinates. Then $Dt=Xv$, $Dh=Yv$ in the lifted system, so $S'=0$ and $t'=\ell X v$. Differentiating $Bt'=Dt$ and multiplying by $h^\top$ gives
+\[
+ S''=2h^\top Dt'-\sum_j\pi_j h_j L''(t_j)(t_j')^2
+    =4\ell X Y-\pi_i h_i L''(t_i)\ell^2 X^2,
+\]
+where the sum uses the lifted masses and the last term uses the original mass. For noncollinear points $(X,Y)$ ranges over $\mathbb R^2$ by taking differences. Set $Y=1$ and $X>0$ small. For slope $a$ take $X\ne0$ and $Y=aX$. In either case $S''>0$ under the stated hypothesis.
+\end{proof}
+
+\paragraph{An example with distinct original row sums.}
+Take $\pi=(1/6,1/6,1/6,1/2)$ and $r=(5,11/2,6,7)$. The estimates in Proposition~\ref{p:faceexamples} apply since $.99r_{j+1}-r_j>.4$ throughout and $.93e^{.4}>1$. Type four has mass $\pi_4 r_4=7/2$ in $W$, exceeding $\sum_{j<4}\pi_j r_j=11/4$. The exchange argument forces all lower types to pair exclusively with it, determining the optimizer uniquely.
+
+For $T=t_4$ and $H=h_4$ the three lower types have distinct $t_j=1-e^{-r_j T}$ and
+\[
+ h_j=(1-t_j)\left(1+\frac HT L(t_j)\right).
+\]
+As a function of $t_j$ the right side has second derivative $-H/[T(1-t_j)]<0$. These three points are noncollinear. Splitting type four therefore strictly improves the best value with the same row-sum law.
+
+\newpage
+\subsection*{A rational witness with three original types}
+For $\pi=(1/4,1/4,1/2)$ and $r=(5,6,7)$ the unique optimum of Proposition~\ref{p:faceexamples} has mean matrix $M$. Split type three into two equal parts and use $M'$ with uniform weights, where
+\[
+ M=\begin{pmatrix}0&0&5\\0&0&6\\5/2&3&3/2\end{pmatrix},
+ \qquad
+ M'=\frac1{20}\begin{pmatrix}
+ 0&0&54&46\\0&0&45&75\\54&45&26&15\\46&75&15&4
+ \end{pmatrix}.
+\]
+The row lists are $(5,6,7)$ and $(5,6,7,7)$ and both matrices obey detailed balance with their respective weights. Direct enclosure of the two greatest solutions gives
+\[
+ 3.4780\times 10^{-15}< S(M')-S(M)<3.4781\times 10^{-15}.
+\]
+Here $S$ uses the weights appropriate to each mean matrix. The refined matrix is only a feasible competitor. This difference already separates the two optimization problems. Its magnitude alone has no claim to practical significance.
+
+\paragraph{Certificate.}
+The script \texttt{checks/refine\_check.py} uses only rational arithmetic. The lower starting vector $0.99\mathbf1$ is a subsolution in both cases by $1-\exp(-4.95)>0.99$ and the upper vector is $\mathbf1$. These bound the greatest fixed point since the increasing recursion from a subsolution converges to a fixed point. If $P_N(x)=\sum_{j=0}^N x^j/j!$, use, for $N=56$ and $0\le x\le7$,
+\[
+ P_N(x)\le e^x\le P_N(x)+
+ \frac{x^{N+1}}{(N+1)!}\left(1-\frac{x}{N+2}\right)^{-1}.
+\]
+The geometric bound follows by comparing successive omitted terms. Apply $y\mapsto1-1/y$ to the two sides, round outwards to multiples of $10^{-32}$ after each update and iterate 25 times. Subtract the weighted upper endpoint for $M$ from the weighted lower endpoint for $M'$ for the lower certificate, and vice versa for the upper one.
+
+\paragraph{Implication.}
+A linear program allowing distinct survival probabilities for subtypes of the same rate can overestimate the best value on a prescribed finite list. The next section makes precisely that refinement available in the underlying model.
