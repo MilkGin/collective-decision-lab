@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九点网络的两次反转</title>
+<style>
+:root{--a:#1d597b;--b:#aa4524;--ink:#182d38;--light:#68777c;--rule:#d7dedc;--wash:#f5f6f3}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);background:var(--wash);font:15px/1.65 'Microsoft YaHei UI','PingFang SC',system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:34px 38px}
+header{display:flex;justify-content:space-between;align-items:center;color:var(--light);font-size:13px;letter-spacing:1.5px}
+h1{font:700 clamp(28px,4.5vw,46px)/1.25 'Songti SC',SimSun,serif;margin:20px 0 12px;letter-spacing:1px}
+p{margin:0 0 12px} .info{color:#51646c;max-width:940px}
+figure{margin:24px 0 18px;background:white;border:1px solid var(--rule);padding:24px;border-radius:14px}
+.figuretop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h2{margin:0;font-size:18px;font-weight:600}label{font-family:Georgia,serif;font-size:24px;font-variant-numeric:tabular-nums}
+#result{font-weight:600;font-size:18px}svg{display:block;max-width:100%}#chart{width:100%;user-select:none;cursor:crosshair;touch-action:pan-y}
+.controls{display:flex;gap:14px;align-items:center;margin:5px 0 16px;flex-wrap:wrap}input{flex:1;min-width:135px;accent-color:var(--ink);cursor:pointer}
+button{border-radius:6px;padding:5px 10px;border:1px solid #cbd6d4;color:var(--ink);background:white;cursor:pointer;font:inherit;font-size:13px}
+button:hover{background:var(--wash)}.note{color:var(--light);font-size:13px} .a{color:var(--a)}.b{color:var(--b)}
+.split{border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:14px}
+.net{display:flex;align-items:center;gap:16px}.net svg{width:110px;flex:none}.net strong{font-size:16px}
+.prob{font-size:25px;font-family:Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}.prob sup{font-size:65%}
+footer{color:#576a72;font-size:13px}a{color:var(--a)}
+@media(max-width:720px){main{padding:20px 12px}figure{padding:14px 12px}.split{grid-template-columns:1fr}.net svg{width:90px}.prob{font-size:21px}header{font-size:11px;letter-spacing:0}.net{gap:12px}#result{font-size:16px}.controls{gap:8px}.controls div{display:flex;gap:6px;flex-wrap:wrap}#chart{min-height:220px}}
+</style></head><body><main>
+<header><span>可靠网络 · 相邻边共同失效</span><span>9 个顶点　34 条边</span></header>
+<h1>两条缺边放在哪里更可靠？</h1>
+<p class="info">从九点完全图出发，去掉两条边。每对剩余的相邻边独立受到一次冲击，以 1 − <i>p</i> 的概率被一起删除。比较冲击结束后整张图仍连通的概率。</p>
+<figure>
+<div class="figuretop"><h2>B 相对 A 的连通概率变化</h2><span id="result" aria-live="polite"></span></div>
+<svg id="chart" role="img" aria-label="相对变化曲线在 0.368 到 0.369 之间由负转正，在 0.541 到 0.542 之间由正转负。"></svg>
+<div class="controls">
+<label for="p"><i>p</i> = <output id="pv">0.500</output></label><input id="p" type="range" min="300" max="990" step="1" value="500" aria-label="冲击不发生的概率，按千分之一调节">
+<div><button data-x="350">0.350</button> <button data-x="500">0.500</button> <button data-x="700">0.700</button> <button data-x="900">0.900</button></div>
+</div>
+<div class="split">
+<div class="net a"><svg viewBox="0 0 130 130" id="ga" role="img" aria-label="完全图删去两条互不相邻的边"></svg>
+<div><strong>A　两条缺边互不相邻</strong><div id="pa" class="prob"></div><span class="note">删除 01 和 23，剩余 224 项冲击</span></div></div>
+<div class="net b"><svg viewBox="0 0 130 130" id="gb" role="img" aria-label="完全图删去两条共用一个端点的边"></svg>
+<div><strong>B　两条缺边共享一个端点</strong><div id="pb" class="prob"></div><span class="note">删除 01 和 02，剩余 225 项冲击</span></div></div>
+</div></figure>
+<p><strong>图里有两次反转。</strong> 蓝色区域里 A 领先，橙色区域里 B 领先。第一个交点在 (0.368, 0.369)，第二个在 (0.541, 0.542)。在 0.500，两张图的连通概率都极小，B 的相对优势约为 3.57%。</p>
+<footer><p>纵轴为 100 × (R<sub>B</sub> − R<sub>A</sub>) / R<sub>A</sub>，图中虚线为预先移去的边。点按曲线或拖动滑块查看两种方案的绝对概率。横轴放大了 0.300 至 0.990，两侧未显示的开区间均为 A 领先。</p>
+<p>页面使用完整多项式和大整数逐点计算。交点个数由符号变号上界和有理端点判定，详见 <a href="CERTIFICATES.md">有限证书</a>。失效机制沿用 <a href="https://arxiv.org/html/2612.20479v1">Romero 的论文第 4 节</a>。页面可离线使用。</p></footer>
+<script>
+const a=["0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","8","25","0","0","40","88","880","620","560","2900","8868","16740","33260","57180","159580","290740","402000","705620","599520","379700","-151600","-536840","-843660","-1707540","-3474440","-5446900","-9374520","-10224860","-11935510","-5599320","535840","8247980","15239560","25720820","40217730","72493160","81228580","105112910","73414080","35041684","-39124800","-94962380","-178504160","-242300420","-400636252","-466948190","-595642260","-410489110","-268887740","191783480","526544582","943079170","1257056800","1941749680","1975160100","2426767310","1488551680","704661460","-1317609990","-2688447030","-4393332630","-5256653480","-7533414600","-6351130940","-6889562140","-2720585880","1747745390","8370138020","10970096140","17109748440","17073963020","20342330580","14029151660","8937361020","-8683057360","-19338862060","-34064553260","-34874473500","-46508851792","-35807567186","-28881027064","664120380","25092441560","64529639970","63216741248","85306835008","71090195560","58497894460","1326772700","-35276681300","-105379215060","-111972445000","-140936440810","-99033777140","-81543619600","15298065720","79102169220","176010238720","162439819240","187673210960","100750520970","49713219100","-97439804680","-165696123520","-250565847080","-172090049140","-164074833500","-12922309460","87540186260","231884585520","209961260060","220699489751","69890695900","-9400296908","-181443875624","-197541511025","-211813954300","-82285257180","-6694098640","153659257100","152500046500","158510978960","43324908200","-29105182980","-126255782240","-97739455320","-74562927520","21030308670","53801361300","77224439490","26493649720","-7743162390","-41719449520","-23114999210","-7196412680","17107560500","11641718640","3189287980","-7160923900","-2811337260","826424720","1482781110","-237826260","-215754600","53923380","-1274520"].map(BigInt), b=["0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","0","36","30","0","0","180","396","1980","600","2520","8100","21822","25800","74580","106140","263880","367800","501720","609240","386910","81680","-442890","-1024995","-1340700","-2869350","-4968720","-6885420","-9995640","-9344100","-8049740","-1119750","4995300","13189440","23079420","35465220","51399864","81033630","79036560","86550540","40828020","-4873476","-73432000","-135473040","-231946230","-292681500","-440245422","-454612824","-505380230","-254082060","-57390690","389086640","697958712","1149786060","1413982290","2014154880","1841563920","1982961450","797624550","-86744775","-2042281680","-3239981880","-4916819670","-5466285810","-7249347780","-5325100830","-5027832060","-361430910","3872582760","10017559940","11924862990","17468865720","15972669060","17542314960","9537457176","3397575942","-13651210221","-22249902720","-35412298290","-33797307078","-42606025968","-28326665988","-18673516230","10793840760","32247644391","67434117420","61457170068","78863723677","58886683650","42343760100","-15085348880","-46994616360","-108352686390","-107232818340","-128966675010","-79965480750","-57723349560","36009243720","90042790590","173847389240","150080944920","166321984860","73998364700","22080530730","-112601426640","-164702039185","-235842500820","-149580819030","-133884805020","13076061840","100266544200","226244106380","192292371306","194160048840","44944942516","-27491427204","-182161919115","-184030113564","-190201643940","-62665772580","7838872450","153153073680","141742627950","142547142340","30300692400","-35123737080","-121621618140","-89011200630","-64924912500","24978650740","52204707660","71735401080","22274253840","-9410587080","-39830428350","-20886128190","-5748506520","16549820010","10729430160","2677005420","-6885267600","-2558529860","851137200","1393735320","-243939180","-201326400","52037460","-1355490"].map(BigInt);
+const $=id=>document.getElementById(id), fmt=(v,k)=>v.toFixed(k);
+const blue='#1d597b', red='#aa4524', gray='#677b82';
+function net(id,omitted,color,order){
+ const pt=Array.from({length:9},(_,j)=>{let z=2*Math.PI*order.indexOf(j)/9-Math.PI/2;return [65+53*Math.cos(z),65+53*Math.sin(z)]});
+ let base='',cut='';
+ for(let i=0;i<9;i++)for(let j=i+1;j<9;j++){
+ const s='x1="'+pt[i][0]+'" y1="'+pt[i][1]+'" x2="'+pt[j][0]+'" y2="'+pt[j][1]+'"';
+ if(omitted.includes(''+i+j))cut+='<line '+s+' stroke="'+color+'" stroke-dasharray="4 3" stroke-width="3"/>';
+ else base+='<line '+s+' stroke="#c4d0d3" stroke-width="0.9"/>'}
+ $(id).innerHTML=base+cut+pt.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="8.1" fill="'+(omitted.join('').includes(i)?color:'#52656d')+'"/><text x="'+x+'" y="'+(y+3.6)+'" font-size="10.5" text-anchor="middle" fill="white">'+i+'</text>').join('')
+}
+net('ga',['01','23'],blue,[0,1,4,5,2,3,6,7,8]);net('gb',['01','02'],red,[0,1,3,4,5,6,7,8,2]);
+function exact(arr,k){
+ let v=0n, scale=1n;
+ for(let i=225;i>=0;i--){v=v*k+scale*(arr[i]||0n);scale*=1000n}return v
+}
+function probability(v){
+ const s=v.toString();let e=s.length-676;let t=Number(s.slice(0,14))/1e13;
+ if(e>=-3)return (t*10**e).toFixed(7);
+ if(t>=9.999995){t=1;e++}
+ return t.toFixed(5)+' × 10<sup>−'+(-e)+'</sup>'
+}
+const values=[];
+for(let i=300;i<=990;i++){
+ const u=exact(a,BigInt(i)),v=exact(b,BigInt(i));
+ values[i]=[u,v,Number((v-u)*1000000000000n/u)/1e10]
+}
+let gx,gy,ww,hh;
+function draw(){
+ const svg=$('chart'),narrow=svg.clientWidth<560;
+ ww=Math.max(300,svg.clientWidth);hh=narrow?245:286;
+ const l=narrow?38:50,r=ww-15,t=37,z=hh-36;
+ gx=k=>l+(k-300)/690*(r-l);gy=x=>t+(8-x)/22*(z-t);
+ svg.setAttribute('viewBox','0 0 '+ww+' '+hh);
+ const zero=gy(0);
+ function label(x,y,text,c,sz=12,anchor='middle'){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+sz+'" fill="'+c+'">'+text+'</text>'}
+ function path(points,stroke,w=1,dash=''){return '<path d="'+points+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" fill="none"/>'}
+ function crossing(k){return k+values[k][2]/(values[k][2]-values[k+1][2])}
+ let buf='';const lo=crossing(368),hi=crossing(541);
+ for(const [i,j,c] of [[300,lo,blue],[lo,hi,red],[hi,990,blue]]){
+ buf+='<rect x="'+gx(i)+'" y="'+t+'" width="'+(gx(j)-gx(i))+'" height="'+(z-t)+'" fill="'+c+'" opacity=".05"/>';
+ buf+=label((gx(i)+gx(j))/2,t-11,narrow?(c===blue?'A':'B'):(c===blue?'A 领先':'B 领先'),c,13)
+ }
+ for(const j of [-12,-8,-4,0,4,8]){
+ buf+=path('M'+l+' '+gy(j)+' H'+r,j?'#d5ddde':'#778b92',j?0.8:1.25);
+ buf+=label(l-6,gy(j)+4,(j>0?'+':'')+j+'%',gray,11,'end')
+ }
+ for(const k of (narrow?[300,500,700,900]:[300,400,500,600,700,800,900,990]))
+ buf+=label(gx(k),z+20,(k/1000).toFixed(k===990?2:1),gray);
+ for(const [i,j,c] of [[300,lo,blue],[lo,hi,red],[hi,990,blue]]){
+ let seg='M'+gx(i)+' '+(i===300?gy(values[300][2]):zero);
+ for(let k=Math.ceil(i);k<=Math.floor(j);k++)seg+=' L'+gx(k)+' '+gy(values[k][2]);
+ if(j!==990)seg+=' L'+gx(j)+' '+zero;buf+=path(seg,c,2.6)
+ }
+ for(const v of [lo,hi]){
+ buf+=path('M'+gx(v)+' '+t+' V'+z,'#829399',0.9,'3 4');
+ buf+='<circle cx="'+gx(v)+'" cy="'+zero+'" r="4" stroke="#52656d" stroke-width="1.8" fill="white"/>'
+ }
+ svg.innerHTML=buf+'<g id="pointer"></g>'; sync()
+}
+function sync(){
+ const k=+$('p').value; const [u,v,change]=values[k]; const c=v>u?red:blue;
+ $('pv').textContent=(k/1000).toFixed(3);
+ $('pa').innerHTML=probability(u);$('pb').innerHTML=probability(v);
+ $('result').textContent=(change>=0?'+':'')+fmt(change,Math.abs(change)<0.01?5:3)+'%　'+(v>u?'B 领先':'A 领先');
+ $('result').style.color=c;
+ $('pointer').innerHTML='<path d="M'+gx(k)+' 36 V'+(hh-36)+'" stroke="'+c+'" stroke-width="1.1"/><circle cx="'+gx(k)+'" cy="'+gy(change)+'" r="5.5" stroke="white" stroke-width="2" fill="'+c+'"/>'
+}
+$('p').oninput=sync;document.querySelectorAll('button').forEach(el=>el.onclick=()=>{$('p').value=el.dataset.x;sync()});
+$('chart').onclick=e=>{const rect=$('chart').getBoundingClientRect();$('p').value=Math.round(300+690*((e.clientX-rect.left)*ww/rect.width-gx(300))/(gx(990)-gx(300)));sync()};
+window.addEventListener('resize',draw);draw();
+</script></body></html>
