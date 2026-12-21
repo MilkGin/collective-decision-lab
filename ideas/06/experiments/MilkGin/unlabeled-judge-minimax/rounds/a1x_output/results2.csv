@@ -1,0 +1,18 @@
+K,variant,rule_type,scope,L,U,exact,status,note
+3,T2_two_world,deterministic,two_world_subgame,1/10,1/10,true,exact,"Round-1 baseline witness: Theorem-2 two-world subgame, not global."
+3,T2_two_world,randomized,two_world_subgame,1/20,1/20,true,exact,"Round-1 baseline witness: Theorem-2 two-world subgame, not global."
+2,floor_3_5,deterministic,global,1/5,1/5,true,exact,Round-1 baseline; re-verified in baseline_check.
+2,floor_3_5,randomized,global,1/5,1/5,true,exact,Round-1 baseline; re-verified in baseline_check.
+2,nofloor,deterministic,global,1/2,1/2,true,exact,Round-1 baseline; re-verified in baseline_check.
+2,nofloor,randomized,global,1/2,1/2,true,exact,Round-1 baseline; re-verified in baseline_check.
+3,floor_3_5,deterministic,global,2/5,2/5,true,exact,Round-1 baseline; instance of general-K theorem; re-verified.
+3,floor_3_5,randomized,global,22/45-4/45*sqrt(10),149927829/625000000,false,bounded_improved_round2,"P1 new upper: 530-leaf rational decision_tree_rule with exact per-leaf LP duals, U=149927829/625000000=0.2398845264 <0.24. Lower unchanged Q(sqrt10) value ~0.2077975413; rational aux lower 26284311/126490000. Not closed."
+3,nofloor,deterministic,global,1,1,true,exact,Round-1 baseline; re-verified in baseline_check.
+3,nofloor,randomized,global,1/2,2/3,false,bounded,Round-1 baseline; unchanged.
+4,floor_3_5,deterministic,global,2/5,2/5,true,exact,P2 new exact: general-K 4-state lower worlds (det_worlds) + constant-rule q=J1 analytic dual upper.
+4,floor_3_5,randomized,global,60831042919/244527865000,2/5,false,bounded,Round-1 baseline lower/upper; unchanged this round.
+5,floor_3_5,deterministic,global,2/5,2/5,true,exact,P2 new exact: general-K 4-state lower worlds (det_worlds) + constant-rule q=J1 analytic dual upper.
+5,floor_3_5,randomized,global,475267307357/2331950030000,2/5,false,bounded,Round-1 baseline lower/upper; unchanged this round.
+6,floor_3_5,deterministic,global,2/5,2/5,true,exact,P2 new exact finite instance K=6 (general-K theorem also covers all K>=3); explicit certificate.
+2,floor_3_5_audit_m,any,audit_sample,,,false,not_done,P3 审计标签版本未做; only m=0 reduces to global value.
+3,floor_3_5_audit_m,any,audit_sample,,,false,not_done,P3 审计标签版本未做; only m=0 reduces to global value.
