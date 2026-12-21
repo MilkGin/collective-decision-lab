@@ -2,7 +2,7 @@
 
 2026-12-21 · 研究讨论稿 · 含一般证明与有限整数证书
 
-[交叉次数与两根位置](CROSSINGS.md)　[分类证明](THEORY.md)　[缺两条边的反转及渐近分析](TWO_EDGES.md)　[计算证书](CERTIFICATES.md)　[九点网络交互图](nine.html)　[复核记录](REPORT.md)
+[交叉次数与两根位置](CROSSINGS.md)　[最大相对优势](PEAK.md)　[协方差与方差](COVARIANCE.md)　[分类证明](THEORY.md)　[缺两条边的反转及渐近分析](TWO_EDGES.md)　[计算证书](CERTIFICATES.md)　[九点网络交互图](nine.html)　[复核记录](REPORT.md)
 
 **结论。** 对至少九个顶点的简单连通图，给定顶点数 $n$ 和边数 $m$，存在一张图能在所有冲击概率下同时最优，当且仅当
 
@@ -43,6 +43,16 @@ $$
 
 先看[不依赖规模门槛的左半区证明](FIRST.md)，再读[临界窗口](CONNECTIVITY.md)第 3 节。前者用生成树的顺序分配解决重复计数，后者需要同时控制函数及其导数，才能排除相距很近的多个根。
 
+## 把缺边放在一起，最多能提高多少可靠性
+
+[相对优势分析](PEAK.md)给出另一项可检验的预测。充分大规模时，$R_B/R_A$ 的全局最大点唯一，出现在 $-n\log p=2\log n+\log(6/5)+o(1)$，最大比值为 $n/5-(2/5)\log n+0.0435356886\ldots+o(1)$。两图在该点的绝对连通概率都极低。第二次反转以后，$A$ 的相对优势要小得多，最大约为 $0.0455650(\log n)^2/n^2$。
+
+例如九点图中，$B$ 相对 $A$ 的最大提升约为 6.35%，出现在 $p\simeq0.444240$。[逐阶极值表](finite/README.md)由概率比的导数多项式给出，亦可用于复核上述尺度在小图上的偏差。
+
+## 单看存活边的均值和协方差，能否判断连通性
+
+[协方差与方差的证明](COVARIANCE.md)给出一个对每个 $n\ge9$ 都成立的结论。两图的平均存活边数只反转一次，所有无序边对的协方差之和、存活边数的方差都各自恰好反转两次。这几类反转都发生在 $1-p$ 为 $1/n$ 量级时。相比之下，连通概率的第二次反转在 $1-p$ 为 $(\log n)/n$ 量级时出现。只看平均边数和二阶相关性会错过连通性变化的位置。
+
 ## 复算与复核
 
 在本目录使用 Python 3.10 或更新版本，无须安装第三方库。实测 Python 3.12.10，保留断言。下列命令只在终端输出，不读取网络或隐含图谱。
@@ -53,6 +63,9 @@ python -I -B tree_bounds.py
 python -I -B small.py
 python -I -B small.py --nine
 python -I -B finite/verify_certificates.py
+python -I -B finite/extrema.py
+python -I -B check_window.py
+python -I -B check_covariance.py
 python -I -B first_crossing.py
 python -I -B middle.py
 python -I -B check_identities.py
@@ -68,8 +81,11 @@ python -I -B check_coupling.py
 | [small.py](small.py) | 六点三组共 43 个同构类，以及 4–8 点的缺两边全区间比较 |
 | [small.py --nine](small.py) | 九点差多项式次数为 225，变号上界与两个有理隔离区间一致 |
 | [finite/verify_certificates.py](finite/verify_certificates.py) | 8 至 13 点逐阶核对完整多项式、端点、精确冲击数、符号变化及根区间 |
+| [finite/extrema.py](finite/extrema.py) | 每个已证双交叉规模的两个驻点、导数符号与比值界 |
+| [check_window.py](check_window.py) | 3,264 组小宿主冲击分布，缺边活动量与有限差分，9 组连通条件下的度矩比较 |
+| [check_covariance.py](check_covariance.py) | 4 至 40 点共 148 组均值、协方差和与方差的精确比较 |
 | [first_crossing.py](first_crossing.py) | 10 至 31 点导数下界与 32 点起的统一估计 |
-| [middle.py](middle.py) | 14 至 55 点整个概率区间上的树和比较与 56 点起的统一估计 |
+| [middle.py](middle.py) | 14 至 55 点所列闭区间上的树和比较与 56 点起的统一估计 |
 | [check_identities.py](check_identities.py) 与 [check_coupling.py](check_coupling.py) | 100 组孤立公式和递推检查，192 组共同基底条件概率枚举 |
 
 **建议的审读顺序。** 先读主文第 2 节和缺两边证明第 2 节。前者需要区分同一生成树事件的重复计数和不同孤点事件的重叠，后者若把额外存活边的纠正项按 1 全扣掉，九点时无法得到严格界。再按主文第 5、6 节复检参数衔接。最后可独立改写一个只对九点求值的程序，检验两个根和 $p=1/2$ 的符号。

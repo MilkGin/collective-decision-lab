@@ -1,6 +1,6 @@
 # 相邻边共同失效下的全区间最优图
 
-[结论与阅读顺序](README.md) · [分类证明](THEORY.md) · [缺两条边](TWO_EDGES.md) · [有限证书](CERTIFICATES.md) · [交点总览](CROSSINGS.md)
+[结论与阅读顺序](README.md) · [分类证明](THEORY.md) · [缺两条边](TWO_EDGES.md) · [有限证书](CERTIFICATES.md) · [交点总览](CROSSINGS.md) · [相对优势](PEAK.md) · [协方差](COVARIANCE.md)
 
 | 字段 | 本次记录 |
 |---|---|
@@ -25,6 +25,9 @@ python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/tree_bounds.py
 python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/small.py
 python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/small.py --nine
 python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/finite/verify_certificates.py
+python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/finite/extrema.py
+python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/check_window.py
+python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/check_covariance.py
 python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/first_crossing.py
 python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/middle.py
 python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/check_identities.py
@@ -36,6 +39,10 @@ python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/check_coupling
 原文分类到环秩 2。新增环秩 3 的唯一最优图、稀疏和稠密非存在区间、近完全图反转及所有小规模例外，见[主定理](THEORY.md)。若成立，原文近正则猜想直接随之成立。三张六点例外正图共比较 40 个对手。缺两边时，4 至 8 点的匹配缺边图严格获胜。9 点起在 $p=1/2$ 有反向比较，9 至 31 点逐一验证精确余量，32 点起给出统一证明。9 至 13 点的两个交点以变号次数和有理端点证明。10 至 31 点校验了整个左半区所需的导数下界，14 至 55 点校验了整个中间区的正系数证书，更大规模分别由统一计数界处理。对 $n\ge14$，所有非首根满足 $\max\{0.7,n^{-3/n}\}<p<1-1/(125n)$。
 
 对充分大的 $n$，五段分析共同给出恰好两个简单根。首根来自近星形生成树的计数，第二根由给定连通时的度方差与完整宿主单边存活率之间的关系定位。临界常数是 $c=2(1-e^{-c})$ 的唯一正根。上面的有限检查验证多项式和特定计数，不验证渐近论证本身。
+
+对概率比 $R_B/R_A$，进一步推导了充分大规模下全局最大点的唯一性、最大比值的常数修正和两段过渡尺度。证明使用固定漏点集的有根森林计数，在峰值附近控制复邻域上的误差。另用两图已知系数对比值导数作独立变号检验。临界窗口的概率恒等式和广度优先搜索矩公式在小图上用独立冲击枚举和边集枚举核对。
+
+对每个 $n\ge9$，均值差有一根，协方差和差、存活边数方差差各有两根。先按公共端点分组求精确多项式，再用变号与平移排除额外根。这些结论与全图连通概率的根数相互独立。以 4 至 40 点的标号宿主逐对计数，148 组有理数比较全部一致。
 
 ## 失败尝试与边界
 
