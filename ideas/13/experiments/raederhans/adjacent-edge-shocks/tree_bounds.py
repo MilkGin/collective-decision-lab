@@ -10,9 +10,16 @@ def exponential(degrees, shifts, remaining, inv):
     """Sum over words of length remaining, with given initial powers shifts."""
     dp = [1] + [0] * remaining
     for q, s in zip(degrees, shifts):
-        weights = [inv**(comb(k+s, 2) + q*(k+s)) for k in range(remaining+1)]
-        dp = [sum(comb(i,j) * weight * dp[i-j] for j, weight in enumerate(weights[:i+1]))
-              for i in range(remaining+1)]
+        powers = [comb(k+s, 2) + q*(k+s) for k in range(remaining+1)]
+        if isinstance(inv, int) and inv > 2 and inv & (inv-1) == 0:
+            # One shift per monomial when encoding all coefficients at once.
+            bits = inv.bit_length()-1
+            dp = [sum((comb(i,j)*dp[i-j]) << (bits*powers[j]) for j in range(i+1))
+                  for i in range(remaining+1)]
+        else:
+            weights = [inv**k for k in powers]
+            dp = [sum(comb(i,j) * weight * dp[i-j] for j, weight in enumerate(weights[:i+1]))
+                  for i in range(remaining+1)]
     return dp[-1]
 
 

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 403" role="img" aria-labelledby="title desc">
+<title id="title">缺边分离与缺边相邻，在哪些区间更优？</title>
+<desc id="desc">每行代表一种顶点数。两个圆点之间缺边相邻更优，两侧缺边分离更优。</desc>
+<rect width="960" height="403" rx="16" fill="#f6f8fa"/>
+<g fill="#142c42" font-family="system-ui, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="32" y="41" font-size="21" font-weight="650">最优网络如何随冲击概率变化</text>
+<rect x="555" y="26" width="24" height="12" rx="3" fill="#246890"/>
+<text x="590" y="38" font-size="15">A　缺边分离</text>
+<rect x="747" y="26" width="24" height="12" rx="3" fill="#b74921"/>
+<text x="782" y="38" font-size="15">B　缺边相邻</text>
+<text x="32" y="80" fill="#486074" font-size="14">点数</text>
+<path d="M92.0 92V340" stroke="#d5dfe6" stroke-dasharray="3 4"/>
+<text x="92.0" y="80" text-anchor="middle" font-size="14" fill="#486074">0</text>
+<path d="M173.6 92V340" stroke="#d5dfe6" stroke-dasharray="3 4"/>
+<text x="173.6" y="80" text-anchor="middle" font-size="14" fill="#486074">0.1</text>
+<path d="M255.2 92V340" stroke="#d5dfe6" stroke-dasharray="3 4"/>
+<text x="255.2" y="80" text-anchor="middle" font-size="14" fill="#486074">0.2</text>
+<path d="M336.8 92V340" stroke="#d5dfe6" stroke-dasharray="3 4"/>
+<text x="336.8" y="80" text-anchor="middle" font-size="14" fill="#486074">0.3</text>
+<path d="M418.4 92V340" stroke="#d5dfe6" stroke-dasharray="3 4"/>
+<text x="418.4" y="80" text-anchor="middle" font-size="14" fill="#486074">0.4</text>
+<path d="M500.0 92V340" stroke="#7890a3" stroke-dasharray="3 4"/>
+<text x="500.0" y="80" text-anchor="middle" font-size="14" fill="#486074">0.5</text>
+<path d="M581.6 92V340" stroke="#d5dfe6" stroke-dasharray="3 4"/>
+<text x="581.6" y="80" text-anchor="middle" font-size="14" fill="#486074">0.6</text>
+<path d="M663.2 92V340" stroke="#d5dfe6" stroke-dasharray="3 4"/>
+<text x="663.2" y="80" text-anchor="middle" font-size="14" fill="#486074">0.7</text>
+<path d="M744.8 92V340" stroke="#d5dfe6" stroke-dasharray="3 4"/>
+<text x="744.8" y="80" text-anchor="middle" font-size="14" fill="#486074">0.8</text>
+<path d="M826.4 92V340" stroke="#d5dfe6" stroke-dasharray="3 4"/>
+<text x="826.4" y="80" text-anchor="middle" font-size="14" fill="#486074">0.9</text>
+<path d="M908.0 92V340" stroke="#d5dfe6" stroke-dasharray="3 4"/>
+<text x="908.0" y="80" text-anchor="middle" font-size="14" fill="#486074">1</text>
+<text x="48" y="119" text-anchor="middle" font-size="16" font-weight="650">9</text>
+<rect x="92" y="104" width="816" height="20" rx="5" fill="#246890"/>
+<rect x="392.640" y="104" width="140.961" height="20" fill="#b74921"/>
+<circle cx="392.640" cy="114" r="5.5" fill="white" stroke="#142c42" stroke-width="1.6"/>
+<text x="380.640" y="119" text-anchor="end" font-size="14" fill="white" font-weight="600" font-family="Consolas, monospace">0.368432</text>
+<circle cx="533.602" cy="114" r="5.5" fill="white" stroke="#142c42" stroke-width="1.6"/>
+<text x="545.602" y="119" text-anchor="start" font-size="14" fill="white" font-weight="600" font-family="Consolas, monospace">0.541178</text>
+<text x="48" y="168" text-anchor="middle" font-size="16" font-weight="650">10</text>
+<rect x="92" y="153" width="816" height="20" rx="5" fill="#246890"/>
+<rect x="349.768" y="153" width="260.419" height="20" fill="#b74921"/>
+<circle cx="349.768" cy="163" r="5.5" fill="white" stroke="#142c42" stroke-width="1.6"/>
+<text x="337.768" y="168" text-anchor="end" font-size="14" fill="white" font-weight="600" font-family="Consolas, monospace">0.315892</text>
+<circle cx="610.187" cy="163" r="5.5" fill="white" stroke="#142c42" stroke-width="1.6"/>
+<text x="622.187" y="168" text-anchor="start" font-size="14" fill="white" font-weight="600" font-family="Consolas, monospace">0.635033</text>
+<text x="48" y="217" text-anchor="middle" font-size="16" font-weight="650">11</text>
+<rect x="92" y="202" width="816" height="20" rx="5" fill="#246890"/>
+<rect x="319.831" y="202" width="334.612" height="20" fill="#b74921"/>
+<circle cx="319.831" cy="212" r="5.5" fill="white" stroke="#142c42" stroke-width="1.6"/>
+<text x="307.831" y="217" text-anchor="end" font-size="14" fill="white" font-weight="600" font-family="Consolas, monospace">0.279205</text>
+<circle cx="654.443" cy="212" r="5.5" fill="white" stroke="#142c42" stroke-width="1.6"/>
+<text x="666.443" y="217" text-anchor="start" font-size="14" fill="white" font-weight="600" font-family="Consolas, monospace">0.689269</text>
+<text x="48" y="266" text-anchor="middle" font-size="16" font-weight="650">12</text>
+<rect x="92" y="251" width="816" height="20" rx="5" fill="#246890"/>
+<rect x="295.985" y="251" width="389.517" height="20" fill="#b74921"/>
+<circle cx="295.985" cy="261" r="5.5" fill="white" stroke="#142c42" stroke-width="1.6"/>
+<text x="283.985" y="266" text-anchor="end" font-size="14" fill="white" font-weight="600" font-family="Consolas, monospace">0.249981</text>
+<circle cx="685.501" cy="261" r="5.5" fill="white" stroke="#142c42" stroke-width="1.6"/>
+<text x="697.501" y="266" text-anchor="start" font-size="14" fill="white" font-weight="600" font-family="Consolas, monospace">0.727330</text>
+<text x="48" y="315" text-anchor="middle" font-size="16" font-weight="650">13</text>
+<rect x="92" y="300" width="816" height="20" rx="5" fill="#246890"/>
+<rect x="276.607" y="300" width="432.477" height="20" fill="#b74921"/>
+<circle cx="276.607" cy="310" r="5.5" fill="white" stroke="#142c42" stroke-width="1.6"/>
+<text x="264.607" y="315" text-anchor="end" font-size="14" fill="white" font-weight="600" font-family="Consolas, monospace">0.226234</text>
+<circle cx="709.084" cy="310" r="5.5" fill="white" stroke="#142c42" stroke-width="1.6"/>
+<text x="721.084" y="315" text-anchor="start" font-size="14" fill="white" font-weight="600" font-family="Consolas, monospace">0.756230</text>
+<text x="32" y="379" font-size="14" fill="#486074">圆点表示两图连通概率相同。数字为交点近似值。</text>
+<text x="908" y="379" text-anchor="end" font-size="15" font-weight="600">单项冲击不发生的概率 p →</text>
+</g>
+</svg>

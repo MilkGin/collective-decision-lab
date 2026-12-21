@@ -1,11 +1,11 @@
 # 相邻边共同失效下的全区间最优图
 
-[结论与阅读顺序](README.md) · [分类证明](THEORY.md) · [缺两条边](TWO_EDGES.md) · [有限证书](CERTIFICATES.md)
+[结论与阅读顺序](README.md) · [分类证明](THEORY.md) · [缺两条边](TWO_EDGES.md) · [有限证书](CERTIFICATES.md) · [交点总览](CROSSINGS.md)
 
 | 字段 | 本次记录 |
 |---|---|
 | 方向、提交账号、实验短名 | 13 的网络极值相关选题 · raederhans · adjacent-edge-shocks |
-| 类型和进度 | 独立理论选题。分类候选证明、有限精确计算与交叉检查完成，待外部复核 |
+| 类型和进度 | 独立理论选题。分类和充分大规模双交叉的候选证明、逐阶证书、显式区间证明，待外部复核 |
 | 关联任务 | 探索共同原因失效下的最优网络，判断近正则猜想和概率区间内部的反转。未另开 Issue |
 | 基线版本 | 5b84eb771183c176c5479392019ec29b0bc8ecdd。最初选题快照为 45760017fa46b07558ee42b697abf340f2660e8b |
 | builds_on | [Romero，arXiv:2612.20479v1](https://arxiv.org/html/2612.20479v1) 的模型、引理 5、定理 8 和 11。沿用仓库既有网络选题入口，研究目标为全端连通，独立于三起点披露协议 |
@@ -17,18 +17,25 @@
 
 ## 方法与复算
 
-本次为探索性推导。复算从仓库根目录执行，保留断言。无随机性或外部数据，最后一行单独计算九点图的两个交点。
+本次为探索性推导。复算从仓库根目录执行，保留断言。计算为确定性枚举。逐阶证书在本目录内，另可按[复算方法](finite/README.md)重建各阶完整系数。
 
 ~~~bash
 python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/witnesses.py
 python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/tree_bounds.py
 python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/small.py
 python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/small.py --nine
+python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/finite/verify_certificates.py
+python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/first_crossing.py
+python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/middle.py
+python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/check_identities.py
+python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/check_coupling.py
 ~~~
 
 ## 结果与差异
 
-原文分类到环秩 2。新增环秩 3 的唯一最优图、稀疏和稠密非存在区间、近完全图反转及所有小规模例外，见[主定理](THEORY.md)。若成立，原文近正则猜想直接随之成立。三张六点例外正图共比较 40 个对手。缺两边时，4 至 8 点的匹配缺边图严格获胜。9 点起在 $p=1/2$ 有反向比较，9 至 31 点逐一验证精确余量，32 点起给出统一证明。九点的两个交点以变号次数和有理端点证明。
+原文分类到环秩 2。新增环秩 3 的唯一最优图、稀疏和稠密非存在区间、近完全图反转及所有小规模例外，见[主定理](THEORY.md)。若成立，原文近正则猜想直接随之成立。三张六点例外正图共比较 40 个对手。缺两边时，4 至 8 点的匹配缺边图严格获胜。9 点起在 $p=1/2$ 有反向比较，9 至 31 点逐一验证精确余量，32 点起给出统一证明。9 至 13 点的两个交点以变号次数和有理端点证明。10 至 31 点校验了整个左半区所需的导数下界，14 至 55 点校验了整个中间区的正系数证书，更大规模分别由统一计数界处理。对 $n\ge14$，所有非首根满足 $\max\{0.7,n^{-3/n}\}<p<1-1/(125n)$。
+
+对充分大的 $n$，五段分析共同给出恰好两个简单根。首根来自近星形生成树的计数，第二根由给定连通时的度方差与完整宿主单边存活率之间的关系定位。临界常数是 $c=2(1-e^{-c})$ 的唯一正根。上面的有限检查验证多项式和特定计数，不验证渐近论证本身。
 
 ## 失败尝试与边界
 
@@ -36,4 +43,4 @@ python -I -B ideas/13/experiments/raederhans/adjacent-edge-shocks/small.py --nin
 
 ## 交接
 
-建议首先独立重推主文第 2 节的最小度引理和缺两边证明的式 (1)，再检查第 5、6 节小参数是否覆盖。交点数是可单独推进的问题，主分类只需严格的内部比较。共享索引、方向初设、前作和数据未改动。
+分类可先重推主文第 2 节的最小度引理和缺两边证明的式 (1)。交点部分建议优先核查[临界窗口](CONNECTIVITY.md)的式 (6)、(8)、(13) 和 (16)。尚缺连接逐阶证书与充分大规模定理的有效门槛，任意规模的第二根唯一性仍开放。共享索引、方向初设、前作和数据未改动。
