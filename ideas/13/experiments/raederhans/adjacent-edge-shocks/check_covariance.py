@@ -1,5 +1,6 @@
 """Independent incidence counts and moment checks for COVARIANCE.md."""
 
+import json
 from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations
@@ -91,4 +92,13 @@ if __name__ == "__main__":
     shock_law = runpy.run_path(str(Path(__file__).with_name("check_window.py")))["law"]
     for n in range(4, 41):
         check(n, shock_law)
+    root = Path(__file__).with_name("finite")
+    last = runpy.run_path(str(root/"verify_certificates.py"))["LAST"]
+    for n in range(9, last+1):
+        record = json.loads((root/f"n{n}.json").read_text(encoding="utf-8"))
+        m = n-4
+        h = 1/F(record["root_brackets"][1][1])-1
+        cov, var = formulas(m, h)
+        assert h > F(2, m-2) and cov > 0 and var > 0
+    print(f"Second crossing precedes all five moment crossings at n=9..{last} (in increasing p).")
     print("148 exact comparisons of means, covariance sums and variances; direct shock propagation also passed at n=4,5.")
