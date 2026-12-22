@@ -79,8 +79,8 @@ lemma key_bound (t : ℝ) (h1 : -(2 / 5) ≤ t) (h2 : t ≤ 2 / 5) :
 /-- Given the masses of two judges' accuracies, the `t`-parametrisation of
 Theorem B yields regret `max m (max j1 j2) - e ≤ 3/25`. -/
 lemma upper_alg (u0 u1 u2 u3 w0 w1 w2 w3 : ℝ)
-    (hu0 : 0 ≤ u0) (hu1 : 0 ≤ u1) (hu2 : 0 ≤ u2) (_hu3 : 0 ≤ u3)
-    (_hw0 : 0 ≤ w0) (hw1 : 0 ≤ w1) (hw2 : 0 ≤ w2) (hw3 : 0 ≤ w3)
+    (hu0 : 0 ≤ u0) (hu1 : 0 ≤ u1) (hu2 : 0 ≤ u2)
+    (hw1 : 0 ≤ w1) (hw2 : 0 ≤ w2) (hw3 : 0 ≤ w3)
     (hsu : u0 + u1 + u2 + u3 = 1 / 2) (hsw : w0 + w1 + w2 + w3 = 1 / 2)
     (hj1 : 3 / 5 ≤ u2 + u3 + (w0 + w1))
     (hj2 : 3 / 5 ≤ u1 + u3 + (w0 + w2)) :
@@ -136,7 +136,7 @@ theorem ytie_regret_le (P : World) (hP : IsWorld P) : regret P ytie ≤ 3 / 25 :
   rw [acc_J2_eq] at hj2
   rw [regret, bestAcc, expAcc_ytie_eq, acc_MAJ_eq, acc_J1_eq, acc_J2_eq]
   exact upper_alg (P.u 0) (P.u 1) (P.u 2) (P.u 3) (P.w 0) (P.w 1) (P.w 2) (P.w 3)
-    (hu 0) (hu 1) (hu 2) (hu 3) (hw 0) (hw 1) (hw 2) (hw 3) hu4 hw4 hj1 hj2
+    (hu 0) (hu 1) (hu 2) (hw 1) (hw 2) (hw 3) hu4 hw4 hj1 hj2
 
 end JudgeMinimax
 

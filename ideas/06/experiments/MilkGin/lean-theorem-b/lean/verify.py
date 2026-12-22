@@ -8,8 +8,9 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 FILES = ("Core", "Upper", "Lower", "Main")
 THEOREMS = ["JudgeMinimax." + name for name in
-            ("theoremB", "theoremB_value", "ytie_regret_le", "lower_bound",
-             "lower_bound_attained", "P1_isWorld", "P2_isWorld", "P1_P2_same_prior")]
+            ("theoremB", "theoremB_value", "theoremB_prior", "ytie_regret_le",
+             "lower_bound", "lower_bound_prior", "lower_bound_attained",
+             "P1_isWorld", "P2_isWorld", "P1_P2_same_prior", "P1_prior", "P2_prior")]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 

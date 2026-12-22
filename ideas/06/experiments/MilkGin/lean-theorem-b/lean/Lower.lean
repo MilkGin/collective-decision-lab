@@ -136,7 +136,10 @@ theorem lower_bound (r : Bool → State → Action → ℝ) (hr : IsRule r) :
   have h0 : r true 0 .MAJ * C true 0 .MAJ + r true 0 .J1 * C true 0 .J1
       + r true 0 .J2 * C true 0 .J2 ≤ 0 :=
     outcome_le true 0 r 0 (hnn _ _ _) (hnn _ _ _) (hnn _ _ _) (hsum _ _)
-      (by norm_num [C, P1, P2, acc, s, Fin.sum_univ_four]) (by norm_num [C, P1, P2, acc, s, Fin.sum_univ_four]) (by norm_num [C, P1, P2, acc, s, Fin.sum_univ_four])
+
+      (by norm_num [C, P1, P2, acc, s, Fin.sum_univ_four])
+      (by norm_num [C, P1, P2, acc, s, Fin.sum_univ_four])
+      (by norm_num [C, P1, P2, acc, s, Fin.sum_univ_four])
   have h1 : r true 1 .MAJ * C true 1 .MAJ + r true 1 .J1 * C true 1 .J1
       + r true 1 .J2 * C true 1 .J2 ≤ 1 / 10 :=
     outcome_le true 1 r (1 / 10) (hnn _ _ _) (hnn _ _ _) (hnn _ _ _) (hsum _ _)
@@ -176,7 +179,10 @@ theorem lower_bound (r : Bool → State → Action → ℝ) (hr : IsRule r) :
   have h7 : r false 3 .MAJ * C false 3 .MAJ + r false 3 .J1 * C false 3 .J1
       + r false 3 .J2 * C false 3 .J2 ≤ 0 :=
     outcome_le false 3 r 0 (hnn _ _ _) (hnn _ _ _) (hnn _ _ _) (hsum _ _)
-      (by norm_num [C, P1, P2, acc, s, Fin.sum_univ_four]) (by norm_num [C, P1, P2, acc, s, Fin.sum_univ_four]) (by norm_num [C, P1, P2, acc, s, Fin.sum_univ_four])
+
+      (by norm_num [C, P1, P2, acc, s, Fin.sum_univ_four])
+      (by norm_num [C, P1, P2, acc, s, Fin.sum_univ_four])
+      (by norm_num [C, P1, P2, acc, s, Fin.sum_univ_four])
   have hsum8 : (1 / 2) * expAccR P1 r + (1 / 2) * expAccR P2 r ≤ 22 / 25 := by
     rw [half_expAccR_eq r]
     linarith
@@ -186,6 +192,35 @@ theorem lower_bound (r : Bool → State → Action → ℝ) (hr : IsRule r) :
     ring
   linarith [le_max_left (regretR P1 r) (regretR P2 r),
     le_max_right (regretR P1 r) (regretR P2 r)]
+
+
+/-! ### Prior-dependent rules -/
+
+/-- The vote prior shared by `P1` and `P2`. -/
+def prior0 : State → ℝ := ![3 / 10, 1 / 5, 1 / 5, 3 / 10]
+
+lemma P1_prior (v : State) : P1.u v + P1.w v = prior0 v := by
+  fin_cases v <;> norm_num [P1, prior0]
+
+lemma P2_prior (v : State) : P2.u v + P2.w v = prior0 v := by
+  fin_cases v <;> norm_num [P2, prior0]
+
+/-- A rule that may also read the observable vote prior `p = u + w`, as in the
+audit-label model, and sees one sample `(y, v)`. -/
+def IsPriorRule (R : (State → ℝ) → Bool → State → Action → ℝ) : Prop :=
+  ∀ p, IsRule (R p)
+
+/-- **Lower bound for prior-dependent rules.** Since `P1` and `P2` share the
+prior `prior0`, evaluating a prior-dependent rule at `prior0` gives an ordinary
+rule, to which `lower_bound` applies. -/
+theorem lower_bound_prior (R : (State → ℝ) → Bool → State → Action → ℝ)
+    (hR : IsPriorRule R) :
+    3 / 25 ≤ max (regretR P1 (R fun v => P1.u v + P1.w v))
+      (regretR P2 (R fun v => P2.u v + P2.w v)) := by
+  have h1 : (fun v => P1.u v + P1.w v) = prior0 := funext P1_prior
+  have h2 : (fun v => P2.u v + P2.w v) = prior0 := funext P2_prior
+  rw [h1, h2]
+  exact lower_bound (R prior0) (hR prior0)
 
 end JudgeMinimax
 

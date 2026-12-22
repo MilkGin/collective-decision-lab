@@ -46,6 +46,14 @@ theorem theoremB_value :
         3 / 25 ≤ max (regretR P1 r) (regretR P2 r)) :=
   ⟨⟨ytie, ytie_regret_le⟩, lower_bound⟩
 
+/-- Theorem B lower bound for rules that also read the observable vote prior
+`p = u + w` (the audit-label model allows this); `P1` and `P2` share `prior0`. -/
+theorem theoremB_prior (R : (State → ℝ) → Bool → State → Action → ℝ)
+    (hR : IsPriorRule R) :
+    3 / 25 ≤ max (regretR P1 (R fun v => P1.u v + P1.w v))
+      (regretR P2 (R fun v => P2.u v + P2.w v)) :=
+  lower_bound_prior R hR
+
 end JudgeMinimax
 
 end
