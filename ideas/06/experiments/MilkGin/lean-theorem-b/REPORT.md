@@ -65,4 +65,4 @@ lake env python -B verify.py
 
 - 复核者最优先检查：(1) `Core.lean` 的 `s` 真值表与 `IsWorld` 是否与前作冻结定义逐项一致；(2) `Upper.lean` 的 `ytie` 动作表与前作 `[0,2,1,0,0,1,2,0]` 一致；(3) `Lower.lean` 的 `P1/P2` 数值与 `C` 表逐项一致；(4) 重跑 `lake env python -B verify.py` 得到 12 条公理依赖且无警告。
 - 下一项有价值的检验：在同一 Lean 工程中补 Theorem C 下界、K=4 精确闭合 3/10 或 `m→∞` 速率定理（`6/(625√m) ≤ V_m ≤ (K+1)/√m` 的常数部分）。
-- 本实验已推 fork 分支并向主仓库开 PR；未做项：其他定理的形式化、负对照以外的变异测试、更长的 `m` 情形。
+- 本实验已推 fork 分支（`MilkGin/collective-decision-lab` 的 `06/MilkGin/lean-theorem-b`）；上游 PR 待人工复核后提交。未做项：其他定理的形式化、负对照以外的变异测试、更长的 `m` 情形。
