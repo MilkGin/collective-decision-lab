@@ -82,7 +82,7 @@ def repack_balanced(value, old_bits, new_bits):
 
 class PackedSolver:
     def __init__(self, n, missing, cache_size, external_ordinary=None, pattern_first=False,
-                 compact_digits=False):
+                 compact_digits=False, *, bivariate=False):
         self.n = n
         self.missing = tuple((u + 1, v + 1) for u, v in missing)
         self.s = max(itertools.chain.from_iterable(self.missing))
@@ -91,6 +91,8 @@ class PackedSolver:
         self.m = math.comb(n, 2) - len(missing)
         self.shocks = sum(math.comb(n - 1 - len(self.nbrs[v + 1]) if v < self.s else n - 1, 2)
                           for v in range(n))
+        # Optional joint index N(B) + (N(G)+1)*|B| for the mixed model.
+        self.edge_stride = self.shocks + 1 if bivariate else 0
         self.degree_bits = (n - 1).bit_length()
         self.unit = 1 << self.degree_bits
         self.mask = self.unit - 1
@@ -249,7 +251,7 @@ class PackedSolver:
                 selected += count
                 neighbor_degree += degrees
                 weight *= mult
-            exponent = shift[selected] + neighbor_degree
+            exponent = shift[selected] + neighbor_degree + self.edge_stride * selected
             if selected & 1:
                 weight = -weight
             # In an entirely ordinary state all descendants are ordinary.
@@ -282,11 +284,13 @@ class PackedSolver:
         packed = 0
         for index, (state, weight) in enumerate(states, 1):
             low = sum(math.comb(v & self.mask, 2) for block in state for v in block)
+            if self.edge_stride:
+                low += self.edge_stride * (sum(v & self.mask for block in state for v in block)//2)
             packed += weight * (self.lookup(state) << (self.bits * low))
             if progress and index % 100 == 0:
                 print(f'{index}/{len(states)}; {self.solve.cache_info()}; {time.monotonic()-started:.1f}s', flush=True)
         result = []
-        for _ in range(self.shocks + 1):
+        for _ in range(self.shocks + self.edge_stride*self.m + 1):
             digit = (packed + self.base // 2) % self.base - self.base // 2
             result.append(digit)
             packed = (packed - digit) // self.base
