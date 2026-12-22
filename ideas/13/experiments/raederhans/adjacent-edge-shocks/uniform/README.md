@@ -1,6 +1,6 @@
 # 原模型的第二次反转，17 点与任意规模的两端
 
-[返回实验总览](../README.md) · [交点问题](../CROSSINGS.md) · [工作记录](../REPORT.md)
+[中文证明稿（17 页）](Uniform-zh.pdf) · [XeLaTeX 源文件](Uniform-zh.tex) · [返回实验总览](../README.md) · [交点问题](../CROSSINGS.md) · [工作记录](../REPORT.md)
 
 2026-12-22　探索性研究，待外部复核。本轮只考虑每对相邻边各自独立、静默概率同为 $p$ 的原模型。$A$ 为完全图缺两条分开的边，$B$ 为完全图缺两条共端点的边。$R$ 是全部顶点仍连通的概率，$0<p<1$。
 
@@ -60,3 +60,16 @@ cmp m17.json "$out/m17.json"
 ~~~
 
 [交点区间记录](MARK.md)列出首次运行和归档代码之间唯一可能影响索引的改动及核对结果。建议下一位复核者先按式 (2) 重建 17 点系数，然后复查左界的式 (3) 至 (7)、右界大规模的式 (3)、(8) 及混合差计数表。后续研究的首要目标是区间内打平点的斜率。
+
+
+## 重排中文讨论稿
+
+使用 XeLaTeX、Noto Serif CJK SC、Noto Sans CJK SC 与 DejaVu Sans Mono。源文件含完整正文。下列命令在临时目录写入 PDF，第二次排版生成页内链接。
+
+~~~bash
+out=$(mktemp -d)
+for pass in 1 2
+do
+    xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory="$out" Uniform-zh.tex
+done
+~~~
