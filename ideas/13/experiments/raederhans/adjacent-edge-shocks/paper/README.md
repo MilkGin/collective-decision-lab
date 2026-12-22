@@ -1,4 +1,10 @@
-# 同样少两条边，什么时候应该让它们相邻？
+# 第一篇论文 · 共同冲击下全区间最优图的分类
+
+[送审候选稿 PDF](Classification.pdf) · [LaTeX 正文](Classification.tex) · [文献查新](LITERATURE.md) · [逐段复核](REFEREE-AUDIT.md) · [复算指南](REPRODUCE.md)
+
+主稿只讨论 Romero 的原模型及其固定次数解释。定理 1 给出完整分类，定理 2 讨论同一清单的可交换抽取，定理 3 证明缺两条边的九点阈值。近正则性是分类的推论。相关移除记录、署名核验和查新局限见上方说明。
+
+## 此前扩展稿 · 同样少两条边，什么时候应该让它们相邻？
 
 [英文论文 PDF](AdjacentPairs.pdf) · [LaTeX 源码](AdjacentPairs.tex) · [18 组可靠度目标](targets.csv) · [实验记录](../REPORT.md)
 
