@@ -11,22 +11,24 @@
 | 范围 | 结论 | 证据 |
 |---|---|---|
 | $4\le n\le8$ | 开区间无交点，$A$ 始终严格更优 | [小图多项式](CERTIFICATES.md) |
-| $9\le n\le17$ | 恰有两个简单交点。随 $p$ 增大依次为 $A,B,A$ 更优 | [9 至 14 点](finite/README.md)、[15、16 点](reversals/BLOCKS.md)、[17 点](uniform/MARK.md) |
+| $9\le n\le18$ | 恰有两个简单交点。随 $p$ 增大依次为 $A,B,A$ 更优 | [9 至 14 点](finite/README.md)、[15、16 点](reversals/BLOCKS.md)、[17 点](uniform/MARK.md)、[18 点](pivot/ORIENT.md) |
 | 每个 $n\ge9$ | $0<p\le1/2$ 内恰有一个简单交点，$1/2<p<1$ 内至少一个变号交点 | [左半区导数界](FIRST.md)与[端点比较](TWO_EDGES.md) |
-| 每个 $n\ge18$ | 第一根以外的所有根都在下文的显式区间内 | [新左端界](uniform/LEFT.md)和[新右端界](uniform/TAIL.md) |
+| 每个 $n\ge19$ | 第一根以外的所有根都在下文的显式区间内 | [左端](uniform/LEFT.md)、[改进界](pivot/README.md)和[右端](uniform/TAIL.md) |
 | 充分大的 $n$ | 整个开区间恰有两个简单交点，并可定位两个交点 | 本文第 2、3 节 |
 
-**尚未解决的全称命题**是每个 $n\ge9$ 是否都恰有两根。渐近论证没有给出可与逐阶证书接上的明确门槛。若有反例，只可能出现在从 18 开始、尚未逐阶排除的有限多个整数中，而且多出来的根只能位于
+**尚未解决的全称命题**是每个 $n\ge9$ 是否都恰有两根。渐近论证没有给出可与逐阶证书接上的明确门槛。若有反例，只可能出现在从 19 开始、尚未逐阶排除的有限多个整数中，而且多出来的根只能位于
 
 $$
 \boxed{\quad n^{-2/n}<p<\left(\frac{10}{n}\right)^{1/(2n-4)}.\quad} \tag{A}
 $$
 
-由 (A) 得 $\frac{n}{2n-4}\log(n/10)<-n\log p<2\log n$。在 $18\le n\le99$ 还有 $-n\log p<(9/5)\log n$。见[两端与复算清单](uniform/README.md)。[斜率判据](uniform/SLOPE.md)给出了只在等优点比较关键冲击数的方法，尚未证明所需的严格不等式。
+由 (A) 得 $\frac{n}{2n-4}\log(n/10)<-n\log p<2\log n$。在 $19\le n\le99$ 还有 $-n\log p<(9/5)\log n$。见[两端与复算清单](uniform/README.md)。[斜率判据](uniform/SLOPE.md)给出了只在等优点比较关键冲击数的方法，尚未证明所需的严格不等式。
+
+进一步，令 $c=np^{2n-4}$。从一万点起，第一根以后所有交点满足 $0.5<c<10$。从一千万点起，进一步有 $1.1<c<10$。分别见[两点重新分配邻点](pivot/SWAP.md)和[搜索计数](pivot/BFS.md)。在 $a=-n\log p$ 坐标下，待查区间的长度从 $O(\log n)$ 降到了常数以内，前一档小于 $1.5$，后一档小于 $1.104$。这两个界独立于第 2 节的大规模拼接。
 
 ![按两个交点分段标记不同规模下的最优图](crossings.svg)
 
-图中端点为等优点，横轴是单项冲击**不发生**的概率。数值标签四舍五入，精确有理区间及全部系数在 [finite/](finite/README.md)。图沿用至 14 点的版本，新增的区间与系数见[15、16 点](reversals/BLOCKS.md)及[17 点](uniform/MARK.md)。
+图中端点为等优点，横轴是单项冲击**不发生**的概率。数值标签四舍五入，精确有理区间及全部系数在 [finite/](finite/README.md)。图沿用至 14 点的版本，新增的区间与系数见[15、16 点](reversals/BLOCKS.md)、[17 点](uniform/MARK.md)及[18 点](pivot/ORIENT.md)。
 
 ## 2　充分大的 $n$ 为什么恰好有两个交点
 
