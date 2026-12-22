@@ -11,6 +11,10 @@
 | builds_on | [Romero，arXiv:2612.20479v1](https://arxiv.org/html/2612.20479v1) 的模型、引理 5、定理 8 和 11。沿用仓库既有网络选题入口，研究目标为全端连通，独立于三起点披露协议 |
 | 工具与分工 | 组合证明、精确整数多项式、树和有理数界。Python 3.12.10 标准库复算，另以不同的冲击集合和边子集计数方式交叉复核 |
 
+## 2026-12-22　PR #7 材料交接
+
+接续 e7b80c20c3952fe312bbe36368e3d829235947ff，主线 5b84eb771183c176c5479392019ec29b0bc8ecdd。补入此前复核包的[七页中文反转阶段稿](reversals/Reversals-zh.pdf)和[源文件](reversals/Reversals-zh.tex)。原文保留 16 点时的证书范围，后续见 [18 点复算](pivot/README.md)和[导数估计](tie/README.md)。以 XeLaTeX 编译两次后逐页渲染比对一致。第一篇论文的 [Python 打包脚本](paper/pack.py)与[校验清单](paper/Classification.sha256)可复原本次审阅材料。此前各轮压缩包的文件按原版本保存在提交历史中。本次只补充交接材料，不改变数学结论。
+
 ## 2026-12-22　第一篇论文的分类、公开文献和证明复核
 
 [15 页主稿](paper/Classification.pdf) · [源码](paper/Classification.tex) · [文献查新](paper/LITERATURE.md) · [逐段复核](paper/REFEREE-AUDIT.md) · [复算命令](paper/REPRODUCE.md)

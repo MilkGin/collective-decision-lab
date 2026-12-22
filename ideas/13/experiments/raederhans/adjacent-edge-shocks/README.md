@@ -10,9 +10,11 @@
 |---|---|---|
 | 哪些边数允许一张图始终最优？ | $n\ge9$ 时恰有六档。前三档沿用 Romero 的结果，后文列出全部图形。 | [分类主稿 · 英文 PDF](paper/Classification.pdf) · [文献查新](paper/LITERATURE.md) · [证明复核](paper/REFEREE-AUDIT.md) |
 | 每对相邻边面临相同冲击时，缺边布局会反转几次？ | 9 至 18 点及 $n\ge10^{24}$ 恰好两次。中间规模仍待证明。 | [打平点的导数 · 中文 PDF](tie/Tie-zh.pdf) · [推导与复算](tie/README.md) |
-| 两图分摊相同的总冲击强度时会怎样？ | 首次反转的点数从九降到六。500 点至少反转四次，精确次数未知。 | [反例短稿 · 英文 PDF](reversals/FourReversals.pdf) · [五个参数的严格比较](reversals/FOUR.md) |
+| 两图分摊相同的总冲击强度时会怎样？ | 首次反转的点数从九降到六。500 点至少反转四次，精确次数未知。 | [反例短稿 · 英文 PDF](reversals/FourReversals.pdf) · [中文阶段稿](reversals/Reversals-zh.pdf) · [五个参数的严格比较](reversals/FOUR.md) |
 
 [第一篇论文源文件](paper/Classification.tex)和[计算说明](paper/REPRODUCE.md)覆盖原模型的完整分类及固定抽取次数下的比较。[此前的扩展稿](paper/AdjacentPairs.pdf)另含单边失效、总强度相同的模型和有限规模的根数。
+
+在本目录运行 `python -IB paper/pack.py /tmp/Classification-submission.zip` 可生成第一篇论文的审阅包，含主稿、源码、复算说明、八份计算程序及校验清单。请使用尚不存在的输出文件名。详见[打包说明](paper/README.md)。
 
 **分类证明不依赖第二根唯一性。** 在完全图缺两条边时，只有两种非同构布局。只要它们在两处参数的优劣次序相反，便能排除一张图始终最优。下文的九点例子展示了这一步。
 
@@ -27,7 +29,7 @@ python -I -B pivot/verify.py
 python -I -B tie/check.py
 ~~~
 
-[研究记录](REPORT.md) · [分阶段计划](PAPER.md) · [两种设定的对比](reversals/README.md) · [分类稿源文件](paper/AdjacentPairs.tex) · [可靠度目标表](paper/targets.csv) · [九点网络交互图](nine.html)
+[研究记录](REPORT.md) · [分阶段计划](PAPER.md) · [两种设定的对比](reversals/README.md) · [扩展稿源文件](paper/AdjacentPairs.tex) · [可靠度目标表](paper/targets.csv) · [九点网络交互图](nine.html)
 
 ## 全区间最优图的分类
 

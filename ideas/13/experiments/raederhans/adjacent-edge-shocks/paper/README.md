@@ -4,6 +4,17 @@
 
 主稿只讨论 Romero 的原模型及其固定次数解释。定理 1 给出完整分类，定理 2 讨论同一清单的可交换抽取，定理 3 证明缺两条边的九点阈值。近正则性是分类的推论。相关移除记录、署名核验和查新局限见上方说明。
 
+## 生成第一篇论文的审阅包
+
+在上一级实验目录运行下列命令。脚本只使用 Python 标准库，读取分类定稿候选版本的 11 个文件。它先比对[校验清单](Classification.sha256)，再生成与本次交付内容相同的压缩包，保留 `paper/` 下各脚本对上层文件的相对路径。
+
+~~~bash
+out=$(mktemp -d)
+python -IB paper/pack.py "$out/Classification-submission.zip"
+~~~
+
+解压后从 `supplement/README.md` 开始复算。主稿和 LaTeX 源码在 `manuscript/`。查新、论文自查、交点研究和历次复核记录在仓库中单独保留。压缩包本身不进入版本库。
+
 ## 此前扩展稿 · 同样少两条边，什么时候应该让它们相邻？
 
 [英文论文 PDF](AdjacentPairs.pdf) · [LaTeX 源码](AdjacentPairs.tex) · [18 组可靠度目标](targets.csv) · [实验记录](../REPORT.md)
