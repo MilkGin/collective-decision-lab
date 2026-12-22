@@ -1,0 +1,606 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=23mm,bottom=23mm,left=22mm,right=22mm,headheight=17pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{fix-cm}
+\usepackage{amsmath,amssymb,booktabs,fontspec,fancyhdr,xcolor,tikz,hyperref}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=.84]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.25pt
+\definecolor{ink}{HTML}{172F47}
+\definecolor{sea}{HTML}{006D68}
+\definecolor{red}{HTML}{A3351B}
+\definecolor{slate}{HTML}{445C71}
+\definecolor{line}{HTML}{BDCED9}
+\hypersetup{pdfauthor={Collective Decision Lab / Research notes},pdftitle={两图打平时，谁的可靠度上升得更快？},colorlinks=true,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}网络可靠性研究\quad / \quad 相邻边共同失效}
+\fancyhead[R]{\sffamily\small\color{slate}讨论稿\quad 2026 年 12 月 22 日}
+\fancyfoot[L]{\sffamily\small\color{slate}缺两条边的完全图\qquad 右半区的打平点与导数差}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\color{line}\hrule width\headwidth height .4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.19}
+\emergencystretch=3em\raggedbottom\color{ink}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{14.4}{22}\selectfont #1\par}\nobreak}
+\renewcommand{\strong}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\bltitle}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+
+\usepackage{titlesec,longtable,array,calc,needspace}
+\titleformat{\section}{\sffamily\bfseries\fontsize{18}{26}\selectfont\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\fontsize{13}{19}\selectfont\color{sea}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\fontsize{11}{16}\selectfont\color{ink}}{}{0pt}{}
+\titlespacing{\section}{0pt}{1pt}{9pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+\titlespacing{\subsubsection}{0pt}{7pt}{3pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\setcounter{secnumdepth}{0}
+\widowpenalty=7000\clubpenalty=7000
+\renewcommand{\arraystretch}{1.23}
+\begin{document}
+\pdfbookmark[0]{结论与复核索引}{intro}
+{\sffamily\bfseries\fontsize{22}{32}\selectfont 两图打平时，谁的可靠度上升得更快？\par}
+\medskip
+\strong{完全图缺两条边 \quad / \quad 原冲击模型的右半区唯一性}
+
+从 $K_n$ 删去两条分开的边得到 A，删去两条共端点的边得到 B。每对相邻边独立地以概率 $1-p$ 一起失效。$R_A,R_B$ 为所有顶点仍连通的概率。我们关心 $1/2<p<1$ 时，两种布局是否恰好交换一次优劣。
+
+\bltitle{在一个显式门槛以上，答案是肯定的}
+对每个 $n\ge10^{24}$，只要 $R_A(p)=R_B(p)$ 且 $p>1/2$ 是内点，就有
+\[
+ \boxed{\quad 1.58<np^{2n-4}<1.60,\qquad
+ \frac{p(R'_A-R'_B)}{R_A}>0.12\,\frac{(\log n)^2}{n}.\quad}
+\]
+因此打平时 A 上升得更快。每个交点都从 B 胜转到 A 胜，这样的交点至多有一个。已有端点判号保证至少一个。加上左半区的唯一简单根，全区间共两次反转。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+点数 & 右半区 & 关键证据\\
+\midrule
+$9\le n\le18$ & 恰有一个简单根 & 旧整系数与本次导数夹逼\\
+$19\le n<10^{24}$ & \textcolor{red}{至少反转一次，唯一性待证} & 显式区间、同度数的构造\\
+$n\ge10^{24}$ & \textcolor{sea}{恰有一个简单根} & 打平时导数差的下界\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\bltitle{为什么要看导数差的尺度}
+令 $K_G=pR'_G/R_G$。它是在全图仍连通时，再触发一次就会使图断连的静默冲击数的条件均值。右交点的 $K_A-K_B$ 为正，却随规模增大趋于零。记 $c_\infty=1.5936242600\ldots$，它是 $c=2(1-e^{-c})$ 的正解。右交点 $p_2$ 满足
+\[
+ \frac{n}{(\log n)^2}(K_A-K_B)\longrightarrow
+ (2-c_\infty)(c_\infty-1),\qquad
+ \frac8{(\log n)^2}<c_\infty-np_2^{2n-4}<\frac{16}{(\log n)^2}.
+\]
+最后一组严格界适用于 $n\ge10^{24}$。正文先在较大区间控制函数值，再只在交点可能出现的小区间内估计导数。
+
+\bltitle{剩下的区间需要什么}
+对每个 $n\ge19$，可构造两个辅助分布。它们有相同的度数序列，满足同一打平等式，关键冲击数的比较却相反。因此要证明中间规模的唯一性，仍需利用独立冲击给不同图分配的实际概率。这个构造没有给出原模型的反例。
+
+\smallskip
+\small
+\hyperref[TIE]{主定理}\enspace / \enspace\hyperref[ROOT]{搜索起点的矩}\enspace / \enspace\hyperref[LOCAL]{两条缺边的展开}\enspace / \enspace\hyperref[TRANSFER]{条件分布与协方差}\enspace / \enspace\hyperref[MARKS]{可删边对与逐阶数据}
+
+{\color{slate}探索性研究讨论稿，待独立复核。各篇分别编号，完整复算清单见 \texttt{tie/README.md}。}
+\normalsize
+
+\clearpage\linespread{1.13}\selectfont
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\phantomsection\section{右半区等优点的定量导数判据与显式规模门槛}\label{TIE}
+
+从完全图 \(K=K_n\) 去掉两条分开的边得到 \(A\)，去掉两条共端点的边得到 \(B\)。宿主上每对相邻边独立地以概率 \(1-p\) 一起失效。记 \(R_G\) 为幸存图连通的概率，\(R_*=R_K\)，\(D=R_B-R_A\)。本篇固定每对相同的 \(p\)。写 \[
+ c=np^{2n-4},\quad t=-\log p,\quad \lambda=nt,\quad
+ x=\lambda^{-1},\quad y=\log n,\quad\theta=\log c,\quad
+ G_n=\frac{D}{t^2R_*}.
+\] 上点表示对 \(\theta\) 求导。注意这里的 \(x\) 与冲击数多项式使用的变量不同。
+
+\textbf{定理。} 对每个整数 \(n\ge10^{24}\)，在 \(1/2<p<1\) 恰有一个等优点。此点满足 \[
+ 1.58<np^{2n-4}<1.60,\qquad
+ \frac{p(R'_A-R'_B)}{(2n-4)t^2R_*}>0.28 . \tag{1}
+\] 在此点还有 \(K_A-K_B>0.12(\log n)^2/n\)，其中 \(K_G=pR_G^\prime/R_G\)。因此它是简单根，随 \(p\) 增大从 \(B\) 优变成 \(A\) 优。由左半区定理{\scriptsize\color{slate}\,〔\texttt{FIRST.md}〕}，整个开区间恰有两次反转。本结论给出了先前渐近论证{\scriptsize\color{slate}\,〔\texttt{CONNECTIVITY.md}〕}所缺的一个显式门槛。尚未证明 \(19\le n<10^{24}\) 每个规模的右半区唯一性。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{1　为什么只在等优点比较}
+
+令 \(K_G\) 为连通条件下，若单独触发就会断连的静默冲击数的均值。逐项求导给出 \(K_G=pR'_G/R_G\)，见关键冲击数证明{\scriptsize\color{slate}\,〔\texttt{SLOPE.md}〕}。在 \(D=0\) 时， \[
+ \dot G_n=\frac{pD'}{(2n-4)t^2R_*}
+ =\frac{R_A(K_B-K_A)}{(2n-4)t^2 R_*}. \tag{2}
+\] 任何正的归一化因子在等优点求导时，其导数都乘以零。选择完整宿主是为了让两种缺边位置共享同一个条件分布。
+
+由两点重分配与搜索计数{\scriptsize\color{slate}\,〔\texttt{BFS.md}〕}和右端判号{\scriptsize\color{slate}\,〔\texttt{TAIL.md}〕}，所有可能的右半区等优点都在 \(1.1<c<10\)，两端有 \(D>0\) 和 \(D<0\)。在每个零点证明 \(\dot G_n<0\) 就够了。连续函数若有两个这样的简单零点，从前一个零点右边的负值到后一个零点左边的正值之间还必须有别的零点。取相邻两根即矛盾，因为 \(D\) 是非零多项式。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{2　保留有限规模修正}
+
+令 \(z=c/n,\ u=c/(e^c-1),\ a=c+u,\ g=u(2-a)\)。本篇证明 \[
+ \begin{aligned}
+ F&=(1-x)^2g-2x^2u,\\
+ |G_n-F|&<2\cdot10^{-5} &&(1.1\le c\le10),\\
+ |\dot G_n-\dot F|&<0.135 &&(1.5\le c\le1.7).
+ \end{aligned}\tag{3}
+\] 第一步把打平点限制到小区间，第二步只在该区间内控制导数。只知道函数值接近，不能排除非常接近的一对附加零点。
+
+对幸存图 \(H\) 记 \(\mu\) 为平均度，\(V\) 为度数总体方差，定义 \[
+ W=(1-x)^2(V-c)-x^2(\mu-c).
+\] 以 \(\mathbb E_0\) 表示独立开边率 \(z\) 的图给定连通后的期望，\(\mathbb E_*\) 为原冲击模型在完整宿主上给定连通后的期望。下文中值界适用于大区间，导数界只用于小区间。先证明 \[
+ |\mathbb E_0 W-F|<10^{-5},\qquad
+ |(\mathbb E_0 W)^{\displaystyle\cdot}-\dot F|<0.014. \tag{4}
+\] 由\hyperref[ROOT]{搜索起点的矩与导数}第 4 节，\(r=1,2\) 时指定点度数 \(d\) 的阶乘矩 \(\mathbb E_0(d)_r\) 对 \(a+u,\ a^2+au+u^2\) 的值误差分别小于 \(3\cdot10^{-7}\)，导数误差分别小于 \(0.0015\)。这是把 \(k\le301y\) 代入 \(10^9k^2/n\) 和 \(4\cdot10^{10} k^{5/2}/n\)。
+
+由置换对称性，\(\mathbb E_0\mu=\mathbb E_0d=\mu_0\)，且 \[
+ \mathbb E_0 V=\mathbb E_0(d)_2+\mu_0-\mu_0^2-\operatorname{Var}_0(\mu).
+\] \hyperref[TRANSFER]{条件分布估计}式 (1) 给出 \(\operatorname{Var}_0(\mu)\le80^2/n\)。其导数为 \(\operatorname{Cov}_0((\mu-\mu_0)^2,S_0)\)，其中 \(S_0=(m-\binom n2 z)/(1-z)\)，\(m=n\mu/2\)。在\hyperref[TRANSFER]{细组}上有 \(|\mu-\mu_0|\le10\sqrt{13y/n}\)，所以协方差的绝对值至多 \[
+ 10\sqrt{13y/n}\ \sigma_0(\mu)\sigma_0(S_0)+n^{-4}<10^{-7}.
+\] 这里 \(\sigma_0(\mu)\le5/\sqrt n,\ \sigma_0(S_0)\le2.3\sqrt n\)，组外用 \(n^{-12}\) 的概率界和 \(n^2\) 量级的单图上界。代入 \[
+ a^2+au+u^2+(a+u)-(a+u)^2=c+g,\qquad a+u=c+2u ,
+\] 得到 \(\mathbb E_0 V\) 对 \(c+g\) 的值误差小于 \(9\cdot10^{-6}\)，导数误差小于 \(0.013\)。确实，均值平方项的值误差至多是均值误差的 24 倍，在小区间 \(\mu_0<3,\ |\dot a+\dot u|<4\)，平方项的导数误差至多为 \(6\cdot0.0015+8\cdot3\cdot10^{-7}\)。由 \(x<0.039,\ \dot x=nx^2/(2n-4)\) 即得 (4)。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{3　两种条件分布的导数差}
+
+采用\hyperref[TRANSFER]{条件分布估计}的粗组和细组。所有组在当前求导点固定。对任一随参数变化的单图统计量 \(U\)，有精确公式 \[
+ (\mathbb E U)^{\displaystyle\cdot}=\mathbb E\dot U+\operatorname{Cov}(U,S),
+\] 其中 \(S\) 是未给定连通时单图概率的对数导数。分母求导正好减去乘积均值。特别地 \(\dot W\) 只对系数和 \(c\) 求导，\(\sigma_0(W),\sigma_0(\dot W)\) 在大区间至多为 \(310L/\sqrt n\)，在小区间至多为 \(14L/\sqrt n\)，各用相应组的 \(L\)。
+
+由粗组密度界，\(W\) 在两种条件分布下的均值差至多 \(3\eta_c\cdot310L/\sqrt n+n^{-4}<2\cdot10^{-6}\)。以下只用细组，\(L=4y,\ b=9y,\ q=13y,\ \eta=\eta_f=7Ly\sqrt{q/n}\)。\(\dot W\) 的均值差至多 \(3\eta\cdot14L/\sqrt n+n^{-4}\)。为比较协方差，先在两边都用 \(S_0\)，并以独立边条件均值为中心，写 \(U=W-\mathbb E_0W,\ Z=S_0-\mathbb E_0S_0\)。则 \[
+ \operatorname{Cov}_*(W,S_0)-\operatorname{Cov}_0(W,S_0)
+ =\mathbb E_* UZ-\mathbb E_0 UZ-\mathbb E_* U\,\mathbb E_* Z.
+\] 由\hyperref[TRANSFER]{相对密度界}式 (4) 及 Cauchy--Schwarz，右侧绝对值至多 \[
+ (3\eta+9\eta^2)\sigma_0(W)\sigma_0(S_0)+n^{-4}
+ \le3.1\eta\cdot14 L\cdot2.3+n^{-4}<0.054 .
+\] 由同一密度界 \(\sigma_*(W)\le1.1\cdot14L/\sqrt n\)。再用\hyperref[TRANSFER]{单图对数导数界}式 (5)，从 \(S_0\) 换到 \(S_*\) 的代价至多 \[
+ 1.1\cdot14L\cdot40 b y/\sqrt n+n^{-4}<0.004 .
+\] 上述尾项均可直接估计。两种条件分布在组外质量至多 \(3n^{-12}\)，\(|W|,|\dot W|,|S_0|,|S_*|\) 各小于 \(n^3\)，连同中心化和二次乘积也不超过所留的 \(n^{-4}\)。不用在两种分布都为零的图上定义对数导数。
+
+\clearpage\Needspace{6\baselineskip}\phantomsection\subsection{4　原模型的缺边差}
+
+以\hyperref[LOCAL]{局部展开}式 (1) 中的 \(L(H)\) 表示单图的归一化缺边差，注意这与组参数 \(L\) 不同。分别在粗、细组上置 \[
+ \delta=1500 b^2y/n .
+\] 有 \(|L(H)-W|+|\dot L(H)-\dot W|\le\delta\)。由对称性可均匀平均标记位置。将 \(D\) 限制在连通且属于该组 \(\mathcal T\) 的图上，仍以完整 \(R_*t^2\) 作分母，恰得 \(\mathbb E_*[\mathbf1_{\mathcal T}L(H)]\)。组外部分及其导数绝对值之和小于 \(n^{-4}\)。这是分别用两宿主在组外连通的概率至多 \(10n^{-12}R_*\)、事件对数导数至多 \(n^3\) 及 \(t^{-2}<n^2\)。这里没有用单图密度比直接覆盖例外图。
+
+在大区间，粗组给出 \(|G_n-\mathbb E_*W|\le\delta+2n^{-4}<10^{-8}\)。在小区间，细组内由\hyperref[TRANSFER]{条件分布估计}式 (4)、(5) 的密度和对数导数比较加组外二次矩，有 \[
+ \sigma_*(S_*)\le\sqrt{1+3\eta_f}\cdot2.3\sqrt n+40by+1<2.5\sqrt n .
+\] 因此局部误差与对数导数的协方差至多 \(2.5\sqrt n\,\delta\)，这里用细组的 \(b\)。于是 \[
+ |\dot G_n-(\mathbb E_*W)^{\displaystyle\cdot}|\le(1+2.5\sqrt n)\delta+2n^{-4}<0.054 .
+\] 连同第 2、3 节，证得 (3)。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{5　只在打平点代入}
+
+\(u\) 随 \(c\) 递减，\(a\) 递增，因为 \(\dot u=u(1-a)\)，\(\dot a=a(1-u)\)。有 \(a(1.5)<1.94,\ a(1.7)>2.07,\ u(10)>0.00045\)。故当 \(c\le1.5\) 时 \(F>2\cdot10^{-5}\)，当 \(c\ge1.7\) 时 \(F<-2\cdot10^{-5}\)。由 (3)，打平点只能在 \(1.5<c<1.7\)。
+
+这时 \(0.37<u<0.44\)。只在 \(G_n=0\) 时使用 \[
+ \left|2-a-\frac{2}{(\lambda-1)^2}\right|
+ \le\frac{2\cdot10^{-5}}{0.92\cdot0.37}<0.00006 .
+\] 故 \(1.996<a<2.001\)。由于 \(a(1.58)<1.996,\ a(1.60)>2.001\)，进一步得到 \(1.58<c<1.60\)，于是 \(0.40<u<0.42\)，\(|g|<0.002\)。所以 \[
+ \dot g=(1-a)g-ua(1-u)<-0.46 ,
+ \qquad
+ \dot F=(1-x)^2\dot g-2(1-x)\dot x\,g-4x\dot x\,u-2x^2\dot u .
+\] 用 \((1-x)^2>0.92,\ 2\dot x<0.002,\ |\dot u|<1\)，再扣除 \(0.135\) 的导数误差，得 \(\dot G_n<-0.28\)。由 (2) 得到 (1)。
+
+\textbf{换回关键冲击数。} 在粗组内，平均标记位置后，\(\Pr_A(H)/\Pr_K(H)\) 的平均值与 1 的差至多 \[
+ (40+1.01\cdot800)y/n .
+\] 这是用\hyperref[LOCAL]{局部展开}第 3 节最后的边权均值界和式 (3)。粗组外对两个宿主分别用\hyperref[TRANSFER]{条件分布估计}式 (2)，所以 \(|R_A/R_*-1|\le850y/n\)。由 (1)、(2) 得到 \[
+ \frac{K_A-K_B}{(2n-4)t^2}>\frac{0.28}{1.01}>0.27,\qquad
+ K_A-K_B>0.12\,\frac{(\log n)^2}{n},
+\] 末式使用 \(nt\ge0.479y\)。这也说明为什么把 \(K_A-K_B\) 与一个固定正数直接比较会有问题。
+
+\clearpage\Needspace{6\baselineskip}\phantomsection\subsection{6　交点从哪一侧接近极限}
+
+记 \(c_n=np_2^{2n-4}\)，\(c_\infty=1.5936242600\ldots\) 是 \(a(c)=2\) 的正解。上文还给出 \[
+ \frac{8}{(\log n)^2}<c_\infty-c_n<\frac{16}{(\log n)^2}
+ \quad(n\ge10^{24}).
+\] 第 2 至 4 节的每个函数值误差上界乘 \(y^2\) 后仍随 \(n\) 递减。具体地，前两阶矩和方差用常数乘 \((301y)^2/n\) 和 \(1/n\)，换测度用常数乘 \(y^{7/2}/n\)，局部展开用常数乘 \(y^3/n\)。因此第 5 节的 \(0.00006\) 可以换为 \(0.00006\cdot56^2/y^2<0.19/y^2\)。用 \(0.479y\le\lambda\le0.51y\) 和 \(1.58\le c\le1.60\) 上 \(0.70<a'(c)=a(1-u)/c<0.80\)，由中值定理得到所述两端。这里的撇号仅在 \(a'(c)\) 处表示对 \(c\) 求导。
+
+同样，乘 \(y^2\) 后的值误差趋于零，导数误差也趋于零。因此 \[
+ (\log n)^2(c_\infty-c_n)\longrightarrow\frac{4c_\infty}{c_\infty-1},
+ \qquad
+ \left.\frac{p(R_A'-R_B')}{(2n-4)t^2 R_*}\right|_{p_2}
+ \longrightarrow 2(2-c_\infty)(c_\infty-1).
+\] 前一个极限用 \(\lambda/y\to1/2\) 和 \(a'(c_\infty)=2(c_\infty-1)/c_\infty\)，后一个用 (2)、(3) 及 \(\dot g\)。由于 \(R_A/R_*\to1\)，相应地 \[
+ \left.\frac{n}{(\log n)^2}(K_A-K_B)\right|_{p_2}
+ \longrightarrow (2-c_\infty)(c_\infty-1).
+\] 因此未归一化的关键冲击数差趋于零。
+
+\textbf{计算边界。} \texttt{check.py} 复算文中常数。所有含规模的小量上界都归结为常数或 \(y^r/n^s\)，在 \(y>r/s\) 后者递减。计算在 \(n=10^{24}\) 用 \(55<\log n<56\) 向不利方向取整。涉及阶乘尾和时向上放宽相邻比。计算只核对代入和常数，不能代替队列、条件化、求导及概率比较的论证。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{7　哪些误差卡住了门槛}
+
+下表均为对 \(\partial_{\log c}G_n\) 的绝对误差上界。第二行包括概率密度变化时的协方差项，单独列出的显式系数求导项小于 \(0.0001\)。为便于复核，表中保留每一项的最慢衰减阶。
+
+{\small\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.27}\begin{longtable}[]{@{}llr@{}}
+\toprule\noalign{}
+估计步骤 & 规模因子 & \(n\ge10^{24}\) 时的上界 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+起点矩及平均度方差 & \(y^{5/2}/n+\sqrt{y/n}\) & 0.014 \\
+换测度时的协方差 & \(y^{7/2}/\sqrt n\) & 0.054 \\
+单图对数导数差 & \(y^3/\sqrt n\) & 0.004 \\
+两条缺边的展开 & \(y^3/\sqrt n\) & 0.054 \\
+\end{longtable}}
+
+例如最后一项中，仅把 \(\delta\) 和 \(2.5\sqrt n\) 的乘积照搬到 \(n=10^{20}\)，就得到 \(2.5\cdot1500\cdot81(\log n)^3/\sqrt n>2\)。这已超过了要比较的主项。因而 \(10^{24}\) 是一组保守估计给出的充分门槛，不能把它解释成反转次数发生变化的规模。要继续下推，一个可检验的目标是直接控制缺边展开余项同边数的协方差，避免把最大度上界与整张图的标准差相乘。
+
+\clearpage
+\phantomsection\section{从搜索起点求连通条件下的度数矩和导数}\label{ROOT}
+
+本节的图是辅助的独立边图，每条边的存活概率为 \(z=c/n\)。记 \(C\) 为连通事件，\(\mathbb E_0\) 表示这个模型\textbf{给定连通}后的期望。始终假定 \[
+ n\ge10^{24},\quad 1.1\le c\le10,\quad y=\log n,\quad
+ \theta=\log c,\quad \dot f=\partial_\theta f,\quad
+ \|f\|_1=|f|+|\dot f|.
+\] 令 \(u=c/(e^c-1),\ a=c+u=c/(1-e^{-c})\)，令 \(d\) 是指定起点的度，\(k=\lceil300y\rceil\)。本节证明 \[
+ \|\mathbb E_0d-(a+u)\|_1\le4\cdot10^{10} k^{5/2}/n,\qquad
+ \|\mathbb E_0[d(d-1)]-(a^2+au+u^2)\|_1\le10^{16}k^3/n. \tag{1}
+\] 若只计函数值误差，两式上界均可取 \(10^9k^2/n\)。这里需要均值与一阶导数的同时估计。取起点的好处是只需考察搜索的第一步。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{1　先去掉中间的队列约束}
+
+沿用广度优先搜索{\scriptsize\color{slate}\,〔\texttt{BFS.md}〕}的构造，放入独立开边率 \(z\)。写 \(N=n-1\)。每个非起点预抽发现时间，先条件于全部不超过 \(N\)。此时 \(N\) 个时间相互独立，落入第 \(i\) 箱的概率为 \[
+ \pi_i=z(1-z)^{i-1}/[1-(1-z)^N].
+\] 记箱数为 \(X_i\)，\(N_j=\sum_{i\le j}X_i\)，\(P=\{N_j\ge j,\ 1\le j\le N\}\)。搜索成功恰为 \(P\)，这时 \(d=X_1\)。本篇中 \(\Pr_\pi,\mathbb E_\pi\) 已经条件于全部时间不超过 \(N\)，还未施加 \(P\)。令 \(E\) 只要求前 \(k\) 箱的所有前缀和至少为前缀长度、末 \(k\) 箱的所有后缀和至多为后缀长度。
+
+对 \(v=-N\log(1-z)\)，期望比例为 \(F(s)=(1-e^{-vs})/(1-e^{-v})\)，即 \(\mathbb E_\pi N_j=NF(j/N)\)。\(F(s)-s\) 凹，且在 \(1/2\) 处的值为 \(\tfrac12\tanh(v/4)>0.13\)。故在前半段，前缀期望至少 \(1.26j\)，在后半段，长度 \(r=N-j\) 的后缀期望至多 \(0.74r\)。由二项分布的指数矩界，约束失败概率至多 \(e^{-0.025\min(j,N-j)}\)。例如两侧指数系数均可取 \(\alpha-1-\log\alpha\)，\(\alpha\) 分别为 \(1.26\) 和 \(0.74\)。于是 \[
+ \Pr_\pi(E\setminus P)\le 2\sum_{j>k} e^{-0.025j}<n^{-7}.
+\] 由 \(\partial_\theta\log\pi_i=1-(i-1)z/(1-z)-Nz(1-z)^{N-1}/[1-(1-z)^N]\)，最后一项的绝对值至多为 1，故单次抽样满足 \(|\dot\pi_i/\pi_i|\le13\)。对 \(1,d,d(d-1)\) 的带指示期望，去掉中间约束的误差连同导数小于 \(n^{-3}\)，因为全样本对数导数至多 \(13n\)。此处和下文的求导均保持事件的定义不变。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{\texorpdfstring{2　首尾各 \(k\) 箱的比较}{2　首尾各 k 箱的比较}}
+
+比较分布 \(Q\) 令首 \(k\) 箱独立服从均值 \(a\) 的泊松分布，末 \(k\) 箱独立服从均值 \(u\) 的泊松分布，两端也相互独立。记各箱的对应均值为 \(\nu_i\)，总和为 \(b\)，实际端箱总概率为 \(h=\sum_{\rm ends}\pi_i\)。有 \[
+ \left\|\log\frac{N\pi_i}{\nu_i}\right\|_1\le 1000 k/n,\quad
+ b\le 12k,\quad Nh\le14k. \tag{2}
+\] 验证第一式时，写 \(L=-\log(1-z)\)。由幂级数 \(\|NL-c\|_1\le 300/n\)，\(\|L\|_1\le21/n\)。分母的对数 \(\log(1-e^{-v})\) 与 \(v=c\) 时相差的范数至多 \(5000/n\)，因为在 \(v\ge1.09\) 上其一阶和二阶导数绝对值均小于 1。首端还需减 \((i-1)L\)，尾端还需加 \(c-(i-1)L\)。连同 \(\log(N/n)\) 得 (2)。\(a\le11,\ u<0.55\)，且 \(\dot a=a(1-u),\ \dot u=u(1-a)\)。
+
+固定端箱向量，总计数 \(s\le100k\)。多项分布质量除以 \(Q\) 质量的对数为 \[
+ B=\sum_{j<s}\log(1-j/N)+\sum_{\rm ends} X_i\log(N\pi_i/\nu_i)
+ +(N-s)\log(1-h)+b .
+\] 其中第一和从 \(j=0\) 起。由 (2)、\(|\dot h|\le13h\)，有 \[
+ \|B\|_1\le5\cdot10^5 k^2/n,\qquad
+ \|e^B-1\|_1\le10^6 k^2/n. \tag{3}
+\] 具体地，第一和至多 \(2s^2/N\)，第二和至多 \(1000sk/n\)。最后两项先分离 \(b-Nh\)，其范数至多 \(12k\cdot11\cdot1100k/n\)，剩余至多 \(14sh+30Nh^2\)。在这个截断集上，\(Q\) 的对数导数绝对值不超过 \(10(s+b)\le1200k\)。
+
+两种分布下 \(s>100k\) 都可忽略。\(s\) 为二项或泊松变量，\(\mathbb E e^s\le\exp(14k(e-1))\)。对 \(\pi\) 用上一节的全样本对数导数界，对 \(Q\) 用 \(10(s+b)\)。用 \(s^j\le 2^j j! e^{s/2}\)，\(j\le3\)，带一阶导数的尾项均小于 \(n^{-20}\)。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{3　首端的存活概率和导数}
+
+在 \(Q\) 下，先把首端约束延到无限长。它表示以一个个体出发、子代数服从 \(\mathrm{Pois}(a)\) 的分枝过程永不灭绝。灭绝概率是方程 \(q=e^{a(q-1)}\) 的最小非负根。事实上从零起迭代母函数得到有限代灭绝概率的递增极限。由严格凸性及 \(a(1-e^{-c})=c\)，有 \(q=e^{-c}=u/a\)。给定首个个体的子代数 \(X_1=l\)，存活概率为 \(1-q^l\)。故对 \(r=1,2\)， \[
+ \mathbb E_Q[(X_1)_r\mid\text{永不灭绝}]
+ =a^r\frac{1-q^{r+1}}{1-q}=:\ell_r ,
+\] 其中 \((l)_r\) 表示下降阶乘。这就是 (1) 的两个目标。末端约束与它独立。
+
+首端长度从 \(k\) 延至无穷的误差也可求导。按首次失败在第 \(j>k\) 步分组，该步前缀和必为 \(j-1\)，总概率至多 \(e^{-0.1j}\)，因为 \(a>1.64\)。前 \(j\) 箱质量的对数导数绝对值至多 \(12j\)，且 \(X_1\le j\)。对 \((X_1)_r-\ell_r\) 的误差及导数，总和用 \(\sum_{j>k}10^5 j^3 e^{-0.1j}<n^{-28}\) 控制。绝对一致收敛允许逐项求导。尾端事件的概率导数不超过 \(20k\)，乘回后仍小于 \(n^{-25}\)。
+
+此外 \(Q(E)>0.41\)。首端成功概率至少 \(1-e^{-1.1}\)。末端从最后一箱倒读，失败要求某步累计的``计数减长度''达到或超过 1。增量 \(X-1\) 满足 \(\mathbb E e^{X-1}=\exp[u(e-1)-1]<1\)。故将累计和的指数停在首次达到 1 或末步，期望至多为 1，失败概率至多 \(e^{-1}\)。两端成功概率相乘给出下界。在 \(1.5\le c\le1.7\) 时 \(u<0.44\)，改用 \(1.4\) 倍的指数，得到 \(Q(E)\ge(1-e^{-1.5})(1-e^{-1.4})>0.57\)。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{4　把误差带回条件均值}
+
+由 (3) 和各尾界，\(P_0=\Pr_\pi(P)>0.4\)，在 \(1.5\le c\le1.7\) 更有 \(P_0>0.5\)。比较期望的导数时，用泊松质量对数导数 \(S_Q\) 的二次矩，避免用截断点的最坏值。由独立性， \[
+ \mathbb E_Q S_Q^2=k[a(1-u)^2+u(1-a)^2]\le 66 k.
+\] 因此 \(|\dot P_0|\le10\sqrt k\)。具体地，\(Q\) 期望本身的导数界是 \(\sqrt{66k}\)，由 (3) 带来的变化至多 \((1+\sqrt{66k})10^6k^2/n\)，另有小于 \(2n^{-3}\) 的尾项。
+
+写 \(B_r=\mathbb E_\pi[((X_1)_r-\ell_r)\mathbf1_P]\)。在 \(Q\) 下，\((X_1)_r-\ell_r\) 的二次矩平方根小于 300，这由 \(\mathbb E X_1^4=a^4+6a^3+7a^2+a\) 和 \(\ell_r\le130\) 得到。又 \(|\dot\ell_r|<1000\)。先用第 3 节消掉 \(Q\) 下的中心化期望及其导数，误差小于 \(n^{-25}\)。余项中用 (3) 及 Cauchy--Schwarz，得 \[
+ |B_r|\le4\cdot10^8 k^2/n,\qquad |\dot B_r|\le4\cdot10^9 k^{5/2}/n .
+\] 例如导数上界是 \(10^6 k^2(300+1000+300\sqrt{66k})/n\) 加各尾项，尾项之和小于 \(n^{-2}\)。对 \(B_r/P_0\) 用商法则即得 (1) 及函数值界。具体地，导数和函数值的合计系数小于 \(2.5(4\cdot10^9+4\cdot10^8)+2.5^2\cdot4\cdot10^8\cdot10<4\cdot10^{10}\)。这里没有假定给定连通后的各点度数独立。
+
+\clearpage
+\phantomsection\section{两条缺边的联合影响及其一阶导数}\label{LOCAL}
+
+沿用 \(n\ge10^{24},\ 1.1\le c\le10,\ y=\log n,\ z=c/n,\ \theta=\log c\)。令 \[
+ t=-\log p=\frac{\log(n/c)}{2n-4},\quad
+ \lambda=nt,\quad x=1/\lambda,\quad h=e^t-1.
+\] 使用范数 \(\|f\|_1=|f|+|\partial_\theta f|\)，乘积的范数至多为范数乘积。\(0.479y\le \lambda\le0.51y\)，\(T=\|t\|_1\le0.52y/n\)，\(\|h\|_1\le0.53y/n\)，\(\|h-t\|_1\le T^2\)。
+
+固定一张图 \(H\)，\(m=|E(H)|\)，\(d_i\) 为度，\(\mu=2m/n\)，\(V=n^{-1}\sum_i(d_i-\mu)^2\)。本篇用 \(b\) 作为最大度的上界，\(9y\le b\le1800y\)。\(K=K_n\)，\(F=K-H\)，\(J(H)=\sum_i\binom{d_i}2\)。记 \(\Pr_G(H)\) 为宿主 \(G\) 恰好得到 \(H\) 的概率，\(Z(G)\) 为其空图概率。对两条标记边 \(\alpha,\beta\)，\(\mathcal D\) 表示按相邻和分离两类分别均匀抽取后取平均之差，顺序为 \(B-A\)。
+
+本篇的主要估计是，在 \(m\le8n\) 时， \[
+ L(H)=t^{-2}\mathcal D\!\left[\Pr_{K-\{\alpha,\beta\}}(H)/\Pr_K(H)\right],\qquad
+ \left\|L(H)-[(1-x)^2(V-c)-x^2(\mu-c)]\right\|_1
+ \le 1500 b^2 y/n. \tag{1}
+\] 这里求导固定 \(H\) 和两类标记的抽样规则。关键是连空图概率之比也能在同一精度下求导。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{1　把空图概率及其导数一起控制}
+
+\(F\) 的最小度至少为 \(n-1-b>1\)，全部冲击触发即可得到空图，故 \(Z(F)>0\)。对 \(I\subseteq F\) 记 \(r_I=Z(F-I)/Z(F)\)。对 \(e=ij\in F\)，记 \(z_e=ze^{t(d_i+d_j)}\)，这是 \(F\) 上单边存活率。完全图上指定一组边全活的冲击指数，等于各边触及的冲击数之和减去内部相邻边对数。因此 \[
+ \Pr_K(H)=z^m e^{tJ(H)} Z(F),\qquad
+ Z(F)=\sum_{U\subseteq F}(-1)^{|U|}\prod_{e\in U} z_e\, e^{tJ(U)} .
+\] 去掉 \(Q\subseteq F\) 等价于把每个 \(z_e\) 乘 \(1+\delta_e\)，其中 \(e\in Q\) 时 \(\delta_e=-1\)，其余为 \(e^{t\ell_e}-1\)，\(\ell_e\) 是与 \(e\) 相邻的标记数。把乘积展开，对被标记的必选边集 \(I\) 先条件于全部存活，可得删边恒等式{\scriptsize\color{slate}\,〔\texttt{CONNECTIVITY.md}〕} \[
+ r_Q=\sum_{I\subseteq F}(-1)^{|I|}e^{tJ(I)}r_I\prod_{e\in I}\delta_e z_e . \tag{2}
+\]
+
+\textbf{一个有限的导数估计。} 当 \(|Q|\le34\) 时， \[
+ \|r_Q-1\|_1\le800y/n . \tag{3}
+\] 首先 \(z_e\le11/n\)，\(\|z_e\|_1\le21/n\)，\(\|z_e-z\|_1\le22 b y/n^2\)。用 \(\|e^{t\ell}-1\|_1\le0.53\ell y/n\)（\(0\le\ell\le34\)），按相邻标记数求和， \[
+ W_Q=\sum_{e\in F}\|\delta_e z_e\|_1
+ \le 21|Q|(1+1.06y)/n\le780y/n .
+\] 当 \(|Q|\le2\) 有 \(W_Q\le50y/n\)，只有一个时有 \(W_Q\le25y/n\)。
+
+对任意 \(I\)，Harris 不等式和删边耦合给出 \(0\le r_I\le (1-11/n)^{-|I|}\)，见前作{\scriptsize\color{slate}\,〔\texttt{SWAP.md}〕}第 2 节。任意宿主上正概率事件的对数导数绝对值至多 \(n^3\)。事实上每个冲击配置的对数导数绝对值至多 \(\binom{n-1}2n/[(2n-4)(1-p)]\)，且 \(1-p>1/n\)。恒为零的事件直接略去。又 \(J(I)\le(n-2)|I|\)，所以 \(e^{tJ(I)}\le n^{|I|/2}\)。由此 (2) 的 \(|I|\ge35\) 部分范数至多 \[
+ n^6\sum_{j\ge35}\frac{(1000y/\sqrt n)^j}{j!}<n^{-4}. \tag{4}
+\] 这里允许粗估导数，只用在高阶尾项。具体地，\(\|\delta_e z_e\|_1\) 的各阶基本对称和不超过 \(W_Q^j/j!\)，而 \(\|e^{tJ(I)}r_I\|_1\) 至多是 \(n^6\) 乘 \(n^{j/2}(1-11/n)^{-j}\)，因为两个空图概率的对数导数之差至多 \(2n^3\)。对 \(|I|\le34\)，\(\|e^{tJ(I)}\|_1\le1.001\)。设 \(M=\max_{|I|\le34}\|r_I-1\|_1\)，取 (2) 非常数项得到 \[
+ M\le1.001(e^{780y/n}-1)(1+M)+n^{-4}.
+\] 解一次线性不等式即得 (3)。这一步无需对渐近余项形式求导。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{2　单边项、重复命中与其余项}
+
+记 \(s_e=z_e r_{\{e\}}\)，\(N_F(e)\) 为相邻的其他余边，定义 \[
+ L_e=s_e-h\sum_{f\in N_F(e)}s_f,\qquad L_0=z(1-2\lambda).
+\] 若 \(e\notin F\)，直接定义 \(L_e=L_0\)。由 (3) 有 \(\|s_e-z\|_1\le60 b y/n^2\)，且 \(|N_F(e)|\) 与 \(2n\) 相差至多 \(2b+4\)。故 \[
+ \|L_e-L_0\|_1\le70 b y^2/n^2,\qquad
+ \|r_{\{e\}}-1-L_0\|_1\le80 b y^2/n^2\quad(e\in F). \tag{5}
+\] 第一项把 \(s_f\) 代为 \(z\) 再把 \(h\) 代为 \(t\) 即得，第二项用 (2) 中二阶以上的和不超过 \(2(25y/n)^2+n^{-4}\)。
+
+现在令 \(Q=\{\alpha,\beta\}\subseteq F\)，\(I_B\) 为两标记相邻的指示。将 (2) 的一阶项准确拆为 \[
+ L_\alpha+L_\beta +h I_B(s_\alpha+s_\beta)
+ -h^2\sum_{f\in N_F(\alpha)\cap N_F(\beta)}s_f .
+\] 最后两项分别来自一条标记影响另一条、两条标记同时影响同一条余边。相邻时共同邻边数在 \([n-2-b,n-2]\) 内，分离时至多 4。于是这两项之和与 \(I_B U\) 的差的范数至多 \(200 b y^3/n^3\)，其中 \(U=z(2t-nt^2)\)。具体地，把 \(s\) 代为 \(z\) 的误差至多 \((2\|h\|_1+n\|h\|_1^2)60 b y/n^2\)，计数误差至多 \((b+4)\|h\|_1^2\|z\|_1\)，最后用 \(\|h-t\|_1\le T^2\)。
+
+在二阶项中先把 \(e^{tJ(I)}r_I\) 换成 1，误差范数至多 \(1000(y/n)W_Q^2\)。剩下的是 \[
+ \frac12\left[\left(\sum_e\delta_e z_e\right)^2-\sum_e(\delta_e z_e)^2\right].
+\] 第一和与 \(-2L_0\) 的差范数至多 \(150 b y^2/n^2\)。可用前述一阶计算，把 \(s_e\) 换成 \(z_e\)，误差界仍成立。第二和与 \(2z^2\) 的差范数至多 \(5000 b y^2/n^3\)，其中两条标记用 \(\|z_e-z\|_1\)，其余至多 \(4n\) 条用 \(\|\delta_e z_e\|_1\le24 y/n^2\)。三阶以上的总范数至多 \(2W_Q^3+n^{-4}\)。合计有 \[
+ r_Q=C_0+(L_\alpha-L_0)+(L_\beta-L_0)+I_B U+E_Q,\qquad
+ C_0=1+2L_0+2L_0^2-z^2,\quad \|E_Q\|_1\le 2\cdot10^4 b y^3/n^3. \tag{6}
+\]
+
+\clearpage\Needspace{6\baselineskip}\phantomsection\subsection{3　缺边位置平均}
+
+对所有无向点对令 \(w_{ij}=e^{t(d_i+d_j)}\mathbf1_{\{ij\in F\}}\)，\(S_i=\sum_{j\ne i}w_{ij}\)。标记与 \(H\) 相交时取比值为零，其余情形 \[
+ \Pr_{K-Q}(H)/\Pr_K(H)=w_\alpha w_\beta r_Q .
+\] 对向量记 \(\mathcal V(v)=\sum(v_i-\bar v)^2\)。前作的行和恒等式{\scriptsize\color{slate}\,〔\texttt{LEFT.md}〕}式 (2) 给出 \[
+ C_n\mathcal D[w_\alpha w_\beta]=
+ \frac{n+1}{n^2}\mathcal V(S)-\frac{2(n-1)}{n^2}\mathcal V(w),\qquad
+ C_n=\frac{(n-1)(n-2)(n-3)}n .
+\] 对行和作一次展开， \[
+ S_i=n-1+tn\mu+(\lambda-1)d_i+E_i,\qquad
+ \|E_i\|_1\le2T(b^2+b)+4nT^2b^2\le2 b^2 y^2/n .
+\] 前一部分扣除对角线和 \(H\) 的边，后一部分是指数余项。利用 \(\sum_i|d_i-\mu|\le32n\)，将行和平方展开， \[
+ \|\mathcal V(S)-n(\lambda-1)^2 V\|_1\le70 b^2 y^3,\qquad
+ \|\mathcal V(w)-m\|_1\le2 b^2 y^2 .
+\] 第二式先以 1 为中心，\(H\) 上恰给出 \(m\)。再扣去 \(\binom n2(\bar w-1)^2\)。用 \(1-6/n\le C_n/n^2\le1\)，得到 \[
+ \|n^2\mathcal D[w_\alpha w_\beta]-[(\lambda-1)^2V-\mu]\|_1\le100 b^2 y^3/n . \tag{7}
+\]
+
+最后乘回 (6)。两种标记类型下每条单独标记都均匀，所以可加的两项单独作差为零。每类中有 \[
+ \mathbb E\|w_\alpha w_\beta-1\|_1\le 40y/n .
+\] 事实上，至少一条标记在 \(H\) 内的概率至多 \(32/(n-1)\)，而不管两标记是否相邻，四个端点（按重数）的度数和期望为 \(4\mu\le64\)。指数余量的范数用 \(0.53y/n\) 乘度数和。因此两项乘回边权后，作差的误差至多 \(11200 b y^3/n^3\)。又 \(\|C_0-1\|_1\le45 y/n\)。直接由定义 \(\|U\|_1\le6y^2/n^2\)。结合 (7) 及 \(\|w_\alpha w_\beta\|_1\le1.01\)，有 \[
+ \left\|n^2\mathcal D[w_\alpha w_\beta r_Q]
+ -[(\lambda-1)^2 V-\mu+(2\lambda-\lambda^2)c]\right\|_1
+ \le 300 b^2 y^3/n .
+\] 具体地，以 \(b^2y^3/n\) 为单位，(7) 用去 100，乘上 \(C_0-1\) 的项至多用去 45（由 (7) 得 \(\|n^2\mathcal D[w_\alpha w_\beta]\|_1\le b^2y^2\)），可加项、\(U\) 和 \(E_Q\) 各项合计至多用去 \((11200+240+40400)/b\)。在标记与 \(H\) 相交时，(6) 可任意延拓，因为乘数为零。最后乘以 \(1/\lambda^2\)，其范数至多 \(5/y^2\)，即得 (1)。
+
+\clearpage
+\phantomsection\section{两次限制范围，比较连通条件下的协方差}\label{TRANSFER}
+
+沿用 \(n\ge10^{24},\ 1.1\le c\le10,\ y=\log n,\ z=c/n,\ \theta=\log c,\ t=-\log p\)。\(\mathbb P_0\) 是独立开边率 \(z\) 的图，\(\Pr_K\) 是完整宿主的原冲击模型。以 \(\mathbb E_0,\mathbb E_*\) 分别记给定连通 \(C\) 后的期望。设 \(H\) 有 \(m\) 条边，最大度 \(\Delta\)。用到的统计量为 \[
+ \mu=2m/n,\quad j=J(H)/n,\quad V=2j+\mu-\mu^2,\qquad
+ \mu_0=\mathbb E_0\mu,\quad j_0=\mathbb E_0 j .
+\] 由\hyperref[ROOT]{起点矩}及置换对称性，\(\mu_0<12,\ j_0<100\)。以下 \(\sigma_0\) 表示独立边模型给定连通后的标准差。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{1　从搜索记录控制波动}
+
+先用粗组覆盖 \(1.1\le c\le10\)。只在 \(1.5\le c\le1.7\) 时再定义细组。设 \(\mathcal T=\mathcal T(L,b,q,A_1,A_2)\) 为满足下列条件的图， \[
+ \Delta\le b,\quad m\le8n,\quad
+ |\mu-\mu_0|\le A_1\sqrt{q/n},\quad
+ |j-j_0|\le A_2 L\sqrt{q/n}.
+\] \(\mathcal T_c\) 的五个参数为 \((600y,1800y,2500y,50,100)\)，\(\mathcal T_f\) 用 \((4y,9y,13y,10,12)\)，后者包含于前者。要证 \[
+ \begin{aligned}
+ \mathbb P_0(\mathcal T_c^c\mid C)&\le n^{-2498},&
+ \sqrt n\big(\sigma_0(\mu),\sigma_0(j),\sigma_0(V)\big)&\le (80,100L,300L),\\
+ \mathbb P_0(\mathcal T_f^c\mid C)&\le n^{-12},&
+ \sqrt n\big(\sigma_0(\mu),\sigma_0(j),\sigma_0(V)\big)&\le (5,6L,13L).
+ \end{aligned}\tag{1}
+\] 两行分别使用各自的 \(L\)，第二行还有 \(\sigma_0(m)\le2.2\sqrt n\)。
+
+\textbf{搜索记录。} 给定全部发现时间不超过 \(N=n-1\)，沿用\hyperref[ROOT]{起点矩}的 \(X_i,N_i,P\)，设 \(X_n=0\)。\(s_i\) 为第 \(i\) 个出队点的发现时间，\(s_1=0\)，其余为排序后的时间。写 \(u_i=(N_{i-1}-s_i)_+\)。搜索成功时，这正是第 \(i\) 个点的未试关联边数。对非起点，发现后至出队前有 \(i-s_i-1\) 个已处理的非父点，出队时后面已发现的点有 \(1+N_{i-1}-i\) 个，合计为 \(u_i\)。起点无未试边。所有未试边最后独立填入。
+
+在所有发现记录上定义 \[
+ l_i=\mathbf1_{\{i>1\}}+\min(X_i,L)+zu_i,\quad
+ A=\tfrac12\sum_i l_i,\qquad B=\tfrac12\sum_i[l_i(l_i-1)+z(1-z)u_i].
+\] 在 \(P\) 上且所有 \(X_i\le L\) 时，\(A,B\) 恰为给定记录后 \(m,J\) 的条件均值。一次更换发现时间使 \(X\) 的绝对变化和至多 2。所有累计数、所有顺序统计量的绝对变化和分别至多 \(n\)，故 \(\sum|\Delta u_i|\le2n\)，\(\sum|\Delta l_i|\le2+2c\)。因此 \(A,B\) 的单变量振幅分别至多 \(11,25L\)，在细组参数范围内至多 \(2.7,5.5L\)，后一项用 \(5.4(L+2.7)+1.7\le5.5L\)。若振幅为 \(h\)，由独立有界差分不等式，偏离未施加 \(P\) 时的均值超过 \(h\sqrt{nq}\) 的概率至多 \(2e^{-2q}\)，方差至多 \(nh^2/4\)。这些结论也可由依次揭示独立时间、对每个鞅差使用区间长度界得到。再条件于 \(P\) 时，概率与对原中心的二次矩在粗、细两行分别至多乘 20 和 2，见\hyperref[ROOT]{起点矩}第 4 节。
+
+\textbf{填入未试边。} 截断度数，令 \(J_s=\sum_i\binom{\min(d_i,\lfloor b\rfloor)}2\)。给定成功记录，揭示一条未试边的条件期望鞅差，对 \(m\) 至多 1，对 \(J_s\) 至多 \(2b\)。对应条件方差至多 \(z\) 与 \(4b^2z\)，因为鞅差等于一个中心化伯努利变量乘以两个取值的条件期望差。总条件方差分别至多 \(cn/2,2cnb^2\)。所以偏离各自条件均值超过 \(5\sqrt{nq},25L\sqrt{nq}\) 的概率分别不超过 \(2e^{-q}\)。在细组参数下，阈值可分别改为 \(2\sqrt{nq},6L\sqrt{nq}\)。这里用有界鞅差的 Bernstein 界 \(2\exp[-r^2/(2(V_0+hr/3))]\)，\(V_0\) 为条件方差和的上界，\(h\) 为增量界。该界由对每步条件指数矩使用 \(e^v\le1+v+v^2/[2(1-|v|/3)]\)（\(|v|<3\)）后连乘即得。
+
+\clearpage\textbf{移去截断。} 每个箱数及辅助填边图每点度的均值在两行分别小于 \(D_0=12,2.1\)，前者用\hyperref[ROOT]{起点矩}式 (2) 在第一箱的界。两种计数中任一个大于 \(L\) 的概率，各至多 \(n(D_0e/L)^L\)。对前者条件于 \(P\) 再乘 20，后者的界在每个成功记录上成立。粗组这个并集界小于 \(n^{-3000}\)，细组小于 \(n^{-13}\)。若两者均未超限，\(d_i\le1+2L\le\lfloor b\rfloor\)。在首项未超限的记录上，\(B\) 与 \(J_s\) 的条件均值误差小于 \(n^3 n(D_0e/L)^L\)。另有 \(m>8n\) 的条件概率不超过 \(e^{-0.15n}\)，见边数尾界{\scriptsize\color{slate}\,〔\texttt{DEGREE.md}〕}第 1 节的指数矩计算，辅助图的期望边数至多 \(5n\)。
+
+合并二次矩，用填边噪声与记录函数正交，\(m,J\) 对记录均值中心的二次矩在粗组下分别至多 \[
+ (20\cdot11^2/4+5)n+1,\qquad (20\cdot25^2/4+180)nL^2+1,
+\] 细组下分别至多 \[
+ (2\cdot2.7^2/4+0.85)n+1,\qquad (2\cdot5.5^2/4+0.85\cdot4.5^2)nL^2+1 .
+\] 具体地先算记录函数加截断后的中心化填边噪声。超限时用 \(4n^3\) 的绝对界，未超限时用条件均值误差，改回原变量时二次矩的变化小于 1。因此换到真实条件均值时，中心的移动量在两行分别至多 \((30\sqrt n,60L\sqrt n)\) 和 \((2.2\sqrt n,6L\sqrt n)\)。例如细组的平均度偏差系数至多 \(2(2.7+2+2.2/\sqrt q)<10\)，\(j\) 的至多 \(5.5+6+6/\sqrt q<12\)，余量覆盖截断误差。把失败概率相加得到 (1) 的两项概率界。最后一项标准差使用 \(V=2j+\mu-\mu^2\)，在 \(\mu\le16\) 时，\(\mu-\mu^2\) 对 \(\mu_0-\mu_0^2\) 的差至多 \(33|\mu-\mu_0|\)，其余仍用边数尾界。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{2　粗组外的冲击概率}
+
+记 \(M=\binom n2,\ Z_0=Z(K)/(1-z)^M\)，\(R_*=\Pr_K(C)\)，\(D=\lfloor 1/(2t)\rfloor\)。对 \(Q=\varnothing\) 或指定的两条缺边，以下证明 \[
+ \Pr_{K-Q}(C,\mathcal T_c^c)\le n^{-200} R_* . \tag{2}
+\] 先排除 \(\Delta>D\)。由完整宿主的连通下界{\scriptsize\color{slate}\,〔\texttt{DEGREE.md}〕}式 (4) 有 \(R_*\ge e^{-0.42n}\)。取 \(r=D+1\)，任一宿主上出现 \(r\) 边星的概率至多 \(n[(ec/r)e^{t(r-1)/2+4t}]^r\le ne^{-0.55n}\)。这是前作第 2 节的星计数，额外 \(4t\) 覆盖缺边影响。用 \(r\ge0.94n/y\) 即得。
+
+在 \(\Delta\le D\) 时，前作{\scriptsize\color{slate}\,〔\texttt{DEGREE.md}〕}式 (3) 给出 \[
+ \frac{\Pr_K(H)}{Z_0\mathbb P_0(H)}
+ = (1-z)^m e^{tJ(H)}\frac{Z(K-H)}{Z(K)}
+ \ \ge\ e^{-58tm}.
+\] 又对上述任意 \(Q\) 有 \[
+ \Pr_{K-Q}(H)\le10 Z_0\mathbb P_0(H)e^{t(J(H)+5m)}.
+\] 确实，删去额外标记时存活权至多乘 \(e^{4tD}\)，空图比值至多再乘 \((1-28/n)^{-2}\)。由 (1)，\(R_*\ge\tfrac12 Z_0\mathbb P_0(C)e^{-464tn}\)。
+
+下文的换测度使用一次 Cauchy--Schwarz 不等式，因此这里需把搜索计数的指数矩{\scriptsize\color{slate}\,〔\texttt{DEGREE.md}〕}加倍使用。仍令 \(\phi(i)=(3i^2+6i)/2\)，将三个计数在 \(D\) 截断。对均值至多 12 的二项变量 \(U\)，\(j=2,4\) 时， \[
+ \mathbb E e^{jt\phi(U\wedge D)}-1
+ \le 1.01jt(1.5\cdot12^2+4.5\cdot12)
+ +jt\sum_{i\ge1201}\phi(i)[12 e^{j(0.75+3t)}]^i/i! .
+\] 前 1200 项用 \(e^{jt\phi(1200)}<1.01\)，其余用 \(t\phi(i)\le(0.75+3t)i\) 直至截断，截断处用至少出现相应次数的并集界。尾和相邻比小于 \(1/4\)。两个上界分别小于 \(600t,1200t\)。为说明指数的拆分，令 \(v_1,v_2,v_3\) 为发现次数及两方向的辅助度，各截断在 \(D\)。在 \(\Delta\le D\) 时逐点有 \(d\le1+\sum v_i\)，所以 \[
+ \binom d2+\tfrac52d\le\tfrac52+\sum_{i=1}^3\phi(v_i).
+\] 放大后右侧可在所有记录上取期望。对发现次数用多项计数的乘积界{\scriptsize\color{slate}\,〔\texttt{TAIL.md}〕}第 3 节，对辅助图按两方向拆开的度用 Cauchy--Schwarz，再计每点常数 \(5t\)。去掉 \(P\) 的代价至多为 20，故 \[
+ \mathbb E_0[\mathbf1_{\Delta\le D}\exp(2t[J+5m])]\le20 e^{1810tn}.
+\] 于是任意事件 \(E\) 满足 \[
+ \frac{\Pr_{K-Q}(E,C,\Delta\le D)}{R_*}
+ \le100 e^{1369tn}\sqrt{\mathbb P_0(E\mid C)} .
+\] 用 \(nt\le0.51y\) 和 (1)，并加回高度数星即得 (2)。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{3　细组内的相对密度}
+
+在两组各自的 \(\mathcal T\) 内逐条删去 \(H\) 的边。每一步调用\hyperref[LOCAL]{局部展开}式 (5)，取各组的 \(b\)。由于 \(\log(1-z)=-z+O(z^2)\)，每步的 \(z\) 项抵消。具体用 \(|\log(1+v)-v|\le v^2\)（\(|v|\le1/2\)），得到 \[
+ \left|\log\frac{\Pr_K(H)}{Z_0\mathbb P_0(H)}
+ -t[J(H)-2cm]\right|\le 10^5 L y^2/n .
+\] 因此上式的对数与常数 \(tn(j_0-c\mu_0)\) 的距离至多 \[
+ \eta_c=60 L y\sqrt{q/n},\qquad \eta_f=7 L y\sqrt{q/n} . \tag{3}
+\] 这里用了 \(nt\le0.51y\)，系数由 \(0.51(A_2+c A_1/L)\) 加上余项得到。粗组估计小于 \(0.043\)，细组小于 \(0.0000024\)。先用 (2) 及 (1) 把粗组内的密度归一化，得到粗组内 \(\Pr_K(H\mid C)/\mathbb P_0(H\mid C)\le2\)。故 \[
+ \Pr_K(\mathcal T_f^c\mid C)\le3 n^{-12},\qquad
+ \Pr_{K-Q}(C,\mathcal T_f^c)\le10 n^{-12}R_* .
+\] 第二式还用了在粗组上标记比值至多 2，见\hyperref[LOCAL]{局部展开}式 (3) 和第 3 节。在两组分别用 (3) 归一化，得到 \[
+ \left|\frac{\Pr_K(H\mid C)}{\mathbb P_0(H\mid C)}-1\right|\le3\eta
+ \qquad(H\in C\cap\mathcal T). \tag{4}
+\] 确实，两个条件概率在这一组上的总质量差不到 \(4n^{-12}\)，而组内归一化前的密度最大最小比至多 \(e^{2\eta}\)。这解释了为何需要先用粗组排除指数倾斜后的尾部。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{4　对数导数}
+
+记 \(S_*=\partial_\theta\log\Pr_K(H)\)，\(S_0=\partial_\theta\log\mathbb P_0(H)=(m-Mz)/(1-z)\)，两者都是\textbf{未给定连通}的单图对数导数。在细组上 \[
+ |S_*-S_0|\le 40 b y,\qquad b=9y. \tag{5}
+\] 为免对 (3) 的数值界直接求导，对空图容斥式求导。写 \(F=K-H\)，\(z_e,r_I\) 同\hyperref[LOCAL]{局部展开}，\(\gamma=1/(2n-4)\)。逐项收集一条边或一对相邻边，得 \[
+ S_*=m-\gamma J(H)
+ -\sum_{e=ij\in F}(1-\gamma(d_i+d_j)) z_e r_{\{e\}}
+ -\gamma\!\!\sum_{\{\alpha,\beta\}\subseteq F,\ \alpha\sim\beta}\!\!
+ e^t z_\alpha z_\beta r_{\{\alpha,\beta\}}.
+\] 单边和与 \(Mz\) 的差至多 \(60 M b y/n^2+8nz+2\gamma bM(12/n)\)。双边和连系数绝对值小于 200，\(\gamma J(H)\le101\)，\(S_0\) 与 \(m-Mz\) 的差小于 200。合并即得 (5)。零概率图不需要定义对数导数，涉及它们的尾部估计直接在各自宿主上进行。
+
+\clearpage
+\phantomsection\section{同一完整宿主上的导数差，以及度数信息的局限}\label{MARKS}
+
+\textbf{本篇结论。} 对原模型的任意规模，两图在打平点的导数比较可以在同一张随机幸存图上计算。对每个 \(n\ge19\)，若只保留打平等式、可同时删除的边对数的均值和度数序列分布，连导数判据的符号都无法确定。后一个结论说明需要用到冲击模型的概率权重。下面构造的两个辅助分布都没有声称来自独立冲击。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{1　精确比较式}
+
+从完整宿主 \(K=K_n\) 得到幸存图 \(H\)。称 \(Q\) 为可删边对，若 \(Q\subseteq H\)、\(|Q|=2\) 且 \(H-Q\) 连通。两边分开记作 A 类，共端点记作 B 类。记 \(a=3\binom n4,\ b=n\binom{n-1}2\) 为完整图的候选对数，\(s=4(n-2)\)。记 \(C_A,C_B\) 为两类可删边对数。若 \(Q\) 可删，记 \[
+ \kappa_Q(H)=\#\{P\subseteq K-Q:|P|=2,\ P\text{ 的边相邻},\
+                  H-Q-P\text{ 断连}\}.
+\] 这里 \(P\) 可以只含一条幸存边。只要删去 \(P\) 后断连，触及该幸存边的这一项冲击一定静默。记 \(T_A,T_B\) 为分别对两类可删 \(Q\) 求和的 \(\kappa_Q\)。
+
+由完整图标记法{\scriptsize\color{slate}\,〔\texttt{BERNSTEIN.md}〕}第 3 节和关键冲击公式{\scriptsize\color{slate}\,〔\texttt{SLOPE.md}〕}第 1 节，以下四式完全精确， \[
+ \begin{aligned}
+ \mathbb E C_A&=a p^s R_A,& \mathbb E C_B&=b p^{s-1}R_B,\\
+ \mathbb E T_A&=a p^s\, pR'_A,& \mathbb E T_B&=b p^{s-1}\,pR'_B .
+ \end{aligned} \tag{1}
+\] 确实，对固定 \(Q\) 条件于两边均幸存，剩余冲击仍独立，\(H-Q\) 服从相应缺边宿主的分布。在 \(H-Q\) 连通时关键冲击数就是 \(\kappa_Q(H)\)。分别取期望再对候选位置求和即可。第二行没有直接对第一行的等式求导，因而没有误加对 \(p^s\) 求导的一项。
+
+令 \(\rho=pa/b=p(n-3)/4\)。在右半区，所需的充分判据等价于 \[
+ \mathbb E(C_A-\rho C_B)=0\quad\Longrightarrow\quad
+ \mathbb E(T_A-\rho T_B)>0 .\tag{2}
+\] 若将四个量同时改为条件于 \(H\) 连通的期望，共同除去一因子 \(R_K\)，结论不变。同样也可条件于 \(|E(H)|\ge n+1\)，因为更小的图不能同时删掉两条边仍然连通。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{2　保留相同度数和相同打平等式，判据可以相反}
+
+\textbf{命题。} 固定任意 \(n\ge19,\ 1/2<p<1\)。有两个置换不变的辅助分布，所支持的图都连通，度数序列都为 \((4,3,3,3,2^{[n-5]},1)\)，这里指数表示重数。两分布的 \(\mathbb E C_A,\mathbb E C_B\) 分别相同且满足 (2) 左侧，但 \(\mathbb E(T_A-\rho T_B)\) 一正一负。每张用到的图在真实模型中都有正概率，因为补图最小度至少 \(n-5\)，只触发补图内部的全部冲击即可。
+
+\textbf{四类图。} 下文的接尾链都以新点延伸，补足至 \(n\) 点。每类都取均匀随机标号。
+
+\begin{itemize}
+\tightlist
+\item
+  \(U_r\)（\(r=3,4\)）取三个点不交的 \(r\) 圈，用两条桥依次相连，桥在中间圈共用一个端点。在第一个圈上另选一个尚不接桥的点接尾链。
+\item
+  \(M\) 从 \(K_4\) 的一个点接尾链。
+\item
+  \(P\) 从 \(K_4\) 的一个点接尾链，另将不经过该点的一条原边细分一次，尾链相应短一个点。
+\end{itemize}
+
+\clearpage\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.8pt,draw=ink,font=\small\sffamily]
+\foreach \ii in {0,1,2}{
+\begin{scope}[xshift=\ii*1.6cm]
+\coordinate (a\ii) at (.52,.01);
+\coordinate (b\ii) at (0,.87);
+\coordinate (c\ii) at (1.04,.87);
+\draw (a\ii)--(b\ii)--(c\ii)--cycle;
+\foreach \vv in {a,b,c}{\fill[ink] (\vv\ii) circle(1.8pt);}
+\end{scope}}
+\draw[red] (c0)--(a1)--(b2);
+\draw[red] (b0)--(-.52,.87);
+\node[red] at (-.72,.87){$\cdots$};
+\node[below] at (2.1,-.16){$U_3$ \quad 三圈用桥连接};
+\foreach \xx in {6.1,10.5}{
+\begin{scope}[xshift=\xx cm]
+\coordinate (a) at (0,.03);
+\coordinate (b) at (.95,1.17);
+\coordinate (c) at (1.9,.03);
+\coordinate (d) at (.95,.42);
+\draw (a)--(b)--(c)--(a)--(d)--(c) (b)--(d);
+\draw[red] (a)--(-.58,.03);
+\node[red] at (-.78,.03){$\cdots$};
+\foreach \vv in {a,b,c,d}{\fill[ink] (\vv) circle(1.8pt);}
+\end{scope}}
+\fill[sea] (11.925,.6) circle(3pt);
+\node[below] at (7.05,-.16){$M$ \quad 四点完全图};
+\node[below] at (11.45,-.16){$P$ \quad 细分一边};
+\end{tikzpicture}
+
+{\footnotesize\color{slate}红线为桥，省略号处用尾链补足点数。$U_4$ 把左图的三个三圈各换成四圈。}
+\end{center}
+
+单看可删边对，计数如下。
+
+{\small\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{1.08}\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+图 & \(U_3\) & \(U_4\) & \(M\) & \(P\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(C_A\) & 27 & 48 & 3 & 8 \\
+\(C_B\) & 0 & 0 & 12 & 12 \\
+\end{longtable}}
+
+\(U_r\) 须从不同圈分别删一边，共 \(3r^2\) 种。\(K_4\) 中任选两边都可删，分开 3 对，相邻 12 对。细分一边后，凡用到它的 5 对都有两种选法，不能同时删去两个半段。相邻对的总数仍为 12，因为只能在四个原点处相邻。
+
+\textbf{单圈公式。} 这些图都恰有 \(n+2\) 条边。删去可删的 \(Q\) 后仅剩一圈 \(C\)。置 \(\ell=|C|,\ e_C=\sum_{v\in C}(d_H(v)-2)\)，令 \(J\) 为相邻边对数，\(L=2n-6,\ B_0=(2n-4)n-J(H)\)。则 \[
+ \kappa_Q=B_0-L\ell+2e_C+J(Q). \tag{3}
+\] 事实上 \(H-Q\) 的 \(n-\ell\) 条桥各有 \(2n-4\) 个候选伙伴。扣去碰到 \(Q\) 的次数和桥之间的重复，合计扣掉 \(J(H-C)-J(Q)\)，此处 \(H-C\) 只删去圈边。还要加上圈内 \(\ell\) 对相邻边。代入 \(J(H)-J(H-C)=\ell+2e_C\) 即得。\(B_0\) 只依赖共同的度数序列。
+
+记 \(k_A,k_B\) 为同类可删边对上 \(\kappa_Q\) 的均值。\(U_r\) 的剩余圈均匀分布在三个圈中，三个 \(e_C\) 的和为 5，故 \[
+ k_A(U_3)=K_0=B_0-3L+10/3,\qquad k_A(U_4)=K_0-L .
+\] 对 \(M\)，删分开两边剩四圈，删相邻两边剩三圈，后者排除的公共端点在四点上均匀。所以 \[
+ k_A(M)=B_0-4L+10,\qquad k_B(M)=B_0-3L+17/2 .
+\] 对 \(P\)，相邻两边的公共端点仍均匀，恰一半的剩余圈经过细分点。删分开两边的八种选择中，原来就分开的四种给出两个四圈和两个五圈，另四种从原本相邻的一对中选取远端半段，给出三圈。每圈至少经过三个原点。故 \[
+ k_B(P)=B_0-\tfrac72L+17/2,\qquad
+ k_A(P)\ge B_0-\tfrac{15}4 L+6 .
+\]
+
+\textbf{混合。} 写 \(h=12\rho=3p(n-3)>24,\ w=(h-8)/27,\ v=5/21\)，则 \(w>v>0\)。下列两行各除以 \(1+w\) 得到概率分布， \[
+ \mathcal P_+:\ P+wU_3,\qquad
+ \mathcal P_-:\ M+(w-v)U_3+vU_4 .
+\] 归一化前，两行的 \((\mathbb E C_A,\mathbb E C_B)\) 都为 \((h,12)\)。在负号一行，所有 A 类的均值都不超过 \(K_0\)，而唯一有 B 类的 \(M\) 满足 \(k_B(M)>K_0\)。在正号一行，\(\mathbb E T_A/\mathbb E C_A-\mathbb E T_B/\mathbb E C_B\) 至少为 \[
+ \frac L2-\frac{31}{6}+\frac8h\left(-\frac{3L}{4}+\frac83\right)
+ >\frac L4-\frac{31}{6}>0 .
+\] 这证明了命题。特别地，找一个只依赖度数序列的常数乘打平等式，从而逐图保证判据严格为正的办法行不通。该命题没有改变原模型的独立冲击假设，也没有找到原模型的额外交点。
+
+\clearpage\Needspace{6\baselineskip}\phantomsection\subsection{3　实际右交点的有限规模数据}
+
+为比较不同点数，记 \[
+ H_n=\frac{K_A-K_B}{(2n-4)t^2},\quad K_G=pR'_G/R_G,\quad t=-\log p .
+\] 只在真实的右交点处计算。每一格写出有理下端点，上端点是末位加一，均为严格开区间。
+
+\texttt{finite.py} 也检查 9 至 18 点的 \(H_n\) 在这些整数上严格递增。
+
+{\small\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{1.33}\begin{longtable}[]{@{}rrrrr@{}}
+\toprule\noalign{}
+\(n\) & \(p_2\) & \(c_n=np_2^{2n-4}\) & \(K_A-K_B\) & \(H_n\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+9 & 0.54117839 & 0.001663 & 0.45165 & 0.08557 \\
+10 & 0.63503300 & 0.006994 & 0.52809 & 0.16007 \\
+11 & 0.68926888 & 0.013564 & 0.47601 & 0.19097 \\
+12 & 0.72733014 & 0.020597 & 0.41563 & 0.20502 \\
+13 & 0.75622994 & 0.027818 & 0.36353 & 0.21166 \\
+14 & 0.77919709 & 0.035128 & 0.32108 & 0.21493 \\
+15 & 0.79800713 & 0.042488 & 0.28673 & 0.21661 \\
+16 & 0.81374928 & 0.049872 & 0.25871 & 0.21751 \\
+17 & 0.82714362 & 0.057263 & 0.23554 & 0.21800 \\
+18 & 0.83869224 & 0.064648 & 0.21611 & 0.21824 \\
+\end{longtable}}
+
+\textbf{严格夹逼方法。} 对 \(G\) 记 \(N_G\) 为冲击总数，\(J_G\) 为给定连通时已触发的冲击数的条件均值。按触发项数分层有 \(K_G=N_G-J_G/(1-p)\)。以 \(\log((1-p)/p)\) 求导，\(J_G\) 的导数是相应的条件方差，所以它随 \(p\) 非增。此式也见 PR \#9 关于触发项数的讨论。
+
+先在分母 \(10^{15}\) 的有理网格上找到相邻异号端点。高精度小数只提议位置，用整系数代入验证两端符号。根的唯一性沿用逐阶证明{\scriptsize\color{slate}\,〔\texttt{CROSSINGS.md}〕}。由于 \(N_B=N_A+1\)，用两个端点上 \(J_A,J_B\) 的反向界可以夹住 \(K_A-K_B=(J_B-J_A)/(1-p)-1\)。对 \(-\log p\) 取 \(\sum_{j=1}^{48}(1-p)^j/j\)，余项介于 0 和 \((1-p)^{49}/(49p)\)。最后只用有理数运算。
+
+\hyperref[TIE]{主定理}给出 \(n\ge10^{24}\) 时 \(H_n>0.27\)，极限为 \(2(2-c_\infty)(c_\infty-1)\)。两段之间的正性仍需证明。特别地，表中 18 点的 \(c_n\) 很小，不能直接使用要求 \(c\ge1.1\) 的估计。
+
+\clearpage
+\end{document}

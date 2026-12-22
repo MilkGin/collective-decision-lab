@@ -11,6 +11,17 @@
 | builds_on | [Romero，arXiv:2612.20479v1](https://arxiv.org/html/2612.20479v1) 的模型、引理 5、定理 8 和 11。沿用仓库既有网络选题入口，研究目标为全端连通，独立于三起点披露协议 |
 | 工具与分工 | 组合证明、精确整数多项式、树和有理数界。Python 3.12.10 标准库复算，另以不同的冲击集合和边子集计数方式交叉复核 |
 
+## 2026-12-22　右交点导数的显式下界与同度数构造
+
+接续 [PR #7](https://github.com/lania02/collective-decision-lab/pull/7) 与本地提交 0af8cc72509d0677a8d3f65675db1f2f9a221ee6，仍使用 13/raederhans/adjacent-edge-shocks。主线为表首版本，复核时 PR #7 远端为 e9e160e420fefd7f550fffbab0dfb263d36040fa。任务是比较相同单项冲击概率下两图打平时的导数，目标为每个 $n\ge19$ 的右半区唯一性。探索性推导与确定性复算，工具为 Codex、Python 3.12.14 标准库和 XeLaTeX，无随机种子。未改分类稿和等总强度模型的结论。
+
+[中文讨论稿](tie/Tie-zh.pdf) · [复算清单](tie/README.md) · [主定理](tie/TIE.md) · [起点矩](tie/ROOT.md) · [缺边展开](tie/LOCAL.md) · [条件分布](tie/TRANSFER.md) · [完整图标记与逐阶数据](tie/MARKS.md)
+
+- **理论进展。** 设 $c=np^{2n-4}$。对每个 $n\ge10^{24}$，凡右半区等优点都有 $1.58<c<1.60$ 且 $p(R_A^\prime-R_B^\prime)/R_A>0.12(\log n)^2/n$。因此右半区恰有一次反转。另有右交点位置的显式误差和导数差的极限。先在 $1.1\le c\le10$ 比较函数值，再仅在 $1.5\le c\le1.7$ 控制条件协方差。用搜索首尾计数和有限删边恒等式同时控制量与导数，给此前渐近结论增加一个可核算的充分门槛。
+- **失败路线。** 证明中最初直接使用条件密度的统一粗界，换测度时的导数误差过大。分两层限制最大度和统计量、先定位再求导，能降低门槛。但仅靠度数序列、可删边对数的期望及打平等式仍不足以逐图推出导数判据。对每个 $n\ge19$ 构造两组具有这些相同信息的辅助分布，判据符号相反，均不作为真实冲击模型的反例。
+- **复算与前作。** 有理数脚本核常数，4 至 6 点直接枚举复核起点矩、邻边冲击概率的对数导数乘质量和可删边对公式。9 至 18 点在右根给出条件关键冲击数差的严格夹区间。另直接检查 19、20、25、36 点的四类构造。逐阶数据复用此前整系数。对照 NeoSPQR404 的 [PR #9](https://github.com/lania02/collective-decision-lab/pull/9)（7154f0621855d8df4dd4d5def274e33b4a9b760c）中关于触发项数的判据及 [pair18.json](https://github.com/lania02/collective-decision-lab/blob/7154f0621855d8df4dd4d5def274e33b4a9b760c/ideas/13/experiments/NeoSPQR404/shock-stream/pair18.json)，其 4,771 个整数与本分支 pivot/f18.json 解析后一致。未运行对方程序或将其数据纳入本分支。这里的交叉核对不等于对一般证明的独立评审。
+- **边界与接手。** 未证 $19\le n<10^{24}$ 的右半区唯一性。未重新生成 18 点多项式，未算 19 点完整多项式。下一位复核者请先检查 ROOT.md 中加上中间约束后的导数误差，LOCAL.md 式 (2) 的条件空图比和 TRANSFER.md 第 3、4 节的密度及对数导数，再检查 TIE.md 第 4 节的组外估计。建议下一步直接估计缺边展开余项与边数的协方差。
+
 ## 2026-12-22　18 点根数、两个固定区间与连通条件下的度数
 
 沿用 [PR #7](https://github.com/lania02/collective-decision-lab/pull/7) 的分支 13/raederhans/adjacent-edge-shocks。本轮从 e9e160e420fefd7f550fffbab0dfb263d36040fa 继续，复查时主线与表首相同。只研究每对冲击等强的原模型。本轮是探索性组合推导与确定性计算，使用 Codex、Python 3.12.14 标准库、g++ 14.2.0、GMP、OpenMP 及 XeLaTeX，无随机种子。
