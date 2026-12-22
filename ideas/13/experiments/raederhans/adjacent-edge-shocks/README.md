@@ -1,6 +1,10 @@
 # 相邻边共同失效时，哪些网络能在所有概率下最优？
 
-**2026-12-22 更新**　[中文导读与复算](paper/README.md) · [英文研究稿](paper/AdjacentPairs.pdf) · [源文件](paper/AdjacentPairs.tex) · [可靠度目标表](paper/targets.csv)
+**2026-12-22　反转次数的后续结果**　[两种设定的结论与复核](reversals/README.md) · [原模型新右界](reversals/DENSE.md) · [五百点反例](reversals/FOUR.md) · [英文短稿](reversals/FourReversals.pdf)
+
+每对冲击等强时，9 至 16 点均恰有两个简单交点。对 $n\ge17$，第一根后的所有可能交点都满足 $\max\{0.7,n^{-3/n}\}<p<(4\log n/n)^{1/(2n-4)}$。能否排除这段内的额外交点仍待证明。若两图的总冲击强度相同，500 点至少反转四次。对任意固定正单边存活率，所有充分大的规模也都至少反转四次。
+
+**2026-12-22 分类稿**　[中文导读与复算](paper/README.md) · [英文研究稿](paper/AdjacentPairs.pdf) · [源文件](paper/AdjacentPairs.tex) · [可靠度目标表](paper/targets.csv)
 
 本轮整理了原模型的完整分类证明。对完全图缺两边的情形，把每对冲击等强改为总冲击强度相同后，首次出现反转的点数从九降到六。加入额外的独立单边失效，两道门槛仍成立。新稿第 2 页和第 14 页给出精确结论及其适用范围。
 
