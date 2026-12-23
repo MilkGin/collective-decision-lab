@@ -11,7 +11,8 @@ whose sign changes at L = 1 (multiplicity 3) and at the two simple roots
 
 Also demonstrates the general realization lemma on
     P_3(L) = (L - 1)^2 (L - 2)(L - 3)(L - 4),
-whose three simple roots 2,3,4 are > 1.
+whose three simple roots 2,3,4 are > 1, and runs a parity regression
+on P_odd(L) = (L - 1)^2 (L + 1), whose positive-side degree sum is odd.
 """
 from fractions import Fraction
 from math import gcd
@@ -137,18 +138,22 @@ def realize_polynomial(P):
     """Realize an integer P with P(1)=P'(1)=0 as Q_A-Q_B.
 
     Splits positive/negative degree coefficients, pads both sides by T
-    degree-1 vertices, then realizes each side as disjoint stars + K2.
+    degree-1 vertices with T congruent to S=sum d*a_d=sum d*b_d mod 2,
+    then realizes each side as disjoint stars + K2.
     Returns the two padded degree sequences and stars/K2 realizations.
     """
     assert sum(P) == 0, "P(1) must be 0"
     assert sum(d * P[d] for d in range(len(P))) == 0, "P'(1) must be 0"
     counts_pos = [max(0, c) for c in P[1:]]
     counts_neg = [max(0, -c) for c in P[1:]]
+    side_deg_pos = sum((d + 1) * counts_pos[d] for d in range(len(counts_pos)))
+    side_deg_neg = sum((d + 1) * counts_neg[d] for d in range(len(counts_neg)))
+    assert side_deg_pos == side_deg_neg
     # counts indexed by degree-1
     leaves_needed_pos = sum((d + 1) * counts_pos[d] for d in range(1, len(counts_pos)))
     leaves_needed_neg = sum((d + 1) * counts_neg[d] for d in range(1, len(counts_neg)))
     T = max(0, leaves_needed_pos - counts_pos[0], leaves_needed_neg - counts_neg[0])
-    if T % 2:
+    if T % 2 != side_deg_pos % 2:
         T += 1
 
     def build(counts, label):
@@ -276,4 +281,22 @@ if __name__ == "__main__":
     assert diff3 == poly_trim(P3), (diff3, P3)
     print("general lemma check on P3=(L-1)^2(L-2)(L-3)(L-4):")
     print(f"  padded missing graphs have {len(eA)} edges each and Q_A-Q_B=P3")
+
+    # ---------- parity regression: P_odd has odd degree sum on A side ----------
+    P_odd = poly_mul(poly_mul([-1, 1], [-1, 1]), [1, 1])
+    assert poly_trim(P_odd) == [1, -1, -1, 1]
+    (dAo, eAo), (dBo, eBo) = realize_polynomial(P_odd)
+    verify_graph(dAo, eAo)
+    verify_graph(dBo, eBo)
+    assert len(eAo) == len(eBo), (len(eAo), len(eBo))
+    QAo = Q_from_degrees(dAo)
+    QBo = Q_from_degrees(dBo)
+    mo = max(len(QAo), len(QBo))
+    diffo = poly_trim([
+        (QAo[i] if i < len(QAo) else 0) - (QBo[i] if i < len(QBo) else 0)
+        for i in range(mo)
+    ])
+    assert diffo == poly_trim(P_odd), (diffo, P_odd)
+    print("parity regression on P_odd=(L-1)^2(L+1):")
+    print(f"  padded missing graphs have {len(eAo)} edges each and Q_A-Q_B=P_odd")
     print("ALL CHECKS PASSED")
