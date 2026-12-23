@@ -41,7 +41,7 @@ $$
 - **$\lambda<\lambda^*(1)$：** 存在 $a_1$ 的一个固定邻域（以及 $N_0$），使得对所有 $n\ge N_0$ 和该邻域内的 $a$，都有 $\Delta_\lambda>0$，即 A 在临界窗口内严格胜出，不出现新的交点对；
 - **$\lambda>\lambda^*(1)$：** 对充分大的 $n$，$\Delta_\lambda$ 在该固定邻域内恰有两个简单零点，中间为 B 胜出；当 $\lambda\in(\lambda^*,1]$ 时，点 $p=1/2$ 仍由 B 胜出，低 $p$ 端由 A 胜出，因此全区间至少有四次反转。
 
-所以“原模型两次、等总强度至少四次”并不是两个孤立事实：在 $\lambda=0.445722\ldots$ 处有一条由 $O(1/n)$ 项控制的临界线，$\lambda=1$ 位于四次反转一侧，$\lambda=0$ 位于无新交点一侧。
+所以“原模型两次、等总强度至少四次”并不是两个孤立事实：在 $\lambda=0.445722\ldots$ 处有一条由 $O(1/n)$ 项控制的临界线，$\lambda=1$ 位于四次反转一侧，$\lambda=0$ 位于无新交点一侧；临界线本身由二阶项控制；补充展开并先对 $a$ 取极小后，有效二阶系数为 $-0.4040\ldots<0$，说明 $\lambda=\lambda^*$ 在有限大 $n$ 已落到 B 胜出侧，真正阈值比 $\lambda^*$ 低 $O(1/n)$。
 
 对一般 $s$，临界值如下；$s$ 从 $1$ 减小时阈值缓慢上移到接近 $0.5$：
 
@@ -86,7 +86,31 @@ $$
   \frac{\Delta_\lambda}{F_n}\ge \frac{\delta}{2n}-O(n^{-2})>0
   \]
   对充分大的 $n$ 成立；邻域外 $(\ell-1)^2$ 有固定正下界，余项为 $O(1/n)$，故整个固定邻域都为 A 胜出。
-- 若 $\lambda>\lambda^*(s)$，令 $\delta=-K_\lambda(a_s)>0$。同理邻域内存在点使 $\Delta_\lambda/F_n\le-\delta/(2n)+O(n^{-2})<0$，而邻域两端仍为正。又 $(\ell-1)^2$ 在足够小的邻域内二阶导数严格为正，加上 $O(1/n)$ 的一、二阶项控制后整个归一化差严格凸；严格凸函数两端为正、内部一点为负，故恰有两个简单零点。中间 B 胜出。对 $\lambda\in(\lambda^*,1]$，$p=1/2$ 的 B 胜出可由两个端点 $\lambda=0$ 与 $\lambda=1$ 的严格比较加上 $R_B$ 随 $\lambda$ 单调递增得到；低 $p$ 端由 A 胜出沿用原树界，因此共有至少四次反转。
+- 若 $\lambda>\lambda^*(s)$，令 $\delta=-K_\lambda(a_s)>0$。同理邻域内存在点使 $\Delta_\lambda/F_n\le-\delta/(2n)+O(n^{-2})<0$，而邻域两端仍为正。又 $(\ell-1)^2$ 在足够小的邻域内二阶导数严格为正，加上 $O(1/n)$ 的一、二阶项控制后整个归一化差严格凸；严格凸函数两端为正、内部一点为负，故恰有两个简单零点。中间 B 胜出。对 $\lambda\in(\lambda^*,1]$，点 $p=1/2$ 仍由 B 胜出：$\lambda=0$ 的严格比较给出 $R_B(1/2)>R_A(1/2)$；而 $p_B=(1/2)^{1-\lambda/v}\ge1/2$ 且 $R_B$ 对 $p_B$ 单调递增，故 $R_B(p_B)\ge R_B(1/2)>R_A(1/2)$。低 $p$ 端由 A 胜出沿用原树界，因此共有至少四次反转。
+
+### 临界线 $\lambda=\lambda^*$ 的二阶行为（补充展开）
+
+上面的主定理只处理 $\lambda\ne\lambda^*$。在同一窗口内再展开一阶，可得临界线上的退化阶数。记 $p_0= \frac{d}{da}\log f_0(a)$（$f_0$ 为 $F_n=e^{n\phi(a)}(f_0(a)+O(1/n))$ 的前因子）；对 $s=1$ 数值为
+$p_0=0.345366857024\ldots$。又 $v=\frac12 n^3-\frac32 n^2-3n+9$，故
+$\delta=a_B-a=-2\lambda a n^{-3}-6\lambda a n^{-4}+O(n^{-5})$。
+把 $R_B(a+\delta)$ 与 $F_n(a+\delta)/F_n(a)$ 展开到 $n^{-2}$ 阶，得到在 $a=a_s$ 处
+$$
+\frac{\Delta_\lambda(e^{-a_s/n})}{F_n}
+=\frac{K_\lambda(a_s)}{n}+\frac{K_2(\lambda)}{n^2}+O(n^{-3}),
+$$
+其中 $\phi'(a_s)=2z_s+z_s^2/2$、$c_0=-4z_s a_s$，且
+$$
+K_2(\lambda)=D_4-2\lambda a_s\bigl(3\phi'(a_s)+p_0+c_0\phi'(a_s)\bigr),
+$$
+$D_4=2.952842552903264\ldots$ 为 $\lambda=0$ 时同一展开的 $n^{-2}$ 系数。数值上
+$K_2(\lambda^*)=2.017184920621\ldots>0$。不过极小点会因 $K_\lambda'(a_s)/n$ 项从 $a_s$ 移动 $O(1/n)$；注意 $K_0(a)$ 在任意 $a$ 的一般表达式不能在 $\ell=1$ 的公式 (5) 上直接求导，$K_{\lambda^*}'(a_s)$ 需由完整展开（或有限 $n$ 的 $1/n$ 外推）给出，数值为
+$K_{\lambda^*}'(a_s)=-0.418663739\ldots$。在 $a$ 上取极小后，二阶有效系数为
+$$
+K_{2,\mathrm{eff}}=K_2(\lambda^*) -\frac{K_{\lambda^{*}}'(a_s)^2}{4\ell'(a_s)^2}
+=2.017184920621\ldots-2.421156338617\ldots
+=-0.403971417996\ldots<0 .
+$$
+因此临界线 $\lambda=\lambda^*$ 并非“无新交点”一侧：在 $a=a_s+11.57/n$ 附近，二阶极小值已严格为负，$\Delta_{\lambda^*}$ 在固定邻域内有两个简单零点。真正阈值因此位于 $\lambda^*$ 的 $O(1/n)$ 下方，粗略为 $\lambda_c(n)\approx\lambda^*-0.671/n$（由 $K_\lambda$ 对 $\lambda$ 的导数 $-D(a_s)=-0.602052\ldots$ 得到）。有限 $n$ 数值也支持这一符号：$\lambda=\lambda^*$ 时 $n=100,200,400$ 的最小 $n^2\Delta/F_n$ 分别约为 $-0.514,-0.476,-0.445$，向 $-0.404$ 靠近。以上系数由同一 Laplace 展开的符号计算与 80 位数值求值（及有限 $n$ 外推）得到，尚未写成有理区间证书，故作为边界补充观察列出。
 
 ## 有限规模的居中诊断
 
@@ -114,11 +138,11 @@ python -I -B finite_centered.py
 python -I -B finite_centered.py /path/to/raederhans/adjacent-edge-shocks
 ```
 
-`threshold.py` 用 Decimal 100 位二分求 $z_s$ 并核对定义式残差；`finite_centered.py` 默认读取本文件夹自带的 `m17.json`、`f18.json`、`f19.json`（与 PR #10 中文件逐字节相同，其中 `f19.json` 的 SHA-256 为 `c12dec87f7d039bb0b32cdac75fc46619079f3ae69f7a752d5999d158e3aa843`），给出 $n=17,18,19$ 三行，传入 PR #7 目录时再读 `finite/n*.json` 与 `reversals/b15.json`、`b16.json`。
+`threshold.py` 用 Decimal 100 位二分求 $z_s$ 并核对定义式残差；`finite_centered.py` 默认读取本文件夹自带的 `m17.json`、`f18.json`、`f19.json`（与 PR #10 中文件逐字节相同，其中 `f19.json` 的 SHA-256 为 `c12dec87f7d039bb0b32cdac75fc46619079f3ae69f7a752d5999d158e3aa843`），给出 $n=17,18,19$ 三行，传入 PR #7 目录时再读 `finite/n*.json` 与 `reversals/b15.json`、`b16.json`。`finite_centered.py` 输出的 $\lambda_c(n)$ 只是 Decimal 数值诊断（用于观察 $1/n$ 趋势），不是定理中的临界值，也不带误差证书。
 
 ## 边界
 
-- 这是**固定 $s$、固定 $\lambda$、$n\to\infty$** 的局部窗口定理；没有给出统一的显式 $n$ 门槛，也没有证明 $\lambda=\lambda^*$ 时的精确退化阶数。
+- 这是**固定 $s$、固定 $\lambda$、$n\to\infty$** 的局部窗口定理（结论只覆盖 $a_s$ 的一个固定邻域，不是整个 $p\in(0,1)$ 区间）；没有给出统一的显式 $n$ 门槛。$\lambda=\lambda^*$ 时 $K_\lambda(a_s)=0$，上面补充的二阶展开给出 $K_{2,\mathrm{eff}}=-0.403971\ldots<0$，故临界线本身在有限大 $n$ 已属于 B 胜出侧（真正阈值比 $\lambda^*$ 低约 $0.671/n$）；但该二阶系数尚未写成区间证书，显式 $N_0$ 仍未给出。
 - 没有解决原模型 $19\le n<10^{24}$ 的全局唯一性，也没有证明有限 $n$ 的临界 $\lambda$ 就是 $\lambda^*$；有限表只是 $1/n$ 趋势诊断。
-- 没有触及等总强度模型在 $n=20..413$ 的最小四反转规模；$n=414$ 的最优性仍未证明。
+- 没有触及等总强度模型在 $n=20..412$ 的最小四反转规模；$n=412$ 的最小性仍未证明（当前证书在 $n=411$ 的候选点仍差约 $1.48\times10^{-16}$）。
 - 所有常数与公式沿用 PR #7 `WINDOW.md` 的展开，尚未经过外部独立复核。
