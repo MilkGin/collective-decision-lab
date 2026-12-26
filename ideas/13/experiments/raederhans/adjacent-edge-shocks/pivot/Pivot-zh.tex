@@ -1,0 +1,577 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=23mm,bottom=23mm,left=22mm,right=22mm,headheight=17pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{fix-cm}
+\usepackage{amsmath,amssymb,booktabs,fontspec,fancyhdr,xcolor,tikz,hyperref}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=.84]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.25pt
+\definecolor{ink}{HTML}{172F47}
+\definecolor{sea}{HTML}{006D68}
+\definecolor{red}{HTML}{A3351B}
+\definecolor{slate}{HTML}{445C71}
+\definecolor{line}{HTML}{BDCED9}
+\hypersetup{pdfauthor={Collective Decision Lab / Research notes},pdftitle={第二次反转能发生在哪里？},colorlinks=true,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}网络可靠性研究\quad / \quad 相邻边共同失效}
+\fancyhead[R]{\sffamily\small\color{slate}讨论稿\quad 2026 年 12 月 22 日}
+\fancyfoot[L]{\sffamily\small\color{slate}缺两条边的完全图\qquad 第二次反转的显式区间}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\color{line}\hrule width\headwidth height .4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.19}
+\emergencystretch=3em\raggedbottom\color{ink}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{14.4}{22}\selectfont #1\par}\nobreak}
+\renewcommand{\strong}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\bltitle}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+
+\usepackage{titlesec,longtable,array,calc,needspace}
+\titleformat{\section}{\sffamily\bfseries\fontsize{18}{26}\selectfont\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\fontsize{13}{19}\selectfont\color{sea}}{}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\fontsize{11}{16}\selectfont\color{ink}}{}{0pt}{}
+\titlespacing{\section}{0pt}{1pt}{9pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+\titlespacing{\subsubsection}{0pt}{7pt}{3pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\setcounter{secnumdepth}{0}
+\widowpenalty=7000\clubpenalty=7000
+\renewcommand{\arraystretch}{1.23}
+\begin{document}
+\pdfbookmark[0]{结论与复核索引}{intro}
+{\sffamily\bfseries\fontsize{22}{32}\selectfont 第二次反转能发生在哪里？\par}
+\medskip
+\strong{完全图缺两条边 \quad / \quad 每对相邻边独立承受相同强度的冲击}
+
+从 $K_n$ 删去两条没有公共端点的边得到 A，删去两条共享端点的边得到 B。对宿主中的每一对相邻边，独立地以概率 $1-p$ 同时删除这两条边。$R_A,R_B$ 是所有点仍然连通的概率。我们计数 $0<p<1$ 中使二者相等的点。
+
+\bltitle{任意规模的区间界}
+已有证明给出每个 $n\ge9$ 在 $0<p\le1/2$ 内恰有一个简单根。以下只看第一根之后。令 $c=np^{2n-4}$，则 $(1-1/n)c$ 就是完整宿主上一个点的期望幸存度。新结果把大规模下的待判范围限制在固定区间。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.36}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+规模 & 所有后续交点满足 & 左端判号的关键 \\
+\midrule
+$19\le n\le99$ & $n^{-9/(5n)}<p<(10/n)^{1/(2n-4)}$ & 先前的整数部分和\\
+$100\le n<10^4$ & $n^{-2/n}<p<(10/n)^{1/(2n-4)}$ & 先前的树权比较\\
+$10^4\le n<10^7$ & \textcolor{sea}{$0.5<c<10$} & 两点重新分配邻点\\
+$n\ge10^7$ & \textcolor{sea}{$1.1<c<10$} & 搜索时发现新点的次序\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\draw[red,line width=3pt] (0,0)--(3.6,0);
+\draw[slate,line width=1pt,dashed] (3.6,0)--(11,0);
+\draw[sea,line width=3pt] (11,0)--(14.6,0);
+\foreach \xx/\lab in {0/{p=1/2},3.6/{c=1.1},11/{c=10},14.6/{p=1}}{
+\draw[ink] (\xx,-.10)--(\xx,.10);
+\node[below] at (\xx,-.12){$\lab$};}
+\node[red] at (1.8,.43){B 严格占优};
+\node[slate] at (7.3,.43){至少一次反转};
+\node[sea] at (12.8,.43){A 严格占优};
+\end{tikzpicture}
+
+{\footnotesize\color{slate}一千万点起的右半区示意。横向按 $p$ 增大排列，未按比例绘制，开端点 $p=1$ 不计。}
+\end{center}
+
+\bltitle{十八点的精确答案}
+整数计算给出的两个简单根分别落在
+\[
+ (0.15328593,\ 0.15328594),\qquad(0.83869224,\ 0.83869225).
+\]
+变换后多项式的非零系数只有两次变号。两处有理区间又分别验得端点异号，故区间外没有其他根。结合此前的逐阶证书，9 至 18 点均恰好反转两次，随 $p$ 增大依次由 A、B、A 占优。
+
+\bltitle{还差哪一步}
+对 19 点起的每个规模，右半区内都至少有一次反转。要证明恰好一个简单交点，还需排除额外成对的反转或相切的等优点。早先的渐近证明没有给出能与逐阶计算衔接的门槛。两档新区间都不依赖这条渐近结论。文中还给出了整个剩余区间上、以连通为条件的平均度偏差界，适用于一千万点及以上。
+
+\smallskip
+\small
+\hyperref[SWAP]{两点重分配}\enspace / \enspace\hyperref[EXCEPTIONS]{例外图估计}\enspace / \enspace\hyperref[BFS]{广度优先搜索}\enspace / \enspace\hyperref[DEGREE]{平均度集中}\enspace / \enspace\hyperref[ORIENT]{十八点证书}
+
+{\color{slate}本文是探索性研究讨论稿，待独立复核。各篇分别编号，完整计算清单见 \texttt{pivot/README.md}。}
+\normalsize
+
+\clearpage\linespread{1.13}\selectfont
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\phantomsection\section{第二个交点有显式的常数下界}\label{SWAP}
+
+\textbf{定理。} 每对相邻边的冲击独立，静默概率均为 \(p\)。令 \(A=K_n-2K_2\)，\(B=K_n-P_3\)，\(R\) 为全端连通概率。则 \[
+ n\ge10\,000,\qquad p\ge1/2,\qquad c=np^{2n-4}\le1/2
+ \quad\Longrightarrow\quad R_B>R_A.
+\] 结合已知右端{\scriptsize\color{slate}\,〔\texttt{TAIL.md}〕}，此时第一根以后的所有交点都满足 \(1/2<c<10\)。这把可能区间在 \(-\!n\log p\) 坐标下的长度压到 \(n\log(20)/(2n-4)\)。本证明不使用渐近交点公式，也不要求连通概率有常数下界。
+
+\textbf{想法。} 对同一张幸存图，把两条缺边的位置平均。相邻缺边共享一个端点，会多出一项行和方差。图连通时能否保证这项足够大？只改变两个点各自独有的邻点归属，可以精确算出连通性削去的度数波动。还要扣除余边全部失效造成的影响，尤其是两条缺边能同时改变同一条边的存活概率。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{1　工作范围及图的权重}
+
+由原左界{\scriptsize\color{slate}\,〔\texttt{LEFT.md}〕}，只需处理 \(t=-\log p\le2\log(n)/n\)。以下用 \[
+ y=\log n,\quad z=c/n,\quad \lambda=nt,\quad x=1/\lambda,\quad
+ G=e^t,\quad h=G-1,\quad \Lambda=nh.
+\] 有 \(x<0.203,\ t<0.00185,\ ct<0.000249,\ G<1.002,\ \Lambda<1.001\lambda\)。这里 \(t=\log(n/c)/(2n-4)\)，\(c\log(n/c)\) 随 \(c\) 递增。代入 \(c=1/2\) 后，\(ct\) 的上界和 \(2y/n\) 从一万起递减。以下小数均作有理数使用，数值核算见 \texttt{bounds.py}。
+
+记 \(K=K_n\)。以 \(a,b\) 记两条指定缺边。对幸存图 \(H\)，令 \(m=|E(H)|,\ \mu=2m/n,\ d_i=d_H(i)\)。称以下连通图为本节的好图，集合记作 \(\mathcal G\)， \[
+ \mu\le4,\qquad \max_i d_i\le D=\lfloor 1/(2t)\rfloor .
+\] 令 \(F=K-H\)，\(Z(F)\) 表示从宿主 \(F\) 出发没有边存活的概率，\(J(H)=\sum_i\binom{d_i}2\)。条件于 \(H\) 的边全活，未涉及它们的冲击仍相互独立。于是 \[
+ \Pr_K(H)=z^m e^{tJ(H)} Z(F),\qquad
+ \frac{\Pr_{K-\{a,b\}}(H)}{\Pr_K(H)}=w_a w_b\,\frac{Z(F-\{a,b\})}{Z(F)},\quad
+ w_{ij}=v_i v_j\mathbf1_{\{ij\in F\}},\quad v_i=e^{td_i}. \tag{1}
+\] \(\Pr_K(H)\) 指恰好得到 \(H\)。若任一缺边在 \(H\) 中，第二式右侧取零。好图的余图 \(F\) 没有孤立边，分母为正。\(F\) 上单边 \(f\) 的存活概率为 \(zw_f\)。记 \(w_{ii}=0\)，\(S_i=\sum_j w_{ij}\)。令 \(m_j=n^{-1}\sum_i v_i^j\)，则 \[
+ v_i\le B_0=1.65,\quad
+ m_j\le1+8t(B_0^j-1),\qquad
+ (m_1,m_2,m_3,m_4)\le(1.01,1.026,1.052,1.095). \tag{2}
+\] 这是在 \(0\le td_i\le1/2\) 上取指数函数的割线。\(S_i\le nB_0m_1\)。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{2　去掉几条余边会改变多少空图概率}
+
+以下所有删边均从 \(F\) 出发。记 \[
+ a_0=0.00014,\qquad \delta=0.00085,\qquad r_- =1-\delta,\qquad r_+=(1-a_0)^{-1}.
+\] 从 \(F\) 去掉 \(j\le4\) 条边，再对其他边分别作独立检验，允许把新存活率降至原来在 \(F\) 中的水平或介于新旧之间。所得空图概率除以 \(Z(F)\) 的比值 \(r\) 满足 \[
+ r_-^j\le r\le r_+^j . \tag{3}
+\] 上界由耦合与 Harris 不等式得到。保留原冲击在余边上的效果，等价于在新宿主上对每条余边按失去的相邻边数再补相应次数的独立检验。这个模型给出最大的空图概率。原宿主上要求移除的边也都失效，代价至多为各失效概率乘积的倒数。任一步的单边存活率都不超过 \(zB_0^2 G^4<a_0\)。
+
+为证下界，可完全不加检验，逐条删除。在当前宿主 \(T\) 中记边 \(e\) 的存活率为 \(z_e\)，记 \(N(e)\) 为相邻的其他现有边。对空图指示用单次插值{\scriptsize\color{slate}\,〔\texttt{MIXED.md}〕}第 1、2 节，得 \[
+ L_e(T)=\frac{Z(T-e)}{Z(T)}-1
+ =z_e r_e-h\sum_{f\in N(e)}z_f\int_0^1 r_{ef}(s)\,ds . \tag{4}
+\] \(r_e=Z(T-e)/Z(T)\)，\(r_{ef}(s)\) 的分子是在 \(T-\{e,f\}\) 上，对 \(e\) 的其余邻边按 \(p(1+sh)\) 独立检验后的空图概率，分母为 \(Z(T)\)。确实，空图容斥式中含 \(e\) 的项删去后产生第一项，其余项按相邻边数对 \((1+sh)^k\) 积分得到第二项。上界证明同样给出 \(r_{ef}(s)\le r_+^2\)，即使已删三边，起点 \(T\) 的存活率仍小于 \(a_0\)。故单步损失至多 \[
+ 2\Lambda z B_0 m_1 G^4 r_+^2<\delta.
+\] 乘起各步即得 (3)。另一个会用到的情形是 \(F\) 加入若干条边再删回 \(F\)。只要中途宿主包含 \(F\)，各存活率不增，邻边存活率之和仍以 \(2nzb m_1\) 为界，故每一步仍有相同上下界。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{3　两个顶点间重新分配邻点}
+
+本节的期望均在完整宿主 \(K\) 下条件于 \(H\in\mathcal G\) 和固定 \(m\)。写 \(V(u)=\sum_i(u_i-\bar u)^2\)。要证 \[
+ \mathbb E V(d)/n\ \ge\ 0.92(\mu-1). \tag{5}
+\]
+
+固定点 \(i,j\)，冻结其余点的诱导图、边 \(ij\) 的有无、共同邻点和仅与其中之一相邻的点集。后一个集合的大小记为 \(r\)。先假设 \(d_i+d_j\le40\)，这个条件在重新分配时不变，新的最大度也不会超限。
+
+\textbf{均匀分配。} 每个独有邻点各掷一枚公平硬币选择接到哪一端。\(d_i-d_j\) 为 \(r\) 个独立符号之和，平方均值为 \(r\)。若 \(ij\) 存在或有共同邻点，所有分配都连通。否则其余点的每个分量都有至少一个独有邻点，设各有 \(r_1,\ldots,r_s\) 个。连通当且仅当至少一个分量同时接到两端。令 \(k=r-s\)，已有连通分配保证 \(k\ge1\)。断开的比例为 \(2^{-k}\)，在这些分配上平方均值为 \(\sum r_l^2\)。所以只保留连通分配后， \[
+ \mathbb E_{\rm unif}(d_i-d_j)^2
+ =r-\frac{\sum_l r_l(r_l-1)}{2^k-1}\ge r-2.
+\] 用到 \(\sum_l(r_l-1)=k\) 及 \(k(k+1)\le2(2^k-1)\)，后式由归纳成立。
+
+\textbf{真实分配。} 乘 \(e^{tJ(H)}\) 时权重正比于 \(e^{t(d_i-d_j)^2/4}\)，平方均值只能增大。再乘 \(Z(F)\)。任意两种分配的余图可从二者并集各删至多 40 条边得到。由第 2 节，这两个因子的最小最大比至少为 \(\rho=(r_-/r_+)^{40}>0.96\)。故在真实条件分布下，平方均值至少 \(0.96(r-2)\)，当右侧为负时由非负性即可。
+
+\textbf{求和。} 对每张图有 \[
+ \sum_{i<j}(d_i-d_j)^2=nV(d),\qquad
+ \sum_{i<j}r_{ij}=n\mu(n-1)-n\mu^2-V(d).
+\] 第二式按每个独有邻点的邻点、非邻点选择数来计。被跳过的点对只损失 \[
+ \sum_{d_i+d_j>40}r_{ij}\le
+ \frac{40}{(40-2\mu)^2}\sum_{i<j}(d_i+d_j-2\mu)^2
+ \le 0.04(n-2)V(d).
+\] 第一步用 \(u/(u-2\mu)^2\) 在 \(u>2\mu\) 递减。对其余点对应用上面的条件下界，扣去所有点对各 2。于是 \[
+ (1+1/n+0.04)\mathbb E V(d)/n
+ \ge 0.96[\mu-1-(\mu+\mu^2-1)/n].
+\] 代入 \(2-2/n\le\mu\le4\) 即得 (5)。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{4　把单条缺边的影响计入行和}
+
+令 \(\mathcal D\) 表示按相邻和分离两类分别均匀抽取缺边对后取平均之差，顺序为 \(B-A\)。设 \(L_e=L_e(F)\)，\(\tilde w_e=w_e(1+L_e)\)，\(e\notin F\) 时直接置零。写 \(\tilde S_i=\sum_j\tilde w_{ij}\)，\(C_n=8\cdot3\binom n4/n^2\)。由行和恒等式{\scriptsize\color{slate}\,〔\texttt{LEFT.md}〕}式 (2)， \[
+ C_n\mathcal D[\tilde w_a\tilde w_b]
+ =\frac{n+1}{n^2}V(\tilde S)-\frac{2(n-1)}{n^2}V(\tilde w).
+ \tag{6}
+\] 边方差遍历全部无向点对。下面仍条件于好图和 \(m\)，对随机向量记 \(\|Y\|^2=\mathbb E\sum_iY_i^2\)，\(P\) 表示逐图减去坐标均值。令 \[
+ s=\frac{\|Pd\|}{\sqrt n},\quad q=\frac{\|Pv\|}{t\sqrt n},\quad
+ T=\frac{\|P S\|}{\lambda\sqrt n},\quad
+ \tilde T=\frac{\|P\tilde S\|}{\lambda\sqrt n}.
+\] 由中值定理和 (5)，\(q\ge s>0.958\)。
+
+\textbf{未修正的行和。} 设 \(A_H\) 为邻接矩阵， \[
+ S_i=v_i[nm_1-v_i-m_1d_i]-v_i(A_H Pv)_i.
+\] 最后一项的范数不超过 \(B_0\sqrt{4n}\|Pv\|\)，使用矩阵各项平方和至多 \(4n\)。对固定图，把第一项写作 \(n f(v_i)\)，其中 \[
+ f(u)=u[m_1-u/n-m_1 x\log u].
+\] 在实际取值之间 \(\log u\le1/2\)。写 \(k_0=0.99967\)，则 \[
+ f'(u)\ge k_0-x(1+\log u)\ge k_0-1.5x,\qquad
+ uf'(u)\ge k_0-x.
+\] 后一个界因 \(u[k_0-x(1+\log u)]\) 递增。用 \(V(Y)=n^{-1}\sum_{i<j}(Y_i-Y_j)^2\)，分别对 \(u\) 和 \(\log u\) 用中值定理。若 \(T_0=\|P f(v)\|/(t\sqrt n)\)，有 \[
+ T_0\ge(k_0-1.5x)q,\qquad T_0\ge(k_0-x)s,\qquad T\ge T_0-0.033q .
+\] 先用第一式吸收扰动，再用第二式，得到 \[
+ T\ge0.66q,\qquad T\ge\left(1-\frac{0.033}{k_0-1.5x}\right)(k_0-x)s
+ \ge(0.961-x)s . \tag{7}
+\] 最后用 \((k_0-x)/(k_0-1.5x)\) 随 \(x\) 递增。
+
+\textbf{单边修正。} 记 \(\sigma=z(B_0^2+2\Lambda B_0 m_1)\)，用 (2) 的统一上界取代其中的矩，得 \(n\sigma/\lambda\le1.945\)。由 (3)、(4)， \[
+ L_{ij}=z[(1+2h)w_{ij}-h(S_i+S_j)]+\epsilon_{ij},
+ \quad |\epsilon_{ij}|\le2\delta\sigma,\quad |L_{ij}|\le r_+^2 \sigma
+ \qquad(ij\in F).
+\] 令 \(W=(w_{ij})\)，\(U_i=\sum_jw_{ij}^2\)。于是 \[
+ \tilde S_i=S_i+z(1+2h)U_i-hz[S_i^2+(WS)_i]+e_i,\qquad
+ |e_i|\le 2\delta\sigma nB_0m_1 .
+\] 平方项和矩阵项去均值后合计范数至多 \(4nB_0m_1\|PS\|\)。对平方用 Lipschitz 常数 \(2nB_0m_1\)，对 \(WS=WPS+\bar S S\) 用对称矩阵的最大行和界。至于 \(U_i\)，从 \(nm_2 v_i^2\) 减去的各项之和不超过 \(B_0^4(d_i+1)\)，因而 \[
+ \|P U\|/(\lambda\sqrt n)\le (2B_0m_2+B_0^4 x)q+5B_0^4x .
+\] 以上含 \(m_j\) 的范数界均使用 (2) 的确定性上界。由 (7) 得 \[
+ \begin{aligned}
+ \tilde T&\ge
+ \left[1-4\Lambda z B_0 m_1
+ -\frac{z(1+2h)(2B_0m_2+B_0^4x)}{0.66}\right]T
+ -5z(1+2h)B_0^4 x-2\delta\cdot1.945\, B_0 m_1\\
+ &\ge0.997T-0.007\ \ge\ \max\{0.65q,(0.950-x)s\}.
+ \end{aligned}\tag{8}
+\]
+
+\textbf{边方差。} 选中心 \(m_1^2\)。在 \(H\) 的边上恰付出 \(m m_1^4\)。其余边上将 \((w_{ij}-m_1^2)+w_{ij}L_{ij}\) 的平方按两倍平方和估计。用 \(\sum_{i,j}(v_i v_j-m_1^2)^2/2=nm_1^2 V(v)+V(v)^2/2\le nm_2 V(v)\)， 可得 \[
+ \frac{2\mathbb E V(\tilde w)}{n\lambda^2}\le
+ \mu(1.01)^4x^2+\frac{4\cdot1.026}{n}q^2+
+ \frac{2r_+^4(1.945)^2(1.026)^2}{n}
+ \le\mu(1.01)^4x^2+0.002\tilde T^2+0.001 .
+\] 代入 (6)、(8)、(5)， \[
+ \frac{C_n}{\lambda^2}\mathbb E\mathcal D[\tilde w_a\tilde w_b]
+ \ge 0.998\cdot0.92(0.950-x)^2(\mu-1)-\mu(1.01)^4x^2-0.001. \tag{9}
+\]
+
+\Needspace{6\baselineskip}\phantomsection\subsection{5　两条缺边同时作用的修正}
+
+还要比较 (1) 和两个单边因子的乘积。对给定好图记 \[
+ E_{ab}=w_aw_b\left[\frac{Z(F-\{a,b\})}{Z(F)}-(1+L_a)(1+L_b)\right].
+\] 任一标记在 \(H\) 中时取零。以下证明逐图成立的 \[
+ \frac{C_n}{\lambda^2}\mathcal D[E_{ab}]
+ \ge -0.03-c(1.09-1.98x). \tag{10}
+\]
+
+括号内等于 \(Z\) 的混合差除以 \(Z(F)\) 再减 \(L_aL_b\)。应用混合差公式{\scriptsize\color{slate}\,〔\texttt{MIXED.md}〕}式 (1)、(2)，将宿主换成 \(F\)，单边存活率换成 \(zw_f\)。每个标记有两种选择，在 (4) 中分别对应选自己或选邻边。前者的单边系数为 \(+zw_e\)，后者为 \(-hz w_f\)，另乘相应的空图比值。混合差中若选邻边，则禁止相应的标记本身。空图指示对一条必选边的差分为负的空图指示，对两条不同必选边则取正。
+
+\textbf{选到两条不同边。} 当联合选择合法时，混合差与单边乘积的基础系数相同。混合差另乘一个介于 \(1\) 与 \(G^3\) 的因子和一个 (3) 的比值，单边乘积另乘两个 (3) 的比值。前者最多有一对相邻必选边和两项插值。两种乘数差的绝对值至多 \[
+ G^3 r_+^4-r_-^4<0.01 .
+\] 每个标记的基础系数绝对值之和至多 \(z(1+2\Lambda m_1)w_e\)，因为 \(v_i+v_j\le2v_iv_j\)。对均匀互异的 \(j=3,4\) 个点，去掉互异限制的代价为 \(n^j/(n)_j<1.001\)，其中 \((n)_j\) 为下降阶乘。因此 \(w_a^2w_b^2\) 在两类中的均值分别至多 \(1.001m_4m_2^2\)、\(1.001m_2^4\)。
+
+另一种情况是两标记相邻、两次都选邻边，且至少一次选到另一标记。混合差中禁止这种选择。单边乘积相应项的系数绝对值之和至多 \(4nB_0m_1 h^2 z^2 r_+^4 w_a w_b\)，因为每边邻权和不超过 \(2nB_0m_1\)，且非零的 \(w_e\ge1\)。包括外层 \(w_a w_b\) 后，上述两类误差在 (10) 的尺度下合计至多 \[
+ \begin{aligned}
+ &0.01\,c^2(x+2\cdot1.001m_1)^2\,1.001(m_4m_2^2+m_2^4)\\
+ &\qquad +4B_0m_1(1.001c)^2 r_+^4\cdot1.001m_4m_2^2/n <0.03 .
+ \end{aligned}\tag{11}
+\] 这里用 \(C_n\le n^2\)。
+
+\clearpage\textbf{两次选到同一条边。} 此时正负号要分开算。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily, every node/.style={text=ink}]
+\begin{scope}[shift={(2.4,0)}]
+\draw[sea,line width=1.6pt] (-1.55,0)--(0,1.1) node[pos=.5,above left,sea] {$a$};
+\draw[red,dashed,line width=1.3pt] (0,1.1)--(1.55,0) node[pos=.5,above right,red] {$b$};
+\draw[red,->,line width=1.1pt] (.83,.42) to[bend left=36] (-.7,.45);
+\foreach \x/\y in {-1.55/0,0/1.1,1.55/0}{\fill[ink] (\x,\y) circle(2pt);}
+\node[below] at (0,-.2){一个标记选自己，另一个也选它};
+\node[below] at (0,-.69){\textcolor{sea}{正项}\quad 只有相邻缺边才会出现};
+\end{scope}
+\draw[line] (6.4,-1.05)--(6.4,1.25);
+\begin{scope}[shift={(10.35,0)}]
+\draw[red,dashed,line width=1.3pt] (-1.55,0)--(0,1.1) node[pos=.5,above left,red] {$a$};
+\draw[red,dashed,line width=1.3pt] (0,1.1)--(1.55,0) node[pos=.5,above right,red] {$b$};
+\draw[sea,line width=1.6pt] (0,1.1)--(0,-.02) node[above right,sea] {$f$};
+\draw[red,->,line width=1pt] (.83,.47)--(.08,.47);
+\draw[red,->,line width=1pt] (-.83,.47)--(-.08,.47);
+\foreach \x/\y in {-1.55/0,0/1.1,1.55/0,0/-.02}{\fill[ink] (\x,\y) circle(2pt);}
+\node[below] at (0,-.2){两个标记选择同一条邻边};
+\node[below] at (0,-.69){\textcolor{red}{负项}\quad 图示为相邻缺边的一种情形};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+
+\begin{itemize}
+\tightlist
+\item
+  仅一个标记选邻边，恰好选到另一个标记。只在 \(B\) 发生。混合差给出正项，单边乘积为负。两种选择至少贡献 \(hz(w_a+w_b)r_-^2\)，另乘外层 \(w_a w_b\)。两个标记都在 \(F\) 的概率不小于 \(1-8/(n-1)\)。因 \(C_n/n^2\ge1-6/n\)，归一化后至少为 \(1.98cx\)。
+\item
+  两个标记都选到同一邻边 \(f\)。混合差为负，单边乘积为正，故 \(A\) 的这类项在作差时可以丢掉。\(B\) 中每项损失至多 \(h^2zw_f(1+a_0)r_+^4\)，另乘外层权重。若两标记为 \(ij,ik\)，共同邻边是 \(il\)（\(l\) 在三点外）及 \(jk\)。因此 \(w_{ij}w_{ik}\sum_f w_f\) 的平均至多 \(1.001(nm_3m_1^3+m_2^3)\)。归一化后损失至多 \(1.001^3 c(1+a_0)r_+^4(m_3m_1^3+m_2^3/n)<1.09c\)。
+\end{itemize}
+
+两项与 (11) 合起来即为 (10)。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{6　合并}
+
+写 \(R_G(\mathcal G)\) 为恰好得到好图的概率。由对称性可以在每个固定 \(m\) 上平均标记位置。由 (1)、(9)、(10)，在每个非空条件层， \[
+ \frac{C_n}{\lambda^2}\mathbb E\mathcal D\left[\frac{\Pr_{K-\{a,b\}}(H)}{\Pr_K(H)}\right]
+ \ge 0.998\cdot0.92(0.950-x)^2(\mu-1)
+ -\mu(1.01)^4x^2-0.031-c(1.09-1.98x)>0.05. \tag{12}
+\] 右边随 \(\mu\) 增大，取 \(\mu=2-2/n\)，并将负项中的 \(\mu\) 放宽到 2。再取 \(c=1/2\)，所得函数对 \(0\le x\le0.203\) 递减，取右端点仍大于 \(0.0514\)。按各层原概率相加，得到 \[
+ R_B(\mathcal G)-R_A(\mathcal G)>0.05\,\frac{\lambda^2}{n^2}\Pr_K(\mathcal G).
+\] \hyperref[EXCEPTIONS]{例外图估计}证明 \(A\) 的其余连通概率严格小于右侧。\(B\) 的其余连通概率非负，定理得证。
+
+\clearpage
+\phantomsection\section{最大度过高或边数过多的图}\label{EXCEPTIONS}
+
+沿用\hyperref[SWAP]{主证明}的设定，\(n\ge10\,000\)，\(c\le1/2\)，\(t\le2y/n\)，\(y=\log n\)，\(\lambda=nt\)，\(D=\lfloor1/(2t)\rfloor\)。设 \(L=n-2\)，定义 \[
+ P_0=n^L z^{n-1}e^{tL}.
+\] 这是把每棵完全图生成树的共同因子相加所得的量。下面将证 \[
+ \Pr_A(H\text{ 连通},\,H\notin\mathcal G)
+ <0.05\,\frac{\lambda^2}{n^2}\Pr_K(\mathcal G). \tag{1}
+\]
+
+\Needspace{6\baselineskip}\phantomsection\subsection{1　好图中只保留恰为树的情形}
+
+均匀 Prüfer 字长 \(L\)，字母次数为 \(k_i\)，对应树度为 \(1+k_i\)。记 \(Y=\sum_i\binom{k_i}2\)。生成树的全部边都存活的概率为 \(z^{n-1}e^{t(L+Y)}\)。若 \(\max k_i<D\)，再要求余边都失效。由 Harris 不等式和主证明式 (2)，该条件概率至少为 \[
+ \prod_{ij\notin T}(1-zv_i v_j)\ge
+ \exp[-cn(1.01)^2/(2(1-0.00014))]\ge e^{-0.52cn}.
+\] 不同树对应的恰好存活事件互斥。\(\Pr(\max k_i\ge D)\le n/D!\)，由指定字母的 \(D\) 次出现位置并集界即得。因 \(D\ge0.24n/y\ge\sqrt n\)，\(n^2/D!\le n^2/2^{\sqrt n-1}<0.0001\)。又 \(Y\le n^2\)，\(\mathbb E Y=\binom L2/n\)，故 \(\mathbb E[Y\mid\max k_i<D]\ge0.48n\)。由 Jensen 不等式， \[
+ \Pr_K(\mathcal G)\ge0.99 P_0\exp(0.48\lambda-0.52cn). \tag{2}
+\]
+
+\Needspace{6\baselineskip}\phantomsection\subsection{\texorpdfstring{2　最大度合格但边数超过 \(2n\)}{2　最大度合格但边数超过 2n}}
+
+从中选恰有 \(2n\) 条边的子集。只要求这些边存活，若度为 \(l_i\)，其全活概率至多 \[
+ z^{2n}\exp\left(4tD+t\sum_i\binom{l_i}2\right).
+\] 这里 \(4tD\) 来自两条缺边的四个端点。把边任意排序并定向得到长 \(4n\) 的端点字，每个简单边集产生恰好 \(2^{2n}(2n)!\) 个字。对所有字求上界时用截断 \(l_i\wedge D\)，允许自环和重边只会增大上界。
+
+均匀端点字的各个计数对非负递增函数满足乘积期望不超过期望的乘积。给定一个计数时，其余计数来自总次数随该计数递减的多项分布。用反向单调的协方差界分离这个计数，在其余计数的边际分布中迭代即得，详见多项计数引理{\scriptsize\color{slate}\,〔\texttt{TAIL.md}〕}第 3 节。单个计数 \(X\) 服从 \(\mathrm{Bin}(4n,1/n)\)。因 \(t\binom{X\wedge D}2\le X/4\)， \[
+ \mathbb E e^{t\binom{X\wedge D}2}-1
+ \le t\mathbb E\left[\binom X2 e^{X/4}\right]
+ \le8t e^{1/2}\exp[4(e^{1/4}-1)]<42t .
+\] 第二个界对二项分布的母函数求两次导数。由 \((2n)!\ge(2n/e)^{2n}\)，这部分概率除以 \(P_0\) 后至多 \[
+ \frac{n^{4n}z^{2n} e^{2+42tn}}{2^{2n}(2n)!\,P_0}
+ \le nc(e^2 c/16)^n e^{2+42tn}
+ < e^{-n-0.52cn}. \tag{3}
+\] 最后一步代入 \(t<0.00185,\ c\le1/2\)。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{\texorpdfstring{3　最大度超过 \(D\)}{3　最大度超过 D}}
+
+选一个度超过 \(D\) 的点。它的关联边构成一片森林，故可保留所有这些边，再扩成一棵生成树。只需对 \(\max k_i\ge D\) 的 \(A\) 树做并集界。令 \(r_i\) 表示缺边度，\(A\) 中恰有四个 1。树权和除以 \(P_0\)，即在完整 Prüfer 字分布中求 \[
+ e^{4t}\mathbb E\left[
+ \mathbf1_{\{\max k_i\ge D,\ T\subseteq A\}}
+ \exp\left(t\sum_i[\tbinom{k_i}2+r_i k_i]\right)\right]. \tag{4}
+\]
+
+\Needspace{5\baselineskip}\phantomsection\subsubsection{\texorpdfstring{3.1　中等次数及较小的 \(t\)}{3.1　中等次数及较小的 t}}
+
+当 \(t\le1.5y/n\) 时处理全部 \(k_i\)，上限取 \(M=n\)。当 \(t>1.5y/n\) 时本节只处理 \(\max k_i\le0.75n\)，上限取 \(M=\lfloor0.75n\rfloor\)。截断每个次数到 \(M\)，指定一个次数至少 \(D\) 的字母，略去避开缺边的约束。指定字母连同指示函数的权重仍递增，可用第 2 节的多项计数引理。对每个 \(D\le i\le M\)， \[
+ \frac{e^{t\binom{i+1}2}}{i!}
+ \le\exp\!\left(i[1-\log i+t(i+1)/2]\right)
+ \le\begin{cases} e^{-0.09n},&c\le0.1,\\ e^{-0.38n},&c>0.1.\end{cases} \tag{5}
+\] 截断处也能用 \(1/i!\)，因为它上界的是至少出现 \(i\) 次的概率。具体数值如下。
+
+\begin{itemize}
+\tightlist
+\item
+  若 \(i\le0.1n\)，总有 \(i\ge0.24n/y\)。方括号不超过 \(1+\log(y/0.24)-0.899y\le-0.39y\)。若 \(c>0.1\)，则 \(t<0.65y/n\)，故 \(i\ge0.76n/y\)，对应上界为 \(1+\log(y/0.76)-0.899y\le-0.5y\)。
+\item
+  若 \(i\ge0.1n\)，用 \(t=2y/n\) 在 \([0.1n,0.75n]\) 取上界。指数的二阶导数为 \(2y/n-1/i>0\)。还需上限 \(n\) 时，用 \(t=1.5y/n\) 在 \([0.75n,n]\) 做同样处理。两段端点处的指数都小于 \(-0.38n\)。
+\end{itemize}
+
+上述界在 \(n=10\,000\) 验算后仍成立，因 \(\log y\) 的导数为 \(1/y\)，而固定 \(u=i/n\) 后，指数除以 \(n\) 的上界 \(u[1-\log u-(1-\alpha(u+1/n))y]\) 对 \(y\) 递减，\(\alpha\) 取 \(1\) 或 \(0.75\)。
+
+其余字母的期望乘积至多 \(n^5\)。具体地，次数到 \(0.14n\) 的增量沿用原左界{\scriptsize\color{slate}\,〔\texttt{LEFT.md}〕}第 4.2 节，普通字母不超过 \(2t_0\)，特殊字母不超过 \(6t_0\)，\(t_0=2y/n\)。更高次数即使用截断处的并集界，由上面第二段每个字母至多再加 \(ne^{-0.38n}<n^{-14}\)。于是乘积不超过 \(\exp((2n+16)t_0+n^{-13})\le n^5\)。
+
+计入指定字母的 \(n\) 个选择及次数至多 \(n\) 个选择，(4) 在本节范围内至多为 (5) 右侧乘 \(e^{4t}n^7\)。由 \(4t+7y\le0.01n\)，两种 \(c\) 下均小于 \(e^{-0.02n-0.52cn}\)。
+
+\Needspace{5\baselineskip}\phantomsection\subsubsection{\texorpdfstring{3.2　极高次数且 \(t>1.5y/n\)}{3.2　极高次数且 t\textgreater1.5y/n}}
+
+对于 \(\max k_i>0.75n\)，(4) 逐项随 \(t\) 递增，直接取 \(t_0=2y/n\)。这时原左界{\scriptsize\color{slate}\,〔\texttt{LEFT.md}〕}第 4.2 节按漏点数求和的界为 \(30n\)，其归一化树权是 \(\exp(t_0[\sum_i(\binom{k_i}2+r_i k_i)-1-\binom L2])\)。 换回 (4) 后上界为 \[
+ 30n\cdot e^{t_0(5+\binom L2)}n^{-L}
+ =30n^{-2+16/n}<31/n^2. \tag{6}
+\] 这里需要保留原证明中``若中心是缺边端点则必漏掉指定点''的限制。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{4　合计}
+
+以 \(P_0\) 为单位，(3) 和第 3.1 节共小于 \(2e^{-0.02n-0.52cn}\)。因 \(2n^2 e^{-0.02n}<0.001\)，用 (2) 已足以覆盖这两部分。若还需 (6)，则 \(\lambda>1.5y\)，\(cn<n^{-1+6/n}\)，故 \(0.52cn<0.001\)。此时 \[
+ 32<0.05\cdot0.99(1.5y)^2 e^{0.72y-0.001}.
+\] 所以 (2) 也足以同时覆盖第三部分。这证明 (1)。
+
+\clearpage
+\phantomsection\section{用广度优先搜索把下界推到 1.1}\label{BFS}
+
+\textbf{定理。} 在每对冲击等强的原模型下，\(n\ge10^7\)、\(p\ge1/2\) 且 \(c=np^{2n-4}\le1.1\) 时，\(R_B>R_A\)。所以这个规模起，第一根之后的所有交点都满足 \(1.1<c<10\)。
+
+\hyperref[SWAP]{基础比较}中有一处只用到了``连通图至少有 \(n-1\) 条边''。要越过 \(c=1\)，这里利用含圈连通图提供的额外边。本篇证明在好图上 \[
+ \mathbb E_K[\mu\mid H\in\mathcal G]\ge 1+c+0.049 . \tag{1}
+\] 以下只需处理 \(0.5\le c\le1.1\)，沿用基础比较的全部记号。第 1、2 节用独立边图做加权计数，第 3 节换回原模型。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{1　发现时间与连通图计数}
+
+给定 \(0.9\le a\le1.1\)，每条边权为 \(a/n\)，令 \[
+ \pi_a=\frac{a}{n+a},\quad
+ P_a=1-(1+a/n)^{-(n-1)},\quad
+ W(a)=(1+a/n)^{\binom n2}P_a^{n-1},\quad
+ g(a)=a/2+\log(1-e^{-a}).
+\] 任一图族的权重和等于 \((1+a/n)^{\binom n2}\) 乘以该图族在独立开边率 \(\pi_a\) 下的概率。对给定起点进行广度优先搜索，每次取出队首，按标号顺序把它尚未发现的邻点入队。只向尚未发现的点试边。对每个非起点 \(v\)，预先抽取独立的几何变量 \(T_v\)，取值从 1 起，成功率为 \(\pi_a\)，表示它第一次试边成功的出队步数。这种抽法正确，因为每次试的都是不同的、此前未暴露的边。队列提前耗尽时，尚未用到的抽样直接作废。
+
+若连通，全部 \(T_v\le n-1\)，概率因子为 \(P_a^{n-1}\)。在此条件下，各 \(T_v\) 仍独立，且 \[
+ \Pr(T_v=i)=\pi_a(1-\pi_a)^{i-1}/P_a,\quad
+ X_i=\#\{v:T_v=i\},\qquad 1\le i\le n-1 .
+\] 设 \(X_n=0\)。连通恰好要求 \[
+ \sum_{i=1}^j X_i\ge j,\qquad j=1,\ldots,n-1. \tag{2}
+\] 条件概率至少为 \(1/(n-1)\)。先将每个 \(T_v\) 改为离散均匀分布，此时计数向量循环平移不变。任一总和为零的 \(X_i-1\) 序列从部分和最小值之后开始，所有部分和非负。故至少一个平移满足 (2)。截断几何分布的质量递减，比均匀分布更早，可逐点用同一个均匀数耦合，(2) 的概率只会增大。
+
+在搜索成功时，按出队次序编号，第 \(i\) 个点在搜索树中的度不超过 \(1+X_i\)。未试过的点对仍为独立伯努利变量。可预抽一张独立开边率 \(\pi_a\) 的图 \(L\)，用它填充未试位置。树外度被 \(L\) 的对应度 \(l_i\) 控制。编号只用发现时间决定，因而这张辅助图与 \(X\) 独立。
+
+以下用到两个界， \[
+ \left|\log W(a)-ng(a)\right|\le4,\qquad
+ \sum_{H\in\mathcal G}(a/n)^{|E(H)|}\ \ge\ W(a)/(2n). \tag{3}
+\] 第一式用 \(a-2/n\le(n-1)\log(1+a/n)\le a\)。函数 \(\log(1-e^{-u})\) 在 \(u\ge0.89\) 上斜率小于 1、绝对值小于 1。第二式只需从 (2) 的概率中扣去以下两部分。
+
+\begin{itemize}
+\tightlist
+\item
+  \(|E(L)|\ge n\) 的概率至多 \(\mathbb E 2^{|E(L)|}/2^n\le e^{-0.14n}\)。
+\item
+  记 \(k=\lceil10y\rceil\)。由 \(t\le0.522 y/n\)，有 \(D\ge0.94 n/y>2k\)。每个 \(X_i,l_i\) 的均值都至多 2，使用 \(P_a>0.5625\)。任一个达到 \(k\) 的总概率至多 \(2n(2e/k)^k\le2n^{-9}\)。其余情形最大度不超过 \(D\)。
+\end{itemize}
+
+两项之和小于 \(1/(2n)\)。所有对数界在 \(n=10^7\) 验过后随规模成立，因 \(y^j/n\) 对 \(j=1,2\) 递减。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{2　计入相邻边对的权重}
+
+以下只在 \(a=0.9\) 用上界。待证 \[
+ \sum_{H\in\mathcal G}(a/n)^{|E(H)|}\exp(tJ(H))\le W(a)e^{18tn}. \tag{4}
+\] 沿用上一节的抽样。把 \(l_i\) 拆成连到较早、较晚编号的两部分 \(Y_i,Z_i\)。三种计数 \(X_i,Y_i,Z_i\) 都在 \(D\) 处截断，截断值分别写成 \(u_i,v_i',w_i'\)。好图中 \(d_i\le1+u_i+v_i'+w_i'\)。由平方和不等式，令 \(\phi(j)=(3j^2+j)/2\)，则 \[
+ \binom{d_i}2\le\phi(u_i)+\phi(v_i')+\phi(w_i').
+\] 用这个上界后，去掉搜索成功和好图条件。\(X_i\) 的乘积期望由多项计数引理{\scriptsize\color{slate}\,〔\texttt{TAIL.md}〕}控制。\(Y_i\) 在各点间独立，\(Z_i\) 在各点间也独立，这两组之间用 Cauchy--Schwarz 不等式分开。\(X\) 独立于后两组。
+
+所需的单变量估计是，\(U\) 为二项分布，均值在 \(j=1\) 时至多 \(1.6\)，在 \(j=2\) 时至多 1，则 \[
+ \mathbb E e^{jt\phi(U\wedge D)}\le1+9t .
+\] 这两种情况分别覆盖 \(X_i\) 和 \(Y_i,Z_i\)。记均值上界为 \(m_0\)。在 \(U\le20\) 上，指数函数减 1 后的期望至多 \(1.01jt(1.5m_0^2+2m_0)\)。对 \(21\le i\le D\)，截断后取值 \(i\) 的概率至多 \(m_0^i/i!\)。又 \(t\phi(i)\le(0.75+t/2)i\)，故这一段的增量至多 \[
+ jt\sum_{i\ge21}\phi(i)\,[m_0 e^{j(0.75+t/2)}]^i/i! .
+\] 相邻比从第 21 项起小于 \(1/4\)。加上前一段小于 \(9t\)。因此 \(X\) 给出至多 \(e^{9tn}\)，另两组各取平方根后合计至多 \(e^{9tn}\)，得到 (4)。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{3　换回原模型}
+
+对于 \(c\le0.94\)，(1) 由 \(\mu\ge2-2/n\) 直接成立。否则取 \(a=0.9\)，并记 \(h_c=(1+c+0.05)/2\)。在好图上从 \(K\) 逐边删去 \(H\)，使用\hyperref[SWAP]{基础比较}式 (3) 的单步界。由下节常数，取 \(\delta=0.0000031,\ a_0=0.00000031\)， \[
+ (1-\delta)^{2n}\le Z(K-H)/Z(K)\le(1-a_0)^{-2n}.
+\] 于是用 (3) 作分母下界，(4) 作分子上界，并在 \(m\le nh_c\) 时用 \((c/a)^m\le(c/a)^{nh_c}\)，得到 \[
+ \Pr_K(\mu\le1+c+0.05\mid\mathcal G)
+ \le 2n\,\frac{W(a)}{W(c)}(c/a)^{nh_c}
+ \frac{e^{18tn}}{[(1-a_0)(1-\delta)]^{2n}} .
+\] 右侧对数除以 \(n\) 至多 \[
+ g(0.9)-g(c)+h_c\log(c/0.9)+0.0001 .
+\] 前三项合起来在 \([0.94,1.1]\) 上凸。其二阶导数为 \[
+ \frac{e^c}{(e^c-1)^2}+\frac{c-1.05}{2c^2}>0 ,
+\] 第一项大于 \(0.6\)，第二项大于 \(-0.07\)。在两个端点，前三项之和均小于 \(-0.0013\)。故概率小于 \(e^{-0.0012n}<0.0001\)，得 (1)。这里保留了余边失效的因子，比较中消去的只是公共的 \(Z(K)\)。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{4　代回方差比较}
+
+为方便复核，以下给出\hyperref[SWAP]{基础比较}中需要替换的界。数值脚本使用有理数逐项复算。\(t\le0.522y/n\)，\(t<0.000000841\)，\(x<0.125\)，\(G,\Lambda/\lambda<1.000001\)。由 \(c\le1.1\)，基础比较第 2 节的两个单步界可用上节所列 \(a_0,\delta\)。四个矩的上界分别为 \(1.000005,1.000012,1.000024,1.000044\)。方差估计及下表均先固定好图边数。
+
+{\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.55}\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.1550}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.8450}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+原式
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+替换后的界或参数
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+(5) & 跳过 \(d_i+d_j>500\) 的点对。\(\rho=[(1-\delta)(1-a_0)]^{500}\)，损失系数用 \(500/(500-8)^2\)，得 \(s^2\ge0.996(\mu-1)\) \\
+(7) & \(k_0=0.99999967\)，矩阵项系数 \(0.00105\)，得 \(T\ge\max\{0.81q,(0.9988-x)s\}\) \\
+(8) & \(n\sigma/\lambda\le4.02\)，\(\tilde T\ge0.99999T-0.00005\ge\max\{0.80q,(0.998-x)s\}\) \\
+(9) & 扣减的边方差至多 \(1.0001\mu x^2+0.00002\tilde T^2+0.00001\) \\
+(10)、(11) & 不同必选边的乘数差小于 \(0.000017\)，计入禁止项共损失小于 \(0.0006\)。同一必选边部分下界为 \(-c(1.0001-1.999x)\) \\
+\end{longtable}}
+
+因此基础比较式 (12) 的下界换为 \[
+ 0.99998\cdot0.996(0.998-x)^2(\mu-1)
+ -1.0001\mu x^2-0.00061-c(1.0001-1.999x).
+\] 这是 \(\mu\) 的递增仿射函数，故可以先对好图的边数平均再代 (1)。代入后 \(c\) 的系数为负，取 \(c=1.1\) 后对 \(x\) 递减。取 \(x=0.125\) 仍大于 \(0.012\)。于是好图的概率差严格大于 \(0.012\lambda^2\Pr_K(\mathcal G)/n^2\)。
+
+最后按\hyperref[EXCEPTIONS]{例外图}的证明扣除其余图。式 (2) 仍成立，式 (3) 末项改为 \(e^{-0.1n-0.52cn}\)。高次数部分直接取 \(M=n\)。若 \(D\le i\le0.1n\)，原式 (5) 的方括号至多 \(1+\log(y/0.94)-0.97y\le-0.72y\)，故指数小于 \(-0.67n\)。若 \(0.1n\le i\le n\)，用 \(t=0.522y/n\) 取上界，指数凸，两个端点同样小于 \(-0.67n\)。计入 \(e^{4t}n^7\) 后，这部分小于 \(e^{-0.08n-0.52cn}\)。两项合计不足以抵消好图的严格优势，定理得证。
+
+\clearpage
+\phantomsection\section{整个剩余区间内，连通图的平均度集中在哪里}\label{DEGREE}
+
+\textbf{定理。} 在完整宿主 \(K_n\) 的原冲击模型中，令 \(H\) 为幸存图，\(\mu=2|E(H)|/n\)。对 \(n\ge10^7,\ 1.1\le c=np^{2n-4}\le10\)，定义 \[
+ m(c)=c+\frac{2c}{e^c-1}.
+\] 对 \(0<\epsilon\le1\)， \[
+ \Pr_K\!\left(|\mu-m(c)|\ge\epsilon\ \middle|\ H\text{ 连通}\right)
+ \le 2\exp\!\left(1000\log n-\frac{n\epsilon^2}{45}\right)+e^{-0.13n}. \tag{1}
+\] 例如 \(n\ge10^8\) 时，平均度偏离 \(m(c)\) 达 \(0.1\) 的条件概率小于 \(e^{-3700}\)。式 (1) 对极小的 \(\epsilon\) 可能超过 1。它给出整个区间上的显式误差，适用于缺边位置平均之前的完整宿主。平均度集中本身不能判断交点的斜率。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{1　权重和的上下界}
+
+记 \(y=\log n\)，\(t=-\log p\)，\(D=\lfloor1/(2t)\rfloor\)，\(\mathcal C\) 表示连通，\(\mathcal H\) 表示最大度不超过 \(D\)。本篇不限制平均度。沿用\hyperref[BFS]{搜索计数}中的 \(W(a),g(a),P_a\)。现在取 \(1\le a\le11\)。 \[
+ |\log W(a)-ng(a)|\le110,\qquad
+ \sum_{\mathcal C\cap\mathcal H,\ |E(H)|\le8n}(a/n)^{|E(H)|}\ge W(a)/(2n).
+ \tag{2}
+\] 确实，\(a-73/n\le(n-1)\log(1+a/n)\le a\)，故 \(P_a\ge1-e^{-0.99a}\)。第一式仍由 \(\log(1-e^{-u})\) 的斜率界得到。第二式沿用搜索队列的循环平移下界，发现次数和辅助图单点度的均值至多 \(a/(1-e^{-0.99a})<12\)。取 \(k=\lceil10y\rceil\)，任一计数达到 \(k\) 的总概率至多 \(2n(12e/k)^k\le2n^{-9}\)。辅助图边数达到 \(7n\) 的概率用 \(1.2\) 的边数次幂估计，至多 \(e^{1.1n}1.2^{-7n}<e^{-0.15n}\)。两者之和小于 \(1/(2n)\)。
+
+即使没有平均度限制，删去 \(H\) 的边的每一步仍有单边存活率至多 \(1.65^2(c/n)\)。每条边最多有 \(2n\) 条邻边。\hyperref[SWAP]{空图比值证明}式 (3)、(4) 给出，若 \(H\in\mathcal H\) 且有 \(m\) 条边， \[
+ e^{-56tm}\le(1-55t)^m\le Z(K-H)/Z(K)\le (1-28/n)^{-m}\le e^{5tm}.
+ \tag{3}
+\] 这里 \(6.9<nt\le0.522y\)，\(t<0.000000841\)。单步损失上界用 \(2nh(c/n)1.65^2 G^4/(1-28/n)^2<55t\)，\(G=e^t,\ h=G-1\)。
+
+将 (2)、(3) 用于原模型的连通概率，\(J(H)\ge0\)，得到 \[
+ R_K\ge Z(K)W(c)e^{-448tn}/(2n)\ge e^{-0.42n}. \tag{4}
+\] 末步用 Harris 下界 \(Z(K)\ge (1-c/n)^{\binom n2}\ge e^{-cn/2-55}\) 和 \(\log(1-e^{-1.1})>-0.41\)。
+
+\clearpage\phantomsection\subsection{2　最大度例外和指数权重}
+
+若有点度达到 \(k=D+1\)，必有一颗 \(k\) 边星全活。故 \[
+ \Pr_K(\mathcal H^c)\le n\left(\frac{ec}{k}e^{t(k-1)/2}\right)^k\le ne^{-0.56n}.
+\] 用 \(k\ge0.94n/y\) 和 \(t(k-1)/2\le1/4\)，括号的对数至多 \(1+\log10+\log(y/0.94)-y+1/4\le-0.56y/0.94\)。与 (4) 相除给出 (1) 最后一项。
+
+对其余图，搜索计数的指数上界变为 \[
+ \sum_{\mathcal C\cap\mathcal H}(a/n)^m e^{tJ(H)+5tm}\le W(a)e^{980tn}. \tag{5}
+\] 仍用发现次数和辅助图向前、向后两部分的度，均截断在 \(D\)。把 \(5tm\) 写成 \(2.5t\sum_i d_i\)。与\hyperref[BFS]{原矩估计}第 2 节同理，每点指数除以 \(t\) 后至多为 \(2.5\) 加三个 \(\phi\) 值之和，\(\phi(i)=(3i^2+6i)/2\)。若 \(U\) 为均值至多 12 的二项变量，\(j=1,2\)，则 \[
+ \mathbb E e^{jt\phi(U\wedge D)}-1
+ \le 1.2jt(1.5\cdot12^2+4.5\cdot12)
+ +jt\sum_{i\ge221}\phi(i)[12 e^{j(0.75+3t)}]^i/i! .
+\] 前 220 项用指数因子不超过 \(1.2\)，尾和相邻比小于 \(1/4\)。右侧分别小于 \(325t,649t\)。对发现次数用乘积期望上界，对另外两组用 Cauchy--Schwarz 不等式。由 \(325+649+2.5<980\) 得 (5)。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{3　对数参数的两侧比较}
+
+取 \(\theta=\pm\epsilon/12\)，\(a=ce^\theta\in[1,11]\)。当 \(\theta>0\) 取上尾，当 \(\theta<0\) 取下尾，记所取事件为 \(E_\theta\)。在该事件上有 \[
+ (c/a)^m\le\exp[-n(\theta m(c)+|\theta|\epsilon)/2].
+\] 由 (3) 至 (5)，\(\Pr_K(E_\theta\cap\mathcal H\mid\mathcal C)\) 的对数至多 \[
+ 1428tn+\log(2n)+220+
+ n[g(ce^\theta)-g(c)-\theta m(c)/2-|\theta|\epsilon/2].
+\] 前三项小于 \(1000\log n\)。\(g(ce^\theta)\) 对 \(\theta\) 的导数为 \(m(a)/2\)，二阶导数为 \(a/2+a\,\frac{d}{da}[a/(e^a-1)]\le11/2\)。故方括号至多 \(11\theta^2/4-|\theta|\epsilon/2\le-\epsilon^2/45\)。两侧相加再补回最大度例外，得到 (1)。
+
+\textbf{与待证问题的联系。} 令 \(u=c/(e^c-1)\)，此前临界窗口估计{\scriptsize\color{slate}\,〔\texttt{CONNECTIVITY.md}〕}的极限差为 \(u(2-c-u)=u[4-c-m(c)]/2\)。所以预测的极限交点满足 \(c+m(c)=4\)。式 (1) 直接控制这里出现的平均度。若要由此证明有限图的唯一性，还需把条件度方差和等优点的导数也纳入误差估计。
+
+\clearpage
+\phantomsection\section{十八点的交点和整系数证书}\label{ORIENT}
+
+\Needspace{6\baselineskip}\phantomsection\subsection{1　根数与方向}
+
+\textbf{定理。} 十八点时，令 \(p\) 从 0 增至 1，严格更优的图依次为 \(A,B,A\)。开区间内恰有两个简单交点，分别满足 \[
+ 0.15328593<p_1<0.15328594,\qquad
+ 0.83869224<p_2<0.83869225.
+\]
+
+\texttt{f18.json} 先后列出 \(R_A,R_B\) 按 \(p\) 升幂的整系数，长度为 2385 和 2386。令 \(x=(1-p)/p\)，构造 \[
+ P(x)=(1+x)^{2385}[R_A(1/(1+x))-R_B(1/(1+x))].
+\] 用二项式定理展开，非零系数按升幂依次为正、负、正，三段从 8、308、1678 次开始，最后一个非零项为 1982 次。由笛卡尔符号法则，正根按重数计至多两个。对上述四个端点按分母 \(10^8\) 的有理数分别代入 \(R_A-R_B\) 和 \(P\)，依次都得 \(+,-,-,+\)。变量替换在开区间上双射且导数不为零，故结论成立。
+
+\textbf{斜率复核。} 沿用归一化差{\scriptsize\color{slate}\,〔\texttt{SLOPE.md}〕}的记号， \[
+ F(p)=\frac{R_B-R_A}{(1-p)^2pR'_A}=\frac{M(x)}{N(x)},\qquad
+ W(x)=x[M'(x)N(x)-M(x)N'(x)].
+\] 这里 \(a(x)=(1+x)^{2384}R_A(1/(1+x))\)，\(M=-(1+x)P\)，\(N=x^2[2384a-(1+x)a']\)，\(N\) 系数非负且非零。整数卷积所得 \(W\) 的非零系数先正后负，分别从 17 和 1330 次开始。直接验得 \(W(2/5)>0\)。故在 \(5/7\le p<1\) 有 \(F'(p)<0\)，覆盖上一轮留下的整个区间。相比之下 \(R_B/R_A\) 在 \(4/5\) 处导数为负，在 \(9/10\) 处为正。两种验证使用相同的可靠度系数。
+
+\Needspace{6\baselineskip}\phantomsection\subsection{2　两端可以分别直接数}
+
+\(R_A,R_B\) 在 \(p\) 的幂基中分别从 403 次和 404 次开始，首项系数为 8、90。这与主树表{\scriptsize\color{slate}\,〔\texttt{TWO\_EDGES.md}〕}一致。在另一端，一项冲击至多删除两条边。非单点割在两图中至少有 \(2(18-2)-2=30\) 条边，两处不同单点割的并至少有 \(2\cdot15-1=29\) 条边。因此恰好八项冲击能致断连时，只会孤立一个点，且它的度数至多 16。
+
+\begin{itemize}
+\tightlist
+\item
+  \(A\) 有四个 16 度点，每个点的关联边必须恰好两两配对。方案共 \(4\cdot15!!=8\,108\,100\)。
+\item
+  \(B\) 有两个 16 度点，另有一个 15 度点。对 15 度点，若恰有一次冲击同时击中一条外边，先选其搭配的关联边，再从另一端的 16 条外边中任选一条，其余 14 条关联边配对。这里那一端是完全度点。若全部冲击均在该星内，则恰好一条关联边被击中两次。选出它及两条搭档，剩下 12 条配对。因此共 \[
+   2\cdot15!!+15\cdot16\cdot13!!+15\binom{14}2\,11!!=50\,675\,625.
+  \]
+\end{itemize}
+
+给 \(A\) 补一项无效冲击不改变最少冲击数的断连计数。因此差多项式的第 8 次系数为 \(42\,567\,525\)。上述两个计数在脚本中分别与整系数核对。
+
+\clearpage\phantomsection\subsection{3　怎样控制计算的整数宽度}
+
+计算沿用17 点递推{\scriptsize\color{slate}\,〔\texttt{MARK.md}〕}式 (1)、(2)。从 \(K_n\) 出发，把两条缺边也作为已选边标记。普通边只能跨块选择，贡献负号。标记边可在块内，不贡献负号。固定点 0 的块排在第一位，其余块有序，逐块消去。每个点记录此前已有多少条选边与之关联。当前块未处理的点集记为 \(Y\)，其余待分块的点集记为 \(R\)，设 \(y=|Y|,\ r=|R|,\ m=r+y\)。状态同时记录无标记、多一个块内标记端点、另标记一整条边的多项式。程序按整数直方图记录次数，允许次数超过 15。
+
+\textbf{宽度引理。} 每个状态的每个系数绝对值至多 \[
+ r!\,2^{\binom r2+ry}\max\{1,y,\tbinom m2\}. \tag{1}
+\] 固定普通选边集、可能的标记以及已有次数。指数只由各点的最后选边数决定。\(Y,R\) 之间的普通选边自动跨块，\(R\) 内的普通选边构成图 \(J\)，标记不参与跨块限制。对 \(R\) 的有序合法分拆按每块负号求和，正好是色多项式 \(\chi_J(-1)\)。确实，\(k\) 块的无序合法分拆在 \(\chi_J(x)\) 中乘下降阶乘 \((x)_k\)，代入 \(-1\) 后即为 \((-1)^k k!\)。
+
+\((-1)^r\chi_J(-1)\) 是 \(J\) 的无环定向数。一个直接证明是对边 \(uv\) 删缩。删去该边后的每个无环定向都至少有一种延伸。当 \(u,v\) 之间两个方向都没有有向路时恰多一种延伸，这些定向与收缩图上的无环定向一一对应。平行边须同向。与色多项式的删缩递推一致，空边图为 1。每个无环定向都有拓扑排序，故最多 \(r!\) 个。再数普通选边和标记的选择，即得 (1)。
+
+\textbf{实现。} 令 \(B=2^{43}\)，将整数系数展开为 \([-B/2,B/2)\) 中的平衡数位。相同位次连续存放，便于把一次多项式移位相加变成连续整数数组运算。每个状态加完后统一进位。若 (1) 的二进制长度为 \(l\)，使用 \(\lceil(l+1)/43\rceil\) 层。\texttt{audit.py} 对 4 至 18 点每个 \((r,y)\) 核查容量 \((B/2-1)(B^k-1)/(B-1)\)，最多只需五层。
+
+消去一个点时，子集重数和至多 \(2^r\)，乘以子集大小后的和至多 \(r2^{r-1}\)，此时 \(r\le16\)。最重的坐标由两份无乘数项和一份乘大小项组成。故每位累加绝对值小于 \(2^{62}\)，进位后仍在有符号 64 位范围内。把首块的结果汇入有序分拆表时总重数至多 \(2^{17}\)，也满足该界。保留最高位范围和末端空位检查。最后在处理点 0 时才换成每个系数间隔 256 位的 GMP 整数。即使不做删缩消去，有序分拆数至多 \(n!2^n\)，普通选边至多 \(2^{\binom n2}\)，连同标记及最后一项相减的倍数，总界 \(n^3 n!2^{n+\binom n2}<2^{255}\)。两图最终解包时检查整除、首尾空位及系数和。
+
+本次用另一分拆程序先前的输出逐字节核对 4 至 16 点，在 4 至 13 点另开未定义行为检查。又重算了 17 点，与上轮存档逐字节相同。18 点完整生成一次。两种生成方式都用了分拆反演，不能当作两种独立的理论证明。
+
+\clearpage
+\end{document}
