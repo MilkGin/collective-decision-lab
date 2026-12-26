@@ -6,9 +6,9 @@ $$
 \lim_{s\to\infty}\frac{D(s)}{\sqrt{s-1}}=\pi.
 $$
 
-所有 $s\ge2$ 都有构造。已精确确定 $2\le s\le104$ 的每个取值，并给出任意 $s$ 的有限半正定充要判据。尚无逐级闭式公式。结论为本地证明稿，未经过外部同行评议。
+所有 $s\ge2$ 都有构造。已精确确定 $2\le s\le104$ 的每个取值，并给出任意 $s$ 的有限半正定充要判据。尚无逐级闭式公式。稿件经过项目内复核，尚未经过外部同行评议。
 
-[英文论文](paper/minimum-degree.pdf) · [LaTeX 源码](paper/minimum-degree.tex) · [复算附录](paper/SUPPLEMENT.md) · [反驳性审稿](review/REPORT.md) · [谱构造先例](review/PRIORITY.md)
+[问题来历与研究综述](README.md) · [英文论文](paper/minimum-degree.pdf) · [LaTeX 源码](paper/minimum-degree.tex) · [复算附录](paper/SUPPLEMENT.md) · [反驳性复核](review/REPORT.md) · [谱构造先例](review/PRIORITY.md)
 
 [一般定理与证明](PROOF.md) · [有限判定与证书原理](FINITE.md) · [优先权检索](SOURCES.md) · [研究计划](PLAN.md)
 
@@ -57,8 +57,8 @@ python -I -B research_notes/experiments/raederhans/ssp-dense-degree/weights.py 1
 
 ## 基线、查重和局限
 
-- 本地委托为新应用数学方向的理论研究和探索性计算。分支 applied/raederhans/ssp-dense-degree，账号 raederhans，基线 5b84eb771183c176c5479392019ec29b0bc8ecdd，计划提交 0f24ca034ec20cc65c6499d47aced961df931309。未申领上游编号，未发布 Issue 或 PR。
+- 本题为应用数学方向的理论研究和探索性计算。分支 `applied/raederhans/ssp-dense-degree`，基线 `5b84eb771183c176c5479392019ec29b0bc8ecdd`，研究计划提交 `0f24ca034ec20cc65c6499d47aced961df931309`。未申领上游编号，无关联 Issue。
 - builds_on 为 [Ketcheson 等的定理 6 与备注 1](https://arxiv.org/html/1605.02429v2#S4.SS5)。原论文已完成二次分类。本轮把更高次数的存在性进一步写成最低次数问题。近期预印本、代码和正算子文献的具体分界见[检索记录](SOURCES.md)。未见同题结果不构成首发证明。
 - Windows 环境，Python 3.12.10、NumPy 2.4.6、SciPy 1.17.1。搜索与验证分开实现，定理另做逐式交叉检查。无随机数据、外部答卷或训练集。未进行 PDE 求解速度、实际大步长的舍入误差或高阶方法推广实验。
 - 试探时二项尾分布只能给出线性次数。一般正算子路线的常数过宽。仅做固定网格检验时，八次等多个候选在格点之间出现负值，已拒绝并重新搜索。证据只保留通过全区间复核的版本。
-- 本目录沿用项目的研究笔记位置。共享提交检查只接受已编号的 01–14 实验目录，本题尚不在该列表内。未改动共享检查器、历史实验或首页。正式投稿前建议由外部复核者优先查式 (8)、(10)、(13)、(16) 和逼近论同义结果。
+- 本目录沿用项目的研究笔记位置。共享提交检查只接受已编号的 01–14 实验目录，本题尚不在该列表内。未改动共享检查器、历史实验或首页。建议外部复核者优先查中文笔记的式 (8)、(10)、(13)、(16)，对应英文论文式 (3.4)、(3.7)、(4.3)、(5.6)，并查找逼近论中表述不同的等价结果。

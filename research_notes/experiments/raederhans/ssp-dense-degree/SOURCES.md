@@ -18,7 +18,7 @@
 - **作者实现。** NodePy 的 SSPRK2(m) 在所查版本生成三列系数。第一行对应 $x-(m-1)x^2/m$，后行均为 $x^2/m$。这是原二次族。对 $m\ge5$，取 $x=m/[2(m-1)]$ 即违反满系数要求。实现二阶插值本身不等于承诺完整 SSP 步长。[固定版本源码](https://github.com/ketch/nodepy/blob/d5d4ebd7ff0a419e13e09ff039f3296c1d9c8484/nodepy/runge_kutta_method.py#L3562-L3604)
 - **其他代码。** SciML 的相关 PR 添加三级二阶法。physverify 分别检查 SSP 系数与稠密输出的阶条件。dune-fem-dg 引用原文的命中靠近三阶精度实现。检查这些记录时未见一般极小次数结果。[SciML #5433](https://github.com/SciML/OrdinaryDiffEq.jl/pull/5433) · [physverify 文档](https://github.com/rcgiri-physics/physverify/blob/HEAD/docs/checks/runge-kutta.md) · [DUNE 代码](https://github.com/adedner/dune-fem-dg/blob/HEAD/python/dune/femdg/rk.py)
 - **代码搜索回放。** 在本次 GitHub 代码索引中，组合 “SSPRK(s,2)” 与 “dense output” 返回 4 个文件，组合 “SSPRK2” 与 “b_dense” 返回 5 个文件。原文 arXiv 编号返回 35 个文件，包含书目命中。另查了论文作者名、SSP coefficient、continuous extension、Bernstein、TeX 和 Lean。按相关性核读命中，这些计数既不代表项目数也不代表穷尽检索。[级数与步内输出](https://github.com/search?q=%22SSPRK%28s%2C2%29%22+%22dense+output%22&type=code) · [权重实现](https://github.com/search?q=%22SSPRK2%22+%22b_dense%22&type=code)
-- **项目内排重。** 两个 main 同为 5b84eb771183c176c5479392019ec29b0bc8ecdd。查了方向索引、文件关键词和含已关闭项在内的 Issue、PR。上游与个人仓库分别检出 12、7 个 PR，均无同题记录，两边 Issue 均为 0。未向任一仓库发帖。[上游](https://github.com/lania02/collective-decision-lab/pulls?q=is%3Apr) · [个人仓库](https://github.com/raederhans/collective-decision-lab/pulls?q=is%3Apr)
+- **提交本研究前的项目记录。** 2026 年 12 月 26 日，两个 main 同为 `5b84eb771183c176c5479392019ec29b0bc8ecdd`。核对了方向索引、文件关键词和含已关闭项在内的 Issue、PR。当时上游与个人仓库分别检出 12、7 个 PR，均无同题记录，两边 Issue 均为 0。链接指向随时间变化的列表。[上游](https://github.com/lania02/collective-decision-lab/pulls?q=is%3Apr) · [个人仓库](https://github.com/raederhans/collective-decision-lab/pulls?q=is%3Apr)
 
 ## 数学上的近邻
 
