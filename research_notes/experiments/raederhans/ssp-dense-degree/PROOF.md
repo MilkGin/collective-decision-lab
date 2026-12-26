@@ -306,7 +306,15 @@ $$
 \frac{\int_I R}{\int R x}=O(m^2).
 $$
 
-第一个符号意为左侧大于某个固定正常数乘以右侧。把这些估计代入式 (13)，得
+第一个符号意为左侧大于某个固定正常数乘以右侧。设 $A=\int R x$、$J=(0,\pi/2)$。即使弧外的校正项为负，仍有
+
+$$
+A-\int_J R\left(x(1-x)-\frac{3}{4n}\right)
+\le \int_I R x^2+\frac{3}{4n}\int_I R+
+\left(1+\frac{3}{4n}\right)\int_{I^c}R.
+$$
+
+这是因为 $I\subset J$ 且 $0\le x\le1$。除以 $A$ 并代入式 (13)，得
 
 $$
 \frac1n\ \ge\ \lambda_{d+k+1}
