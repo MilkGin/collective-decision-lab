@@ -132,7 +132,28 @@ def game(m, den):
     low, high = w*x+(1-w)*y, max(x, y)
     sizes = max(evaluate(F(0))[1], evaluate(F(1))[0])
     assert 0 <= sizes <= high and 0 <= high-low < F(1, 10**15)
+    # Proposition 1. Compute posterior disagreement from unconditional
+    # count masses, separately from the state-one loss in evaluate().
+    ba, _, pa = evaluate(F(1))
+    _, bb, pb = evaluate(F(0))
+    for weight in (F(0), F(1, 4), F(1, 2), F(3, 4), F(1), w):
+        ra, rb, _ = evaluate(weight)
+        disagreement = F(0)
+        for k in range(n+1):
+            ua = weight * (a[k]+a[n-k]) / (2*unit)
+            ub = (1-weight) * (b[k]+b[n-k]) / (2*unit)
+            if ua+ub:
+                disagreement += ua*ub / (ua+ub) * (pa[k]-pb[k])**2
+        cost = weight*(sizes-ba) + (1-weight)*(sizes-bb)
+        value = weight*ra + (1-weight)*rb
+        assert value-sizes == disagreement-cost
+        if weight == F(1, 2) and not den:
+            assert disagreement > 0
+            assert (disagreement > cost) == (m == 3)
+        if weight == w:
+            assert 0 <= high-sizes-(disagreement-cost) < F(1, 10**15)
     if not den and m == 5:
+        assert (pa[2], pb[2]) == (F(3, 10), F(243, 1370))
         assert f[3:5] == [F(123, 242), F(119, 242)]
         assert low == high == sizes == F(1483524, 69953125)
     if not den and m == 3:
@@ -231,5 +252,6 @@ if __name__ == "__main__":
     for source_count in (3, 5):
         for flip_denominator in (0, 8):
             game(source_count, flip_denominator)
+    print("Disclosure identity: five grid priors and the optimized prior in each of four games.")
     bands()
     monotone()
