@@ -56,3 +56,4 @@ def bb(U_target, min_width=0.005, cap=2_000_000):
 for tgt,mw in [(0.098,0.005),(0.098,0.003),(0.0975,0.003),(0.0975,0.002)]:
     worst,covered,residual,bad,n=bb(tgt,min_width=mw)
     print(f"target={tgt:.4f} mw={mw} boxes={n} covered={covered} unresolved={bad} residual={residual:.5f}")
+

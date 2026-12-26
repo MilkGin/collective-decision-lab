@@ -3,7 +3,7 @@
 | 字段 | 本次记录 |
 |---|---|
 | 方向、提交账号、实验短名 | 06（延伸自 06 无标签评委聚合） / MilkGin / sequential-audit |
-| 类型和进度 | 理论推导 + 精确证书；主结果均已给出严格双侧证书（静态/顺序值、极小多项式、κ* 严格括号、松域与退化域常数）；平台公式连续区间未证（见文末） |
+| 类型和进度 | 理论推导 + 精确证书；主结果均已给出严格双侧证书（静态/顺序值、极小多项式、κ* 严格括号、松域与退化域常数）；平台公式静态侧 [3/2,8/5] 已证、顺序侧仅 9 个有理格点闭合（见文末） |
 | 关联任务 | 本地委托：把 06 方向延伸按 08 的完成度补齐（严格上下界、极小多项式、参数切换边界、顺序常数、对偶证书、驻点解析认证） |
 | 基线版本 | `d85f6fa914545693bbd8f466f274854cf4f79c13`（lania02 main） |
 | builds_on | `ideas/06/experiments/MilkGin/unlabeled-judge-minimax`（PR #4，`d657549`）的有限真值审计问题；本篇研究「先审计若干位真值再决策」的两步游戏，静态 vs 顺序两类信息结构 |
@@ -30,7 +30,9 @@ python static\certify_static.py        # 静态：证书复算（ALL PASS，约 
 python seq\certify_seq.py              # 顺序：证书复算（ALL PASS，约 13 s）
 python close\minpoly\verify_all.py     # V_static 极小多项式消元链重建（约 2 s）
 python close\stat_cert\stat_cert.py    # 顺序策略驻点解析/区间认证（约 13 s）
-python close\switch2\platform_cert.py  # 平台点 F=2κ−3 精确证书（5 个有理点）
+python close\switch2\platform_cert.py  # 顺序侧平台点 F=2κ−3 精确证书（9 个有理格点）
+python close\switch2\platform_fine.py  # 更细格点/相等轨迹扫描（约 6 s）
+python close\static_dual\static_dual.py # 静态对偶世界族 + V_static(κ)=c(2κ−3) on [3/2,8/5]（约 20 s）
 python close\switch2\finalize_certs.py # gap>0 证书汇总（κ=1.65、1.70）
 python close\switch2\gap_cert.py 1.65  # 复跑 κ=1.65 顺序 B&B（2704 盒，较慢）
 python close\switch2\lb_sweep.py       # κ 扫描的精确 Fraction 下界
@@ -56,10 +58,10 @@ python close\switch2\lb_sweep.py       # κ 扫描的精确 Fraction 下界
 | κ≥2（a≤1−2c）静态/顺序常数 | 0.4787162·c / [0.4131131, 0.4131229]·c | acc | 已证（双侧证书） |
 | κ≤3/2（a≥1−3c/2） | V_static=V_seq=0，gap=0 | — | 已证（P1） |
 | κ∈[3/2,2] 恒选 MAJ 上界 | 2κ−3 | d 单位 | 已证（P2） |
-| 平台点 F_s=F_q=2κ−3 | κ=3/2、1.525、1.55、1.575、1.60 | d 单位 | 严格双边界（五点闭合，`platform_cert.json`） |
+| 平台点 F_s=F_q=2κ−3 | 静态侧 κ∈[3/2,8/5] 连续；顺序侧 9 个有理格点 κ=3/2+q/80 | d 单位 | 静态 [已证]（`close/static_dual/`）；顺序 [严格双边界]（9 格点，`platform_cert.json`） |
 | gap>0 严格证书 | κ=1.65: gap/c≥1.1e-4；κ=1.70: gap/c≥2.8e-4 | d 单位 | 严格（`gap_cert.json`） |
-| **κ*（gap 首次转正）** | **1.60 ≤ κ* ≤ 1.65；5/3 不是 κ*** | — | **已证严格括号**；数值过渡点∈(1.61,1.62)（仅数值） |
-| 平台公式连续区间 | [3/2, κ_p] 未证；κ_p∈(1.60,1.65) 疑似 =κ* | — | 未闭合（仅数值） |
+| **κ*（gap 首次转正）** | **1.60 ≤ κ* ≤ 1.65；5/3 不是 κ*** | — | **已证严格括号**（1.62/1.625 尝试后仍未闭合） |
+| 平台公式连续区间 | 静态侧 [3/2,8/5] 已证；顺序侧 [3/2, κ_p] 未证；κ_p∈(1.60,1.65) 疑似 =κ* | — | 部分闭合 |
 
 **与基线的差异**：基线（unlabeled-judge-minimax）研究无标签聚合的 minimax；本实验把「有限真值审计」做成两步决策游戏，给出静态与顺序两类信息结构的精确极小极大值、静态值的代数次数、以及参数 (a,c) 的切换边界严格括号。两者共享同一套「有限世界混合下界 + 多项式上界证书」的工具链。
 
@@ -69,15 +71,16 @@ python close\switch2\lb_sweep.py       # κ 扫描的精确 Fraction 下界
 
 - **粗网格 + SLSQP 会低估 sup**（曾把 sup 低估 ~0.03）：早期 κ 扫描的静态上界不可信，已废弃并改用 Bernstein B&B 证书；数值结果仅作探针。
 - **切平面 LP 的裁剪导致 resultant 偏差**：`minpoly_lll.py` 的 LLL 整数关系扫描把 9 次关系误判为 4 次伪关系（系数过大），改为精确消元路线。
-- **静态 LP 对偶退化**：单世界下界为 0，必须手工做轨道混合。
-- **κ=1.625 的顺序 B&B 盒数爆炸**（12 万盒仍有开盒，最紧叶 0.048386 acc < L_s 0.048428 acc 但未闭合）：故 κ* 上界只能取 1.65。
+- **静态 LP 对偶退化**：单世界下界为 0，必须手工做轨道混合（结构见下条）。
+- **κ=1.625 的顺序 B&B 盒数爆炸**（12 万盒仍有开盒，最紧叶 0.048386 acc < L_s 0.048428 acc 但未闭合）；κ=1.62 同样未闭合（chamber 感知 + 1/2 平面剖分 B&B 跑满 120001 盒，最紧叶 worst/c=0.23389 vs L_s/c=0.23394，margin 仅 1.05e-5 acc，`close/switch2/bnb_a.json`）；κ=1.625 策略侧不足（float sup/c=0.2480 > L_s/c=0.24214）：故 κ* 上界只能取 1.65。
+- **静态 LP 对偶退化的结构已查明**（`close/static_dual/RESULT.md`）：κ=2 显式支撑族 = 3 个排列世界 (1,p,p) 权 (1−t)/3 + (q,q,q) 权 t，下界 L≈0.0957432356（差 3.44e-9）；单行悔损零坐标 + 一致类冗余 + S3 对称使对偶支撑塌缩。
 - **区间 Newton 不收缩**（N 半径 ≈1.0005–1.0023·X 半径）：改用 Krawczyk 算子（‖I−YJ(X)‖∞≈0.0012–0.0023）闭合存在性。
-- **未闭合**：κ* 更紧上界（1.62/1.625 未闭合）；平台连续区间 [3/2,κ_p] 解析下界定理与 κ_p=κ* 判定；运行时全局根隔离未重做（分析阶段 12³ 网格 + sympy 得 4 个立方体内根 + 1 个立方体外根）；3 参顺序族未做有理化证书。
+- **未闭合（与 PAPER §6 同一版五条）**：(1) κ* 更紧上界（1.62/1.625 未闭合）；(2) 平台公式静态侧 [3/2,8/5] 已证、顺序侧连续区间未证，κ_p=κ* 未证；(3) 静态 LP 对偶退化的一般 κ 解析族；(4) 运行时全局根隔离未重做（分析阶段 12³ 网格 + sympy 得 4 个立方体内根 + 1 个立方体外根）；(5) 3 参顺序族未做有理化证书。详见 `REPRODUCE.md`；前作/竞品对照见 `LITERATURE.md`。
 - 不能推出的结论：不能由 κ=1.625 的数值正 gap 断言其严格性；不能由 mod p 不可约省掉 Gauss 引理的论证。
 
 ## 交接
 
 - **复核者优先查**：`static/cert_static.json`、`seq/cert_seq.json` 的 lower 世界/权（是否在 D 内、和是否为 1）与 upper 盒数；`close/stat_cert/stat_cert.py` 的 Krawczyk 包含与 Hessian 主子式；`close/switch2/gap_cert.json` 的 margin；`close/minpoly/verify_all.py` 的整除关系 `m_V | T`。
-- **下一项最有价值的检验**：把 κ* 上界从 1.65 收到 1.625 以内（需 LP 一般行为策略 z 直接构造多项式上界，或更细的策略族）；平台公式在 [3/2,κ_p] 的解析下界定理。
-- 目录：`static/`（静态证书与报告）、`seq/`（顺序证书与报告）、`switch/`（早期切换报告）、`close/minpoly/`（极小多项式）、`close/seq_ub2/`（顺序上下界）、`close/stat_cert/`（驻点解析认证）、`close/switch2/`（切换边界与平台点）、`PAPER.md`（主稿 v3）、`MODEL.md`、`CONCLUSION.md`。
+- **下一项最有价值的检验**：把 κ* 上界从 1.65 收到 1.625 以内（需 LP 一般行为策略 z 直接构造多项式上界，或更细的策略族）；平台公式**顺序侧**在 [3/2,κ_p] 的解析下界定理（静态侧已证到 8/5）。
+- 目录：`static/`（静态证书与报告）、`seq/`（顺序证书与报告）、`switch/`（早期切换报告）、`close/minpoly/`（极小多项式）、`close/seq_ub2/`（顺序上下界）、`close/stat_cert/`（驻点解析认证）、`close/switch2/`（切换边界与平台点）、`close/static_dual/`（静态对偶世界族与平台定理）、`PAPER.md`（主稿 v3）、`REPRODUCE.md`、`LITERATURE.md`、`MODEL.md`、`CONCLUSION.md`。
 - 共享文件（首页、项目索引、书目）由整合者另行更新；未开 PR，仅 fork 分支。
