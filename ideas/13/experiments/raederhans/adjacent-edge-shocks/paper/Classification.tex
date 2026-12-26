@@ -1,0 +1,678 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=23mm,headheight=22pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier}
+\linespread{1.07}
+\usepackage{microtype,booktabs,array,tabularx,xcolor,tikz,fancyhdr,titlesec}
+\usepackage[colorlinks=true,linkcolor=teal!75!black,urlcolor=teal!75!black,citecolor=teal!75!black]{hyperref}
+
+\hypersetup{pdftitle={Uniformly most reliable graphs under adjacent-pair failures},pdfauthor={}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\definecolor{ink}{HTML}{152B40}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{rust}{HTML}{B8421D}
+\definecolor{slate}{HTML}{465F70}
+\definecolor{fog}{HTML}{E3EBEE}
+\newcommand{\capline}[1]{{\small\sffamily\color{slate}#1\par}}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{sea}\textls[90]{#1}}}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\lab}[1]{\textsf{\textbf{#1}}}
+\newcommand{\pair}{\mathcal S}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\bb}[1]{\binom{#1}{2}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\miss}{\mathcal Q}
+\newcommand{\coeff}{\mathcal P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\chart}[1]{{\sffamily\small\color{ink}#1}}
+\titleformat{\section}{\sffamily\bfseries\fontsize{17}{20}\selectfont\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\pagestyle{fancy}\fancyhf{}
+
+\fancyhead[L]{\footnotesize\sffamily\color{slate}Uniform reliability under adjacent-pair failures}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}All-terminal reliability}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{fog}\leaders\hrule height 1pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.1pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\newtheoremstyle{lab}{5pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{lab}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\qedsymbol}{\textcolor{sea}{\rule{1.35ex}{1.35ex}}}
+\raggedbottom
+
+\newtheorem{cor}{Corollary}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\ii}{\mathcal I}
+\newcommand{\pa}{\widehat{\mathcal P}}
+\setlength{\emergencystretch}{1.3em}
+\begin{document}
+\thispagestyle{plain}\color{ink}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont
+Uniformly most reliable graphs\\under adjacent-pair failures\par}
+\vspace{5pt}
+\kicker{ABSTRACT}\quad
+
+Each pair of adjacent edges receives an independent shock that deletes both edges. We classify the connected simple graphs that maximize all-terminal reliability for every common shock probability at fixed order and size. For every $n\ge9$, exactly six edge counts admit such a graph. At cycle rank three, the unique optimum is a $K_4$ with all new vertices inserted on a single edge. With two edges missing from $K_n$, disjoint missing edges are best near both endpoints but lose at probability $1/2$ for every $n\ge9$. We prove the interior comparison by bounding the overcount in a weighted sum of spanning trees. Every uniform maximizer also maximizes the probability of connectivity for each size of a uniform sample from a common list of potential shocks. The proof includes reproducible finite integer and rational calculations.
+
+\smallskip
+{\small\textbf{Keywords}\quad Network reliability, common shocks, extremal graphs, spanning trees.}
+
+\medskip
+\section{The classification}\label{sec:main}
+Let $G$ be a connected simple graph with $n\ge3$ vertices and $n-1\le m\le\bb n$ edges.
+For each unordered pair of adjacent edges take one independent shock. It fires with probability $1-p$, deleting both edges. Delete the union of all affected edges. Write $R_G(p)$ for the probability that all vertices remain connected. The parameter $p$ is the probability that a given shock stays silent, so an edge $ij$ survives with probability $p^{d_i+d_j-2}$, where $d_i$ is the host degree.
+
+A \emph{uniform maximizer} maximizes $R_G(p)$ among all such hosts with the same $n,m$ for every $0<p<1$. This is Romero's uniformly most $2$-reliable graph \cite[\S4]{rom}. Write $c=m-n+1$ for the cycle rank and $q=\bb n-m$ for the number of missing edges. Graphs are listed up to isomorphism. Write $P_j$ for the path on $j$ vertices.
+\begin{theorem}\label{th:main}
+
+A uniform maximizer exists exactly in the following cases. The list is exhaustive in each row. Overlapping rows agree.
+\end{theorem}
+\begin{center}
+\begin{tabularx}{.99\linewidth}{@{}lX@{}}
+\toprule
+\lab{Parameter range}&\lab{All uniform maximizers}\\
+\midrule
+$c=0,1,2$ & The path, the cycle, all simple theta graphs, respectively\\
+$c=3$ & $K_4$ with all $n-4$ new vertices subdividing a single edge\\
+$q=0,1$ & The sole feasible class for each budget\\
+$q=2,\ 4\le n\le8$ & $K_n$ with two disjoint edges removed\\
+$(n,m)=(6,9)$ & $K_{3,3}$\\
+$(n,m)=(6,10)$ & $K_6$ with the edges of a disjoint $K_3\cup P_3$ removed\\
+$(n,m)=(6,11)$ & $K_6$ with the edges of two disjoint copies of $P_3$ removed\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A theta graph consists of three internally disjoint paths with the same two endpoints. The first row is due to Romero \cite[Theorems 8 and 11]{rom}. In particular, for $n\ge9$ the only edge counts admitting a uniform maximizer are
+\[
+ \boxed{\quad n-1,\quad n,\quad n+1,\quad n+2,\quad \bb n-1,\quad \bb n.\quad}
+\]
+
+\begin{cor}\label{co:degree}
+Every uniform maximizer satisfies $\Delta(G)-\delta(G)\le1$.
+\end{cor}
+This follows by inspection and answers the question in \cite[\S5]{rom}. Section~\ref{sec:context} discusses a prior abstract addressing this question.
+
+\newpage
+\section{Related work and the proof strategy}\label{sec:context}
+\sub{The failure model.}
+Classical all-terminal reliability assumes independent edge failures \cite{survey}. Dependent failures can change the optimal network design \cite{barrera}. Common shocks are part of the Marshall--Olkin framework \cite{mo,matus}. In Romero's model \cite{rom}, each adjacent pair has an independent exponential clock with rate $-\log p$ over one time unit. The event that its clock rings by time one gives the deletion rule in \S\ref{sec:main}. Thus we keep the rate per adjacent pair fixed across hosts. The total rate varies with the degree sequence.
+
+\sub{What changes under dependence.}
+With independent edges, a balanced subdivision of $K_4$ is optimal at cycle rank three \cite[Theorem 8.3]{landgren}. Here any two subdivision vertices must lie on the same original edge. At cycle rank four, the independent model admits an optimum at every feasible order \cite[Theorem 9.7]{landgren}. The least rank of nonexistence for independent edges is five \cite{safe}. For pair shocks at rank four, no optimum exists from order seven onward. Near the complete graph, deleting a matching gives a classical optimum for independent edges \cite{kelmans,survey}. In the present model even two missing edges can preclude uniform optimality.
+
+\sub{Scope and attribution.}
+Romero \cite[Lemma 5 and Theorems 8 and 11]{rom} gives the shock expansion and the classification at $c\le2$. An archived abstract\footnote{The \href{https://api.datacite.org/dois/10.5281/zenodo.25363071}{DataCite entry 10.5281/zenodo.25363071} lists Zixuan He and the title \emph{Why uniform reliability under adjacent edge failures forces almost regularity}. The \href{https://zenodo.org/records/25363072}{Zenodo removal notice} gives 18 December 2026 and the reason \emph{Spam} (checked 22 December 2026). The attribution is as recorded. The manuscript and its mathematical claims could not be verified.} reports almost regularity, a class of nonexistence results for odd minimum-degree bounds, counts of isolating shocks, and comparisons of tree exponents using leaves and Pr\"ufer words. The deposit was removed on 18 December 2026. Only its metadata and abstract were available. We make no priority claim for those assertions or methods. No result from that record is assumed.
+
+Theorem~\ref{th:main} gives all edge counts and all maximizing isomorphism classes. Its proof has three parts.
+\begin{enumerate}\setlength{\itemsep}{3pt}\setlength{\topsep}{2pt}
+\item With rare shocks we count the smallest fatal sets. With frequent shocks we look for a tree that requires few silent clocks. These tests constrain the degrees in opposite directions.
+\item For $c\ge4$ and $q\ge3$, the tests are incompatible outside three six-vertex budgets. For $c\le3$ and the remaining positive cases we compare polynomials coefficient by coefficient.
+\item For $q=2$ the endpoint tests agree for $n\ge9$. We show that the other host wins at $p=1/2$ by controlling the error of a tree bound. The argument only requires a change of ordering.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[x=.38cm,y=.34cm,font=\sffamily\scriptsize]
+\foreach \n/\last in {4/3,5/6,6/10,7/15,8/21,9/28,10/36}{
+\node[anchor=east] at (-.65,10-\n){$n=\n$};
+\foreach \j in {0,...,\last}{
+\pgfmathtruncatemacro\present{ifthenelse((\j<=3)||(\last-\j<=1)||((\last-\j==2)&&(\n<=8))||((\n==6)&&(\j>=4)&&(\j<=6)),1,0)}
+\ifnum\present=1\fill[sea] (\j,10-\n) circle (3.0pt);
+\else\draw[slate,line width=.46pt] (\j,10-\n) circle (2.15pt);\fi}}
+\foreach \j in {0,3,6,10,15,21,28,36}{\node[below] at (\j,-.26){\j};}
+\node[anchor=east] at (-.65,-.97){$c$};
+\fill[sea] (16,5.65) circle (3.0pt);
+\node[anchor=west] at (16.4,5.65){Uniform maximizer};
+\draw[slate] (25,5.65) circle (2.15pt);
+\node[anchor=west] at (25.4,5.65){No maximizer};
+\end{tikzpicture}
+\end{center}
+\capline{\textbf{Figure 1.} Classification by order and cyclomatic number. For $n\ge9$ exactly six budgets admit a winner.}
+
+\newpage
+\section{A fixed number of shocks}\label{sec:order}
+Each host has $N(G)=\sum_i\bb{d_i}$ adjacent pairs. For $0\le j\le N(G)$ let $f_j$ count the $j$-subsets of pairs whose simultaneous activation leaves $G$ connected. With $x=(1-p)/p$, independence gives \cite[Lemma 5]{rom}
+\begin{equation}\label{eq:odds}
+ R_G(p)=p^{N(G)}\coeff_G(x),\qquad \coeff_G(x)=\sum_j f_j x^j.
+\end{equation}
+
+\sub{A common experiment.}
+List the $M_0=n\bb{n-1}$ adjacent pairs of $K_n$. For a host $G$, a listed pair acts only when both edges are present in the original host. If either is absent, activation does nothing. All deletions are combined by union. Sample $j$ entries uniformly without replacement. The success probability is
+\begin{equation}\label{eq:pad}
+ S_{G,j}=\frac{[x^j]\pa_G(x)}{\binom{M_0}{j}},\qquad
+ \pa_G(x)=(1+x)^{M_0-N(G)}\coeff_G(x).
+\end{equation}
+Indeed the extra factors count arbitrary choices of entries that have no effect. In particular, conditioning here fixes the number of draws from the common list. Conditioning on exactly $j$ actual shocks of $G$ would give a different experiment.
+
+\begin{theorem}\label{th:order}
+At fixed $n,m$ the following three properties of a host are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item It maximizes $R_G(p)$ for every $0<p<1$.
+\item It maximizes $S_{G,j}$ for every $0\le j\le M_0$.
+\item It maximizes reliability for every common exchangeable law on the activation indicators of the $M_0$ entries.
+\end{enumerate}
+Every graph listed in Theorem~\ref{th:main} beats every unlisted competitor strictly for all $0<p<1$.
+\end{theorem}
+
+\sub{Reduction.}
+Exchangeability makes each fixed-size subset uniform conditional on its size. Thus the last two properties are equivalent, and they imply the first by independent activation. For the converse, in all positive cases below we show that the proposed maximizers tie and that against any unlisted rival $H$ the polynomial
+\begin{equation}\label{eq:compare}
+ (1+x)^{M-N(G)}\coeff_G(x)-(1+x)^{M-N(H)}\coeff_H(x)
+\end{equation}
+has nonnegative coefficients and at least one positive coefficient, with $M=\max(N(G),N(H))$. Multiplying by $(1+x)^{M_0-M}$ proves the fixed-size assertion. Evaluating at $x>0$ and multiplying by $p^M$ proves strictness. Nonexistence for independent activation rules out the other two properties as well.
+
+\sub{Interpretation.}
+Reveal the entries in random order. Then $S_{G,j}$ is the probability that disconnection occurs after step $j$. Thus the optimal disconnection time dominates stochastically. The mixture argument is the elementary counting principle behind system signatures \cite{signature}. The implication from optimality to coefficientwise comparison uses the classification. An inequality for a pair of reliability polynomials on an interval alone does not imply a coefficient order. Graves \cite{graves} gives counterexamples for connected edge counts in the independent-edge model.
+
+\sub{Example.}
+With $n=4$ and $q=2$, each host disconnects on its first actual shock. The cycle has four pairs and the other host has five. On the common list of twelve entries the two success probabilities are $\binom{8}{j}/\binom{12}{j}$ and $\binom{7}{j}/\binom{12}{j}$. They agree at $j=0$ and $j\ge9$. Strict optimality under independent activation therefore allows ties at individual sample sizes.
+
+\newpage
+\section{Two endpoint tests}\label{sec:ends}
+
+\sub{Rare shocks.}
+A set of shocks is \emph{fatal} if its activation disconnects the host. A maximizer near one is a graph optimal throughout some left neighborhood of $1$.
+The leading coefficient of $1-R_G$ in $1-p$ counts the smallest fatal sets. Thus near one we first maximize the minimum fatal size, then minimize the number at that size.
+
+\sub{Frequent shocks.}
+For a spanning tree $T$, put $k_i=d_T(i)-1$, $a_i=d_i-d_T(i)$ and $L=n-2$. Then $\sum k_i=L$ and $\sum a_i=2c$. The tree survives if all shocks touching it stay silent. The number of these shocks is
+\begin{align}
+ E(T)&=N(G)-\sum_i\bb{a_i}=L+2c+P(T),\label{eq:price}\\
+ P(T)&=\sum_i\left[\bb{k_i}+k_i a_i\right]
+      =\bb L-D(T),\quad
+ D(T)=\sum_i r_i k_i-\sum_{i<j}k_i k_j,\label{eq:dual}
+\end{align}
+where $r_i=n-1-d_i$ and $a_i=L-k_i-r_i$. With $E_*=\min_T E(T)$ we have
+$p^{E_*}\le R_G(p)\le\tau(G)p^{E_*}$, where $\tau$ counts spanning trees. The leading coefficient at zero counts \emph{distinct sets} of $E_*$ required silent shocks. Equal sets give the same event. Two different minimum sets have a union larger than $E_*$.
+
+In particular, a smaller $E_*$ suffices for strict superiority near zero. Equation~\eqref{eq:dual} follows by substituting $a_i=L-k_i-r_i$ and using $\sum k_i=L$.
+\begin{lemma}\label{lem:degree}
+Let $d=\lfloor2m/n\rfloor\ge3$ and $\rho=2m-nd$. A maximizer near one has minimum degree at least $d$. For even $d$ it has exactly $n-\rho$ degrees $d$ and $\rho$ degrees $d+1$.
+\end{lemma}
+\sub{Proof of Lemma~\ref{lem:degree}.}
+Use a cycle-power construction in the spirit of Harary \cite{harary}. Put $b=\lfloor d/2\rfloor$ and join vertices at cyclic distances $1,\ldots,b$. If $b\ge2$, every cut with at least two vertices on each side has size greater than $2b$. Indeed, distance $i<n/2$ contributes $|S\triangle(S+i)|$ for a cut shore $S$. If its least positive cyclic period $\ell>b$, all contributions are positive even integers. Equality forces the first contribution to be two, making $S$ an interval. Distance two then contributes four. If $\ell\le b$, then $\ell\mid n$ and $\ell\ge2$. At least $\lceil b/2\rceil$ distances are nonmultiples of $\ell$, each contributing at least $2n/\ell\ge6$.
+
+For even $d$ add $\rho/2$ vertex-disjoint edges of maximum cyclic distance. When needed, $d<n-1$ and these edges are available, forming a perfect matching for even $n$ or a cycle for odd $n$. The only cuts of size $d$ isolate degree-$d$ vertices. For odd $d$ first cover the vertices by $\lceil n/2\rceil$ edges at maximum distance, then fill to $m$ arbitrarily. This is possible since $m=nb+(n+\rho)/2$ and $\rho\equiv n\bmod 2$. For $b=1$ the original two-edge cuts have an interval shore of size at most $\lfloor n/2\rfloor$, too small to contain an edge of maximum distance. Every such cut increases. Thus both constructions have edge connectivity at least $d$.
+
+\sub{Counting isolations.} The comparison graph needs at least $\lceil d/2\rceil$ shocks to disconnect. A vertex of degree $a$ can be isolated by $\lceil a/2\rceil$ shocks by pairing incident edges and covering a leftover edge with any neighbor in the line graph. Such a neighbor exists even for a leaf since $n\ge3$. For odd $d$, a vertex of degree $\le d-1$ would take fewer than $\lceil d/2\rceil$ shocks. For even $d=2b\ge4$ the same test excludes $\delta\le d-2$.
+
+Write $Q=(d-1)!!$. The comparison host has exactly $(n-\rho)Q$ fatal $b$-sets, the perfect pairings at its degree-$d$ vertices. If a rival has a smaller fatal set it loses already. For a vertex $w$ of degree $d-1$ in a rival of minimum degree $d-1$, at least
+\[
+ 3\binom{d-1}{3}(d-5)!!+(d-3)!!\sum_{i\sim w}(d_i-1)
+ \ \ge\ (3b-3)Q
+\]
+different $b$-sets isolate it, with $(-1)!!=1$. In the first count two pairs cover three incident edges with one repeated edge. In the second, one edge is paired externally at its other endpoint. Pair the remaining edges perfectly in each case. Dividing by $Q$ gives $b-1$ and at least $d-2$, respectively. No $b$-set isolates two vertices since that takes at least $2(d-1)-1>d$ deletions.
+
+If $a$ and $z$ count degrees $d-1$ and $d$, then $2a+z\ge n-\rho$ by the degree sum. For $a>0$ the fatal count divided by $Q$ is at least $(3b-3)a+z>n-\rho$. Once $a=0$, any degree exceeding $d+1$ forces $z>n-\rho$. This proves the lemma. \hfill$\qedsymbol$
+
+\newpage
+\section{The first four cycle ranks}\label{sec:low}
+\sub{Cycle rank at most two.}
+For $c=0,1$, every shock is fatal and $N(G)\ge2m-n$ with equality only for degrees one or two. For $c=2$, two distinct shocks delete at least three edges and are fatal. Removing leaves one at a time preserves $\coeff_G$ since shocks hitting a bridge are fatal. The remaining core is a theta, a pair of cycles meeting in one vertex, or two disjoint cycles joined by a path, by suppressing degree-two vertices. Their one-shock success counts are $6,4,0$. A theta allows the three pairs at each branch vertex. At a shared vertex one edge from each cycle must be hit. In the last graph a shock hits a bridge or disconnects a cycle. A theta has the minimum $N=n+4$ by convexity of $\bb d$. Equality requires precisely two cubic vertices and all other degrees two. All other hosts have fewer successes or more clocks, and padding the optimum as in \eqref{eq:compare} gives the claimed coefficient order. These arguments recover the first row of Theorem~\ref{th:main}.
+
+\sub{The third cycle.}
+For $c=3$ the case $n=4$ is unique. Suppose $n\ge5$ and first assume no leaves. Let $J=\{i:d_i\ge3\}$. Since $\sum_i(d_i-2)=4$,
+\[
+ N(G)=n+8+z,\qquad z=\sum_i\bb{d_i-2}.
+\]
+A successful set deletes at most three edges. Its shocks have centers in $J$. Two distinct ones must share an edge, and three require three pairwise adjacent edges, forming a triangle or a three-edge star. Thus $\coeff_G=1+a x+b' x^2+c'x^3$. We will compare it to
+\[
+ \coeff_*(x)=1+12x+20x^2+2x^3,
+\]
+the polynomial for a single subdivided edge of $K_4$.
+When $z=0$, four vertices are cubic. Then $a\le12$. Two jointly successful shocks cannot have the same center, which would be isolated. Their common edge joins two cubic centers, with at most four choices per such edge. At most five edges join the four centers since $G$ is connected and $n>4$. Hence $b'\le20$, and $c'\le2$ by the triangle count. Five edges force the two remaining degree slots to be joined by a path through all degree-two vertices.
+
+This subdivision attains all three bounds. A single shock at a cubic vertex cuts two original edges of $K_4$. Two shocks sharing a direct edge cut three distinct original edges that cannot form a star, since they use different centers and each has one other edge. Every three-edge cut of $K_4$ is a star. They cannot cut both ends of the long path because those ends have no direct edge. The rest of the path therefore stays attached. Deleting a triangle leaves a star on the original vertices. Every other graph with $z=0$ has $b'<20$.
+
+For $z>0$, $a\le N-(n-|J|)\le12+z$. Separating distinct centers from common centers, and triangles from stars, gives
+\[
+ b'\le\sum_{ij\in E(G[J])}(d_i-1)(d_j-1)+3\sum_{d_i\ge4}\binom{d_i}{3},
+ \qquad c'\le\binom{|J|}{3}+\sum_{d_i\ge4}\binom{d_i}{3}.
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Positive parts of $d_i-2$ & $z$ & Bound on $b'$ & Bound on $c'$ & $[x^2](1+x)^z\coeff_*$\\
+\midrule
+$2+1+1$&1&28&5&32\\
+$2+2$&2&33&8&45\\
+$3+1$&3&38&10&59\\
+$4$&6&60&20&107\\
+\bottomrule
+\end{tabular}
+\end{center}
+The polynomial $(1+x)^z\coeff_*$ dominates in every coefficient and strictly at degree two. Already $[x^3](1+x)^z\coeff_*\ge22$. Equation~\eqref{eq:odds} gives strict victory. Adding leaves back to a core preserves $\coeff_G$ and increases $N$ by the degree at the attachment point, at least two initially and at least one thereafter. The target $n+8$ increases by just one per leaf, giving strictness if the core has at least five vertices. For a $K_4$ core the first increase is three, so $N\ge n+10$ and $(1+x)^2\coeff_*$ dominates $1+12x+24x^2+4x^3$ strictly in some coefficients. This finishes $c=3$.
+
+\newpage
+\section{Sparse hosts and the fourth cycle}\label{sec:sparse}
+\sub{One fatal shock.}
+For $c\ge4$ and $n\ge2c-2$, the minimum number of fatal single shocks is $n-2c+2$. Equality requires degrees in $\{2,3\}$. Indeed the core has at most $2c-2$ vertices of degree at least three. The identity $\sum(d_i-2)=2c-2$ on the core forces equality in this vertex bound only for cubic branch vertices. Each degree-two vertex contributes a fatal shock, and restoring leaves increases the count by the attachment degree, strictly exceeding the bound on the first step.
+
+To attain the bound, insert $n-2c+2$ vertices on one edge of the prism $C_{c-1}\mathbin{\square}K_2$. A cut splitting both cycles has at least four edges. Splitting one cycle costs two cycle edges and at least one rung. Separating intact cycles costs at least three rungs. A shock at a cubic vertex cuts two different original edges, leaving any remaining path attached. Only degree-two centers are fatal.
+\sub{Cycle rank four.}
+The orders five and six are handled by the two-missing-edge and six-vertex certificates below. For $n\ge7$ any maximizer near one has six cubic vertices and otherwise degree two, hence $N=n+12$. A successful deletion removes at most four edges, at most two per vertex. Their subgraph contains at most four adjacent pairs. A successful set of \emph{four shocks} therefore consists of all four pairs of a four-cycle on cubic vertices. By \eqref{eq:odds} no power below $p^{n+8}$ occurs, and the coefficient there is at most the number of these cycles.
+
+The graph $J$ on those vertices has at most eight edges, since otherwise no edge could leave it. If all codegrees $b_{ij}$ are at most two, then
+\[
+  2\,\# C_4(J)=\sum_{i<j}\bb{b_{ij}}
+  \le \tfrac12\sum_i\bb{d_J(i)}\le8 .
+\]
+If some pair has three common neighbors, the resulting $K_{2,3}$ already contains three four-cycles. The pair is saturated. The three common neighbors each have one free slot, and there is one more vertex. Of at most two additional edges, only joining the last vertex to two common neighbors can create new four-cycles, at most two. Thus the coefficient is at most five.
+
+Use instead the seven-vertex graph with edges
+\[
+ 01,\ 12,\ 23,\ 05,\ 06,\ 34,\ 36,\ 45,\ 46,\ 56,
+\]
+subdividing $01$ to reach $n$ vertices. Here $ij$ denotes an edge on labels starting at zero. There are $n+13$ shocks. Each of the following deleted sets has five adjacent pairs and leaves a spanning tree.
+\[
+\begin{array}{ccc}
+ 05\ 06\ 36\ 56 & 05\ 06\ 46\ 56 & 06\ 34\ 36\ 46\\
+ 06\ 45\ 46\ 56 & 34\ 36\ 46\ 56 & 36\ 45\ 46\ 56
+\end{array}
+\]
+Firing precisely the five shocks in each set gives six disjoint events. Their contribution $6(1-p)^5p^{n+8}$ beats every candidate for small enough $p$.
+
+\sub{Cycle rank at least five.}
+Assume $c\ge5$. Let $h$ be least with $\bb h\ge c$. The $c$ non-tree edges touch at least $h$ vertices. With $t_i=d_T(i)$, rewrite \eqref{eq:price} as
+\[
+ E(T)=n+2c-4+\sum_i\left[\frac{(t_i-2)(t_i-3)}{2}+(t_i-1)a_i\right]\ge n+2c+h-4.
+\]
+Each bracket is nonnegative and at least one if $a_i>0$. Here $\sum_i(t_i-2)=-2$. For $n\ge2h-2$ take a tree with $h$ leaves and $h-2$ cubic vertices, subdivide as needed, then add any $c$ edges among its leaves. This attains the bound.
+
+If $n\ge2c-2$, any maximizer near one has $N=n+4c-4$ and $a_i\le2$, giving $E_*\ge n+3c-4$ since $\sum_i\bb{a_i}\le c$. This loses since $h\le c-1$ for $c\ge5$ and hence this comparison tree exists. If $2h-1\le n<2c-2$, Lemma~\ref{lem:degree} gives minimum degree at least three. Equality in the exponent bound requires precisely $h$ vertices with $a_i>0$, leaving $n-h$ vertices with no non-tree edge. Their tree degrees force $2n-2\ge3(n-h)+h>2n-2$, impossible.
+\newpage
+\section{Dense hosts missing at least three edges}\label{sec:dense}
+We have reduced the problem to $c\ge5$, $q\ge3$ and $n\le2h-2$. Here $n\ge6$, $h\ge(n+2)/2$ and $m\ge n+\bb{h-1}$, so $d=\lfloor2m/n\rfloor\ge3$. We again require $\delta\ge d$.
+
+\sub{When $h\le n-2$.} For $k_i>0$, the contribution to $P$ per unit of $k_i$ is at least
+\begin{equation}\label{eq:unit}
+ \frac{k_i-1}{2}+\max\{0,d-1-k_i\}\ge\frac{d-2}{2}.
+\end{equation}
+The two affine pieces have opposite slopes and meet at $k_i=d-1$. Equality in the full bound requires $k_i=d-1$ and $a_i=0$. Thus $2P\ge L(d-2)$. Compare a tree with $h$ leaves and $b=n-h$ internal vertices sharing the $L$ units of $k$ as evenly as possible. A Prüfer word with these multiplicities realizes it. Adding $c$ edges between leaves gives
+\[
+ L=jb+w,\quad 0\le w<b,\qquad
+ P=U=b\bb j+jw\le L(\lceil L/b\rceil-1)/2 .
+\]
+It suffices that $2U<L(d-2)$. Put $X=(h-1)(h-2)/n$ and $Y=L/b$, so $d-2\ge\lfloor X\rfloor$. If $X-Y\ge1$ then $\lfloor X\rfloor\ge\lceil Y\rceil$. The numerator of $X-Y-1$ over $n(n-h)$ is
+\[
+ (h-1)(h-2)(n-h)-n(n-2)-n(n-h).
+\]
+Its second derivative in $h$ is $2(n+3)-6h<0$. At $(n+2)/2$ and $n-2$ its values are $n(n-2)(n-14)/8$ and $n^2-14n+24$, both nonnegative for $n\ge14$. For smaller $n$ the lower bounds $L\lfloor X\rfloor-2U$ in increasing order of $h$ from $\lceil(n+2)/2\rceil$ to $n-2$ are
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$n=9$ & $10$ & $11$ & $12$ & $13$\\
+\midrule
+$4,3$ & $8,10,8$ & $6,9,13$ & $10,14,16,20$ & $19,24,25,16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{When $h=n-1$.}
+As $c=\bb{n-1}-q>\bb{n-2}$, here $3\le q\le n-3$. Set $R=n-1-d=\lceil2q/n\rceil\le2$, so $r_i\le R$ and $2R\le L$. We claim $D(T)\le R^2$. If $M=\max k_i\le L-R$, convexity gives $\sum k_i^2\le(L-R)^2+R^2$. Thus $D\le LR-R(L-R)$. Otherwise set $z=L-M<R$. The maximum vertex misses at most $z$ edges because of its tree degree, so $D\le Mz+zR-Mz$.
+
+Take a double star with adjacent centers and $L-z,z$ leaves for $z=\lfloor q/2\rfloor$. In $K_n$ delete edges from the first center to all $z$ opposite leaves and from the second to $q-z$ opposite leaves. This is feasible since $q\le L-1$. Only the centers contribute to the linear term of $D$, so its tree gives $D=z(q-z)>R^2$ for $q\ge5$ and for $q=3,4$ with $2q\le n$. The only possibility with $q\le4$ and $2q>n$ is $n=7,q=4$, giving $(7,17)$.
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=.60cm,font=\sffamily\footnotesize]
+\foreach \a in {-1.6,-.6,.6,1.6}{
+\draw[ink,thick] (-1,0)--(-2.35,\a) (1,0)--(2.35,\a);
+\fill[sea] (-2.35,\a) circle(2.4pt) (2.35,\a) circle(2.4pt);}
+\draw[ink,thick] (-1,0)--(1,0);
+\foreach \a in {-1,1}{\fill[ink] (\a,0) circle (3pt);}
+\node at (0,-2.27){Eight leaves, two equal shares of $L$};
+\begin{scope}[shift={(9,0)}]
+\draw[ink,thick] (-1,0)--(1,0);
+\foreach \a in {-1.65,-.82,0,.82,1.65}{
+\draw[ink,thick] (-1,0)--(-2.65,\a);
+\fill[sea] (-2.65,\a) circle(2.4pt);}
+\foreach \a in {-1.45,.47,1.45}{
+\draw[ink,thick] (1,0)--(2.65,\a);
+\fill[sea] (2.65,\a) circle(2.4pt);}
+\foreach \a in {-1.45,.47,1.45}{\draw[rust,dashed] (-1,0)--(2.65,\a);}
+\foreach \a in {-1.65,.82,1.65}{\draw[rust,dashed] (1,0)--(-2.65,\a);}
+\foreach \a in {-1,1}{\fill[ink] (\a,0) circle (3pt);}
+\node at (0,-2.27){Double star with $q=6$ and $z=3$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\capline{\textbf{Figure 2.} Comparison trees at $n=10$. On the left, add edges only among leaves. On the right, take the complete host except for the six dashed edges. Solid lines indicate tree edges.}
+\newpage
+\section{Eight remaining dense budgets}\label{sec:eight}
+For $6\le n\le8$ substitute $m=n+4,\ldots,\bb n-3$ in the tests of \S\ref{sec:dense}, keeping only $n\le2h-2$. The failures of strictness are
+\[
+ (6,10),\ (6,11),\ (7,13),\ (7,17),\ (8,14),\ (8,15),\ (8,18),\ (8,19).
+\]
+The two six-vertex budgets are positive cases (\S\ref{sec:cert}). We exclude the other six.
+
+\sub{Three cases with $d=3$.}
+Here $\delta\ge3$. Write $a,b$ for the numbers of vertices of degree three and four. Unless a single shock is fatal, the leading count of fatal pairs is at least $9a+3b+W$, where
+\[
+ W=\sum_{i:d_i\ge4}(d_i-3)\#\{j\sim i:d_j=3\}
+ \ge \max\left\{a(4-a)_+,\ \sum_{i:d_i\ge4}(d_i-3)(d_i-n+a+1)_+\right\}.
+\]
+A cubic vertex gives three overlapping pairings inside its star and $\sum_{i\sim j}(d_i-1)$ external ones for that vertex $j$. A degree-four vertex gives three perfect pairings. Four deletions cannot isolate two vertices. Each cubic vertex sees at most $a-1$ cubic neighbors and each other vertex sees at most $n-a-1$ noncubic neighbors, proving the lower bounds.
+
+The displayed hosts have no fatal single shock. Column $F_2$ counts all fatal pairs. Column $B_2$ minimizes the bound above over nondecreasing degrees from $3$ to $n-1$ summing to $2m$ with maximum at least five. Even this relaxation loses, forcing almost regularity.
+\begin{center}
+\small
+\begin{tabular}{@{}clrr@{}}
+\toprule
+$(n,m)$ & Comparison edges & $F_2$ & $B_2$\\
+\midrule
+$(7,13)$ & \texttt{01 05 06 13 14 23 24 25 26 35 36 45 46} &38&43\\
+$(8,14)$ & \texttt{03 04 07 12 13 14 25 26 27 36 45 56 57 67} &56&61\\
+$(8,15)$ & \texttt{01 03 04 06 13 14 15 23 24 25 27 37 47 56 67} &41&42\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Four strict exponent gaps.}
+For $(7,13)$ only two vertices are cubic. A cost $P\le3$ with $L=5$ forces positive $k_i$ equal to $2,2,1$, all on cubic vertices. Indeed each 1 or 2 costs at least one and each larger part costs at least three. A rival attains three with tree $01,12,03,04,25,26$, a clique on $3,4,5,6$ and edge $13$.
+
+For $(8,15)$ equality at $P=3$ requires three cubic internal vertices by \eqref{eq:unit}, but only two vertices are cubic. Take the tree $01,12,03,04,15,26,27$ and add every edge among $3,4,5,6,7$ except $34,67$. This gives $P=3$.
+
+For $(7,17)$ the degrees must be one four and six fives. The four can carry at most three units at unit cost at least one. The fives cost at least $3/2$ per unit with equality only for $k_i=4$. Attaining six for five units would force the degree-four vertex to carry three units. The other two units cannot meet the equality condition. The double star in \S\ref{sec:dense} with $q=4$ has $P=\bb5-4=6$.
+
+For $(8,18)$, $d=4$ gives $P\ge6$. As a rival use $K_8$ with the ten edges \texttt{15 16 17 25 35 45 02 03 04 06} removed. Its tree \texttt{05 01 12 13 14 56 57} has positive $k_i$ equal to $3,2,1$ with corresponding $a_i$ equal to $0,0,1$, so $P=5$.
+
+\sub{How to check the table.}
+Enumerate all adjacent pairs in each displayed edge list. For each subset of one or two pairs remove its union and grow the component of vertex 0 until it stops changing. Count a failure if fewer than $n$ vertices were reached. For $B_2$ enumerate degree multisets as specified above, using $y_+=\max(y,0)$. This requires no graph reconstruction.
+\newpage
+\section{Tied exponents and six-vertex optima}\label{sec:six}
+\sub{Two coefficient gaps.}
+At $(8,14)$ the degree condition gives four cubic vertices. Equality at $P=3$ in \eqref{eq:unit} requires three cubic internal vertices, all their incident edges used. These vertices induce a tree and the fourth cubic vertex is a leaf attached to exactly one of them. Thus the four induce a tree. The internal triple must come from removing one of its at most three leaves. Each choice determines all tree edges, giving leading coefficient at most three at the stated exponent.
+
+At $(8,19)$ Lemma~\ref{lem:degree} gives just two vertices of degree four. Equality at $P=6$ requires those two internal vertices to use all their edges, giving coefficient at most one.
+
+For the first rival make $\{0,1\}$ a clique, and for the second use $\{0,1,2\}$. Join each clique vertex to $4,5,6,7$. Add respectively $23,24,25,36,37$ or $34,35,36,37$. Keep these last edges and all edges from any one of $4,5,6,7$ to the clique as a tree. These trees have $P=3$ and $6$, respectively, by \eqref{eq:price}. For each choice a shock between the edges to 0 and 1 at the chosen vertex touches that tree alone. The four distinct events supply coefficient at least four at the stated exponent, or the rival has an even smaller exponent. Both budgets are excluded.
+
+\sub{Full-interval positive certificates.}
+For $n=6$, $m=9,10,11$ we use all connected labelled edge sets. To remove isomorphic copies, choose the proposed winner first and then any remaining graph, deleting its images under every vertex permutation each time. The counts below include the winner.
+\begin{center}
+\begin{tabular}{@{}crrrl@{}}
+\toprule
+$m$ & Labelled & Classes & Strict comparisons & Winner's missing edges\\
+\midrule
+9 & 4,945 & 20 & 19 & \texttt{02 04 13 15 24 35}\\
+10 & 2,997 & 14 & 13 & \texttt{01 04 14 25 35}\\
+11 & 1,365 & 9 & 8 & \texttt{02 04 13 35}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is the entire recurrence for the check. Begin with a polynomial weight of one at the empty deletion set. For each shock $e$ (a pair of edges), each current state $D$ with weight $w$ sends $w$ to $D$ and $xw$ to $D\cup e$. Sum coincident contributions. Discard a state as soon as the remaining graph disconnects, since subsequent deletions cannot reconnect it. Summing the final states gives \eqref{eq:odds}.
+
+
+Every comparison gives nonnegative coefficients with at least one positive in \eqref{eq:compare}. The computation in \texttt{audit.py} uses integer addition and shifts. Its digit width $N(G)+1$ is safe since at most $2^{N(G)}$ shock histories contribute. This handles all three six-vertex budgets, including $c=4$.
+
+\sub{Check without orbit reduction.} An additional computation over all labelled graphs avoids reducing the competitors to isomorphism classes. It uses the inversion formula of \S\ref{sec:cert} with $M=M_0$. The only ties are the $10,60,90$ labellings of the respective proposed maximizers. For example, at $m=9$ the ten labelled copies of $K_{3,3}$ correspond to unordered splits into two triples. At $m=10$ a missing triangle can be chosen in $\binom63$ ways, followed by three choices for the middle of the missing $P_3$. At $m=11$ each unordered split has nine choices of two middle vertices. These counts agree with the sizes of the tie sets. At $q\le1$ there is just one feasible class. It remains to compare two graphs for $q=2$.
+
+\newpage
+\section{The two missing edges}\label{sec:cert}
+For $q=2$ there are only two hosts, $A=K_n-2K_2$ and $B=K_n-P_3$. The missing edges can be labelled $01,23$ in $A$ and $01,02$ in $B$. Write
+\[
+ u=N(A)=n\bb{n-1}-4(n-2),\qquad v=N(B)=u+1.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \k/\desc in {0/{Disjoint gaps},7/{Adjacent gaps}}{
+\begin{scope}[shift={(\k,0)}]
+\coordinate (a) at (0,0);\coordinate (b) at (1.35,0);
+\coordinate (c) at (1.35,1.18);\coordinate (d) at (0,1.18);
+\draw[sea,line width=1.3pt] (a)--(c) (b)--(d) (b)--(c);
+\draw[rust,line width=1pt,dashed] (a)--(b);
+\ifnum\k=0
+\draw[sea,line width=1.3pt] (a)--(d);
+\draw[rust,line width=1pt,dashed] (c)--(d);
+\node[anchor=west] at (1.7,.82){\textbf{A} \quad \desc};
+\node[anchor=west] at (1.7,.32){$K_4-2K_2=C_4$};
+\else
+\draw[sea,line width=1.3pt] (c)--(d);
+\draw[rust,line width=1pt,dashed] (a)--(d);
+\node[anchor=west] at (1.7,.82){\textbf{B} \quad \desc};
+\node[anchor=west] at (1.7,.32){$K_4-P_3$};
+\fi
+\foreach \z in {a,b,c,d}{\fill[ink] (\z) circle(2.8pt);}
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\capline{\textbf{Figure 3.} Only the four marked vertices are shown. Dashed edges are absent. Every other vertex is adjacent to every marked vertex and to all remaining vertices.}
+
+\begin{theorem}\label{th:two}
+For $4\le n\le8$, $R_A(p)>R_B(p)$ on $(0,1)$. For every $n\ge9$, $A$ wins strictly near both endpoints and $B$ wins strictly at $p=1/2$.
+\end{theorem}
+
+\sub{Exact comparison through order eight.}
+Let $E$ be the edge set of a host, $I(F)$ the indicator that $F$ connects its full vertex set, and $N(F)$ the number of adjacent pairs in $F$. Boolean inversion gives
+\begin{equation}\label{eq:subset}
+ R_G(p)=\sum_{F\subseteq E} c_F p^{N(E)-N(E\setminus F)},\qquad
+ c_F=\sum_{H\subseteq F}(-1)^{|F|-|H|}I(H).
+\end{equation}
+Indeed $I(H)=\sum_{F\subseteq H}c_F$ and the power of $p$ is the probability that all of $F$ survives. To reproduce the calculation, initialize the array $c[F]=I(F)$ over at most $2^{26}$ subsets. For each edge $e$ and each $F$ containing $e$, subtract $c[F\setminus\{e\}]$ from $c[F]$. Group by the exponent in \eqref{eq:subset}. Put $\delta_i=[p^i](R_A-R_B)$. The coefficients of \eqref{eq:compare} with $M=v$ are
+\[
+ C_j=\sum_{i=0}^v\delta_i\binom{v-i}{j}\quad (0\le j\le v).
+\]
+The table gives every nonzero index and the smallest positive value. All omitted entries are zero.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$n$ & $v$ & Indices with $C_j>0$ & Positive entries & Minimum positive $C_j$\\\midrule
+4 & 5 & 1 & 1 & 1\\
+5 & 19 & 1--6 & 6 & 1\\
+6 & 45 & 2--20 & 19 & 8\\
+7 & 86 & 2--46 & 45 & 3\\
+8 & 145 & 3--87 & 85 & 8\\\bottomrule
+\end{tabular}
+\end{center}
+This proves both the fixed-size comparison and the strict inequality for $0<p<1$. Section~\ref{sec:reproduce} gives a second computation using partitions of the vertices, with much smaller storage requirements.
+\newpage
+\section{The two endpoint comparisons}\label{sec:twoends}
+
+Assume $n\ge9$. In both graphs $L=n-2$.
+Let $E_0=L+2c+\bb L=3\bb{n-1}-4$. Then $E(T)=E_0-D(T)$. Let $M=\max_i k_i$, choose a maximizing vertex as center and put $z=L-M$. A center is \emph{saturated} if all its incident host edges belong to the tree, equivalently $r_i=z$ there. Call vertices missing no edges ordinary.
+\sub{Trees with nonnegative score.}
+The weighted sum $\sum r_i k_i$ is at most $L$ in $A$ or $L+M$ in $B$. If $M\le L/2$ then $\sum_{i<j} k_i k_j\ge L^2/4$, so $D<0$ since $L\ge7$. Otherwise the cross term is at least $z(L-z)$. For $M>L/2$ we use that $z(L-z)$ increases up to $L/2$. In $A$, $z\ge2$ gives $D\le4-L$. In $B$, $z\ge3$ gives $D\le2L-z-z(L-z)\le6-L$. When $z=1$ and the center is ordinary, $D\le 2-L$ in $A$ and $D\le 3-L$ in $B$. When $z=2$ in $B$ and the center misses at most one edge, $D\le (L-2)+4-2(L-2)=6-L$.
+
+In the remaining cases the center must be saturated. The table lists every possibility for such a center, including a negative row that will be useful for the interior estimate.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}ccXrr@{}}
+\toprule
+Host & $z$ & Completion of the saturated center's star & Count & $D$\\
+\midrule
+$A$ & 0 & None & $n-4$ & 0\\
+$A$ & 1 & Attach the omitted vertex to an endpoint of the other missing edge & 8 & 1\\
+$A$ & 1 & Attach it to an ordinary vertex & $4(n-4)$ & 0\\
+\midrule
+$B$ & 0 & None & $n-3$ & 0\\
+$B$ & 1 & Attach the omitted vertex to an ordinary vertex & $2(n-3)$ & 0\\
+$B$ & 2 & Both omitted vertices attach to one ordinary vertex & $n-3$ & 0\\
+$B$ & 2 & Attach a chain of the two to an ordinary vertex & $2(n-3)$ & 0\\
+$B$ & 2 & Attach to distinct ordinary vertices & $(n-3)(n-4)$ & $-1$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For $A$ and $z=1$ there are four choices of center and two ways to attach the omitted vertex to the opposite missing pair. For $B$ and $z=1$ the center is $1$ or $2$ and the omitted vertex $0$ is adjacent to neither. For $z=2$ the center misses exactly two vertices. The last three rows exhaust the possibilities for the two remaining tree edges. The largest $k_i$ is unique here, so there is no duplication. The scores follow from \eqref{eq:dual}. Hence $E_*(A)=E_0-1$ and $E_*(B)=E_0$.
+
+The tree bounds of \S\ref{sec:ends} now imply that $A$ wins strictly for all sufficiently small $p>0$. Even a single minimizing tree in $A$ suffices since the exponents differ.
+
+\sub{Near one.}
+A cut with at least two vertices on each side has size at least $2(n-2)-2>n-2$. For odd $n$, isolating the degree-$(n-3)$ vertex in $B$ takes fewer shocks than any fatal set in $A$. For even $n$ put $d=n-2=2b$. The leading fatal counts at size $b$ are $4Q$ in $A$ and at least $(3b-3)Q$ in $B$ by Lemma~\ref{lem:degree}'s counting argument.
+In detail, exactly four vertices of $A$ have degree $d$, and any cut covered by $b$ shocks must isolate one of them. In $B$ the vertex $0$ has degree $d-1$. Since $b\ge4$, its isolating sets alone outnumber all minimum fatal sets of $A$. Thus $A$ wins strictly near one as well.
+
+Both endpoint comparisons point in the same direction. To disprove uniform optimality we next exhibit a strict inequality in the opposite direction at one interior point.
+
+\newpage
+\section{The comparison at one half}\label{sec:tree}
+Set $p=1/2$ and use $E_0$ from \S\ref{sec:twoends}. Sum over spanning trees of $G$ and write
+\[
+ W_G=\sum_T 2^{D(T)},\qquad
+ J_G=\sum_T 2^{D(T)}
+   \sum_{ij\in E(G)\setminus T}2^{2-a_i-a_j}.
+\]
+
+Given that $T$ survives, a non-tree edge $ij$ must still avoid $a_i+a_j-2$ shocks involving only non-tree edges. These clocks are independent of the event that $T$ survives. Hence
+\begin{equation}\label{eq:bracket}
+ W_G-\frac{n-1}{n}J_G\le
+ \frac{R_G(1/2)}{2^{-E_0}}\le W_G .
+\end{equation}
+Indeed, for a surviving graph $H$ with $\ell$ edges,
+\[
+ \tau(H)\big[1-\tfrac{n-1}{n}(\ell-n+1)\big]
+ \le\ind\{H\text{ connected}\}\le\tau(H).
+\]
+This is exact on trees and disconnected graphs. A unicyclic graph has at most $n$ spanning trees. For two or more surplus edges the bracket is negative. Taking expectations and summing the conditional expected number of extra edges over surviving trees proves \eqref{eq:bracket}.
+
+\sub{An exact check for $9\le n\le31$.}
+For missing set $\miss$ use $W(\miss)$ with missing degrees recomputed for that set. Adding $ij$ to $\miss$ increases $r_i,r_j$ by one. This adds $k_i+k_j$ to $D$ and forbids the marked edge in the tree. Therefore
+\[
+ J_G=\sum_{ij\in E(G)} 2^{\,2-2L+r_i+r_j}\,W(\miss\cup\{ij\}).
+\]
+For $B$ with $\miss=\{01,02\}$ the representatives $03,12,13,34$ have multiplicities $n-3,1,2(n-3),\bb{n-3}$.
+
+Here is a direct recurrence for $W$. Root at a vertex outside the missing edges. Multiply vertex weights $2^{\binom{k_i}{2}+r_i k_i}$ and divide the total by $2^{\binom L2}$. Off the root $k_i$ is the number of children. At the root subtract one from the child count. To form a forest of children at $i$ on a set $S$, fix a label $a\in S$, choose the set $U\subseteq S$ containing $a$ of its branch, and choose that branch's root $j\in U$ with $ij\notin\miss$. Recursively form children of $j$ on $U\setminus\{j\}$ and the remaining forest at $i$ on $S\setminus U$. The empty forest has weight one. Keeping a count of children supplies each vertex weight exactly once. Ordinary labels are exchangeable, so choosing subsets of them uses binomial coefficients.
+
+Explicitly, let $F_i(S,b)$ sum the weights of forests with $b$ children of $i$, excluding the weight of $i$. Set $F_i(\varnothing,0)=1$ and $F_i(S,b)=0$ when exactly one of $|S|,b$ is zero. For $S\ne\varnothing$ and $b\ge1$, with $w_j(t)=2^{\binom t2+r_jt}$, the recurrence is
+\[
+ F_i(S,b)=\sum_{a\in U\subseteq S}\ \sum_{\substack{j\in U\\ij\notin\miss}}
+ F_i(S\setminus U,b-1)\sum_{t\ge0} w_j(t)F_j(U\setminus\{j\},t).
+\]
+At the root $o$ sum $w_o(b-1)F_o(V\setminus\{o\},b)$ over $b\ge1$ and divide by $2^{\binom L2}$. Fixing $a$ prevents any permutation factor for the branches.
+
+All 23 values $W_B-W_A-(n-1)J_B/n$ are positive, smallest at nine. There
+\[
+ W_A=\frac{15566459}{65536},\quad W_B=\frac{16098099}{65536},\quad
+ J_B=\frac{1089814569}{134217728}.
+\]
+
+The simple union correction and the sharper correction give, respectively,
+\[
+ W_B-W_A-J_B=-\frac{1015849}{134217728},\qquad
+ W_B-W_A-\frac89J_B=\frac{45027997}{50331648}.
+\]
+Thus the factor $8/9$ matters at the first order. The checks in \S\ref{sec:reproduce} evaluate all bounds as rational numbers.
+
+\newpage
+\section{Large orders and conclusion}
+\sub{Orders $n\ge32$.}
+In $A$ the saturated rows of \S\ref{sec:twoends} contribute $5n-4$ to $W_A$, namely $(n-4)+16+4(n-4)$. With $z=1$ and an ordinary center the contribution is at most $n^3\,2^{2-L}<1$. For $2\le z\le L/2$ choose a center, the $z$ exceptional positions in a Prüfer word, and their letters. Each letter occurs $k_i$ times in the word. This gives at most $n^{2z+1}$ trees per layer. Since $D\le L-z(L-z)$ and $z(L-z)\ge2L-4+(z-2)(L/2-2)$, their sum is bounded by
+\[
+ n^5 2^{4-L}\sum_{j\ge0}(n^2 2^{2-L/2})^j\le 2n^5 2^{4-L}\le1 .
+\]
+At $n=32$ the geometric ratio is $1/8$ and $2n^5 2^{4-L}=1$. For $z>L/2$, $\sum k_i^2\le L^2/2$ gives at most $n^L 2^{L-L^2/4}\le2^{L-L^2/12}\le1$. Here $n^6\le2^L$. All estimates hold at $n=32$, and $n^6 2^{-L}$, $n^5 2^{-L}$ and $n^2 2^{-L/2}$ decrease thereafter by successive ratios. Thus $W_A<5n$.
+
+In $B$ take only the final row of \S\ref{sec:twoends}. Every noncentral vertex has $a_i\ge n-3$ and the center is saturated. Indeed the two omitted vertices have degree one in the tree and each of their two distinct ordinary parents has degree two. Every other noncentral vertex is an ordinary leaf. Thus each extra edge avoids the center and has conditional survival probability at most $2^{8-2n}$. The union bound for any extra edge is $n^2 2^{8-2n}<1/2$. The events of surviving as exactly these trees are disjoint. Each tree has $D=-1$, so
+\[
+ 2^{E_0}R_B(1/2) \ \ge\ (n-3)(n-4)\cdot 2^{-1}\cdot \tfrac12
+ \ >\ 5n \ >\ W_A\ \ge\ 2^{E_0}R_A(1/2).
+\]
+The strict middle inequality follows from $n^2-27n+12>0$ at $n\ge32$. This proves Theorem~\ref{th:two}.\hfill$\qedsymbol$
+
+\sub{Completion of the classification.}
+The first four ranks were proved in \S\ref{sec:low}. For $c=4$ the minimum order is five. Order five has $q=2$, order six has $m=9$, and \S\ref{sec:sparse} excludes all larger orders. For $c\ge5$ and $q\ge3$ the two ranges $n\ge2h-1$ and $n\le2h-2$ are covered in \S\S\ref{sec:sparse}--\ref{sec:six}. This leaves only $q\le2$, settled by uniqueness for $q\le1$ and Theorem~\ref{th:two} for $q=2$. Every positive case was proved by \eqref{eq:compare} or has just one isomorphism class. This proves Theorems~\ref{th:main} and~\ref{th:order}.\hfill$\qedsymbol$
+
+\sub{A check on all small orders.}
+The optional program \texttt{atlas.py} generates the orbits of \emph{all} simple graphs through order seven. It computes \eqref{eq:subset} on the full edge lattice once per order and compares the padded coefficients in \eqref{eq:pad}. Comparing them lexicographically from low to high degree tests optimality near $p=1$, and reversing that order tests optimality near $p=0$.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+$n$ & Connected labelled graphs & Classes & $m$ with no uniform maximizer \\\midrule
+3 & 4 & 2 & None\\
+4 & 38 & 6 & None\\
+5 & 728 & 21 & None\\
+6 & 26,704 & 112 & 12\\
+7 & 1,866,256 & 853 & 10 through 18\\
+\bottomrule\end{tabular}
+\end{center}
+At these orders the classes optimal at both ends are exactly those of Theorem~\ref{th:main}. Each dominates coefficientwise. Theorem~\ref{th:two} explains why this endpoint test alone would fail at order nine.
+
+\sub{Why the interior comparison matters.}
+The dominant trees in $A$ save one required silent clock at small $p$. In $B$, attaching the two omitted vertices to distinct parents instead gives a quadratic number of trees at a fixed extra cost. At $1/2$ this family eventually outweighs all of $A$. A comparison based solely on minimum fatal sets and minimum tree exponents would miss this effect.
+
+By continuity, for $n\ge9$ there is at least one change of ordering on each side of $1/2$. The classification requires no assertion about the exact number of crossings. A separate question is how their locations and multiplicities vary with $n$.
+
+\newpage
+\appendix
+\section{Reproducing the finite comparisons}\label{sec:reproduce}
+The supplement generates all inputs from vertex labels. The primary checks require Python 3.10 or later and the standard library. Run from the supplement directory with assertions enabled.
+\begin{center}
+\small
+\begin{tabularx}{.99\linewidth}{@{}lX@{}}\toprule
+Command & Check \\\midrule
+\texttt{python -IB witnesses.py} & Sparse deletion sets, dense exceptions, fatal counts, rival costs\\
+\texttt{python -IB small.py} & Six-vertex orbits by degree blocks and the five small $q=2$ comparisons\\
+\texttt{python -IB paper/audit.py --compare} & Shock deletions, rooted forests and all 69 rational values against a second enumeration\\
+\texttt{python -IB paper/certificate.py} & All 9,307 labelled hosts at the three six-vertex budgets and the coefficient table in \S\ref{sec:cert}\\
+\bottomrule\end{tabularx}
+\end{center}
+\sub{A second route to \eqref{eq:subset}.}
+For a vertex partition $\pi$ let $C_\pi$ be the host edges between its blocks and $\mu(\pi)=(-1)^{|\pi|-1}(|\pi|-1)!$. For a realized graph with $r$ connected components, the sum of $\mu(\pi)$ over partitions with no surviving crossing edge is $[r=1]$. Indeed, grouping coarsenings by their number of blocks gives exponential generating function $\log(1+(e^z-1))=z$. Inclusion--exclusion now gives
+\[
+ R_G(p)=\sum_\pi\mu(\pi)\sum_{F\subseteq C_\pi}(-1)^{|F|}
+                 p^{N(E)-N(E\setminus F)} .
+\]
+The script sums by eliminating vertices one at a time, choosing which crossing edges remain in $E\setminus F$. Once a vertex has final degree $a$ in this set it contributes $\bb a$ to the exponent subtracted. Signed digits of width $b$ are safe when $2^{b-1}>2^m\sum_\pi|\mu(\pi)|$. The optional \texttt{subsets.cpp} implements the direct Boolean inversion.
+
+\sub{A second route to the weighted tree sums.}
+Use inclusion--exclusion on the missing edges while keeping $r_i$ fixed for the desired host. A forced cycle contributes zero. For a forced forest $F$ with $f$ edges and components $C$ including singletons, the polynomial of the trees of $K_n$ containing $F$, with weight $\prod_i y_i^{k_i}$, is
+\[
+  \left(\sum_i y_i\right)^{n-f-2}
+  \prod_{C}\left(\sum_{i\in C}y_i\right)
+  \prod_i y_i^{d_F(i)-1}.
+\]
+Indeed, contract each component and apply the Pr\"ufer formula. Each edge end at $C$ chooses its original endpoint with weight $\sum_{i\in C}y_i$. The singleton denominators cancel. Replace each monomial linearly by $2^{\sum_i(\binom{k_i}2+r_i k_i)-\binom L2}$ to obtain the required sum. Here $f\le3$ and $n\ge9$. The implementation is \texttt{tree\_bounds.py}.
+
+At $n=9$, \texttt{nine.cpp} also decodes all $9^7=4{,}782{,}969$ Pr\"ufer words directly. It counts silent pairs from the residual degrees and uses a common denominator of $2^{33}$, since $D\ge-21$ and $a_i+a_j-2\le12$. No cancellation or numerical root finding is required.
+\newpage
+\markboth{References}{References}
+\section*{Availability and disclosure}
+The supplementary code generates all graphs and all finite comparisons from their definitions. No external graph catalogue, random sample or stored polynomial table is required. The integer and rational checks are part of a computer-assisted proof.
+
+OpenAI Codex was used for mathematical exploration, proof development and checking, literature searches, programming and preparation of the manuscript. The two enumeration methods are computational cross-checks within the same project.
+
+\medskip
+\begingroup
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}\raggedright
+\setlength{\itemsep}{5pt}
+\bibitem{barrera} J. Barrera, H. Cancela and E. Moreno.
+Topological optimization of reliable networks under dependent failures.
+\emph{Operations Research Letters} \textbf{43} (2015), 132--136. \doi{10.1016/j.orl.2014.12.014}.
+\bibitem{graves} C. Graves. More reliable graphs are not always stronger.
+\emph{Networks} \textbf{81} (2023), 490--498. \doi{10.1002/net.22141}.
+\bibitem{harary} F. Harary. The maximum connectivity of a graph.
+\emph{Proceedings of the National Academy of Sciences} \textbf{48} (1962), 1142--1146. \doi{10.1073/pnas.48.7.1142}.
+\bibitem{kelmans} A. K. Kelmans. On graphs with randomly deleted edges.
+\emph{Acta Mathematica Academiae Scientiarum Hungaricae} \textbf{37} (1981), 77--88. \doi{10.1007/BF01904874}.
+\bibitem{landgren} L. F. Landgren and J. E. Steif.
+A new framework for identifying most reliable graphs and a correction to the $K_{3,3}$-theorem.
+Preprint (2024). \href{https://arxiv.org/abs/2407.20217v2}{arXiv:2407.20217v2}.
+\bibitem{signature} J.-L. Marichal, P. Mathonet and T. Waldhauser.
+On signature-based expressions of system reliability.
+\emph{Journal of Multivariate Analysis} \textbf{102} (2011), 1410--1416. \doi{10.1016/j.jmva.2011.05.007}.
+\bibitem{mo} A. W. Marshall and I. Olkin. A multivariate exponential distribution.
+\emph{Journal of the American Statistical Association} \textbf{62} (1967), 30--44. \doi{10.1080/01621459.1967.10482885}.
+\bibitem{matus} O. Matus, J. Barrera, E. Moreno and G. Rubino.
+On the Marshall--Olkin copula model for network reliability under dependent failures.
+\emph{IEEE Transactions on Reliability} \textbf{68} (2019), 451--461. \doi{10.1109/TR.2018.2865707}.
+\bibitem{survey} P. Romero. Uniformly optimally reliable graphs: A survey.
+\emph{Networks} \textbf{80} (2022), 466--481. \doi{10.1002/net.22085}.
+\bibitem{rom} P. Romero. Uniform reliability under dependent failures.
+Preprint (2026). \href{https://arxiv.org/abs/2612.20479v1}{arXiv:2612.20479v1}.
+\bibitem{safe} P. Romero and M. D. Safe. Nonexistence of uniformly most reliable graphs of least corank.
+\emph{Discrete Applied Mathematics} \textbf{380} (2026), 407--419. \doi{10.1016/j.dam.2025.10.028}.
+\end{thebibliography}
+\endgroup
+\end{document}

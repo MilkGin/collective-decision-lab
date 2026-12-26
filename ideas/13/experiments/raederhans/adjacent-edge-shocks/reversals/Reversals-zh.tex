@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=23mm,bottom=23mm,left=22mm,right=22mm,headheight=17pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{fix-cm}
+\usepackage{amsmath,amssymb,booktabs,fontspec,fancyhdr,xcolor,tikz,hyperref}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=.84]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.25pt
+\definecolor{ink}{HTML}{172F47}
+\definecolor{sea}{HTML}{006D68}
+\definecolor{red}{HTML}{A3351B}
+\definecolor{slate}{HTML}{445C71}
+\definecolor{line}{HTML}{BDCED9}
+\hypersetup{pdfauthor={Collective Decision Lab / Research notes},pdftitle={完全图缺两条边，会恰好反转两次吗？},colorlinks=true,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}网络可靠性研究\quad / \quad 相邻边共同失效}
+\fancyhead[R]{\sffamily\small\color{slate}讨论稿\quad 2026 年 12 月 22 日}
+\fancyfoot[L]{\sffamily\small\color{slate}缺两条边的完全图\qquad 反转次数与高可靠度区间}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\color{line}\hrule width\headwidth height .4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.19}
+\emergencystretch=3em\raggedbottom\color{ink}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{14.4}{22}\selectfont #1\par}\nobreak}
+\renewcommand{\strong}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\bltitle}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\begin{document}
+{\sffamily\bfseries\fontsize{22}{32}\selectfont 完全图缺两条边，会恰好反转两次吗？\par}
+\medskip
+\strong{每对冲击等强时，已证 9 至 16 点恰好两次。固定总冲击强度时，500 点至少四次。}
+
+从 $K_n$ 删两条不相邻的边得到 A，删两条共端点的边得到 B。每对相邻边都有一项独立冲击，一旦触发就同时删除这两条边。比较的是所有顶点仍连通的概率。本页不加额外单边失效。横轴 $p$ 是 A 中每项冲击不发生的概率。
+\bltitle{原模型还差一个区间}
+两图对每项冲击使用相同的 $p$。对每个 $n\ge9$，左半区恰有一个简单交点 $p_1$。对 $n\ge17$，第一根之后的所有交点都在下图标出的待证区间。两端的胜者相反，故其中至少有一次反转。要证明恰好两次，还须排除区间内多余的反转。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\draw[line,line width=1pt] (0,0)--(14.6,0);
+\draw[sea,line width=4pt] (0,0)--(2,0);
+\draw[red,line width=4pt] (2,0)--(6.4,0);
+\draw[slate,line width=1.2pt,dashed] (6.4,0)--(11.3,0);
+\draw[sea,line width=4pt] (11.3,0)--(14.6,0);
+\foreach \s/\t in {0/0,2/p_1,6.4/L_n,11.3/U_n,14.6/1} {\draw[ink] (\s,-.11)--(\s,.11);\node[below] at (\s,-.13) {$\t$};}
+\fill[white,draw=ink] (2,0) circle (.08);
+\node[sea] at (1,.43) {A 胜};
+\node[red] at (4.2,.43) {B 胜};
+\node[slate] at (8.85,.43) {至少一次反转};
+\node[sea] at (12.95,.43) {A 胜};
+\end{tikzpicture}
+\[
+ L_n=\max\{0.7,n^{-3/n}\},\qquad
+ U_n=\left(\frac{4\log n}{n}\right)^{1/(2n-4)}.
+\]
+{\sffamily\small\color{slate}示意图未按比例绘制。右界的证明见第 2 页起，左界沿用中间区生成树估计。}
+\end{center}
+\strong{新增精确证书}\quad 整数变号计数给出按重数至多两根，下表各开区间两端严格异号。此前的充分大规模证明尚未给出可以接上有限证书的具体门槛。
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\strong{点数}&\strong{第一根的严格区间}&\strong{第二根的严格区间}\\
+\midrule
+15&$(0.19007143,0.19007144)$&$(0.79800713,0.79800714)$\\
+16&$(0.17599648,0.17599649)$&$(0.81374928,0.81374929)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\bltitle{固定总冲击强度的反例}
+A 中共有 $u=n\binom{n-1}2-4(n-2)$ 项冲击，B 比它多一项。等分同一总强度时，B 的每项冲击不发生的概率为 $p^{u/(u+1)}$。在 500 点图上，依次代入
+\[
+ 2^{-5000},\qquad 1/2,\qquad 0.9972,\qquad 0.9980,\qquad 0.9985,
+\]
+胜者依次为 \strong{A}、\textcolor{red}{\textbf{B}}、\strong{A}、\textcolor{red}{\textbf{B}}、\strong{A}。四个间隔中各至少有一次反转。原模型在后三处均由 A 胜出。反例详见同包英文短稿与中文整数证书。
+\newpage
+
+\small
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\hd{原模型的高可靠度区间}
+\strong{定理。} 设 $n\ge17$，$0<p<1$，每对冲击等强，没有额外的单边失效。令 $A=K_n-2K_2$，$B=K_n-P_3$。则
+\[
+ \boxed{\,np^{2n-4}\ge4\log n\quad\Longrightarrow\quad R_A(p)>R_B(p).\,}
+\]
+这里及下文用自然对数。旧稿《高存活率估计》给出的条件是 $np^{2n}\ge80\log n$ 且 $n$ 充分大。以下不依赖该文的渐近推导。证明分两步，先在有限段逐阶夹住孤立点概率的比值，再对其余所有规模用同一个平方项下界。定理只管右侧区间，尚未证明左侧剩余部分只有一个交点。
+
+\hd{1　共同误差界}
+
+写
+\[
+ a=-n\log p,\quad q=1-p,\quad t=q/p,\quad z=p^{2n-4},\quad c=nz,\quad b=1-z.
+\]
+由《共同端点界》，$nq\le1/20$ 时已完成。设 $S_G$ 是孤立点数期望。由《空割引理》式 (1) 及其后推导，
+\[
+ |R_A-R_B-(S_B-S_A)|\le 2U,\qquad
+ U=\sum_{k=2}^{\lfloor n/2\rfloor}\binom nk \beta^{k(n-k)-2},
+ \qquad\beta=b+\frac{(n-2)tz^2}{2b}.
+\]
+当 $\beta<1$ 且 $n\beta^{n/2-2}<1$ 时，
+\[
+ 2U\le\frac{n(n-1)\beta^{2n-6}}{1-n\beta^{n/2-2}}. \tag{1}
+\]
+因为 $k(n-k)-2(n-2)=(k-2)(n-2-k)\ge(k-2)(n/2-2)$，且二项系数每步增加的倍数不超过 $n$。所有采用 (1) 的地方都会验证分母为正。
+
+
+\bltitle{空割引理的证明}
+在完整宿主上，取定一批边 $T$，设其中每条边与至多 $D_0$ 条其他边相邻。依次检查各边。令 $C$ 表示先前检查的边都失效，当前边 $e$ 有 $l$ 条先前的相邻边。强制所有触及 $e$ 的冲击不发生，就得到条件于 $e$ 存活的分布。
+
+如果这使原来成立的 $C$ 失效，就有一条旧边 $f$ 复活。它必与 $e$ 相邻，冲击 $\{e,f\}$ 原来必须发生，其余触及 $f$ 的冲击原来必须全部不发生。记 $C'$ 为去掉 $f$ 后其余旧边全失效。该对冲击独立于 $C'$ 和其余不发生要求。后两类事件关于各项冲击的发生方向相反，故由 Harris 不等式，复活且原有 $C$ 成立的概率至多为 $(1-p)(z/p)\Pr(C')$。又由同向单调性，$\Pr(C)\ge(1-z)\Pr(C')$。求和后得到
+\[
+ \Pr(e\text{ 存活}\mid C)\ge z\left(1-\frac{l(1-p)z}{p(1-z)}\right).
+\]
+把各步条件失效概率的上界相乘。因 $\sum l\le D_0|T|/2$，由算术平均与几何平均不等式，
+\[
+ \Pr(T\text{ 全部失效})\le\left(1-z+\frac{D_0(1-p)z^2}{2p(1-z)}\right)^{|T|}.
+\]
+对任意割，取原图实际存在的跨割边作为 $T$。补全宿主只会增加这些边全部失效的机会。跨割边在割内的相邻边数至多为 $n-2$，故上式底数可取 $\beta$。任意两点同时孤立也要求对应的两点割为空。因此，所有非单点空割概率之和及双孤立概率之和各自至多为 $U$。
+
+对断连概率用并集上界，对至少一个孤立点的概率用二阶 Bonferroni 下界，可得 $S_G-U\le 1-R_G\le S_G+U$。在两张图上分别应用这个夹逼，就得到本节所用的 $2U$ 误差。
+
+\newpage
+\hd{2　$17\le n\le499$ 的正项递推}
+
+写 $m=n-1$，$h=p^{n-2}$。在一个点的 $d$ 条关联边上，发生的内部冲击给出 $G(d,q)$。设其孤点数为 $K$。各关联边独立避开外部冲击的概率全为 $h$ 时，原点孤立的概率为 $f_d=\mathbb E(1-h)^K$，$f_0=1$。引入
+\[
+ r_i=f_i/f_{i-1},\qquad v_i=i q h p^{i-1}/r_i,\qquad v_0=0.
+\]
+由加一个内部顶点的《恒等式》得 $f_{d+1}(h)=f_d(ph)-hp^d f_d(h)$。把 $1-ph=(1-h)+qh$ 展开。选出 $j$ 个须为内部孤点的顶点，避开触及它们的全部内部冲击，余下 $d-j$ 点仍贡献 $f_{d-j}$。于是
+\[
+\begin{aligned}
+ f_{d+1}&=(1-hp^d)f_d+
+ \sum_{j=1}^d\binom dj(qh)^j p^{j(d-1)-\binom j2} f_{d-j},\\
+ r_{d+1}&=1-hp^d+\sum_{j=1}^d\frac{v_d v_{d-1}\cdots v_{d-j+1}}{j!}.
+\end{aligned} \tag{2}
+\]
+由于 $r_i\ge1-hp^{i-1}$，利用有限等比和，$v_i\le i/(n-3+i)\le15/29<0.52$，这里 $i\le n-2$。每行取到 $j=13$ 即可，尾和小于 $2(0.52)^{14}/14!<2^{-48}$。
+
+令 $Z_j=(ht)^j p^{j(m-1)-\binom j2}$。有以下精确差值
+\[
+\begin{aligned}
+ \frac{S_B-S_A}{f_{m-2}}={}&(r_{m-1}-1)^2+r_{m-1}(r_m-r_{m-1})\\
+ &-[4+(n-3)t]Z_1r_{m-1}+6Z_1/p+[6-(n-3)(1-2t)]Z_2\\
+ &+\frac{[(n-3)(2-t)-4]Z_3-4Z_2/p^2}{r_{m-2}}
+ -\frac{(n-4)Z_4}{r_{m-2}r_{m-3}}.
+\end{aligned} \tag{3}
+\]
+为核对 (3)，若有 $k$ 个邻点各缺一边，则将 $f_d$ 换为
+\[
+ F(d,k)=\sum_{j=0}^k \binom kj(-ht)^j p^{j(d-1)-\binom j2} f_{d-j}.
+\]
+因为每个这样的邻点把外部标记概率从 $1-h$ 改为 $1-h-ht$。若有邻点缺两边，改变量为 $-ht(2+t)$。故
+\[
+\begin{aligned}
+ S_A&=(n-4)F(m,4)+4F(m-1,2),\\
+ S_B&=(n-3)[F(m,2)-(2+t)Z_1F(m-1,2)]+2F(m-1,1)+f_{m-2}.
+\end{aligned}
+\]
+相减整理即得 (3)。为缩小区间宽度，还将 (2) 的末两行相减。所得 $r_m-r_{m-1}$ 的第 $j$ 个求和项为
+\[
+ \frac{v_{m-2}\cdots v_{m-j}}{j!}\,(v_{m-1}-v_{m-1-j})
+\]
+（$j=1$ 时乘积为空），求和外另有 $qz/p$。两个非负尾和之差的绝对值小于 $2^{-48}$。
+
+《cover.cpp》 对每个 $n$ 在 $1/20\le x=nq\le2$ 上二分覆盖。若 $x\ge2$，则 $c\le n e^{-4+8/n}<4\log n$，末式可用 $n/\log n\le499/\log499$ 与 $8/n\le8/17$ 核对。程序只在 $c$ 的上界低于 $4\log n$ 的下界时略过一段。下界来自 $\log y=2\sum_{j\text{ 奇}}[(y-1)/(y+1)]^j/j$，先提出 2 的整数次幂，再对两个对数分别截到 $j=13$。其余各段验证 (3) 的下界严格大于 (1) 除以 $f_{m-2}$ 的上界。后者把幂与分母配成 $\prod_{i=1}^{n-3}(\beta^2/r_i)$，并将 (1) 分母中的指数下取整。
+
+全部区间端点以 $2^{-48}$ 为单位，乘除用有符号 128 位整数后向外取整，正乘积另记二进制指数避免下溢。所有子区间用闭区间覆盖，共 221,000 个末端区间，包括用对数下界排除的区间。复算命令见第 6 节。
+
+\newpage
+\hd{3　$n\ge500$ 的平方项}
+
+以下 $n\ge500$，且 $a\ge nq>1/20$。沿用《孤立点精确积分》式 (1)，取 $s=1$，
+\[
+ X\sim N(0,a/n),\quad Y=e^{-2a+7a/(2n)+X},\quad g_j=1-Yp^{-j}.
+\]
+令 $D$ 为 $S_B-S_A$ 在该式中的被积函数。$F_n=\mathbb E g_0^{n-1}$ 是完全图一个点孤立的概率。由 Harris 不等式，$F_n\ge b^{n-1}$。在下文指定的中心区间内，$0<Y<p^2$，令
+\[
+ \zeta=Y/(1-Y),\quad r=1-t\zeta,\quad
+ \delta=\frac{t^2\zeta(1+\zeta)}{r^2},\quad u=1-\delta,\quad
+ d=n-3,\quad V=(1+\zeta)r^d,\quad W=V/r^2.
+\]
+有 $g_1/g_0=r$ 和 $g_2/g_0=r^2u$。直接代入得
+\[
+ \frac{D}{g_0^{n-1}}=r^4(1-d\delta)+2Vr^2u(1-2ru)+V^2u^d.
+\]
+用 $u^d\ge1-d\delta$ 和 $1+u-2ru^2=(1+2u)\delta+2t\zeta u^2$，即得关键下界
+\[
+ \frac{D}{g_0^{n-1}r^4}\ \ge\
+ (1-d\delta)(W-1)^2+
+ 2W[\,2t\zeta u^2-(d-1-2u)\delta\,]. \tag{4}
+\]
+这样即使平方项为零，仍可单独估计括号。界外的每个乘积含 $k=n-3,n-2$ 或 $n-1$ 个因子，系数绝对值总和为 $2n$。以下同时给出界外对 $D$ 和 $g_0^{n-1}$ 的绝对误差。
+
+
+
+\bltitle{为何可以用一个高斯变量}
+记点 $i$ 的缺边数为 $l_i$，度为 $d_i=n-1-l_i$。固定一点 $i$ 并从它的关联边里取 $k$ 条，另一端点组成集合 $J$。这些边同时存活需要避开
+\[
+ \sum_{j\in J}(d_i+d_j-2)-\binom{k}{2}
+ = k(2n-4)-k l_i-\sum_{j\in J}l_j-\binom{k}{2}
+\]
+项冲击。末项扣除两条被选边之间的重复计数。另一方面，$\mathbb E e^{kX}=p^{-k^2/2}$。故将 $\mathbb E\prod_{j\sim i}g_{l_i+l_j}$ 展开，恰好给出点 $i$ 孤立的容斥公式。这里用的是期望恒等式。因 $g_j$ 可为负，积分尾部必须取绝对值控制。
+
+\strong{两种缺边方式的精确差值}\quad 对 A，四个缺边端点各有两个缺一边的邻点。对 B，中心点缺两边，两个叶点各有一个缺一边的邻点。按这几类逐项相加，
+\[
+\begin{aligned}
+ S_A&=\mathbb E\!\left[(n-4)g_1^4g_0^{n-5}+4g_2^2g_1^{n-4}\right],\\
+ S_B&=\mathbb E\!\left[(n-3)g_2g_1^2g_0^{n-4}+2g_2g_1^{n-3}+g_2^{n-3}\right].
+\end{aligned}
+\]
+两行相减时取第二行减第一行，被积函数即本页的 $D$。保留平方项的好处在于，即使 $W$ 非常接近 1，括号内的余项仍可给出足够的正下界。下一节直接估计括号，第 5 节则借助平方项控制可能存在的负余项。
+
+\newpage
+\normalsize\hd{4　$1/20\le a\le7/5$}
+
+令
+\[
+ f=\max\{0.15,1-e^{-1.99a}\},\qquad
+ B=1-e^{-2a}+\frac{0.505 a e^{-3.98a}}{1-e^{-1.99a}}.
+\]
+这里 $nt\le1.01a$ 且 $e^{-2a}\le z\le e^{-1.99a}$，故 $\beta\le B$。本节使用的纯数值不等式由 《dense.py》 用有理数逐段核对。按 $1/1000$ 分为 1,350 个闭区间，各因子分别取单调端点。对 $0\le y\le10$，用 $e^{y/10}$ 的前 14 项及第 14 次项乘 $15/14$ 的余项上界，取负十次幂并向外取整得到 $e^{-y}$ 的界。
+
+\strong{其他割。} 有 $B<0.95$，$B^2/f<0.95$。在 $n=500$ 核验
+\[
+ n B^{n/2-2}<0.01,\qquad
+ \frac{100}{99}n^3 B^{2n-6}/f^n<1/4000.
+\]
+增大 $n$ 时，两项的相邻比值分别不超过 $(501/500)\sqrt{0.95}$ 和 $(501/500)^3\cdot0.95$，均小于 1。由 (1)，$2U<f^n/(4000n)$。
+
+\strong{中心区间。} 取 $X\ge-1$ 且 $Y\le1-7a/12$。此时 $nt(1+\zeta)<1.74$，$r\ge1-1.74/n>0.996$，$r^2u=1-(e^{2a/n}-1)\zeta\ge1-3.5/n>0.992$。故 $d\delta<3.1/n$，$V\ge(1-1.74/n)^n>0.17$。又 $a\zeta\ge a e^{-2a-1}>0.016$。由 (4)，
+\[
+ \frac{D}{g_0^{n-1}}\ge 2Vr^2 t\zeta
+ \left[2u^2-\frac{nt(1+\zeta)}{r^2}\right]>\frac{0.001}{n}.
+\]
+其中方括号乘 $r^2$ 后大于 $2(0.992)^2-1.74>0.22$。
+
+\strong{界外。} 对 $j\in\{0,1,2\}$ 有 $|g_j|\le\max\{(1-Y)_+,(Yp^{-2}-1)_+\}$，下标 $+$ 表示取非负部分。每个乘积的界外绝对积分至多
+\[
+ e^{-n/(2a)}+(7a/12)^k+
+ \left(\frac{27}{256}e^{22a/n}\right)^k
+ \le 3(0.9 f)^{n-3}. \tag{5}
+\]
+第一项控制 $X<-1$ 上的正因子，第二项用于 $Y>1-7a/12$。第三项用了 $(y-1)_+\le(27/256)y^4$ 及 $\mathbb E e^{4kX}=e^{8k^2a/n}$，此处 $k\le n$。最右侧每个底数界都在程序中按区间核对。总误差满足 $9n(0.9 f)^{n-3}<f^n/(10^5 n)$，只需以 $f\ge0.15$ 验证 500 点及相邻比值。
+
+若 $f=1-e^{-1.99a}$，由 $F_n\ge b^{n-1}$ 和 (5)，中心区间的 $g_0^{n-1}$ 积分至少为 $0.99 f^n$。若 $f=0.15$，则 $a<0.1$。取中心区间内的 $-0.22\le X\le-0.20$，有 $g_0>1/4$。高斯密度在此区间至少为 $\sqrt{n/(2\pi a)}e^{-0.441n}$，而 $0.02\sqrt{n/(2\pi a)}>1/4$。故积分至少为 $(e^{-0.441}/4)^n>f^n$。结合界外和其他割的扣减，本段严格为正。
+
+\newpage
+\hd{5　$a\ge7/5$ 且 $c\ge4\log n$}
+
+记 $w=e^{-2a}$，
+\[
+ A_n=\frac{\log(n/(4\log n))}{2-4/n}.
+\]
+因此 $a\le A_n$，$a/n<0.0063$，$nt\le1.01a$，$w\le z\le1.03 w$，$a w<0.086$，$b>0.937$，$\log b\ge-z/b\ge-1.1w$。下面反复用到
+\[
+ A_n(\log n)^2/n\le A_{500}(\log500)^2/500,\qquad A_{500}<1.51.
+\]
+令 $y=\log n$。左侧对 $y$ 的对数导数至多为 $1/(y-\log(4y))+2/y-1$，从 $y=\log500$ 开始始终为负。
+
+\strong{其他割。} 由 $\beta=b+(n-2)tz^2/(2b)$，
+\[
+ \beta\le1-0.95z,\qquad
+ \log(\beta^2/b)\le-z+1.01az^2/b^2\le-z+1.16 A_n z^2.
+\]
+为在全段取上界，保留倒数第二项中的 $a$，直接考虑 $-z+1.16 a(z)z^2$，其中 $a(z)=-\log z/(2-4/n)$。因 $az<0.089$ 和 $a'(z)<0$，它在本段严格递减。取最小的 $z=4\log n/n$ 得
+\[
+ (\beta^2/b)^n\le n^{-4}\exp(1.16\cdot16 A_n(\log n)^2/n)<9 n^{-4}.
+\]
+又 $n\beta^{n/2-2}\le n^{1-0.95\cdot4(1/2-2/n)}<0.01$，$\beta\ge b>0.937$。代入 (1) 得 $2U<14 b^n/n^2$。
+
+\strong{中心区间。} 取 $|X|\le0.65$。有
+\[
+ e^{-0.65} w\le\zeta,\quad Y\le e^{0.673}w,\quad
+ \zeta<0.136,\quad a\zeta<0.193,\quad n\zeta>11.
+\]
+这里下界用了 $nw\ge 4\log n/1.03$。于是 $r>0.999$，$u>0.999$，$d\delta\le1.23 a^2\zeta/n<0.002$。由 $\log W\le\zeta-(n-5)t\zeta$，
+\[
+ W\le e^{-(0.99a-1)\zeta},\qquad
+ 1-W\ge0.90(0.99a-1)\zeta.
+\]
+末式用到 $0\le(0.99a-1)\zeta<0.193$。令 $v=1/a$，由 (4) 丢掉第二项的正贡献，得到
+\[
+ \frac{D}{g_0^{n-1}r^4 a^2\zeta^2}\ge
+ 0.80(0.99-v)^2-\frac{2}{11}(1.23-1.99v)_+>0.060.
+\]
+右端两段都递减，最小值在 $v=5/7$。因此 $D/g_0^{n-1}>0.016 a^2 w^2$。
+
+\strong{界外。} 任一乘积的绝对值至多 $1+(Yp^{-2})^k$。由高斯尾界与矩母函数，界外绝对积分除以 $b^n$ 至多
+\[
+ \frac{2e^{-0.65^2 n/(2a)}+e^{-1.48a(n-3)}}{b^n}
+ \ \le\ 3 e^{-0.116n/a}\ \le\ 3n^{-6}.
+\]
+第一步用了 $1.1aw<0.0946$。第二步由 $A_n(\log n)^2/n$ 的单调性以及 $0.116\cdot500/1.51>6\log500$ 得出。故中心区间的 $g_0^{n-1}$ 积分至少为 $(1-3n^{-6})b^n$。最后
+\[
+ \frac{n^2(R_A-R_B)}{b^n}
+ >0.016(1-3n^{-6})\left(\frac{1.4\cdot4\log n}{1.03}\right)^2-6n^{-3}-14>0.
+\]
+至此覆盖所有规模。证毕。
+
+\newpage
+\hd{6　复算}
+
+进入复核包的 reversals 目录执行。第 2 节用 C++20 编译器的有符号 128 位整数扩展，开启未定义行为检查。第 4 节仅用 Python 标准库。保留所有断言。
+
+\begin{verbatim}
+out=$(mktemp -d)
+g++ -std=c++20 -O3 -fopenmp -Wall -Wextra -fsanitize=undefined \
+    -fno-sanitize-recover cover.cpp -o "$out/cover"
+OMP_NUM_THREADS=4 "$out/cover"
+python -I -B dense.py
+python -I -B audit_dense.py
+\end{verbatim}
+
+前两个程序的预期末行分别为「orders 17..499 passed on 221000 intervals」和「All 1350 rational intervals passed. Largest bound on (1399, 1400) / 1000.」。两个检验分别用于有限规模段和对所有更大规模通用的常数界。另以 《audit\_dense.py》 从关联边存活事件的容斥公式展开，核查式 (2) 在 17、18、31、50 点的所有行，以及式 (3) 乘回分母后的全部 483 个多项式恒等式。逐项一致。
+
+\bltitle{配套材料}
+完整复核包的 reversals 目录保存逐项证书与源代码。本文中引用的《共同端点界》为 RIGHT.md，《空割引理》见 FOUR.md，《孤立点精确积分》见 WINDOW.md。左半区的唯一性见 LEFT.md，原模型的中间区比较见上一层的 MIDDLE.md。十五、十六点的根数表及其重新生成方法见 BLOCKS.md。
+\par
+五百点反例先运行 \texttt{python -I -B four.py}，再运行 \texttt{python -I -B audit\_four.py}。二者共用空割误差界，分别按容斥与逐边递推夹住孤立点贡献。充分大规模的附加根位置见英文短稿第 4 至 6 页。
+\par
+
+\bltitle{五百点反例的核对数值}
+令 $\Delta=R_A(p)-R_B(p^{u/(u+1)})$。整数上、下界已包含非单点空割的误差。下表给出最难辨别的三个符号。注意中间行的负号。
+\begin{center}
+\renewcommand{\arraystretch}{1.42}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+\strong{$p$}&\strong{差值的严格界}&\strong{空割误差上界}&\strong{胜者}\\
+\midrule
+$0.9972$ & $8<10^{18}\Delta<9$ & $5\times10^{-21}$ & \strong{A}\\
+$0.9980$ & $-23<10^{34}\Delta<-22$ & $6\times10^{-53}$ & \textcolor{red}{\textbf{B}}\\
+$0.9985$ & $15<10^{54}\Delta<16$ & $5\times10^{-91}$ & \strong{A}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+在原模型中，上述三处均落在 $np^{2n-4}\ge4\log n$ 内。第 2 页的定理也能直接说明这三处 A 全部胜出。固定总强度改变了第二行的胜者，从而产生两次额外反转。
+
+\strong{复核范围}\quad 本稿为作者侧推导与程序自检。区间证书覆盖式中注明的参数范围，原模型中间区间内第二次反转是否唯一仍待解决。基础模型出自 Pablo Romero，Uniform reliability under dependent failures，arXiv:2612.20479v1，第 4 节。
+\end{document}

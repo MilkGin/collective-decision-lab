@@ -1,0 +1,73 @@
+source	batch	returned	query_or_endpoint
+Parallel	P1	10	Romero uniform reliability dependent failures | uniformly most 2-reliable graph | 2612.20479 Romero conjecture
+Parallel	P2	10	adjacent edge pair failures reliability optimal | dependent failures topological optimization reliable networks | shared risk link groups all-terminal reliability
+Parallel	P3	10	uniformly optimally reliable graphs survey Romero | most reliable graphs n+2 edges subdivision | uniformly reliable graphs complete minus matching
+Parallel	P4	10	adjacent pair failures Romero almost regular | 2-reliable theta graph pair shocks | site:github.com uniformly reliable adjacent shocks | site:arxiv.org 2-reliable dependent Romero
+Parallel	P5	10	all-terminal reliability complete minus matching graph | dense uniformly most reliable graphs deleted | reliability polynomial crossing most reliable graphs
+Parallel	P6	10	adjacent edge failures pair network reliability | uniformly optimal graph reliability dependent shocks | Marshall Olkin shocks reliability graphs edges
+Parallel	P7	10	confiabilidad uniforme fallas dependientes Romero | grafos aristas adyacentes confiabilidad Romero | site:fing.edu.uy Romero reliability dependent failures
+Parallel	P8	10	Kelmans complete minus matching reliability networks | Kelmans optimal graphs removing matching reliability | Kelmans connectivity random graph working edges
+Parallel	P9	10	K4 subdivisions reliable graph n+2 | reliability Wang K3,3 correction subdivision | framework identifying reliable graphs reliability Landgren
+Parallel	P10	10	Marshall Olkin multivariate exponential distribution 1967 | Harary maximum connectivity graph 1962
+Parallel	P11	10	uniformly most omega reliable Romero conjecture | adjacent pair failures graph extremal reliability | site:arxiv.org Marshall Olkin reliability graph conjecture
+Parallel	P12	10	Landgren Steif framework reliable graphs doi | Kelmans graphs randomly deleted edges doi | Steif correction K33 reliability publisher
+Parallel	P13	10	Romero network shock failure 2026 optimization | correlated failures uniformly optimal graphs theorem | edge pairs reliability extremal 2026 adjacent
+Parallel	P14	10	Marshall Olkin multivariate exponential distribution 1967 | Botev static network reliability Marshall copula | network reliability Colbourn 1987 combinatorics
+Parallel	P15	10	site:semanticscholar.org dependent Romero uniform reliability | site:openalex.org uniform reliability dependent failures Romero | site:dblp.org Romero 2612.20479
+Parallel	P16	10	Kelmans graphs randomly deleted edges 1981 | Discrete Applied Mathematics Romero Safe nonexistence corank | Landgren Steif reliability graphs 2025 2026
+Parallel	P17	10	Romero adjacent edge pairs UMRG 2612 | 2-reliable graphs adjacent shocks proof conjecture | almost regular pair reliability graphs counterexample | site:github.com 2612.20479
+Parallel	P18	10	strong graphs uniformly reliable coefficientwise reliability | more reliable graphs not always stronger | algebraic characterization strong graphs Romero safe
+Parallel	P19	10	network reliability exchangeable shocks adjacent edges | signature exchangeable shocks optimal graphs reliability | fixed number failures strong graphs dependent | common shock inactive edges optimal graphs
+Parallel	P20	10	signature exchangeable lifetimes system reliability Samaniego | network signature exchangeable shocks graph reliability | signature Bernstein reliability Marichal Mathonet
+Parallel	P21	10	Why uniform reliability forces almost regularity | zenodo 25363071 | Romero uniformly reliable adjacent failures zenodo
+Parallel	P22	10	25363072 zenodo spam | Zixuan He Romero reliability conjecture | adjacent edge failures almost regularity | Why uniform reliability adjacent edges
+Firecrawl	F1	30	Uniform reliability under dependent failures, uniformly most 2-reliable graphs, Romero pair shocks on adjacent edges
+Firecrawl	F2	30	All-terminal network reliability optimal simple graphs dense missing matching sparse corank subdivisions K4
+Firecrawl	F3	30	Joint adjacent edge failures shared-risk link groups common-cause Marshall-Olkin shocks graph connectivity maximization
+Firecrawl	F4	30	Most reliable graphs, network reliability {"authors":["Romero"],"sort":"date_desc"}
+Firecrawl	F5	30	uniformly most reliable graphs dependent failures adjacent pairs {"from":"2026-12-10","sort":"date_desc"}
+Firecrawl	F6	30	Strong graphs all-terminal reliability coefficientwise optimal connected spanning subgraphs signature exchangeable shocks network reliability
+OpenAlex	oaRef-1	0	https://api.openalex.org/works?filter=cites:W7252445362
+OpenAlex	oaRef-2	1	https://api.openalex.org/works?filter=title.search:uniform%20reliability%20under%20dependent%20failures
+Crossref	oaRef-3	10	https://api.crossref.org/works?query.title=Uniform%20reliability%20under%20dependent%20failures&rows=10
+OpenAlex	oaRef-4	14	https://api.openalex.org/works?filter=title.search:uniformly%20most%20reliable%20graphs&per_page=50&select=title,doi,publication_year
+OpenAlex	oaRef-5	3	https://api.openalex.org/works?filter=title.search:graphs%20with%20randomly%20deleted%20edges&select=title,doi,publication_year
+OpenAlex	oa2-1	1	https://api.openalex.org/works?filter=title.search:a%20new%20framework%20for%20identifying%20most%20reliable%20graphs&per_page=40&select=title,doi,publication_year
+OpenAlex	oa2-2	1	https://api.openalex.org/works?filter=title.search:more%20reliable%20graphs%20are%20not%20always%20stronger&per_page=40&select=title,doi,publication_year
+OpenAlex	oa2-3	10	https://api.openalex.org/works?filter=title.search:most%202%20reliable&per_page=40&select=title,doi,publication_year
+OpenAlex	oa2-4	40	https://api.openalex.org/works?filter=title.search:almost%20regular%20graphs&per_page=40&select=title,doi,publication_year
+OpenAlex	oa2-5	4	https://api.openalex.org/works?filter=title.search:network%20reliability%20under%20dependent%20failures&per_page=40&select=title,doi,publication_year
+OpenAlex	oa2-6	40	https://api.openalex.org/works?filter=title.search:uniform%20reliability&per_page=40&select=title,doi,publication_year
+OpenAlex	oa2-7	3	https://api.openalex.org/works?filter=title.search:adjacent%20edge%20failures&per_page=40&select=title,doi,publication_year
+OpenAlex	oa2-8	2	https://api.openalex.org/works?filter=title.search:reliable%20graphs%20with%20fixed%20redundancy&per_page=40&select=title,doi,publication_year
+OpenAlex	zen5-1	0	https://api.openalex.org/works?filter=cites:W7252707401
+OpenAlex	zen5-2	4	https://api.openalex.org/works?filter=title.search:uniform%20reliability,from_publication_date:2026-12-01&select=id,title,publication_date,doi
+OpenAlex	zen5-3	0	https://api.openalex.org/works?filter=title.search:uniformly%20most%20reliable,from_publication_date:2026-12-01&select=id,title,publication_date,doi
+OpenAlex	lastoa-1	6	https://api.openalex.org/works?filter=from_publication_date:2025-01-01&search=%22adjacent%20edges%22%20AND%20%22uniformly%20most%22&per_page=50&select=id,title,publication_date,doi
+OpenAlex	lastoa-2	1	https://api.openalex.org/works?filter=from_publication_date:2025-01-01&search=%22Romero%22%20AND%20%22pair%20shocks%22&per_page=50&select=id,title,publication_date,doi
+OpenAlex	lastoa-3	1	https://api.openalex.org/works?filter=from_publication_date:2025-01-01&search=%222-reliable%22%20AND%20%22almost%20regular%22&per_page=50&select=id,title,publication_date,doi
+OpenAlex	lastoa-4	2	https://api.openalex.org/works?filter=from_publication_date:2025-01-01&search=%22uniformly%20most%22%20AND%20%22dependent%20failures%22&per_page=50&select=id,title,publication_date,doi
+OpenAlex	lastoa-5	50	https://api.openalex.org/works?filter=from_publication_date:2025-01-01&search=%22incident%20edges%22%20AND%20%22reliability%22%20AND%20%22uniform%22&per_page=50&select=id,title,publication_date,doi
+OpenAlex	lastoa-6	3	https://api.openalex.org/works?filter=from_publication_date:2025-01-01&search=%22reliable%20graphs%22%20AND%20%22dependent%20failures%22&per_page=50&select=id,title,publication_date,doi
+Crossref	lastcr-1	30	https://api.crossref.org/works?query.bibliographic=uniform%20reliability%20adjacent%20edge%20failures&filter=from-pub-date:2025-01-01&rows=30&select=title,DOI,published
+Crossref	lastcr-2	30	https://api.crossref.org/works?query.bibliographic=uniformly%20most%202-reliable%20graphs&filter=from-pub-date:2025-01-01&rows=30&select=title,DOI,published
+Crossref	lastcr-3	30	https://api.crossref.org/works?query.bibliographic=adjacent%20edges%20shocks%20reliable%20graphs&filter=from-pub-date:2025-01-01&rows=30&select=title,DOI,published
+Crossref	lastcr-4	30	https://api.crossref.org/works?query.bibliographic=network%20reliability%20almost%20regular%20Romero&filter=from-pub-date:2025-01-01&rows=30&select=title,DOI,published
+Crossref	lastcr-5	30	https://api.crossref.org/works?query.bibliographic=dependent%20failures%20uniformly%20reliable%20graph&filter=from-pub-date:2025-01-01&rows=30&select=title,DOI,published
+DataCite	datacite1-1	1	https://api.datacite.org/dois?query=titles.title%3A%22adjacent%20edge%20failures%22&page%5Bsize%5D=12
+DataCite	datacite1-2	0	https://api.datacite.org/dois?query=titles.title%3A%22uniformly%20most%202-reliable%22&page%5Bsize%5D=12
+DataCite	datacite1-3	0	https://api.datacite.org/dois?query=titles.title%3A%22adjacent%20pair%20reliability%22&page%5Bsize%5D=12
+DataCite	datacite1-4	1	https://api.datacite.org/dois?query=titles.title%3A%22uniform%20reliability%20under%20dependent%20failures%22&page%5Bsize%5D=12
+DataCite	dc3-1	3	https://api.datacite.org/dois?query=descriptions.description%3A%22Romero%22%20AND%20descriptions.description%3A%22shocks%22%20AND%20publicationYear%3A2026&sort=-created&page%5Bsize%5D=25
+DataCite	dc3-2	16	https://api.datacite.org/dois?query=descriptions.description%3A%22uniform%20reliability%22%20AND%20publicationYear%3A2026&sort=-created&page%5Bsize%5D=25
+DataCite	dc3-3	11	https://api.datacite.org/dois?query=titles.title%3A%22adjacent%20pair%22%20AND%20publicationYear%3A2026&sort=-created&page%5Bsize%5D=25
+DataCite	dc3-4	6	https://api.datacite.org/dois?query=titles.title%3A%22reliable%20graph%22%20AND%20publicationYear%3A2026&sort=-created&page%5Bsize%5D=25
+DataCite	dc3-5	2	https://api.datacite.org/dois?query=descriptions.description%3A%22adjacent%20edges%22%20AND%20descriptions.description%3Areliability%20AND%20publicationYear%3A2026&sort=-created&page%5Bsize%5D=25
+DataCite	dc3-6	4	https://api.datacite.org/dois?query=titles.title%3A%22almost%20regularity%22%20AND%20publicationYear%3A2026&sort=-created&page%5Bsize%5D=25
+DataCite	dc4-1	15	https://api.datacite.org/dois?query=descriptions.description%3A%22adjacent%20edge%22%20AND%20descriptions.description%3Auniform%20AND%20publicationYear%3A2026&sort=-created&page%5Bsize%5D=25
+DataCite	dc4-2	0	https://api.datacite.org/dois?query=descriptions.description%3A%22shock%22%20AND%20descriptions.description%3A%22almost%20regular%22%20AND%20publicationYear%3A2026&sort=-created&page%5Bsize%5D=25
+DataCite	dc4-3	0	https://api.datacite.org/dois?query=descriptions.description%3A%222612.20479%22&sort=-created&page%5Bsize%5D=25
+DataCite	dc4-4	1	https://api.datacite.org/dois?query=descriptions.description%3A%22most%202-reliable%22%20AND%20publicationYear%3A2026&sort=-created&page%5Bsize%5D=25
+DataCite	dc4-5	3	https://api.datacite.org/dois?query=titles.title%3A%22reliable%20graphs%22%20AND%20publicationYear%3A2026&sort=-created&page%5Bsize%5D=25
+DataCite	dc4-6	1	https://api.datacite.org/dois?query=descriptions.description%3A%22incident%20edges%22%20AND%20descriptions.description%3Ashock%20AND%20publicationYear%3A2026&sort=-created&page%5Bsize%5D=25
+DataCite	zen4-3	1	https://api.datacite.org/dois?query=descriptions.description%3A%22almost%20regularity%22%20AND%20descriptions.description%3ARomero

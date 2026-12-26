@@ -1,0 +1,424 @@
+openalex_id,year,title,doi,cites
+W3170157234,2026,Robust Aggregation of Correlated Information,10.1093/restud/rdag117,Arieli18 Dict25
+W3184261541,2026,Information Aggregation With Delegation of Votes,10.1111/iere.70126,Shapley84
+W4414817263,2026,Beyond Majority Voting: LLM Aggregation by Leveraging Higher-Order Information,10.48550/arxiv.2510.01499,Arieli18 Dict25 Alg25
+W4415200203,2026,The Art of Two-Round Voting,10.1145/3774904.3792275,Shapley84
+W4415334538,2026,Multi-agent fact checking,10.1016/j.automatica.2026.113088,Shapley84
+W7117970454,2026,Simulation Model of a Crowdsourcing Platform for Assessing the Effectiveness of Task Distribution Algorithms and Results Aggregation Methods,10.1007/978-3-032-13127-0_35,Guo25
+W7118046142,2026,Optimal Scoring Rule Design under Partial Knowledge,10.1007/978-3-032-08560-3_22,Alg25
+W7126384669,2026,Change Point Monitoring in Wireless Sensor Networks Under Heavy-Tailed Sequence Environments,10.3390/math14030523,Sun22
+W7127331890,2026,Jailbreaking LLMs via Calibration,10.48550/arxiv.2602.00619,Arieli18
+W7128526927,2026,Tighter Information-Theoretic Generalization Bounds via a Novel Class of Change of Measure Inequalities,10.48550/arxiv.2602.07999,Chen19
+W7129268300,2026,Endogenous Epistemic Weighting under Heterogeneous Information,10.48550/arxiv.2602.13499,Shapley84
+W7137925079,2026,Decision Aggregation under Quantal Response,10.48550/arxiv.2603.13807,Arieli18 Guo25 Alg25
+W7140888173,2026,Building Real-time Awareness of Out-of-distribution in Trajectory Prediction for Autonomous Vehicles,10.1145/3803009,Sun22
+W7152393512,2026,Aggregating Information and Preferences under Different Coordination Ability,10.1145/3774904.3792270,Shapley84
+W7156823476,2026,Prior-Agnostic Robust Forecast Aggregation,10.48550/arxiv.2604.24517,Arieli18 Dict25 Guo25 Alg25
+W7163070748,2026,Online Weighted Majority Rule with Provably Optimal Weights for Multi-Agent Robotics,10.1109/arso68304.2026.11536144,Shapley84
+W7165146299,2026,Evaluating LLM-Based Coders in Psychological Assessment: A Validation Framework With Application to the Rorschach Morbid Content Variable,10.1177/10731911261455137,Shapley84
+W7166825448,2026,Robust Aggregation of Calibrated Forecasts,10.48550/arxiv.2606.31020,Arieli18 Guo25 Alg25
+W7167802098,2026,StackingNet: Collective Inference Across Independent AI Foundation Models,10.1002/advs.76488,Shapley84
+W7167931582,2026,Algorithmic Expert Aggregation,10.48550/arxiv.2607.08744,Arieli18 Guo25 Alg25
+W7169771086,2026,Behavioral Utility-Based Distributed Detection in the Presence of Byzantines,10.1109/lsp.2026.3715140,Lin20
+W7171649865,2026,Shared Intelligence and Misaligned Firm Entry,10.2139/ssrn.6799682,Oliveira26
+W7202011366,2026,İdeal olmayan ortamlarda davranısşal fayda tabanlı dağıtık sezim,,Lin20
+W7203638500,2026,A trust-aware privacy-preserving federated learning framework for secure threat intelligence sharing using blockchain,10.1007/s44443-026-00971-5,Guo25
+W7212012195,2026,CURVEDJURY: A Sybil-Resistant Weighted Jury Selection Framework for Blockchain Dispute Resolution,10.1109/dapps69803.2026.00012,Lindner08
+W7213247392,2026,Bayesian Intelligence from the Outside,10.48550/arxiv.2609.14724,Arieli18
+W7214392429,2026,Complementary Information Sources,10.48550/arxiv.2609.29066,Oliveira26
+W7214676053,2026,From Pointwise Queries to Population Probabilities: A Sharp Preservation Threshold,10.5281/zenodo.23020313,Dict25
+W7214772184,2026,Two Heads Are Better Than One: Aggregating Weaker LLMs for Better Forecasts,10.48550/arxiv.2609.33257,Arieli18 Guo25 Alg25
+W7215836214,2026,Robustness in Mechanism Design,10.48550/arxiv.2610.01805,Arieli18 Alg25
+W7221066053,2026,Refinement as a Service: Algorithmic Predictor Refinement,10.48550/arxiv.2610.11415,Arieli18 Guo25 Alg25
+W7221175274,2026,Aligned Information Elicitation for Text,10.7302/dspace/30699,Arieli18 Alg25
+W7221365961,2026,Robust Decision-Focused Price Signal Generation for Rolling-Horizon Energy Storage Arbitrage with Error-Contaminated Multi-Source Price Information,10.2139/ssrn.7592955,Alg25
+W7222191459,2026,Combining Statistical Forecasts and Expert Scenarios Under Imprecise Weights: A Probability-Box Approach to Long-Term Natural Gas Demand,10.3390/en19225491,Arieli18
+W7225249744,2026,Robust Aggregation of Quantile Statistics: from Median to Interval,10.48550/arxiv.2611.04860,Arieli18 Dict25 Alg25 Oliveira26
+W7236533467,2026,Causal Discovery in the Wild: A Voting-Theoretic Ensemble Approach,,Lindner08
+W7241577830,2026,Exact Brier regret for anonymous categorical forecasts with coordinated arbitrary reports,10.5281/zenodo.24691360,Guo25
+W7241978211,2026,"The Wisdom of Biased Crowds: A Bias-Robust Decision Engine for Crowds, Sensors, and AI",10.1109/emctech71152.2026.11808532,Shapley84
+W7242005560,2026,Synaptic Governance: Reliability Weighting Under Dependence and Calibration Shift,10.5281/zenodo.24712005,Shapley84
+W7247624023,2026,Quantum-Inspired Authentication-Aware Hybrid MSR Consensus for Sybil-Resilient Distributed Multi-agent Networks,10.1007/s10922-026-10126-6,Guo25
+W7248761267,2026,When Majority Vote Hurts: LLM-Judge Panels Can Trail a Single Judge under Frozen Evaluation Protocols,10.48550/arxiv.2612.11523,Shapley84
+W7252076445,2026,"Combining forecasts when the base rate is hidden: an exact rule for two experts, a proof of the average-prior conjecture, and what large panels must keep",10.5281/zenodo.25212703,Arieli18 Alg25 Oliveira26
+W7252307785,2026,Robust Advice from Artificial Intelligence,10.48550/arxiv.2612.19770,Oliveira26
+W7252426199,2026,Optimal Aggregation of Arbitrarily Dependent Calibrated Experts,10.5281/zenodo.25245695,Arieli18 Dict25 Alg25 Oliveira26
+W7252488068,2026,When Should Evidence Overturn a Vote? Minimax regret for shared argument weights,10.5281/zenodo.25242880,Arieli18 Guo25
+W7252496298,2026,Can a Fund Deliver a Forecast?,10.48550/arxiv.2612.23261,Oliveira26
+W7253006501,2026,Testing Delegation When Coordination Matters,10.5281/zenodo.25429577,Arieli18 Oliveira26
+W7253689657,2026,The Limits of AI and the Value of Human Judgment in Economic Policy,10.5281/zenodo.25435012,Oliveira26
+W7253964127,2026,Quantile Mixture Models: Theory and Applications,10.48550/arxiv.2612.35512,Oliveira26
+W7253984103,2026,When More Advice Is Worse,10.48550/arxiv.2612.34306,Arieli18 Guo25 Oliveira26
+W4297206001,2025,Private Private Information,10.1086/739833,Oliveira26
+W4406928820,2025,A Random Dictator Is All You Need,10.1257/mic.20230255,Arieli18
+W4406965605,2025,Robust Monopoly Regulation,10.1257/aer.20191950,Arieli18
+W4407113930,2025,"Working the Crowd: Citizen Forecasting, Sophistication and Diversity in Canadian Federal and Provincial Elections",10.1017/s0008423924000465,Shapley84
+W4408353446,2025,Keeping the Best: The K-Best rule for Efficient Quickest Change Detection with Unknown Post-Change Distribution,10.1109/icassp49660.2025.10888573,Sun22
+W4409657012,2025,Mitigating the Participation Bias by Balancing Extreme Ratings,10.1145/3696410.3714556,Arieli18 Alg25 Oliveira26
+W4409670724,2025,Robust Aggregation with Adversarial Experts,10.1145/3696410.3714557,Arieli18 Dict25 Alg25 Oliveira26
+W4409882677,2025,Probabilistic Byzantine Attack on Federated Learning,10.1109/tsp.2025.3564842,Lin20
+W4410165995,2025,Adaptive dynamic graphs for anomaly detection via inter- and intra-diffusion,10.1007/s13042-025-02638-5,Sun22
+W4410643397,2025,Fifty years of decision analysis in operational research: A review,10.1016/j.ejor.2025.05.023,Arieli18
+W4411946109,2025,Algorithmic Robust Forecast Aggregation,10.1145/3736252.3742674,Arieli18
+W4413302856,2025,On the degree of generalizability of Condorcet jury theorem,10.1007/s11238-025-10076-6,Shapley84 Lindner08
+W4414577310,2025,"Investigating the Effectiveness of a Socratic Chain-of-Thoughts Reasoning Method for Task Planning in Robotics, A Case Study",10.48550/arxiv.2503.08174,Alg25
+W4414718675,2025,Robust price discrimination,10.1016/j.geb.2025.09.006,Dict25 Alg25
+W4415200289,2025,Aggregating Information and Preferences with Bounded-Size Deviations,10.48550/arxiv.2505.10388,Shapley84
+W4415770319,2025,Decision‐Making in Energy‐Efficient Ordered Transmission‐Based Networks Under Byzantine Attacks,10.1002/9781394249879.ch9,Chen19
+W4415817261,2025,Balancing Power in Decentralized Governance: Quadratic Voting and Information Aggregation,10.1287/mnsc.2024.08469,Shapley84
+W4415916476,2025,Byzantine Attacks in RIS-Enhanced Cooperative Spectrum Sensing: A Decision Fusion Perspective,10.48550/arxiv.2510.27175,Lin20
+W4417064365,2025,Epsilon-Minimax Solutions of Statistical Decision Problems,10.48550/arxiv.2509.08107,Alg25
+W4417142206,2025,Robust forecast aggregation via additional queries,10.48550/arxiv.2512.05271,Arieli18 Alg25
+W7110075988,2025,"Before and After Epistemic Democracy: A Critique of the Supposed Externality of ""Correct"" Public Policies and the Rehabilitation of a Strictly Voluntarist/Aggregational Approach to Elections",10.26362/20250101,Shapley84
+W7116742207,2025,Information Aggregation with Conformity and Biased Beliefs: Static and Dynamic Committee Design,10.2139/ssrn.5944934,Shapley84
+W7124271509,2025,Who Reviews The Reviewers? A Multi-Level Jury Problem,10.65109/qgft6619,Shapley84
+W7235821479,2025,The Power of Experimental Approaches to Social Choice,,Shapley84
+W4391766455,2024,Peer Expectation in Robust Forecast Aggregation: The Possibility/Impossibility,10.48550/arxiv.2402.06062,Arieli18
+W4392933223,2024,Prior-Independent and Subgame Optimal Online Algorithms,10.4230/lipics.itcs.2026.75,Alg25
+W4396758704,2024,Robust Decision Aggregation with Second-order Information,10.1145/3589334.3645384,Arieli18 Dict25 Alg25 Oliveira26
+W4399152500,2024,Ensuring Ground Truth Accuracy in Healthcare with the EVINCE framework,10.48550/arxiv.2405.15808,Arieli18
+W4400033081,2024,COMBINING COMBINED FORECASTS: A NETWORK APPROACH,10.2139/ssrn.4872413,Arieli18
+W4400224667,2024,Evaluating the forecasting performance of ensemble sub-epidemic frameworks and other time series models for the 2022–2023 mpox epidemic,10.1098/rsos.240248,Arieli18
+W4401693004,2024,Syndrome-Based Fusion Rules in Heterogeneous Distributed Quickest Change Detection,10.1109/isit57864.2024.10619292,Sun22
+W4402263847,2024,Distributed Fact Checking: Learning Unreliability,10.23919/acc60939.2024.10644305,Shapley84
+W4402630612,2024,Efficient Change-Point Detection Over Fully Decentralized Wireless Networks With Low Communication Rate,10.1109/tvt.2024.3465209,Sun22
+W4402640425,2024,Information design for weighted voting,10.1007/s00199-024-01599-0,Lindner08
+W4403216245,2024,Recent Trends in Information Elicitation,10.1145/3699824.3699836,Arieli18 Alg25
+W4403331774,2024,On Network Quickest Change Detection with Uncertain Models: An Experimental Study,10.23919/fusion59988.2024.10706442,Sun22
+W4403936076,2024,Understanding Semantic Drift in Model Driven Digital Twins,10.1145/3652620.3688256,Sun22
+W4404080094,2024,How good is a group decision?,10.1007/s11127-024-01210-z,Shapley84
+W4405464727,2024,The Surprising Benefits of Base Rate Neglect in Robust Aggregation,10.1145/3670865.3673618,Arieli18 Alg25
+W4405487201,2024,Eliciting Informative Text Evaluations with Large Language Models,10.1145/3670865.3673532,Arieli18 Alg25
+W4405529648,2024,Measurement and prediction of individual and group differences in the digital environment,10.31237/osf.io/nc7jx,Shapley84
+W4405838316,2024,A Survey of Change Point Detection in Dynamic Graphs,10.1109/tkde.2024.3523857,Sun22
+W4407949838,2024,Multi-Agent Fact-Checker: Adaptive Estimators,10.1109/cdc56724.2024.10886691,Shapley84
+W4408117184,2024,Making the wisdom of crowds efficient — with confidence,10.31234/osf.io/j9t6p_v1,Shapley84
+W4409156988,2024,Quickest Change Detection with Confusing Change,10.1109/ieeeconf60004.2024.10942912,Sun22
+W4415795202,2024,Frustratingly Easy Test-Time Adaptation of Vision-Language Models,10.52202/079017-4099,Shapley84
+W3132266770,2023,From Proper Scoring Rules to Max-Min Optimal Forecast Aggregation,10.1287/opre.2022.2414,Arieli18
+W4315641606,2023,Gambling Under Unknown Probabilities as Proxy for Real World Decisions Under Uncertainty,10.1080/00029890.2022.2160069,Arieli18
+W4318025279,2023,Context-dependent representation of within- and between-model uncertainty: aggregating probabilistic predictions in infectious disease epidemiology,10.1098/rsif.2022.0659,Arieli18
+W4321748632,2023,Casting votes of antecedents play a key role in successful sequential decision-making,10.1371/journal.pone.0282062,Shapley84
+W4327807909,2023,Quickest Anomaly Detection in Sensor Networks With Unlabeled Samples,10.1109/tsp.2023.3256275,Chen19 Sun22
+W4366208087,2023,Distributed detection of ARMA signals,10.48550/arxiv.2304.07225,Sun22
+W4377866049,2023,The Wisdom of Strategic Voting,10.1145/3580507.3597681,Shapley84
+W4382700125,2023,Sovereign debt assistance and democratic decision‐making,10.1111/jpet.12656,Shapley84
+W4384284218,2023,Dynamic Mobile Sink Path Planning for Unsynchronized Data Collection in Heterogeneous Wireless Sensor Networks,10.1109/jsen.2023.3294232,Sun22
+W4386066290,2023,Distributed Fact Checking,10.1109/isit54713.2023.10206599,Shapley84
+W4386737023,2023,On Ordered Transmission Based Distributed Gaussian Shift-in-Mean Detection Under Byzantine Attacks,10.1109/tsp.2023.3314270,Lin20
+W4386783413,2023,Multi-instance learning with application to the profiling of multi-victim homicides,10.1016/j.eswa.2023.121593,Shapley84
+W4386785919,2023,A collective decision-making model of p2p lending platforms compared to bank lending,10.1108/sef-05-2023-0260,Shapley84
+W4387922742,2023,Real-time signal detection system and reliability analysis of wireless networks under 5G communication architecture,10.2478/amns.2023.2.00855,Lin20
+W4389232749,2023,Distributed Quantized Detection of Sparse Signals Under Byzantine Attacks,10.1109/tsp.2023.3336188,Lin20
+W7133195667,2023,Calibrating “Cheap Signals” in Peer Review without a Prior,10.52202/075280-0906,Arieli18
+W7133227738,2023,Sample Complexity of Forecast Aggregation,10.52202/075280-1564,Arieli18
+W3164566143,2022,Regret-minimizing Bayesian persuasion,10.1016/j.geb.2022.09.001,Arieli18
+W3211664537,2022,Are You Smarter Than a Random Expert? The Robust Aggregation of Substitutable Signals,10.1145/3490486.3538243,Arieli18
+W4225000267,2022,Stacking Machine Learning Model for the Assessment of R&D Product’s Readiness and Method for Its Cost Estimation,10.3390/math10091466,Lindner08
+W4225146201,2022,From prediction markets to interpretable collective intelligence,10.48550/arxiv.2204.13424,Arieli18
+W4225744836,2022,Quickest Change Detection in Anonymous Heterogeneous Sensor Networks,10.1109/tsp.2022.3148535,Chen19
+W4226034448,2022,Regularized Aggregation of One-Off Probability Predictions,10.1287/opre.2021.2224,Arieli18
+W4226316027,2022,Multi-winner Approval Voting Goes Epistemic,10.48550/arxiv.2201.06655,Shapley84
+W4280510380,2022,Optimizing political influence: a jury theorem with dynamic competence and dependence,10.1007/s00355-022-01407-5,Shapley84
+W4281686647,2022,Towards Group Learning: Distributed Weighting of Experts,10.48550/arxiv.2206.02566,Shapley84
+W4282824201,2022,"JAMES BUCHANAN, GORDON TULLOCK, AND THE “RADICALLY IRRESPONSIBLE” ONE PERSON, ONE VOTE DECISIONS",10.1017/s1053837221000304,Shapley84
+W4282970451,2022,On the probability of the Condorcet Jury Theorem or the Miracle of Aggregation,10.1016/j.mathsocsci.2022.06.002,Shapley84
+W4283789693,2022,Truth-Tracking via Approval Voting: Size Matters,10.1609/aaai.v36i5.20403,Shapley84
+W4285205463,2022,Localization of Data Injection Attacks on Distributed M-Estimation,10.1109/tsipn.2022.3188450,Chen19
+W4287267396,2022,Tracking Truth by Weighting Proxies in Liquid Democracy,10.65109/kiec3377,Shapley84
+W4289515478,2022,"One person, one weight: when is weighted voting democratic?",10.1007/s00355-022-01393-8,Shapley84
+W4293173827,2022,Nonparametric and Online Change Detection in Multivariate Datastreams Using QuantTree,10.1109/tkde.2022.3201635,Sun22
+W4296252078,2022,Centralized and Distributed Detection,10.1007/978-981-19-2016-5_3,Chen19
+W4296252230,2022,Applications in AIoT: IoT Security and Secrecy,10.1007/978-981-19-2016-5_9,Chen19 Lin20
+W4298110811,2022,The company they keep: When and why Chinese judges engage in collegiality,10.1111/jels.12328,Shapley84
+W4309582016,2022,Voting Records as Assessors of Premises Behind Collective Decisions,10.1007/s10726-022-09807-9,Shapley84
+W4312056129,2022,Liquid Democracy or Direct Democracy? One Theoretical Result and Two Experiments,10.48550/arxiv.2212.09715,Shapley84
+W4312197045,2022,Liquid Democracy. Two Experiments on Delegation in Voting,10.3386/w30794,Shapley84
+W4312844108,2022,Detection by Block- and Band-Permuted Data,10.1109/tsp.2022.3224646,Chen19
+W4313001981,2022,Optimal Testing Strategies for Infectious Diseases,10.1007/978-3-031-10031-4_8,Shapley84
+W4315629928,2022,Distributed Detection with Multiple Sensors in the Presence of Sybil Attacks,10.1109/globecom48099.2022.10001514,Lin20
+W7151261177,2022,Epistemic Approval Voting : Applications to Crowdsourcing Data Labeling,10.70675/2f253320zfaf9z4dcdz82bezd5b7a0a4a725,Shapley84
+W3022033160,2021,Group decisions based on confidence weighted majority voting,10.1186/s41235-021-00279-0,Shapley84
+W3118275934,2021,"Skill, power and marginal contribution in committees",10.1177/0951629820984849,Shapley84
+W3119235729,2021,A General Jury Theorem on Group Decision Making,10.1007/s40305-020-00330-9,Shapley84
+W3124757333,2021,A maximum likelihood approach to combining forecasts,10.3982/te3876,Arieli18
+W3125348787,2021,Learning Optimal Forecast Aggregation in Partial Evidence Environments,10.1287/moor.2020.1080,Arieli18
+W3139835638,2021,Interdependent individuals,10.26116/center-lis-2104,Shapley84
+W3162718651,2021,Achievable rate-exponent region for parallel distributed detection via binary symmetric channels,10.1109/icsp51882.2021.9408679,Chen19
+W3163116352,2021,Judgment Aggregation by a Boundedly Rational Decision-Maker,10.1007/s10726-021-09740-3,Shapley84
+W3165086995,2021,Voting with random classifiers (VORACE): theoretical and experimental analysis,10.1007/s10458-021-09504-y,Shapley84
+W3172293805,2021,Improving the Wisdom of Crowds with Analysis of Variance of Predictions of Related Outcomes,10.1016/j.ijforecast.2021.03.011,Arieli18
+W3176045337,2021,Inequality of decision-makers’ power and marginal contribution,10.1007/s11238-021-09816-1,Shapley84
+W3182625625,2021,A semi-hard voting combiner scheme to ensemble multi-class probabilistic classifiers,10.1007/s10489-021-02447-7,Shapley84
+W3185982906,2021,Asymptotic Optimality in Byzantine Distributed Quickest Change Detection,10.1109/tit.2021.3100423,Chen19 Lin20
+W3191175803,2021,Unweighted Condorcet Jury Theorem and Miracle of Aggregation do not hold almost surely,,Shapley84
+W3196293408,2021,Quickest Dynamic Anomaly Detection in Anonymous Heterogeneous Sensor Networks,10.1109/isit45174.2021.9517771,Chen19
+W3196377873,2021,A Computationally Efficient Algorithm for Quickest Change Detection in Anonymous Heterogeneous Sensor Networks,10.1109/isit45174.2021.9517884,Chen19
+W3200501838,2021,When voters like to be right: An analysis of the Condorcet Jury Theorem with mixed motives,10.1016/j.jet.2021.105354,Shapley84
+W3201909427,2021,Cost-Effective Modeling for Incorporating Flexibility by Securing Wireless Mobile Sensors Network,10.1007/s11277-021-09155-y,Lin20
+W3208969370,2021,Unveiling the Truth in Liquid Democracy with Misinformed Voters,10.1007/978-3-030-87756-9_9,Shapley84
+W4252752956,2021,An Incentivization Mechanism with Validator Voting Profile in Proof-of-Stake-Based Blockchain,10.1587/transcom.2021cep0004,Shapley84
+W2921773465,2020,Distributed Detection With Empirically Observed Statistics,10.1109/tit.2020.2973093,Chen19
+W2970220994,2020,A Cardinal Comparison of Experts,10.1007/978-3-030-64946-3_29,Arieli18
+W3008234129,2020,Weighted voting on the blockchain: Improving consensus in proof of stake protocols,10.1002/nem.2093,Shapley84
+W3015281215,2020,Quickest Change Detection In Anonymous Heterogeneous Sensor Networks,10.1109/icassp40776.2020.9054079,Chen19
+W3020515730,2020,The importance of expertise in group decisions,10.1007/s00355-020-01253-3,Lindner08
+W3046680974,2020,Aggregating Judgments to Inform Precautionary Decision-Making,10.1007/978-3-030-48066-0_8,Shapley84
+W3094196019,2020,A general model of binary opinions updating,10.1016/j.mathsocsci.2020.10.004,Shapley84
+W4285751309,2020,2020 Index IEEE Transactions on Signal Processing Vol. 68,10.1109/tsp.2021.3055469,Lin20
+W2591477499,2019,The swing voter's curse in social networks,10.1016/j.geb.2019.08.009,Shapley84
+W2803815016,2019,Gradient Descent for Sparse Rank-One Matrix Completion for Crowd-Sourced Aggregation of Sparsely Interacting Workers,10.48550/arxiv.1904.11608,Shapley84
+W2903369841,2019,Variable Competence and Collective Performance: Unanimity Versus Simple Majority Rule,10.1007/s10726-019-09644-3,Shapley84
+W2921055705,2019,Weighted Voting on the Blockchain: Improving Consensus in Proof of Stake Protocols,10.1109/bloc.2019.8751290,Shapley84
+W2938778679,2019,Development and Pilot Testing of an Assessment Tool for Performance of Invasive Mediastinal Staging,10.1016/j.athoracsur.2019.03.050,Shapley84
+W2975163097,2019,On the Price of Source Anonymity in Heterogeneous Parametric Point Estimation,10.1109/isit.2019.8849660,Chen19
+W2975889126,2019,A Tight Converse to the Asymptotic Performance of Byzantine Distributed Sequential Change Detection,10.1109/isit.2019.8849305,Chen19
+W2980436696,2019,Qualified Majorities and Expert Choice,10.1007/978-3-030-30955-8_9,Shapley84
+W2988270787,2019,Development and Pilot Testing of an Assessment Tool for Performance of Anatomic Lung Resection,10.1016/j.athoracsur.2019.09.052,Shapley84
+W2998123973,2019,Identifiable information structures,10.1016/j.geb.2019.12.006,Arieli18
+W3006244264,2019,Distributed Detection with Empirically Observed Statistics,10.1109/itw44776.2019.8989062,Chen19
+W4233577497,2019,Jury Theorems,10.4324/9781315717937-38,Shapley84
+W2770331115,2018,Social networks and citizen election forecasting: The more friends the better,10.1016/j.ijforecast.2017.11.006,Shapley84
+W2775298824,2018,The effect of democratic decision-making on investment in reputation,10.1007/s11127-018-0595-4,Shapley84
+W2800346634,2018,Government loan guarantees and the credit decision‐making structure,10.1111/caje.12332,Shapley84
+W2887530806,2018,On the Fundamental Limits of Heterogeneous Distributed Detection: Price of Anonymity,10.1109/isit.2018.8437305,Chen19
+W2899323452,2018,"Skill, value and remuneration in committees",10.1016/j.econlet.2018.10.037,Shapley84
+W2901153708,2018,Label-Aware Distributed Ensemble Learning: A Simplified Distributed Classifier Training Model for Big Data,10.1016/j.bdr.2018.11.001,Shapley84
+W2921315464,2018,Multi-criteria optimisation for complex learning prediction systems.,,Shapley84
+W2963837235,2018,Quantum ensembles of quantum classifiers,10.1038/s41598-018-20403-3,Shapley84
+W2998693186,2018,Unsupervised Evaluation and Weighted Aggregation of Ranked Predictions,10.48550/arxiv.1802.04684,Shapley84
+W4235787133,2018,Limits to the Wisdom of the Crowd in Idea Selection,10.1108/s0742-332220180000040010,Shapley84
+W2185879019,2017,Ideology as Opinion: A Spatial Model of Common-Value Elections,10.1257/mic.20160040,Shapley84
+W2280285321,2017,Epistemic democracy with correlated voters,10.1016/j.jmateco.2017.06.001,Shapley84
+W2593110101,2017,Are two better than one? A note,10.1007/s11127-017-0439-7,Shapley84
+W2606555843,2017,Comparison of fusion methods from the abstract level and the rank level in a dispersed decision-making system,10.1080/03081079.2017.1314276,Shapley84
+W2608234461,2017,Achieving Consumable Big Data Analytics by Distributing Data Mining Algorithms,10.83197/11174,Shapley84
+W2734676924,2017,An Information-Theoretic Predictive Model for the Accuracy of AI Agents Adapted from Psychometrics,10.1007/978-3-319-63703-7_21,Shapley84
+W2738613227,2017,Collective Decision-Making and Jury Theorems,10.1093/oxfordhb/9780199684267.013.035,Shapley84 Lindner08
+W2752648314,2017,Opinion Aggregation and Individual Expertise,10.1093/oso/9780190680534.003.0009,Shapley84
+W2754910030,2017,Plural Voting for the Twenty-First Century,10.1093/pq/pqx046,Shapley84
+W2758596791,2017,"The price of ‘one person, one vote’",10.1007/s00355-017-1087-z,Shapley84
+W2779759661,2017,Probing the Critical Role of Sn Content in SnSb@C Nanofiber Anode on Li Storage Mechanism and Battery Performance,10.1021/acsomega.7b01479,Shapley84
+W2780652887,2017,When is the Crowd Wise?,10.2139/ssrn.3083608,Arieli18
+W7237379215,2017,A Minimax Optimal Algorithm for Crowdsourcing,,Shapley84
+W2061777743,2016,Compressed Hypothesis Testing: To Mix or Not to Mix?,10.48550/arxiv.1609.07528,Sun22
+W2238968713,2016,Linking as voting: how the Condorcet jury theorem in political science is relevant to webometrics,10.1007/s11192-016-1837-1,Shapley84
+W2284172031,2016,A Streaming Algorithm for Crowdsourced Data Classification,10.48550/arxiv.1602.07107,Shapley84
+W2494042634,2016,Rationalizations of Voting Rules,10.1017/cbo9781107446984.009,Shapley84
+W2528223974,2016,Nonnegative coding based ensemble tracking,10.1016/j.jvcir.2016.09.014,Shapley84
+W2549371393,2016,Quantitative Extensions of the Condorcet Jury Theorem with Strategic Agents,10.1609/aaai.v30i1.10043,Shapley84
+W2767712121,2016,18. La normativité en épistémologie contemporaine,10.1515/9782760636613-019,Shapley84
+W2952140632,2016,A Minimax Optimal Algorithm for Crowdsourcing,10.48550/arxiv.1606.00226,Shapley84
+W2071401300,2015,The wisdom of crowds: Applying Condorcet’s jury theorem to forecasting US presidential elections,10.1016/j.ijforecast.2014.12.002,Shapley84
+W2134950834,2015,Rule Based Ensembles Using Pair Wise Neural Network Classifiers,10.5815/ijisa.2015.04.05,Shapley84
+W2396808056,2015,Using Clustering for Generating Diversity in Classifier Ensemble,,Shapley84
+W2560286098,2015,Proposing a Features Extraction based on Classifier Selection to Face Recognition and Image Processing,,Shapley84
+W3123564338,2015,Limits to the Wisdom of the Crowd in Idea Selection,10.5465/ambpp.2015.15594abstract,Shapley84
+W3143800477,2015,A New Method for Constructing Classifier Ensembles,,Shapley84
+W3163722949,2015,New Combined Clustering Method for Artificial Datasets,,Shapley84
+W579230651,2015,"Elements of Game Theory - Part I: Foundations, acts and mechanisms",10.48550/arxiv.1506.05148,Shapley84
+W653058984,2015,Games people play: An overview of strategic decision-making theory in conflict situations,,Shapley84
+W852903094,2015,"Games People Play Conflicts, mechanisms and collective decision-making in expert committees",,Shapley84
+W12792722,2014,Estudios para clasificación con datos con ruido,,Shapley84
+W2055572829,2014,When is voting optimal?,10.1007/s40505-014-0065-1,Shapley84
+W2145291058,2014,Decision accuracy in complex environments is often maximized by small group sizes,10.1098/rspb.2013.3305,Shapley84
+W22120349,2014,Dealing with Noisy Data,10.1007/978-3-319-10247-4_5,Shapley84
+W2215971125,2014,N Angry Men,,Shapley84
+W2276374392,2014,"Κοινωνική επιλογή, κανόνες ψηφοφορίας και εκτιμητές μέγιστης πιθανοφάνειας",10.26240/heal.ntua.5859,Shapley84
+W2789876711,2014,Discursive Dilemma and the Justification for Judicial Review,10.7218/nenpouseijigaku.65.2_211,Shapley84
+W2799477958,2014,One-class Classification: An Approach to Handle Class Imbalance in Multimodal Biometric Authentication,,Shapley84
+W115239505,2013,Investigation of Expert Addition Criteria for Dynamically Changing Online Ensemble Classifiers with Multiple Adaptive Mechanisms,10.1007/978-3-642-41142-7_65,Shapley84
+W1271755410,2013,Democracy and the Common Good: A Study of the Weighted Majority Rule,,Shapley84
+W142845323,2013,Consensus Segmentation for Positron Emission Tomography: Development and Applications in Radiation Therapy,,Shapley84
+W1490315627,2013,EPISTEMIC DEMOCRACY WITH DEFENSIBLE PREMISES,10.1017/s0266267113000096,Shapley84
+W1526903831,2013,A game-theoretic framework for classifier ensembles using weighted majority voting with local accuracy estimates,10.48550/arxiv.1302.0540,Shapley84
+W1540733998,2013,Social choice theory,,Shapley84
+W1985034447,2013,The maximum likelihood approach to voting on social networks,10.1109/allerton.2013.6736702,Shapley84
+W2022194837,2013,Combining classifiers using nearest decision prototypes,10.1016/j.asoc.2013.07.028,Shapley84
+W2029973667,2013,On the significance of the prior of a correct decision in committees,10.1007/s11238-013-9362-7,Shapley84
+W2035149165,2013,Tackling the problem of classification with noisy data using Multiple Classifier Systems: Analysis of the performance and robustness,10.1016/j.ins.2013.06.002,Shapley84
+W2038705219,2013,A survey of multiple classifier systems as hybrid systems,10.1016/j.inffus.2013.04.006,Shapley84
+W2136130561,2013,Political Economy of Committee Voting and its Application,,Shapley84
+W335167183,2013,On different ways to classify Internet traffic : a short review of selected publications,,Shapley84
+W4230054495,2013,Acta Applicandae Mathematicae,10.1007/10440.1572-9036,Shapley84
+W1506884838,2012,The Heart Has Its Reasons: Social Rationality in Mate Choice,10.1093/acprof:oso/9780195388435.003.0016,Shapley84
+W1820524879,2012,The Evolutionary Rationality of Social Learning,10.1093/acprof:oso/9780195388435.003.0014,Shapley84
+W1904256407,2012,Simple Heuristics in a Social World,10.1093/acprof:oso/9780195388435.001.0001,Shapley84
+W1919422287,2012,The “Less-Is-More” Effect in Group Decision Making,10.1093/acprof:oso/9780195388435.003.0010,Shapley84
+W1936704540,2012,Trust-Your-Doctor: A Simple Heuristic in Need of a Proper Social Environment,10.1093/acprof:oso/9780195388435.003.0003,Shapley84
+W2026639072,2012,Surviving in Cyberspace: A Game Theoretic Approach,10.4304/jcm.7.6.436-450,Shapley84
+W2028866467,2012,Random and Systematic Error in Voting in Presidential Elections,10.1177/1065912912459565,Lindner08
+W2074698788,2012,EPISTEMOLOGY IN GROUP AGENCY: SIX OBJECTIONS IN SEARCH OF THE TRUTH,10.1017/epi.2012.15,Shapley84
+W2099380563,2012,The Lives of Others: Social Rationality in Animals,10.1093/acprof:oso/9780195388435.003.0015,Shapley84
+W2113599721,2012,A weighted voting framework for classifiers ensembles,10.1007/s10115-012-0586-6,Shapley84
+W2151382108,2012,Aggregating Information by Voting: The Wisdom of the Experts versus the Wisdom of the Masses,10.1093/restud/rds026,Shapley84
+W2315048528,2012,Probabilistic comparison of weighted majority rules,10.4064/am39-2-4,Shapley84
+W2475458749,2012,The Advice of Others: When and How We Benefit From It,10.1093/acprof:oso/9780195388435.003.0013,Shapley84
+W2476128179,2012,Fast Acceptance by Common Experience: Augmenting Schelling's Neighborhood Segregation Model With FACE-Recognition,10.1093/acprof:oso/9780195388435.003.0008,Shapley84
+W2478488306,2012,Simple Heuristics and Information Sharing in Groups,10.1093/acprof:oso/9780195388435.003.0011,Shapley84
+W2489412613,2012,Cooperate with Equals: A Simple Heuristic for Social Exchange,10.1093/acprof:oso/9780195388435.003.0005,Shapley84
+W4205181783,2012,Why Simple Heuristics Make Life Both Easier and Harder: A Social–Psychological Perspective,10.1093/acprof:oso/9780195388435.003.0018,Shapley84
+W635694062,2012,Ingenious genes: how gene regulation networks evolve to control development,10.5860/choice.49-6273,Shapley84
+W754816271,2012,Social Learning: A Route to Good Cue Orders,10.1093/acprof:oso/9780195388435.003.0012,Shapley84
+W762358148,2012,When Will We Meet Again? Regularities of Social Connectivity and Their Reflections in Memory and Decision Making,10.1093/acprof:oso/9780195388435.003.0007,Shapley84
+W782257327,2012,Can Simple Heuristics Explain Moral Inconsistencies?,10.1093/acprof:oso/9780195388435.003.0017,Shapley84
+W786416655,2012,Simple Heuristics in a Social Game,10.1093/acprof:oso/9780195388435.003.0002,Shapley84
+W804109593,2012,Probabilistic Persuasion: A Brunswikian Theory of Argumentation,10.1093/acprof:oso/9780195388435.003.0004,Shapley84
+W804229318,2012,The Mind as an Intuitive Pollster: Frugal Search in Social Spaces,10.1093/acprof:oso/9780195388435.003.0009,Shapley84
+W815352875,2012,Simple Heuristics: The Foundations of Adaptive Social Behavior,10.1093/acprof:oso/9780195388435.003.0001,Shapley84
+W825008299,2012,Combination of classifiers to increase accuracy of EEG classification,,Shapley84
+W835822141,2012,The Is and Ought of Sharing: The Equality Heuristic Across the Lifespan,10.1093/acprof:oso/9780195388435.003.0006,Shapley84
+W1536298369,2011,A Generalized Jury Theorem,10.2139/ssrn.1939823,Shapley84
+W193057295,2011,"Settings of Consensual Processes: Candidates, Verdicts, Policies",10.1007/978-3-642-20533-0_10,Shapley84
+W1988560072,2011,Who moderates the moderators? crowdsourcing abuse detection in user-generated content,10.1145/1993574.1993599,Shapley84
+W2100840815,2011,Extending the Condorcet Jury Theorem to a general dependent jury,10.1007/s00355-011-0546-1,Shapley84
+W2109689252,2011,Extended decision template presentation for combining classifiers,10.1016/j.eswa.2011.01.036,Shapley84
+W2326292056,2011,Probabilistic Predictions of Ensemble of Classifiers Combined with Dynamically Weighted Majority Vote,10.2316/p.2011.717-030,Shapley84
+W3121443968,2011,Symmetric and asymmetric committees,10.1016/j.jmateco.2011.06.001,Shapley84
+W3121841985,2011,Beyond Condorcet: optimal aggregation rules using voting records,10.1007/s11238-010-9240-5,Shapley84
+W1525979613,2010,Method of classifier selection using the genetic approach,10.1111/j.1468-0394.2010.00513.x,Shapley84
+W1876218925,2010,Distributed biconnectivity testing in Wireless multi-hop networks,10.18452/16146,Shapley84
+W2069712162,2010,A revised AdaBoost algorithm: FM-AdaBoost,10.1109/iccasm.2010.5623209,Shapley84
+W2105073720,2010,Information theoretic combination of pattern classifiers,10.1016/j.patcog.2010.04.013,Shapley84
+W2236677655,2010,Benefitting from Organization: How Committee Decisions can be Organized to Increase Profits,10.2139/ssrn.1537835,Shapley84
+W3201555827,2010,Strategic incentives in elections with heterogeneousinformation,,Shapley84
+W1989363204,2009,Algorithmic Calculation of the Optimality Probability of Decision Rules,10.1007/s10440-009-9489-2,Shapley84
+W2015845628,2009,Using Clustering for Generating Diversity in Classifier Ensemble,10.4156/jdcta.vol3.issue1.parvin,Shapley84
+W2082447241,2009,Distilling the wisdom of crowds: weighted aggregation of decisions on multiple issues,10.1007/s10458-009-9120-y,Shapley84
+W2098224714,2009,Collective Preference and Choice,10.1017/cbo9780511803871,Shapley84
+W2119356484,2009,The weight of competence under a realistic loss function,10.1093/jigpal/jzp061,Shapley84
+W2465526385,2009,Essays in Law and Economics,,Shapley84
+W3123981979,2009,Voting as a Lottery,,Shapley84
+W3140274018,2009,A New Method for Improving the Performance of K Nearest Neighbor using Clustering Technique,10.4156/jcit.vol4.issue2.alizadeh,Shapley84
+W3146017397,2009,A New Method for Constructing Classifier Ensembles,10.4156/jdcta.vol3.issue2.parvin,Shapley84
+W1481085137,2008,Multiagent-Based Fault Tolerance Management for Robustness,10.1007/978-1-84800-261-6_2,Shapley84
+W1490165307,2008,Condorcet Jury Theorem: The Dependent Case,10.2139/ssrn.1113106,Shapley84
+W1964277513,2008,Countering Kauffman with Connectionism: Two Views of Gene Regulation and the Fundamental Nature of Ontogeny,10.1093/bjps/axn005,Shapley84
+W2103819218,2008,CCHR: Combination of Classifiers Using Heuristic Retraining,10.1109/ncm.2008.228,Shapley84
+W2154615166,2008,Neural Network Ensembles Using Clustering Ensemble and Genetic Algorithm,10.1109/iccit.2008.329,Shapley84
+W2158845667,2008,Fuzzy reasoning method based on voting techniques for building fuzzy systems,10.1109/fuzzy.2008.4630635,Shapley84
+W1569944980,2007,The Human Version of Moore-Shannon's Theorem: The Design of Reliable Economic Systems,10.2139/ssrn.996311,Shapley84
+W1572104567,2007,Information theoretic combination of classifiers with application to face detection,10.5075/epfl-thesis-3951,Shapley84
+W1819627533,2007,Information Theoretic Combination of Classifiers with Application to AdaBoost,10.1007/978-3-540-72523-7_18,Shapley84
+W2115574581,2007,When the powerful drag their feet,,Shapley84
+W3121404337,2007,First and second best voting rules in committees,10.1007/s00355-007-0215-6,Shapley84
+W3123588355,2007,"Informational limits to democratic public policy: The jury theorem, yardstick competition, and ignorance",10.1007/s11127-007-9155-z,Shapley84
+W4387533596,2007,Acoustic event detection and classification,10.5821/dissertation-2117-94191,Shapley84
+W1643226967,2006,Assessing and Improving Team Decision Making,10.21236/ada443822,Shapley84
+W1750746579,2006,A Game-Theoretic Approach to Weighted Majority Voting for Combining SVM Classifiers,10.1007/11840817_30,Shapley84
+W1827512866,2006,Preference Aggregation Versus Truth-Tracking: Asymptotic Properties of a Related Story,10.2139/ssrn.884389,Shapley84
+W2030788911,2006,Robustness of optimal decision rules where one of the team members is exceptionally qualified,10.1007/s00355-005-0053-3,Shapley84
+W2045341929,2006,Information is important to Condorcet jurors,10.1007/s11127-006-2745-3,Shapley84
+W2118788916,2006,Comparative multiresolution wavelet analysis of ERP spectral bands using an ensemble of classifiers approach for early diagnosis of Alzheimer's disease,10.1016/j.compbiomed.2006.08.012,Shapley84
+W2133475095,2006,Information Theoretic Combination of Classifiers With Application to Multiple SVMs,,Shapley84
+W2167917621,2006,Ensemble based systems in decision making,10.1109/mcas.2006.1688199,Shapley84
+W2170935332,2006,General Representation of Epistemically Optimal Procedures,10.1007/s00355-006-0094-2,Shapley84
+W2398765186,2006,Pengepolitiske komiteer : en empirisk undersøkelse av resonneringsdilemmaet,,Shapley84
+W2593056582,2006,Boosted ensemble algorithm strategically trained for the incremental learning of unbalanced data,,Shapley84
+W3125963852,2005,Preference aggregation versus truth-tracking: asymptotic properties of a related story,,Shapley84
+W1480868729,2004,Group Decision and Deliberation: A Distributed Detection Process,10.1002/9780470752937.ch23,Shapley84
+W2002201085,2004,Group Knowledge Versus Group Rationality: Two Approaches to Social Epistemology,10.3366/epi.2004.1.1.11,Shapley84
+W2044566603,2004,Weighting information from outside sources: a biased process,10.1002/bdm.464,Shapley84
+W2059561827,2004,Maximum likelihood approach to vote aggregation with variable probabilities,10.1007/s00355-003-0242-x,Shapley84
+W1515873066,2003,A Foundational Analysis of Software Robustness Using Redundant Agent Collaboration,10.1007/3-540-36559-1_26,Shapley84
+W1524206023,2003,Software Agents: The Future of Web Services,10.1007/3-540-36559-1_1,Shapley84
+W1546300982,2003,Building Automated Negotiators,10.1007/3-540-36559-1_2,Shapley84
+W1986514895,2003,The network of weighted majority rules and its geometric realizations,10.1016/s0899-8256(02)00536-5,Shapley84
+W2100375222,2003,Investment in Human Capital in Team Members Who Are Involved in Collective Decision Making,10.1111/1467-9779.t01-1-00146,Shapley84
+W2109726006,2003,"""Fuzzy"" versus ""nonfuzzy"" in combining classifiers designed by boosting",10.1109/tfuzz.2003.819842,Shapley84
+W2476935972,2003,Democracy as a Condorcet Truth‐Tracker,10.1093/0199256179.003.0005,Shapley84
+W2477385596,2003,Representing Excluded Interests,10.1093/0199256179.003.0010,Shapley84
+W2481985658,2003,The Authority of Preferences,10.1093/0199256179.003.0003,Shapley84
+W2496220087,2003,Democracy as a Bayesian Persuader,10.1093/0199256179.003.0006,Shapley84
+W2496276063,2003,The Autonomy of Preferences,10.1093/0199256179.003.0002,Shapley84
+W2497493116,2003,Representing Mute Interests,10.1093/0199256179.003.0011,Shapley84
+W2497760657,2003,Rationalizing Persisting Opposition,10.1093/0199256179.003.0007,Shapley84
+W37413476,2003,Informational Limits to Democratic Public Policy,,Shapley84
+W4210577503,2003,Reflective Democracy,10.1093/0199256179.001.0001,Shapley84
+W4212953438,2003,Conclusion,10.1093/0199256179.003.0012,Shapley84
+W4232158949,2003,Negotiating Beliefs,10.1093/0199256179.003.0004,Shapley84
+W4232627025,2003,Democratic Deliberation Within,10.1093/0199256179.003.0009,Shapley84
+W4240075083,2003,Introduction,10.1093/0199256179.003.0001,Shapley84
+W4247946865,2003,Input Democracy,10.1093/0199256179.003.0008,Shapley84
+W1528193270,2002,Which Voting Rules Elicit Informative Voting,,Shapley84
+W204709766,2002,Voting and information aggregation. Theories and experiments in the tradition of condorcet,,Shapley84
+W2148147904,2002,Optimal collective dichotomous choice under quota constraints,10.1007/s001990100176,Shapley84
+W2149406808,2002,Committee Decisions with Partisans and Side-Transfers,10.1023/a:1019678407874,Shapley84
+W2172035239,2002,Optimal Organizational Design in a Dichotomous- Choice Project Selection Model,,Shapley84
+W1556937525,2001,Optimality of the Expert Rule Under Partial Information,10.1023/a:1013097330252,Shapley84
+W1561438514,2001,"On Small Coalitions, Hierarchic Decision Making and Collective Competence",10.1007/978-1-4757-6221-1_12,Shapley84
+W2026043261,2001,Epistemic Democracy: Generalizing the Condorcet Jury Theorem,10.1111/1467-9760.00128,Shapley84
+W2032458388,2001,Optimal collective dichotomous choice under partial order constraints,10.1016/s0165-4896(00)00069-x,Shapley84
+W2057206409,2001,Signal-detection analysis of group decision making.,10.1037/0033-295x.108.1.183,Shapley84
+W2528914573,2001,Collective Decisional Skill and Decisive Voting Games - Some Results,10.1023/a:1011831413677,Shapley84
+W131320508,2000,The Condorcet's Jury Theorem in a Bioethical Context: The Dynamics of Group Decision Making,10.1023/a:1008712331820,Shapley84
+W1532177922,2000,Epistemic democracy: assaying the options,,Shapley84
+W1992646143,2000,A nonasymptotic Condorcet jury theorem,10.1007/s003550050014,Shapley84
+W2140658287,2000,The Strategic Constitution,10.1515/9780691214504,Shapley84
+W2081443600,1999,Knowledge in a Social World,10.1093/0198238207.001.0001,Shapley84
+W2107489400,1999,Minority Voting Rights Can Maximize Majority Welfare,10.2307/2585762,Shapley84
+W2480041625,1999,Epistemology and Postmodern Resistance,10.1093/0198238207.003.0001,Shapley84
+W2489216542,1999,Speech Regulation and the Marketplace of Ideas,10.1093/0198238207.003.0007,Shapley84
+W2503910051,1999,The Technology and Economics of Communication,10.1093/0198238207.003.0006,Shapley84
+W39418648,1999,The Changing of the Role Accorded to the Lay Public in Science,10.1007/978-94-015-9293-2_19,Shapley84
+W4205116230,1999,Argumentation,10.1093/0198238207.003.0005,Shapley84
+W4234218016,1999,The Framework,10.1093/0198238207.003.0003,Shapley84
+W4240113874,1999,Truth,10.1093/0198238207.003.0002,Shapley84
+W4248960332,1999,Science,10.1093/0198238207.003.0008,Shapley84
+W4251012280,1999,Law,10.1093/0198238207.003.0009,Shapley84
+W4251646801,1999,Education,10.1093/0198238207.003.0011,Shapley84
+W4255623079,1999,Testimony,10.1093/0198238207.003.0004,Shapley84
+W4255940578,1999,Democracy,10.1093/0198238207.003.0010,Shapley84
+W1980064494,1998,The Network of Weighted Majority Rules and Weighted Majority Games,10.1006/game.1997.0587,Shapley84
+W1989568663,1998,Collective decision making in hierarchies,10.1016/s0165-4896(97)00047-4,Shapley84
+W2123114239,1998,A brief note on a further refinement of the Condorcet Jury Theorem for heterogeneous groups,10.1016/s0165-4896(97)00028-0,Shapley84
+W2127707737,1998,The Optimality of the Expert and Majority Rules Under Exponentially Distributed Competence,10.1023/a:1005094032398,Shapley84
+W2131796988,1998,Group Performance Depends on the Majority Rule,10.1111/1467-9280.00085,Shapley84
+W1585023281,1997,Order relations among efficient decision rules,10.1023/a:1004913518465,Shapley84
+W1967582702,1997,Stay away from fair coins: A Condorcet jury theorem,10.1007/s003550050088,Shapley84
+W1986820035,1997,On two properties of the marginal contribution of individual decisional skills,10.1016/s0165-4896(96)00834-7,Shapley84
+W1989371699,1997,"Indirect voting systems: Banzhaf numbers, majority functions and collective competence",10.1016/s0176-2680(97)00014-1,Shapley84
+W1991049646,1997,The Optimal Decision Rule for Fixed-Size Committees in Dichotomous Choice Situations: The General Result,10.2307/2527413,Shapley84
+W2002197880,1996,"Information, individual errors, and collective performance: Empirical evidence on the Condorcet Jury Theorem",10.1007/pl00020686,Shapley84
+W2058454401,1996,Condorcet's Jury Theorem and the reliability of majority voting,10.1007/pl00020687,Shapley84
+W2083906500,1996,A note on restricted majority rules: invariance to rule selection and outcome distinctiveness,10.1007/bf00179231,Shapley84
+W2092711012,1996,Justification of the simple majority and chairman rules,10.1007/bf00182858,Shapley84
+W1969536272,1995,Two remarks on the effect of increased equalitarianism in decisional skills on the number of individuals that maximizes group judgmental competence,10.1007/bf01048201,Shapley84
+W1997250143,1995,Structural reconfiguration and informal coordination in administrative organizations,10.1007/bf01307830,Shapley84
+W2055086714,1995,Computational and mathematical organization theory: Perspective and directions,10.1007/bf01307827,Shapley84
+W2059145583,1995,Incentive schemes for investment in human capital by members of a team of decision makers,10.1016/0927-5371(95)80006-j,Shapley84
+W2069796981,1995,The effect of expansions and substitutions on group decision-making,10.1016/0165-4896(95)00790-3,Shapley84
+W2136888943,1995,Optimal Voting Rules,10.1257/jep.9.1.51,Shapley84
+W1967883516,1994,Variability of decisional ability and the essential order of decision rules,10.1016/0167-2681(94)90006-x,Shapley84
+W2069939192,1994,"Opinion leaders, independence, and Condorcet's Jury Theorem",10.1007/bf01079210,Shapley84
+W2501417290,1994,Optimal Group Decisions,,Shapley84
+W1530043664,1993,Some Peculiarities of Group Decision Making in Teams,,Shapley84
+W1769098366,1993,Condorcet's jury theorem in light of de Finetti's theorem: Majority-rule voting with correlated votes,10.1007/bf00187434,Shapley84
+W2030033709,1993,Tasks and Organizations: A Signal Detection Model of Organizational Decision Making,10.1002/j.1099-1174.1993.tb00048.x,Shapley84
+W2039968244,1993,"Condorcet's jury theorem, dependency among jurors",10.1007/bf00187435,Shapley84
+W2050583263,1993,Inferiority of restricted majority decision rules,10.1007/bf01047868,Shapley84
+W2064531066,1993,Condorcet's jury theorem revisited,10.1016/0176-2680(93)90010-r,Shapley84
+W2065663925,1993,Optimal team and individual decision rules in uncertain dichotomous situations,10.1007/bf01119183,Shapley84
+W4239300818,1993,Optimization of detection networks. II. Tree structures,10.1109/21.214779,Shapley84
+W2031935821,1992,Optimality among restricted majority decision rules,10.1007/bf00187240,Shapley84
+W1530364002,1991,Methods for Fusion of Individual Decisions,10.23919/acc.1991.4791867,Shapley84
+W1990347058,1990,Efficient use of reference group cues in a single dimension,10.1007/bf00124367,Shapley84
+W2036351302,1990,Multi-choice problems and the essential order among decision rules,10.1016/0165-1765(90)90063-7,Shapley84
+W2071765268,1990,Preference voting for sensor fusion,10.1117/12.21628,Shapley84
+W2078933226,1990,Collective decision making and the limits on the organization's size,10.1007/bf00125779,Shapley84
+W2085333755,1990,The role accorded to the public by philosophers of science,10.1080/02698599008573363,Shapley84
+W2014966931,1989,Robustness of optimal majority rules over teams with changing size,10.1007/bf00303167,Shapley84
+W2040348564,1989,Proving a distribution-free generalization of the Condorcet Jury Theorem,10.1016/0165-4896(89)90012-7,Shapley84
+W2313912331,1989,Democratic Theory and the Public Interest: Condorcet and Rousseau Revisited,10.2307/1961672,Shapley84
+W4404985986,1989,Condorcet contre l'optimisme : de la combinatoire historique au méliorisme politique,,Shapley84
+W1979756116,1988,Rousseau's General Will: A Condorcetian Perspective,10.2307/1957401,Shapley84
+W1986704974,1988,"Participation, decision aggregation and internal information gathering in organizational decision making",10.1016/0167-2681(88)90062-5,Shapley84
+W2068288068,1988,The essential ranking of decision rules in small panels of experts,10.1007/bf00148958,Shapley84
+W2140897975,1988,Condorcet's Theory of Voting,10.2307/1961757,Shapley84
+W4255883689,1988,Social choice theory and distributed decision making,10.1145/45410.45427,Shapley84
+W1480188439,1987,Collective decision making: An economic outlook,10.1016/0167-2681(87)90033-3,Shapley84
+W2057296758,1987,Foundations of social epistemics,10.1007/bf00485444,Shapley84
+W2324537613,1986,The Cognitive and Social Sides of Epistemology,10.1086/psaprocbienmeetp.1986.2.192808,Shapley84
+W4252656242,1980,Electronic states of the NiCu molecule determined byab initio Hartree-Fock and configuration interaction methods,10.1007/bf02404587,Shapley84
+W7242031924,,Safeguarding Human-AI Decision Systems Against Hidden Dependence and Covert Capture,,Shapley84
+W7242055235,,"Large Language Models, Algorithmic Monoculture, and Group Decision Making: An Epistemic Braess Paradox",,Shapley84

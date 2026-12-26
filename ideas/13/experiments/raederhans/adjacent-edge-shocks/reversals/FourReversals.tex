@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=23mm,headheight=22pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier}
+\linespread{1.075}
+\usepackage{microtype,booktabs,array,tabularx,xcolor,tikz,fancyhdr,titlesec}
+\usepackage[colorlinks=true,linkcolor=teal!75!black,urlcolor=teal!75!black,citecolor=teal!75!black]{hyperref}
+\hypersetup{pdftitle={Four reliability reversals under equal total shock rates},pdfauthor={Collective Decision Lab | Research draft}}
+\definecolor{ink}{HTML}{152B40}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{rust}{HTML}{B8421D}
+\definecolor{slate}{HTML}{465F70}
+\definecolor{fog}{HTML}{E3EBEE}
+\newcommand{\capline}[1]{{\small\sffamily\color{slate}#1\par}}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{sea}\textls[90]{#1}}}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\lab}[1]{\textsf{\textbf{#1}}}
+\newcommand{\pair}{\mathcal S}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\bb}[1]{\binom{#1}{2}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\miss}{\mathcal Q}
+\newcommand{\coeff}{\mathcal P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\chart}[1]{{\sffamily\small\color{ink}#1}}
+\titleformat{\section}{\sffamily\bfseries\fontsize{17}{20}\selectfont\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}COLLECTIVE DECISION LAB\quad / \quad NETWORK RELIABILITY}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}RESEARCH DRAFT\quad 22 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Four reliability reversals under equal total shock rates}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{fog}\leaders\hrule height 1pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\newtheoremstyle{lab}{5pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{lab}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\renewcommand{\qedsymbol}{\textcolor{sea}{\rule{1.35ex}{1.35ex}}}
+\raggedbottom
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont
+Four reliability reversals under\\equal total shock rates\par}
+\vspace{5pt}
+\kicker{ABSTRACT}\quad
+When two edges are missing from a complete graph, should they share a vertex?
+Under independent shocks to adjacent pairs of edges, the answer can change at least four times as the total shock rate shared by both networks varies. We certify five alternating signs at 500 vertices by bounding the contribution of non-singleton cuts. For every fixed positive probability of surviving an additional independent edge failure, a local asymptotic analysis explains the two extra crossings. They are separated by order $n^{-3/2}$ in the probability that an individual shock stays silent.
+
+\medskip
+\section{An explicit counterexample}
+Let $A=K_n-\{01,23\}$ and $B=K_n-\{01,02\}$, where $ij$ denotes an edge. Each unordered pair of incident edges has an independent shock. A firing removes both edges. Let $R_G(p,s)$ be the probability that the remaining graph is connected when each shock stays silent with probability $p$ and each edge also passes an independent survival trial with probability $s$. The original pair-failure model of Romero \cite[\S4]{rom} has $s=1$ and common $p$.
+
+There are $N(G)=\sum_i\bb{d_G(i)}$ clocks. Write $u=N(A)=n\bb{n-1}-4(n-2)$ and $v=N(B)=u+1$. Equalizing the total intensity $\Lambda$ over one unit of time gives $p_A=e^{-\Lambda/u}$ and $p_B=e^{-\Lambda/v}$. With $p=p_A$, set
+\[
+ \Delta_\lambda(p,s)= R_A(p,s)-R_B(p^{1-\lambda/v},s).
+\]
+The cases $\lambda=0,1$ equalize the per-pair and total intensities, respectively. Positive signs favor disjoint missing edges.
+\begin{theorem}\label{th:ex}
+For $n=500$ and $s=1$, $\Delta_1$ changes sign at least four times on $(0,1)$. Each gap between consecutive rows below contains a sign change.
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\lab{Silence probability $p$} & \lab{Certified bound on $\Delta_1$} & \lab{Winner}\\
+\midrule
+$2^{-5000}$ & $\Delta_1>0$ & \textcolor{sea}{\textbf{A} \enspace Disjoint}\\
+$1/2$ & $\Delta_1<0$ & \textcolor{rust}{\textbf{B} \enspace Adjacent}\\
+$0.9972$ & $8<10^{18}\Delta_1<9$ & \textcolor{sea}{\textbf{A} \enspace Disjoint}\\
+$0.9980$ & $-23<10^{34}\Delta_1<-22$ & \textcolor{rust}{\textbf{B} \enspace Adjacent}\\
+$0.9985$ & $15<10^{54}\Delta_1<16$ & \textcolor{sea}{\textbf{A} \enspace Disjoint}\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the last three parameters $\Delta_0$ is positive throughout the list. The two comparisons therefore require separate statements. Theorem~\ref{th:ex} makes no claim about the smallest counterexample or the exact total number of roots at order 500.
+
+\newpage
+\section{Two comparisons by spanning trees}
+We give bounds for all $n\ge500$, allowing any fixed $0<s\le1$. Write $L=n-2$, $E_0=3\bb{n-1}-4$. For a spanning tree $T$ put $k_i=d_T(i)-1$, $r_i=n-1-d_G(i)$ and
+\[
+ D(T)=\sum_i r_i k_i-\sum_{i<j}k_i k_j.
+\]
+Then $\sum k_i=L$. The tree survives with probability $s^{n-1}p^{E_0-D(T)}$. Indeed the number of pair shocks touching it is the sum of $d_G(i)+d_G(j)-2$ over $ij\in T$, less $\sum_i\bb{d_T(i)}$ to undo double counting.
+
+Choose a center maximizing $k_i$ and put $z=L-\max k_i$. The center has exactly $z$ vertices outside its tree neighborhood, excluding itself. Call a vertex with $r_i=0$ ordinary.
+
+\sub{The least exponent.}
+In $B$ we have $D\le0$. If $\max k_i\le L/2$ then the cross sum is at least $L^2/4$ and the first sum is at most $2L$. Otherwise the cross sum is at least $z(L-z)$ and the first sum at most $2L-z$. This gives $D\le6-L$ for $3\le z<L/2$. At $z=0$ the center is ordinary and $D=0$. At $z=1$ an ordinary center gives $D\le3-L$. If the center misses an edge, the omitted vertex is the common endpoint of the missing edges. It can attach only to an ordinary vertex, giving $D=0$.
+
+For $z=2$ and $r_i\le1$ at the center we have $D\le (L-2)+4-2(L-2)$. For $r_i=2$ the omitted vertices may attach to one ordinary vertex, form a chain attached to it, or attach to distinct ordinary vertices. The scores are $0,0,-1$.
+
+In $A$, make 0 the center and attach 1 to 2, with all other vertices attached to 0. This gives $D=1$. Bounding $B$ by the sum over at most $n^L$ trees gives
+\[
+ \frac{R_B(p^{1-1/v},s)}{R_A(p,s)}\le n^L p^{1-E_0/v}.
+\]
+This tends to zero and is below one at $n=500$, $p=2^{-5000}$.
+
+\sub{At the midpoint.}
+Compare at common $p=1/2$ and divide both probabilities by $s^{n-1}2^{-E_0}$. For $A$ sum $2^{D(T)}$ over all trees. A center using all its host edges contributes, over all choices, $(n-4)+4(n-4)+8\cdot2=5n-4$. These cases are ordinary stars and completions with the one omitted vertex attached to an ordinary vertex or to an endpoint of the other missing edge.
+
+An ordinary center with $z=1$ contributes at most $n^3 2^{2-L}<1$. For $2\le z\le L/2$ there are at most $n^{2z+1}$ trees per layer by choosing the exceptional positions and letters in a Prüfer word. Since $D\le L-z(L-z)$ and $z(L-z)\ge2L-4+(z-2)(L/2-2)$, their total is at most $2n^5 2^{4-L}<1$, using $n^2 2^{2-L/2}<1/2$. Larger $z$ contribute at most $n^L 2^{L-L^2/4}\le1$ since $n^6\le2^L$. Thus $A$ gives less than $5n$.
+
+In $B$ take the $(n-3)(n-4)$ trees with $D=-1$ above. Each extra edge must avoid at least $2n-8$ more shocks. Given tree survival the chance of any extra edge is below $n^2 2^{8-2n}<1/2$. The exact-tree events are disjoint, giving more than $(n-3)(n-4)/4>5n$. Increasing $p_B$ preserves this strict comparison.
+
+\newpage
+\section{Bounds for the three close comparisons}
+We return to $s=1$. Write $S_G$ for the expected number of isolated vertices. For a vertex of degree $d$ with $a$ neighbors missing one edge and $b$ missing two, inclusion-exclusion gives its isolation probability, with $l=i+j+k$, as
+\[
+ F_{d,a,b}(p)=\sum_{i,j,k}(-1)^l\binom ai\binom bj\binom{d-a-b}k
+                      p^{l(d+n-3)-i-2j-\binom l2}.
+\]
+The sum uses all feasible choices. The subtraction of $\bb l$ counts the shared shocks. Hence
+\[
+\begin{aligned}
+ S_A&=(n-4)F_{n-1,4,0}+4F_{n-2,2,0},\\
+ S_B&=(n-3)F_{n-1,2,1}+2F_{n-2,1,0}+F_{n-3,0,0}.
+\end{aligned}
+\]
+
+\begin{lemma}\label{lem:cut}
+On $K_n$ put $z=p^{2n-4}$. If each edge of a set $T$ meets at most $D$ other edges of $T$, then
+\[
+ \PP(T\text{ has no surviving edge})
+ \le \left(1-z+\frac{D(1-p)z^2}{2p(1-z)}\right)^{|T|}.
+\]
+\end{lemma}
+\begin{proof}
+Inspect edges in sequence. Suppose the current edge $e$ has $l$ earlier neighbors. Let $C$ be the event that all earlier edges failed. Force the shocks touching $e$ to be silent, giving the law conditional on its survival. A previously true $C$ can fail only by reviving a neighbor $f$. This requires the shock $\{e,f\}$ to have fired, all other shocks touching $f$ to be silent and the remaining earlier edges to have failed, an event denoted by $C'$ for this last requirement.
+
+The shock $\{e,f\}$ is independent of $C'$ and the other silence requirements. Opposite monotonicities in the remaining independent coordinates bound the joint probability by $(1-p)(z/p)\PP(C')$. In the same way $\PP(C)\ge(1-z)\PP(C')$ by positive association. Bayes' formula gives conditional survival at least $z[1-l(1-p)z/(p(1-z))]$. Multiply conditional failure bounds and apply the arithmetic-geometric mean inequality, using $\sum l\le |T|D/2$.
+\end{proof}
+For any cut use its existing crossing edges as $T$, with $D=n-2$. Completing the host and using the smaller $p$ can only increase the chance that $T$ fails. Let $\beta<1$ bound the parenthesis in Lemma~\ref{lem:cut}. Both the sum of non-singleton cut probabilities and the sum of double-isolation probabilities are at most
+\[
+ U=\sum_{k=2}^{\lfloor n/2\rfloor}\binom nk\beta^{k(n-k)-2}.
+\]
+The union bound and the two-term Bonferroni bound imply $|1-R_G-S_G|\le U$. Hence the error in replacing $\Delta_1$ by $S_B(p_B)-S_A(p)$ is at most $2U$.
+
+For the final three rows use $\beta=0.942,0.875,0.801$, respectively. The resulting bounds on $2U$ are $5\cdot10^{-21},6\cdot10^{-53},5\cdot10^{-91}$. Bound $p_B$ between $p(1+(1-p)/v)$ and $p+(1-p)/v$ by the tangent and chord inequalities. Use monotonicity of $S_B$ at these endpoints. The integer checks in \S\ref{sec:check} give the claimed signs. Substitution $p=t^v$ gives a polynomial, so each sign change forces an odd-multiplicity root. This proves Theorem~\ref{th:ex}.\hfill$\qedsymbol$
+
+\newpage
+\section{The two additional crossings}
+Set $p=e^{-a/n}$, so increasing $a$ decreases $p$. Now fix any $0<s\le1$, independent of $n$. We give a local root count that implies infinitely many counterexamples.
+\begin{theorem}\label{th:window}
+For all sufficiently large $n$, on $4/5\le a\le6/5$ the difference $\Delta_0$ is strictly positive. On this interval $\Delta_1$ has exactly two simple zeros, is negative between them and positive outside. The zeros satisfy
+\[
+ a_\pm=a_s\pm b_s/\sqrt n+O_s(n^{-1}),
+ \qquad a_s=\frac{\log(1+z_s)}{z_s},\quad z_s(1+z_s)^{2/z_s}=s,\quad 0<z_s<1/4.
+\]
+Here $b_s>0$ is specified in \S\ref{sec:check}. Consequently $\Delta_1$ has at least four sign changes on $0<p<1$ for all sufficiently large $n$.
+\end{theorem}
+Indeed the interval lies to the right of $p=1/2$ for large $n$. Section 2 supplies the other two reversals. We prove the local assertion next. All asymptotic bounds below hold on fixed compact subintervals of $0<a<\infty$.
+
+\sub{An isolation integral.}
+At common $p$ let $F_n$ be the probability of isolating a specified vertex of $K_n$. Put $w=s e^{-2a}$, take $X$ normal with mean zero and variance $a/n$, and set
+\[
+ y=w e^{7a/(2n)+X},\qquad g_j=1-y e^{ja/n}.
+\]
+A vertex $i$ is isolated with probability $\E\prod_{j\sim i}g_{r_i+r_j}$. Expanding the product gives the inclusion-exclusion formula of Section 3 with an extra $s^l$, using $\E e^{lX}=p^{-l^2/2}$. In particular $F_n=\E g_0^{n-1}$ and
+\begin{equation}\label{eq:int}
+\begin{aligned}
+ S_B(a)&=\E[(n-3)g_2g_1^2g_0^{n-4}+2g_2g_1^{n-3}+g_2^{n-3}],\\
+ S_A(a)&=\E[(n-4)g_1^4g_0^{n-5}+4g_2^2g_1^{n-4}].
+\end{aligned}
+\end{equation}
+Although the integrands can be signed, the phase $\Phi_a(x)=\log|1-we^x|-x^2/(2a)$ has a unique global maximum on the left of $h=-\log w$. Indeed it is strictly concave there, and for $d>0$ the difference $\Phi_a(h+d)-\Phi_a(h-d)=(1-2h/a)d$ is negative. Write $x_*=-az$ for the maximum point, where
+\[
+ z=\frac{we^{x_*}}{1-we^{x_*}},\qquad
+ \log\frac z{1+z}=\log s-a(2+z),\qquad J=-\partial_x^2\Phi_a(x_*)=1/a+z(1+z).
+\]
+Then $\phi(a)=\Phi_a(x_*)>\log(1-w)$ and $\phi'(a)=2z+z^2/2$.
+
+\sub{Error from other cuts.}
+Every edge fails with probability at most $1-w$. Each independent variable affects at most two edges. Integrating one variable at a time by Cauchy--Schwarz bounds the probability that a cut of size $d$ is empty by $(1-w)^{d/2}$. For each fixed $k\ge2$ this bounds the sum over shores of size $k$ by $\exp(n\log(1-w)+O_k(\log n))$. For $k$ beyond a large fixed constant up to $n/2$, use $d\ge kn/2-2$ and at most $2^n$ shores. By the strict phase gap these errors are exponentially small relative to $F_n$.
+
+\newpage
+\section{Expansion at the point of cancellation}
+Write $O_{C^j}$ when bounds hold through $j$ derivatives in $a$. The cut errors in Section 4 remain exponentially small after two derivatives. Indeed, the absolute difference between the disconnection indicator and the number of isolates is bounded by the number of empty non-singleton cuts plus the number of isolated pairs of vertices. Differentiate configuration probabilities in this finite sum. Each derivative up to order two costs at most a polynomial in $n$ on a compact interval. The same argument applies at the shifted parameter $a-\lambda a/v$.
+
+Near the maximum put $\zeta=y/(1-y)$, $L=(1+\zeta)e^{-a\zeta}$, $H=a^2\zeta(1+\zeta)$, $b_j=g_j/g_0$. Divide the integrand of $S_B-S_A$ in \eqref{eq:int} by $g_0^{n-1}$. It becomes
+\[
+ b_1^4+(n-3)b_1^2(b_2-b_1^2)
+ +(1+\zeta)(2b_2b_1^{n-3}-4b_2^2b_1^{n-4})+(1+\zeta)^2 b_2^{n-3}.
+\]
+Using $b_2-b_1^2=-\zeta(1+\zeta)(e^{a/n}-1)^2$ and
+$\log b_j=-ja\zeta/n-j^2H/(2n^2)+O(n^{-3})$ gives
+\[
+ (L-1)^2+C(a,\zeta)/n+O(n^{-2}),\quad
+ C=-4a\zeta-H+L(2a\zeta+H)+L^2(6a\zeta-2H).
+\]
+Let $\ell(a)=(1+z)e^{-az}$. Laplace expansion yields smooth $f_0>0$ and $K_0$ with
+\[
+ F_n=e^{n\phi}(f_0+O_{C^4}(n^{-1})),\quad
+ S_B/F_n=n+O_{C^4}(1),\quad
+ (S_B-S_A)/F_n=(\ell-1)^2+K_0/n+O_{C^2}(n^{-2}).
+\]
+For detail, cut off smoothly near $x_*$. The complement has a uniform phase gap. Gaussian decay controls large $|x|$, and near $h$ the products retain all but a bounded number of their small factors under differentiation. Locally, after extracting $e^{n\Phi_a(x)}$, the amplitude has a smooth expansion in $1/n$. For the second estimate first subtract $n g_0^{n-1}$ from the integrand for $S_B$. Its remaining local amplitude is bounded.
+
+Use the coordinate $t=\operatorname{sgn}(x-x_*)\sqrt{2(\phi-\Phi_a(x))}$ and then $T=t\sqrt n$. The Jacobian $\dd x/\dd t$ at zero is $1/\sqrt J$. Taylor expansion through degree three in $t$ suffices. Odd moments vanish and the fourth Gaussian moment bounds the remainder. Differentiating at fixed $T$ after removing the maximum exponential differentiates only smooth amplitudes and the cutoff. This proves the stated derivative bounds.
+
+When $\ell=1$, the square and its first space derivative vanish at leading order at the maximum. Hence only $C(a,z)$ and the Gaussian second moment of the square contribute at order $1/n$, giving
+\[
+ K_0=4az-2a^2z(1+z)+\frac{z^2[1-a(1+z)]^2}{J}\qquad(\ell=1).
+\]
+Finally $F_n(a-\lambda a/v)/F_n(a)=1-\lambda an\phi'(a)/v+O_{C^2}(n^{-3})$. Multiply by the expansion for $S_B/F_n$, use $v=n^3/2+O(n^2)$ and restore the cut errors. This gives
+\begin{equation}\label{eq:local}
+ \frac{\Delta_\lambda}{F_n}=(\ell-1)^2+\frac{K_\lambda}n+O_{C^2}(n^{-2}),
+ \qquad K_\lambda=K_0-2\lambda a(2z+z^2/2).
+\end{equation}
+
+\newpage
+\section{Counting the new roots}\label{sec:check}
+By the equation defining $z$, the condition $\ell=1$ implies $z=s e^{-2a}<1$ and is equivalent to the equations in Theorem~\ref{th:window}. On $(0,1)$ the logarithmic derivative of $z(1+z)^{2/z}$ with respect to $\log z$ equals $1+2/(1+z)-2\log(1+z)/z>0$. At $z=1/4$ the function already exceeds one. Thus $z_s$ is unique and $4/5<a_s<1$. Implicit differentiation gives
+\[
+ \ell'(a_s)=\frac{z_s[2a_s(1+z_s)-3-z_s]}{1+a_s z_s(1+z_s)}<0.
+\]
+At $a_s$ the first two terms of $K_0$ sum to $2az[2-a(1+z)]>0$. For $\lambda=1$ at that point,
+\[
+ K_1=-2a^2z(1+z)-az^2+\frac{z^2[1-a(1+z)]^2}{J}<0,
+\]
+since the final term is smaller than $az^2$. Away from any fixed neighborhood of $a_s$ the square in \eqref{eq:local} has a positive lower bound. In a small fixed neighborhood its second derivative is positive. Hence $\Delta_0>0$ and $\Delta_1/F_n$ is strictly convex near $a_s$, negative at $a_s$ and positive at both ends of that neighborhood. It has exactly two simple zeros. Substitution in \eqref{eq:local} gives $b_s=\sqrt{-K_1(a_s)}/|\ell'(a_s)|$, proving Theorem~\ref{th:window}.\hfill$\qedsymbol$
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=2.65cm,font=\sffamily\footnotesize]
+\draw[slate!48] (-6.7,0)--(6.7,0);
+\draw[slate!48] (0,-.4)--(0,1.03);
+\draw[sea,very thick,domain=-6.5:6.5,samples=80] plot (\x,{.018099*\x*\x+.268348});
+\draw[rust,very thick,domain=-6.5:6.5,samples=80] plot (\x,{.018099*\x*\x-.333704});
+\foreach \a in {-4.294,4.294}{\fill[rust] (\a,0) circle(2.3pt);\node[below,fill=white,inner sep=1pt] at (\a*1.16,-.018){$\a$};}
+\node[anchor=south,text=sea,fill=white,inner sep=1pt] at (0,.39) {Equal rate per pair};
+\node[anchor=south,text=rust,fill=white,inner sep=1pt] at (0,-.235) {Equal total rate};
+\node[anchor=west] at (6.8,0) {$h$};
+\end{tikzpicture}
+\end{center}
+\capline{\textbf{Figure 1.} Limiting values of $n\Delta_\lambda/F_n$ at $a=a_s+h/\sqrt n$ for $s=1$. Here $a_s\simeq0.929315$. Both limits have slope zero at $h=0$. The vertical shift creates two additional crossings.}
+
+\sub{Reproducing the integer bounds.}
+Run \texttt{python -I -B four.py}. Each power $p^k$ is evaluated on the scale $10^{250}$ by splitting the exponent in half and rounding products down. The absolute error is bounded by $2k$ units by induction. Summing errors with absolute coefficients encloses each polynomial. A second program, \texttt{audit\_four.py}, uses directed rounding in the star recursion
+\[
+ G(h_1,\ldots,h_d)=G(ph_1,\ldots,ph_{d-1})-h_dp^{d-1}G(h_1,\ldots,h_{d-1}),
+\]
+where $G$ is the isolation probability with external silence probabilities $h_i$. The subtracted term forces the last incidence to survive. Both checks use Lemma~\ref{lem:cut}.
+
+\begingroup\small
+\begin{thebibliography}{1}\raggedright
+\bibitem{rom} P. Romero. Uniform reliability under dependent failures. \emph{Preprint}, 2026. \href{https://arxiv.org/abs/2612.20479v1}{arXiv:2612.20479v1}.
+\end{thebibliography}
+\endgroup
+\end{document}

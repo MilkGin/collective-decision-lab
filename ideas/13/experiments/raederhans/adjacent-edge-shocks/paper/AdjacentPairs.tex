@@ -1,0 +1,664 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=23mm,headheight=22pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier}
+\linespread{1.075}
+\usepackage{microtype,booktabs,array,tabularx,xcolor,tikz,fancyhdr,titlesec}
+\usepackage[colorlinks=true,linkcolor=teal!75!black,urlcolor=teal!75!black,citecolor=teal!75!black]{hyperref}
+\hypersetup{pdftitle={Uniformly most reliable graphs under adjacent-pair failures},pdfauthor={Collective Decision Lab | Research draft}}
+\definecolor{ink}{HTML}{152B40}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{rust}{HTML}{B8421D}
+\definecolor{slate}{HTML}{465F70}
+\definecolor{fog}{HTML}{E3EBEE}
+\newcommand{\capline}[1]{{\small\sffamily\color{slate}#1\par}}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{sea}\textls[90]{#1}}}
+\newcommand{\sub}[1]{\par\medskip{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\lab}[1]{\textsf{\textbf{#1}}}
+\newcommand{\pair}{\mathcal S}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\bb}[1]{\binom{#1}{2}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\miss}{\mathcal Q}
+\newcommand{\coeff}{\mathcal P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\chart}[1]{{\sffamily\small\color{ink}#1}}
+\titleformat{\section}{\sffamily\bfseries\fontsize{17}{20}\selectfont\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}COLLECTIVE DECISION LAB\quad / \quad NETWORK RELIABILITY}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}RESEARCH DRAFT\quad 22 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Uniform reliability under adjacent-pair failures}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{fog}\leaders\hrule height 1pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\newtheoremstyle{lab}{5pt}{4pt}{\normalfont}{}{\sffamily\bfseries\color{sea}}{.}{.5em}{}
+\theoremstyle{lab}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\renewcommand{\qedsymbol}{\textcolor{sea}{\rule{1.35ex}{1.35ex}}}
+\raggedbottom
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont
+Uniformly most reliable graphs\\under adjacent-pair failures\par}
+\vspace{5pt}
+\kicker{ABSTRACT}\quad
+A common shock can remove two edges that share a vertex. We classify the connected simple graphs that maximize all-terminal reliability at every shock probability. For $n\ge9$, exactly six edge budgets admit such a graph. Every winner is almost regular, as conjectured by Romero. In a complete graph with two edges missing, the design preferred at both probability extremes loses at an intermediate value starting at nine vertices. Equalizing the total rate of pair shocks moves this threshold to six. Both thresholds persist under additional independent edge failures with any fixed positive survival probability.
+
+\medskip
+\section{The classification}\label{sec:main}
+Let $G$ be a connected simple graph with $n\ge3$ vertices and $n-1\le m\le\bb n$ edges.
+For each unordered pair of adjacent edges take one independent shock. It fires with probability $1-p$, deleting both edges. Delete the union of all affected edges. Write $R_G(p)$ for the probability that all vertices remain connected. The parameter $p$ is the probability that a given shock stays silent, so an edge $ij$ survives with probability $p^{d_i+d_j-2}$, where $d_i$ is the host degree.
+
+A \emph{uniform winner} maximizes $R_G(p)$ at its fixed $(n,m)$ for every $0<p<1$. This is Romero's uniformly most 2-reliable graph \cite[\S4]{rom}. Put $c=m-n+1$ and $q=\bb n-m$. All graph lists are up to isomorphism.
+
+\begin{theorem}\label{th:main}
+A uniform winner exists precisely for the rows below. Each row lists all winners. Overlapping rows agree.
+\end{theorem}
+\begin{center}
+\begin{tabularx}{.99\linewidth}{@{}lX@{}}
+\toprule
+\lab{Parameter range}&\lab{Uniform winners}\\
+\midrule
+$c=0,1,2$ & The path, the cycle, all simple theta graphs, respectively\\
+$c=3$ & $K_4$ with all $n-4$ new vertices subdividing a single edge\\
+$q=0,1$ & The sole feasible class for each budget\\
+$q=2,\ 4\le n\le8$ & $K_n$ with two disjoint edges removed\\
+$(n,m)=(6,9)$ & $K_{3,3}$\\
+$(n,m)=(6,10)$ & $K_6$ with the edges of a disjoint $K_3\cup P_3$ removed\\
+$(n,m)=(6,11)$ & $K_6$ with the edges of two disjoint copies of $P_3$ removed\\
+\bottomrule
+\end{tabularx}
+\end{center}
+A theta graph consists of three internally disjoint paths joining the same pair of vertices. The first row is due to Romero \cite[Theorems 8 and 11]{rom}. Inspection of all rows gives $\Delta(G)-\delta(G)\le1$, proving the conjecture in \cite[\S5]{rom}. In particular, for $n\ge9$ the only budgets admitting a uniform winner are
+\[
+ \boxed{\quad n-1,\quad n,\quad n+1,\quad n+2,\quad \bb n-1,\quad \bb n.\quad}
+\]
+\newpage
+\section{Why the choice of failure rate matters}\label{sec:twomodels}
+For $q=2$ the only hosts are $A=K_n-2K_2$ and $B=K_n-P_3$. The missing edges are disjoint in $A$ and adjacent in $B$. Let $N(G)=\sum_i\bb{d_i}$ count the shock clocks. Write $u=N(A)=n\bb{n-1}-4(n-2)$ and $v=N(B)=u+1$. We compare two protocols.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{0pt}
+\item \textbf{Equal rate per pair.} Use $p_A=p_B=p$ as in Theorem~\ref{th:main}.
+\item \textbf{Equal total rate.} Allocate a total rate $\Lambda>0$ uniformly among the clocks of each host over one unit of time. Then $p_A=e^{-\Lambda/u}$ and $p_B=e^{-\Lambda/v}=p_A^{u/v}$. This equalizes the probability of no pair shock.
+\end{itemize}
+In either protocol, additionally let each edge survive its own independent failure with probability $s\in(0,1]$. These trials are independent of all pair shocks. Write $R_G(p,s)$ for the resulting reliability, with $R_G(p,1)=R_G(p)$.
+
+\begin{theorem}\label{th:two}
+Fix $s\in(0,1]$. Under equal rates per pair, $A$ wins strictly throughout for $4\le n\le8$. For every $n\ge9$, $A$ wins near both ends of $0<p_A<1$ and $B$ wins at $p_A=1/2$.
+
+Under equal total rates, $A$ wins throughout for $n=4,5$, strictly except for an exact tie at $n=4$, $s=1$. For every $n\ge6$, $A$ wins near both ends and $B$ wins at $p_A=1/2$. For either protocol, from its first reversal order through $n=11$ there are exactly two simple crossings for every such $s$. This count also holds at $n=12,13,14$ for $s=1$.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=9.6cm,y=.57cm,font=\sffamily\footnotesize]
+\node[anchor=west,font=\sffamily\bfseries\small] at (-.31,5.3) {Which host is more reliable?};
+\fill[sea] (.49,5.14) rectangle (.512,5.45);
+\node[anchor=west] at (.52,5.3) {$A$ disjoint};
+\fill[rust] (.747,5.14) rectangle (.769,5.45);
+\node[anchor=west] at (.777,5.3) {$B$ adjacent};
+\foreach \y/\row/\l/\r in {4/{Pair \enspace $n=9$}/.368432/.541178,2.65/{Total \enspace $n=6$}/.220654/.747849,1.65/{Total \enspace $n=7$}/.175004/.848811,.65/{Total \enspace $n=8$}/.158424/.889277,-.35/{Total \enspace $n=9$}/.144561/.911243}{
+\node[anchor=east] at (-.02,\y) {\row};
+\fill[sea] (0,\y-.19) rectangle (1,\y+.19);
+\fill[rust] (\l,\y-.19) rectangle (\r,\y+.19);
+\foreach \z in {\l,\r}{
+\draw[white,thick] (\z,\y-.19)--(\z,\y+.19);
+\node[anchor=south,inner sep=1.1pt,font=\sffamily\scriptsize] at (\z,\y+.2){\pgfmathprintnumber[fixed,precision=3,fixed zerofill]{\z}};}}
+\draw[slate] (0,-.93)--(1,-.93);
+\foreach \x in {0,.2,.4,.6,.8,1}{\draw[slate] (\x,-.93)--(\x,-1.06) node[below,inner sep=2pt]{\pgfmathprintnumber{\x}};}
+\node[anchor=east] at (-.055,-1.25) {Shock silence $p_A$};
+\end{tikzpicture}
+\end{center}
+\capline{\textbf{Figure 1.} No extra edge failures ($s=1$). Colors mark strict winners between ties. Numeric labels are rounded. The exact sign checks use rational brackets (\S\ref{sec:roots}).}
+
+At nine vertices and common $p=1/2$ the probabilities are about $1.91646\cdot10^{-22}$ and $1.98486\cdot10^{-22}$. The gain of $3.57\%$ occurs when connection is extraordinarily unlikely. Section~\ref{sec:targets} examines high reliability instead.
+
+The classification for $q=2$ uses only the endpoint and midpoint comparisons. The exact count for arbitrary $n$ remains open. Our results for equal total rates and for $s<1$ concern only the two-missing-edge family.
+
+\newpage
+\section{Two endpoint tests}\label{sec:ends}
+For the classification take $s=1$. With $x=(1-p)/p$ and $f_j$ the number of $j$-sets of shocks whose firing leaves the graph connected, independence gives \cite[Lemma 5]{rom}
+\begin{equation}\label{eq:odds}
+ R_G(p)=p^{N(G)}\coeff_G(x),\qquad \coeff_G(x)=\sum_j f_j x^j.
+\end{equation}
+The first nonzero term of $1-R_G$ in $1-p$ counts minimum-size fatal sets. Thus near one we first maximize the minimum fatal size, then minimize the number at that size.
+
+\sub{Frequent shocks.}
+For a spanning tree $T$, put $k_i=d_T(i)-1$, $a_i=d_i-d_T(i)$ and $L=n-2$. Then $\sum k_i=L$ and $\sum a_i=2c$. The tree survives if all shocks touching it stay silent. The number of these shocks is
+\begin{align}
+ E(T)&=N(G)-\sum_i\bb{a_i}=L+2c+P(T),\label{eq:price}\\
+ P(T)&=\sum_i\left[\bb{k_i}+k_i a_i\right]
+      =\bb L-D(T),\quad
+ D(T)=\sum_i r_i k_i-\sum_{i<j}k_i k_j,\label{eq:dual}
+\end{align}
+where $r_i=n-1-d_i$ and $a_i=L-k_i-r_i$. With $E_*=\min_T E(T)$ we have
+$p^{E_*}\le R_G(p)\le\tau(G)p^{E_*}$, where $\tau$ counts spanning trees. The leading coefficient at zero counts \emph{distinct sets} of $E_*$ required silent shocks. Equal sets give the same event. Two different minimum sets have a union larger than $E_*$.
+
+\begin{lemma}\label{lem:degree}
+Let $d=\lfloor2m/n\rfloor\ge3$ and $\rho=2m-nd$. A winner near one has minimum degree at least $d$. For even $d$ it has exactly $n-\rho$ degrees $d$ and $\rho$ degrees $d+1$.
+\end{lemma}
+\sub{A comparison host.}
+Put $b=\lfloor d/2\rfloor$ and join vertices at cyclic distances $1,\ldots,b$. If $b\ge2$, every cut with at least two vertices on each side has size greater than $2b$. Indeed, distance $i<n/2$ contributes $|S\triangle(S+i)|$ for a cut shore $S$. If its least positive cyclic period $\ell>b$, all contributions are positive even integers. Equality forces the first contribution to be two, making $S$ an interval. Distance two then contributes four. If $\ell\le b$, then $\ell\mid n$ and $\ell\ge2$. At least $\lceil b/2\rceil$ distances are nonmultiples of $\ell$, each contributing at least $2n/\ell\ge6$.
+
+For even $d$ add $\rho/2$ vertex-disjoint edges of maximum cyclic distance. When needed these edges are available, forming a perfect matching for even $n$ or a cycle for odd $n$. The only cuts of size $d$ isolate degree-$d$ vertices. For odd $d$ first cover the vertices by $\lceil n/2\rceil$ edges at maximum distance, then fill to $m$ arbitrarily. The parity of $\rho$ ensures enough edges. For $b=1$ the original two-edge cuts have an interval shore of size at most $\lfloor n/2\rfloor$, too small to contain an edge of maximum distance. Every such cut increases. Thus both constructions have edge connectivity at least $d$.
+
+\begin{center}
+\begin{tikzpicture}[x=.38cm,y=.34cm,font=\sffamily\scriptsize]
+\foreach \n/\last in {4/3,5/6,6/10,7/15,8/21,9/28,10/36}{
+\node[anchor=east] at (-.65,10-\n){$n=\n$};
+\foreach \j in {0,...,\last}{
+\pgfmathtruncatemacro\present{ifthenelse((\j<=3)||(\last-\j<=1)||((\last-\j==2)&&(\n<=8))||((\n==6)&&(\j>=4)&&(\j<=6)),1,0)}
+\ifnum\present=1\fill[sea] (\j,10-\n) circle (3.0pt);
+\else\draw[slate,line width=.46pt] (\j,10-\n) circle (2.15pt);\fi}}
+\foreach \j in {0,3,6,10,15,21,28,36}{\node[below] at (\j,-.26){\j};}
+\node[anchor=east] at (-.65,-.97){$c$};
+\fill[sea] (16,5.65) circle (3.0pt);
+\node[anchor=west] at (16.4,5.65){Uniform winner};
+\draw[slate] (25,5.65) circle (2.15pt);
+\node[anchor=west] at (25.4,5.65){No uniform winner};
+\end{tikzpicture}
+\end{center}
+\capline{\textbf{Figure 2.} Classification by order and cyclomatic number. For $n\ge9$ exactly six budgets admit a winner.}
+
+\newpage
+\section{Rare shocks and the first four budgets}
+\sub{Proof of Lemma~\ref{lem:degree}, continued.}
+The comparison graph needs at least $\lceil d/2\rceil$ shocks to disconnect. A vertex of degree $a$ can be isolated by $\lceil a/2\rceil$ shocks by pairing incident edges and covering a leftover edge with any neighbor in the line graph. Such a neighbor exists even for a leaf since $n\ge3$. This proves the lower bound for odd $d$ and leaves $\delta=d-1$ to exclude for even $d=2b\ge4$.
+
+Write $Q=(d-1)!!$. The comparison host has exactly $(n-\rho)Q$ fatal $b$-sets, the perfect pairings at its degree-$d$ vertices. If a rival has a smaller fatal set it loses already. For a vertex $w$ of degree $d-1$ in a rival of minimum degree $d-1$, at least
+\[
+ 3\binom{d-1}{3}(d-5)!!+(d-3)!!\sum_{i\sim w}(d_i-1)
+ \ \ge\ (3b-3)Q
+\]
+different $b$-sets isolate it, with $(-1)!!=1$. In the first count two pairs cover three incident edges with one repeated edge. In the second, one edge is paired externally at its other endpoint. Pair the remaining edges perfectly in each case. No $b$-set isolates two vertices since that takes at least $2(d-1)-1>d$ deletions.
+
+If $a$ and $z$ count degrees $d-1$ and $d$, then $2a+z\ge n-\rho$ by the degree sum. For $a>0$ the fatal count divided by $Q$ is at least $(3b-3)a+z>n-\rho$. Once $a=0$, any degree exceeding $d+1$ forces $z>n-\rho$. This proves the lemma. \hfill$\qedsymbol$
+
+\sub{Cyclomatic number at most two.}
+For $c=0,1$, every shock is fatal and $N(G)\ge2m-n$ with equality only for degrees one or two. For $c=2$, two distinct shocks delete at least three edges and are fatal. Removing leaves preserves $\coeff_G$ since shocks hitting a bridge are fatal. The remaining core is a theta, a pair of cycles meeting in one vertex, or two disjoint cycles joined by a path, by suppressing degree-two vertices. Their one-shock success counts are $6,4,0$. A theta has the minimum $N=n+4$ by convexity of $\bb d$. Equality requires precisely two cubic vertices and all other degrees two. These arguments recover the first row of Theorem~\ref{th:main}.
+
+\sub{The third cycle.}
+For $c=3$ the case $n=4$ is unique. Suppose $n\ge5$ and first assume no leaves. Let $J=\{i:d_i\ge3\}$. Since $\sum_i(d_i-2)=4$,
+\[
+ N(G)=n+8+z,\qquad z=\sum_i\bb{d_i-2}.
+\]
+A successful set deletes at most three edges. Its shocks have centers in $J$. Two distinct ones must share an edge, and three require three pairwise adjacent edges, forming a triangle or a three-edge star. Thus $\coeff_G=1+a x+b' x^2+c'x^3$. We will compare it to
+\[
+ \coeff_*(x)=1+12x+20x^2+2x^3,
+\]
+the polynomial for a single subdivided edge of $K_4$.
+
+\newpage
+\section{Subdivisions and the sparse obstruction}\label{sec:sparse}
+When $z=0$, four vertices are cubic. Then $a\le12$. Two successful shocks cannot have the same center, which would be isolated. Their common edge joins two cubic centers, with at most four choices per such edge. At most five edges join the four centers since $G$ is connected and $n>4$. Hence $b'\le20$, and $c'\le2$ by the triangle count. Five edges force the two remaining degree slots to be joined by a path through all degree-two vertices.
+
+This subdivision attains all three bounds. A single shock at a cubic vertex cuts two original edges of $K_4$. Two shocks sharing a direct edge cut three distinct original edges that cannot form a star, since they use different centers and each has one other edge. They cannot cut both ends of the long path because those ends have no direct edge. The rest of the path therefore stays attached. Deleting a triangle leaves a star on the original vertices. Every other graph with $z=0$ has $b'<20$.
+
+For $z>0$, $a\le N-(n-|J|)\le12+z$. Separating distinct centers from common centers, and triangles from stars, gives
+\[
+ b'\le\sum_{ij\in E(G[J])}(d_i-1)(d_j-1)+3\sum_{d_i\ge4}\binom{d_i}{3},
+ \qquad c'\le\binom{|J|}{3}+\sum_{d_i\ge4}\binom{d_i}{3}.
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Positive parts of $d_i-2$ & $z$ & Bound on $b'$ & Bound on $c'$ & $[x^2](1+x)^z\coeff_*$\\
+\midrule
+$2+1+1$&1&28&5&32\\
+$2+2$&2&33&8&45\\
+$3+1$&3&38&10&59\\
+$4$&6&60&20&107\\
+\bottomrule
+\end{tabular}
+\end{center}
+The comparison polynomial $(1+x)^z\coeff_*$ dominates in every coefficient and strictly at degree two. Equation~\eqref{eq:odds} gives strict victory. Adding leaves back to a core preserves $\coeff_G$ and increases $N$ by the degree at the attachment point, at least two initially and at least one thereafter. For a $K_4$ core the first increase is three, so $N\ge n+10$ and $(1+x)^2\coeff_*$ dominates $1+12x+24x^2+4x^3$ strictly in some coefficients. This finishes $c=3$.
+
+\sub{One fatal shock.}
+For $c\ge4$ and $n\ge2c-2$, the minimum number of fatal single shocks is $n-2c+2$. Equality requires degrees in $\{2,3\}$. Indeed the core has at most $2c-2$ vertices of degree at least three. Each degree-two vertex contributes a fatal shock, and restoring leaves increases the count by the attachment degree, strictly exceeding the bound on the first step.
+
+To attain the bound, subdivide one edge of the prism $C_{c-1}\mathbin{\square}K_2$. A cut splitting both cycles has at least four edges. Splitting one cycle costs two cycle edges and at least one rung. Separating intact cycles costs at least three rungs. A shock at a cubic vertex cuts two different original edges, leaving any remaining path attached. Only degree-two centers are fatal.
+
+\newpage
+\section{Incompatible endpoint winners}
+\sub{Cyclomatic number four.}
+The orders five and six are handled by the two-missing-edge and six-vertex certificates below. For $n\ge7$ any winner near one has six cubic vertices and otherwise degree two, hence $N=n+12$. At most four edges can be deleted successfully and their subgraph has maximum degree two. It has at most four adjacent pairs, with equality only for a four-cycle on cubic vertices. A successful set of four shocks must use all four pairs. No term below $p^{n+8}$ occurs, and the coefficient at that power is bounded by the number of four-cycles in the graph on the six cubic vertices.
+
+The graph $J$ on those vertices has at most eight edges, since otherwise no edge could leave it. If all codegrees $b_{ij}$ are at most two, then
+\[
+  2\,\# C_4(J)=\sum_{i<j}\bb{b_{ij}}
+  \le \tfrac12\sum_i\bb{d_J(i)}\le8 .
+\]
+If some pair has three common neighbors, the resulting $K_{2,3}$ already contains three four-cycles. The pair is saturated. The three common neighbors each have one free slot, and there is one more vertex. Of at most two additional edges, only joining the last vertex to two common neighbors can create new four-cycles, at most two. Thus the coefficient is at most five.
+
+Use instead the seven-vertex graph with edges
+\[
+ 01,\ 12,\ 23,\ 05,\ 06,\ 34,\ 36,\ 45,\ 46,\ 56,
+\]
+subdividing $01$ to reach $n$ vertices. Here $ij$ denotes an edge on labels starting at zero. There are $n+13$ shocks. Each of the following deleted sets has five adjacent pairs and leaves a spanning tree.
+\[
+\begin{array}{ccc}
+ 05\ 06\ 36\ 56 & 05\ 06\ 46\ 56 & 06\ 34\ 36\ 46\\
+ 06\ 45\ 46\ 56 & 34\ 36\ 46\ 56 & 36\ 45\ 46\ 56
+\end{array}
+\]
+Firing precisely the five shocks in each set gives six disjoint events. Their contribution $6(1-p)^5p^{n+8}$ beats every candidate for small enough $p$.
+
+\sub{At least five cycles.}
+Let $h$ be least with $\bb h\ge c$. The $c$ non-tree edges touch at least $h$ vertices. With $t_i=d_T(i)$, rewrite \eqref{eq:price} as
+\[
+ E(T)=n+2c-4+\sum_i\left[\frac{(t_i-2)(t_i-3)}{2}+(t_i-1)a_i\right]\ge n+2c+h-4.
+\]
+Each bracket is nonnegative and at least one if $a_i>0$. For $n\ge2h-2$ take a tree with $h$ leaves and $h-2$ cubic vertices, subdivide as needed, then add any $c$ edges among its leaves. This attains the bound.
+
+If $n\ge2c-2$, any winner near one has $N=n+4c-4$ and $a_i\le2$, giving $E_*\ge n+3c-4$ since $\sum_i\bb{a_i}\le c$. This loses since $h<c$. If $2h-1\le n<2c-2$, Lemma~\ref{lem:degree} gives minimum degree at least three. Equality in the exponent bound would leave $n-h$ vertices with no non-tree edge. Their tree degrees force $2n-2\ge3(n-h)+h>2n-2$, impossible.
+\newpage
+\section{Dense hosts with at least three missing edges}\label{sec:dense}
+We have reduced the problem to $c\ge5$, $q\ge3$ and $n\le2h-2$. Here $n\ge6$, $h\ge(n+2)/2$ and $m\ge n+\bb{h-1}$, so $d=\lfloor2m/n\rfloor\ge3$. We again require $\delta\ge d$.
+
+\sub{At least two internal vertices.}
+Suppose $h\le n-2$. For $k_i>0$, the contribution to $P$ per unit of $k_i$ is at least
+\begin{equation}\label{eq:unit}
+ \frac{k_i-1}{2}+\max\{0,d-1-k_i\}\ge\frac{d-2}{2}.
+\end{equation}
+Equality in the full bound requires $k_i=d-1$ and $a_i=0$. Thus $2P\ge L(d-2)$. Compare a tree with $h$ leaves and $b=n-h$ internal vertices sharing the $L$ units of $k$ as evenly as possible. A Prüfer word with these multiplicities realizes it. Adding $c$ edges between leaves gives
+\[
+ L=jb+w,\quad 0\le w<b,\qquad
+ P=U=b\bb j+jw\le L(\lceil L/b\rceil-1)/2 .
+\]
+It suffices that $2U<L(d-2)$. Put $X=(h-1)(h-2)/n$ and $Y=L/b$, so $d-2\ge\lfloor X\rfloor$. If $X-Y\ge1$ then $\lfloor X\rfloor\ge\lceil Y\rceil$. The numerator of $X-Y-1$ over $n(n-h)$ is
+\[
+ (h-1)(h-2)(n-h)-n(n-2)-n(n-h).
+\]
+Its second derivative in $h$ is $2(n+3)-6h<0$. At $(n+2)/2$ and $n-2$ its values are $n(n-2)(n-14)/8$ and $n^2-14n+24$, both nonnegative for $n\ge14$. For smaller $n$ the lower bounds $L\lfloor X\rfloor-2U$ in increasing order of $h$ from $\lceil(n+2)/2\rceil$ to $n-2$ are
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$n=9$ & $10$ & $11$ & $12$ & $13$\\
+\midrule
+$4,3$ & $8,10,8$ & $6,9,13$ & $10,14,16,20$ & $19,24,25,16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{When $h=n-1$.}
+Here $3\le q\le n-3$. Set $R=n-1-d=\lceil2q/n\rceil\le2$, so $r_i\le R$ and $2R\le L$. We claim $D(T)\le R^2$. If $M=\max k_i\le L-R$, convexity gives $\sum k_i^2\le(L-R)^2+R^2$. Thus $D\le LR-R(L-R)$. Otherwise set $z=L-M<R$. The maximum vertex misses at most $z$ edges because of its tree degree, so $D\le Mz+zR-Mz$.
+
+Take a double star with adjacent centers and $L-z,z$ leaves for $z=\lfloor q/2\rfloor$. In $K_n$ delete edges from the first center to all $z$ opposite leaves and from the second to $q-z$ opposite leaves. Its tree gives $D=z(q-z)>R^2$ for $q\ge5$ and for $q=3,4$ with $2q\le n$. Only $(7,17)$ remains in this branch.
+
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=.60cm,font=\sffamily\footnotesize]
+\foreach \a in {-1.6,-.6,.6,1.6}{
+\draw[ink,thick] (-1,0)--(-2.35,\a) (1,0)--(2.35,\a);
+\fill[sea] (-2.35,\a) circle(2.4pt) (2.35,\a) circle(2.4pt);}
+\draw[ink,thick] (-1,0)--(1,0);
+\foreach \a in {-1,1}{\fill[ink] (\a,0) circle (3pt);}
+\node at (0,-2.27){Eight leaves, two equal shares of $L$};
+\begin{scope}[shift={(9,0)}]
+\draw[ink,thick] (-1,0)--(1,0);
+\foreach \a in {-1.65,-.82,0,.82,1.65}{
+\draw[ink,thick] (-1,0)--(-2.65,\a);
+\fill[sea] (-2.65,\a) circle(2.4pt);}
+\foreach \a in {-1.45,.47,1.45}{
+\draw[ink,thick] (1,0)--(2.65,\a);
+\fill[sea] (2.65,\a) circle(2.4pt);}
+\foreach \a in {-1.45,.47,1.45}{\draw[rust,dashed] (-1,0)--(2.65,\a);}
+\foreach \a in {-1.65,.82,1.65}{\draw[rust,dashed] (1,0)--(-2.65,\a);}
+\foreach \a in {-1,1}{\fill[ink] (\a,0) circle (3pt);}
+\node at (0,-2.27){Double star with $q=6$ and $z=3$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\capline{\textbf{Figure 3.} Comparison trees at $n=10$. On the left, add edges only among leaves. On the right, take the complete host except for the six dashed edges. Solid lines indicate tree edges.}
+
+\newpage
+\section{The eight outstanding dense budgets}\label{sec:eight}
+For $6\le n\le8$ substitute $m=n+4,\ldots,\bb n-3$ in the tests of \S\ref{sec:dense}, keeping only $n\le2h-2$. The failures of strictness are
+\[
+ (6,10),\ (6,11),\ (7,13),\ (7,17),\ (8,14),\ (8,15),\ (8,18),\ (8,19).
+\]
+The two six-vertex budgets are positive cases (\S\ref{sec:six}). We exclude the other six.
+
+\sub{Three cases with $d=3$.}
+Here $\delta\ge3$. Write $a,b$ for the numbers of vertices of degree three and four. Unless a single shock is fatal, the leading count of fatal pairs is at least $9a+3b+W$, where
+\[
+ W=\sum_{i:d_i\ge4}(d_i-3)\#\{j\sim i:d_j=3\}
+ \ge \max\left\{a(4-a)_+,\ \sum_{i:d_i\ge4}(d_i-3)(d_i-n+a+1)_+\right\}.
+\]
+A cubic vertex gives three overlapping pairings inside its star and $\sum_{i\sim j}(d_i-1)$ external ones for that vertex $j$. A degree-four vertex gives three perfect pairings. Four deletions cannot isolate two vertices. Each cubic vertex sees at most $a-1$ cubic neighbors and each other vertex sees at most $n-a-1$ noncubic neighbors, proving the lower bounds.
+
+The displayed hosts have no fatal single shock. Column $F_2$ counts all fatal pairs. Column $B_2$ minimizes the bound above over nondecreasing degrees from $3$ to $n-1$ summing to $2m$ with maximum at least five. Even this relaxation loses, forcing almost regularity.
+\begin{center}
+\small
+\begin{tabular}{@{}clrr@{}}
+\toprule
+$(n,m)$ & Comparison edges & $F_2$ & $B_2$\\
+\midrule
+$(7,13)$ & \texttt{01 05 06 13 14 23 24 25 26 35 36 45 46} &38&43\\
+$(8,14)$ & \texttt{03 04 07 12 13 14 25 26 27 36 45 56 57 67} &56&61\\
+$(8,15)$ & \texttt{01 03 04 06 13 14 15 23 24 25 27 37 47 56 67} &41&42\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Four strict exponent gaps.}
+For $(7,13)$ only two vertices are cubic. A cost $P\le3$ with $L=5$ forces positive $k_i$ equal to $2,2,1$, all on cubic vertices. Indeed each 1 or 2 costs at least one and each larger part costs at least three. A rival attains three with tree $01,12,03,04,25,26$, a clique on $3,4,5,6$ and edge $13$.
+
+For $(8,15)$ equality at $P=3$ requires three cubic internal vertices by \eqref{eq:unit}, but only two vertices are cubic. A tree with five leaves and three cubic vertices, augmented by eight leaf-to-leaf edges, attains three.
+
+For $(7,17)$ the degrees must be one four and six fives. The four can carry at most three units at unit cost at least one. The fives cost at least $3/2$ per unit with equality only for $k_i=4$. Thus cost six for five units is impossible. The double star with $q=4$ attains six.
+
+For $(8,18)$ the bound is $P\ge6$. Delete $15,16,17,25,35,45,02,03,04,06$ from $K_8$. The tree $05,01,12,13,14,56,57$ has positive $k_i$ equal to $3,2,1$ with corresponding $a_i$ equal to $0,0,1$, so $P=5$.
+
+\newpage
+\section{Tied exponents and the six-vertex winners}\label{sec:six}
+\sub{Two coefficient gaps.}
+At $(8,14)$ the degree condition gives four cubic vertices. Equality at $P=3$ in \eqref{eq:unit} requires three cubic internal vertices, all their incident edges used. These vertices induce a tree and the fourth cubic vertex is a leaf attached to exactly one of them. Thus the four induce a tree. The internal triple must come from removing one of its at most three leaves. Each choice determines all tree edges, giving leading coefficient at most three at the target exponent.
+
+At $(8,19)$ Lemma~\ref{lem:degree} gives just two vertices of degree four. Equality at $P=6$ requires those two internal vertices to use all their edges, giving coefficient at most one.
+
+For the first rival make $\{0,1\}$ a clique, and for the second use $\{0,1,2\}$. Join each clique vertex to $4,5,6,7$. Add respectively $23,24,25,36,37$ or $34,35,36,37$. Keep these last edges and all edges from any one of $4,5,6,7$ to the clique as a tree. These trees have $P=3$ and $6$, respectively, by \eqref{eq:price}. For each choice a shock between the edges to 0 and 1 at the chosen vertex touches that tree alone. The four distinct events supply coefficient at least four at the target exponent, or the rival has an even smaller exponent. Both budgets are excluded.
+
+\sub{Full-interval positive certificates.}
+For $n=6$, $m=9,10,11$ we use all connected labelled edge sets. To remove isomorphic copies, choose the proposed winner first and then any remaining graph, deleting its images under every vertex permutation each time. The counts below include the winner.
+\begin{center}
+\begin{tabular}{@{}crrrl@{}}
+\toprule
+$m$ & Labelled & Classes & Strict comparisons & Winner's missing edges\\
+\midrule
+9 & 4,945 & 20 & 19 & \texttt{02 04 13 15 24 35}\\
+10 & 2,997 & 14 & 13 & \texttt{01 04 14 25 35}\\
+11 & 1,365 & 9 & 8 & \texttt{02 04 13 35}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is the entire recurrence for the check. Begin with a polynomial weight of one at the empty deletion set. For each shock $e$ (a pair of edges), each current state $D$ with weight $w$ sends $w$ to $D$ and $xw$ to $D\cup e$. Sum coincident contributions. Discard a state as soon as the remaining graph disconnects, since subsequent deletions cannot reconnect it. Summing the final states gives \eqref{eq:odds}.
+
+For each winner $G$ and competitor $H$ set $M=\max\{N(G),N(H)\}$. Every comparison above gives nonnegative coefficients, with at least one positive, in
+\[
+ (1+x)^{M-N(G)}\coeff_G(x)-(1+x)^{M-N(H)}\coeff_H(x).
+\]
+Since $1+x=1/p$, this proves strict victory throughout. The computation in \texttt{audit.py} uses integer addition and shifts. Its digit width $N+1$ is safe since at most $2^N$ shock histories contribute. This closes the six-vertex cases, including $c=4$. For $q\le1$ there is one feasible class. It remains to settle $q=2$.
+
+\newpage
+\section{Two missing edges at the endpoints}\label{sec:twoends}
+For the rest of the proof we work with $A$ and $B$ of \S\ref{sec:twomodels}. Assume first $n\ge9$.
+Let $E_0=L+2c+\bb L=3\bb{n-1}-4$. Then $E(T)=E_0-D(T)$. Let $M=\max_i k_i$, choose a maximizing vertex as center and put $z=L-M$. A center is \emph{saturated} if all its incident host edges belong to the tree, equivalently $r_i=z$ there. Call vertices missing no edges ordinary.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \k/\desc in {0/{Disjoint gaps},7/{Adjacent gaps}}{
+\begin{scope}[shift={(\k,0)}]
+\coordinate (a) at (0,0);\coordinate (b) at (1.35,0);
+\coordinate (c) at (1.35,1.18);\coordinate (d) at (0,1.18);
+\draw[sea,line width=1.3pt] (a)--(c) (b)--(d) (b)--(c);
+\draw[rust,line width=1pt,dashed] (a)--(b);
+\ifnum\k=0
+\draw[sea,line width=1.3pt] (a)--(d);
+\draw[rust,line width=1pt,dashed] (c)--(d);
+\node[anchor=west] at (1.7,.82){\textbf{A} \quad \desc};
+\node[anchor=west] at (1.7,.32){$K_4-2K_2=C_4$};
+\else
+\draw[sea,line width=1.3pt] (c)--(d);
+\draw[rust,line width=1pt,dashed] (a)--(d);
+\node[anchor=west] at (1.7,.82){\textbf{B} \quad \desc};
+\node[anchor=west] at (1.7,.32){$K_4-P_3$};
+\fi
+\foreach \z in {a,b,c,d}{\fill[ink] (\z) circle(2.8pt);}
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\capline{\textbf{Figure 4.} Only the four marked vertices are shown. Dashed edges are absent. Every other vertex is adjacent to every marked vertex and to all remaining vertices.}
+
+\sub{The complete list needed near zero.}
+The weighted sum $\sum r_i k_i$ is at most $L$ in $A$ or $L+M$ in $B$. If $M\le L/2$ then $\sum_{i<j} k_i k_j\ge L^2/4$, so $D<0$ since $L\ge7$. Otherwise the cross term is at least $z(L-z)$. In $A$, $z\ge2$ gives $D\le4-L$. In $B$, $z\ge3$ gives $D\le2L-z-z(L-z)\le6-L$. When $z=1$ and the center is ordinary, $D\le 3-L$. When $z=2$ in $B$ and the center misses at most one edge, $D\le (L-2)+4-2(L-2)=6-L$.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}ccXrr@{}}
+\toprule
+Host & $z$ & Completion of the saturated center's star & Count & $D$\\
+\midrule
+$A$ & 0 & None & $n-4$ & 0\\
+$A$ & 1 & Attach the omitted vertex to an endpoint of the other missing edge & 8 & 1\\
+$A$ & 1 & Attach it to an ordinary vertex & $4(n-4)$ & 0\\
+\midrule
+$B$ & 0 & None & $n-3$ & 0\\
+$B$ & 1 & Attach the omitted vertex to an ordinary vertex & $2(n-3)$ & 0\\
+$B$ & 2 & Both omitted vertices attach to one ordinary vertex & $n-3$ & 0\\
+$B$ & 2 & Attach a chain of the two to an ordinary vertex & $2(n-3)$ & 0\\
+$B$ & 2 & Attach to distinct ordinary vertices & $(n-3)(n-4)$ & $-1$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For $B$ with $z=1$ the omitted vertex cannot use the other endpoint of missing degree one. For $z=2$ the center misses exactly two vertices. The last three rows exhaust the possibilities for the two remaining tree edges. The scores follow from \eqref{eq:dual}. Hence $E_*(A)=E_0-1$ and $E_*(B)=E_0$.
+
+For fixed $s>0$ the tree bounds acquire the same factor $s^{n-1}$, so $A$ wins near zero. Under equal total rates the exponents in $p_A$ are $E_0-1$ and $E_0u/v$. The first is smaller because $v>E_0$.
+
+\sub{Near one when $s=1$.}
+A cut with at least two vertices on each side has size at least $2(n-2)-2>n-2$. For odd $n$, isolating the degree-$(n-3)$ vertex in $B$ takes fewer shocks than any fatal set in $A$. For even $n$ put $d=n-2=2b$. The leading fatal counts at size $b$ are $4Q$ in $A$ and at least $(3b-3)Q$ in $B$ by Lemma~\ref{lem:degree}'s counting argument. Under equal total rates the latter coefficient in $1-p_A$ is multiplied by $(u/v)^b\ge1-b/v>1/2$. Since $b\ge4$ it still exceeds $4Q$. Thus $A$ wins near one under both protocols.
+\newpage
+\section{A strict interior reversal for every order from nine}\label{sec:tree}
+Set $p=1/2$ and allow any fixed $0<s\le1$. Use $E_0$ from \S\ref{sec:twoends}. Sum over spanning trees of $G$ and write
+\[
+ W_G=\sum_T 2^{D(T)},\qquad
+ J_G=\sum_T 2^{D(T)}
+   \sum_{ij\in E(G)\setminus T}2^{2-a_i-a_j}.
+\]
+Conditional on the survival of $T$, the edge $ij$ must still avoid $a_i+a_j-2$ shocks exclusively among non-tree edges, and survive its own trial. Hence
+\begin{equation}\label{eq:bracket}
+ W_G-\frac{n-1}{n}sJ_G\le
+ \frac{R_G(1/2,s)}{2^{-E_0}s^{n-1}}\le W_G .
+\end{equation}
+Indeed for a surviving graph $H$ with $l$ edges,
+\[
+ \tau(H)\big[1-\tfrac{n-1}{n}(l-n+1)\big]
+ \le\ind\{H\text{ connected}\}\le\tau(H).
+\]
+This is exact on trees and disconnected graphs. A unicyclic graph has at most $n$ spanning trees. For two or more surplus edges the bracket is negative. Taking expectations proves \eqref{eq:bracket}.
+
+\sub{An exact check for $9\le n\le31$.}
+For missing set $\miss$ use $W(\miss)$ with missing degrees recomputed for that set. Increasing the two missing degrees by one adds $k_i+k_j$ to $D$ and forbids the marked edge in the tree. Therefore
+\[
+ J_G=\sum_{ij\in E(G)} 2^{\,2-2L+r_i+r_j}\,W(\miss\cup\{ij\}).
+\]
+For $B$ with $\miss=\{01,02\}$ the representatives $03,12,13,34$ have multiplicities $n-3,1,2(n-3),\bb{n-3}$.
+
+Here is a direct recurrence for $W$. Root at a vertex outside the missing edges. Multiply vertex weights $2^{\binom{k_i}{2}+r_i k_i}$ and divide the total by $2^{\binom L2}$. Off the root $k_i$ is the number of children. At the root subtract one. To form a forest of children at $i$ on a set $S$, fix a label $a\in S$, choose the set $U\subseteq S$ containing $a$ of its branch, and choose that branch's root $j\in U$ with $ij\notin\miss$. Recursively form children of $j$ on $U\setminus\{j\}$ and the remaining forest at $i$ on $S\setminus U$. The empty forest has weight one. Keeping a count of children supplies each vertex weight exactly once. Ordinary labels are exchangeable, so choosing subsets of them uses binomial coefficients.
+
+All 23 values $W_B-W_A-(n-1)J_B/n$ are positive, smallest at nine. There
+\[
+ W_A=\frac{15566459}{65536},\quad W_B=\frac{16098099}{65536},\quad
+ J_B=\frac{1089814569}{134217728}.
+\]
+For $s=1$ the two possible deductions give
+\[
+ W_B-W_A-J_B=-\frac{1015849}{134217728},\qquad
+ W_B-W_A-\frac89J_B=\frac{45027997}{50331648}.
+\] Reducing $s$ can only improve this normalized bound. An independent implementation via forest contraction and Prüfer words gives the same 69 rational quantities.
+
+\newpage
+\section{The large-order bound and the single-edge limit}
+\sub{Orders $n\ge32$.}
+In $A$ the saturated rows of \S\ref{sec:twoends} contribute $5n-4$ to $W_A$. With $z=1$ and an ordinary center the contribution is at most $n^3\,2^{2-L}<1$. For $2\le z\le L/2$ choose a center, the $z$ exceptional positions in a Prüfer word, and their letters. This gives at most $n^{2z+1}$ trees per layer. Since $D\le L-z(L-z)$ and $z(L-z)\ge2L-4+(z-2)(L/2-2)$, their sum is bounded by
+\[
+ n^5 2^{4-L}\sum_{j\ge0}(n^2 2^{2-L/2})^j\le 2n^5 2^{4-L}\le1 .
+\]
+For $z>L/2$, $\sum k_i^2\le L^2/2$ gives at most $n^L 2^{L-L^2/4}\le2^{L-L^2/12}\le1$. Here $n^6\le2^L$. All estimates hold at $n=32$, and $n^6 2^{-L}$, $n^5 2^{-L}$ and $n^2 2^{-L/2}$ decrease thereafter by successive ratios. Thus $W_A<5n$.
+
+In $B$ take only the final row of \S\ref{sec:twoends}. Every noncentral vertex has $a_i\ge n-3$ and the center is saturated. Conditional on tree survival, the chance of any extra edge is at most $n^2 2^{8-2n}<1/2$. The events of surviving as exactly these trees are disjoint. As $D=-1$, the normalized reliability in \eqref{eq:bracket} is at least $(n-3)(n-4)/4>5n$. This proves the reversal at $p_A=1/2$ for every $n\ge9$. Equal total rate only increases $p_B$, hence preserves the inequality by coupling.
+
+\sub{The endpoint $p_A=1$ with $0<s<1$.}
+Here only independent edge failures remain. We give the strict comparison explicitly. On four marked vertices the internal edges form a four-cycle in $A$ and a triangle with a pendant edge in $B$. First reveal the surviving edges outside this internal set. Ignore outcomes having a component disjoint from the marks, since both designs then fail. The induced partition of the marks is exchangeable.
+
+Condition on the number of surviving internal edges. For zero, one or four the averaged outcomes agree. For three, $A$ always connects the marks, whereas the triangle in $B$ can leave a singleton isolated. This is strict with positive probability, for instance if every outside vertex attaches only to a fixed triangle vertex among the marks.
+
+For two edges, $A$ has one more matching and one fewer path than $B$ among six choices. Let $\alpha,\beta,\gamma$ denote probabilities of \emph{specified} partitions of types $1+3,2+2,2+1+1$. The matching's advantage over the path is $\alpha-\beta+\gamma$. With two blocks, only one partition defeats each choice. With three blocks, four choices of the doubleton connect for a matching, three for a path. One and four blocks give equality.
+
+To see $\alpha\ge\beta$, expose the outside components and the number of distinct marks each touches. Given these sizes, the touched sets are independent uniform subsets. Any set of size at least three rules out $2+2$. With singletons and $l\ge1$ doubles, a specified $1+3$ requires at least two distinct pairs within its triple, giving $3^l-3$ assignments. A specified $2+2$ needs both pairs, giving $2^l-2$. Singletons have the same freedom in both. If $l=0$ both counts vanish. This proves strict superiority of $A$ at the limit and hence near one.
+
+\newpage
+\section{Integer certificates for the two protocols}\label{sec:finite}
+We compute both variables through $n=11$ and specialize to $s=1$ for $12\le n\le14$. For $F\subseteq E$, let $I(F)$ indicate connectivity on the full vertex set and let $N(F)$ count adjacent pairs of $F$. Boolean inversion gives
+\begin{equation}\label{eq:subset}
+ R_G(p,s)=\sum_{F\subseteq E} c_F s^{|F|}p^{N(E)-N(E\setminus F)},\qquad
+ c_F=\sum_{H\subseteq F}(-1)^{|F|-|H|}I(H).
+\end{equation}
+Indeed $I(H)=\sum_{F\subseteq H}c_F$ and the factors in \eqref{eq:subset} give the joint survival probability of $F$. For $n\le8$ we have $m\le26$. Starting with $I$, for each edge $e$ subtract the entry at $F\setminus\{e\}$ from each entry containing $e$. Group the transformed values by the two exponents. The intermediate absolute entries are at most $2^m$ and the sum of absolute final entries at most $3^m$. For $n\ge9$ use Appendix~\ref{sec:appendix}.
+
+\sub{Conditioning on the separate edge trials.}
+Define $H_{G,k}(p)=\sum_{j\le k}\binom{m-j}{k-j}[s^j]R_G(p,s)$. Then
+\[
+ R_G(p,s)=\sum_{k=n-1}^m H_{G,k}(p)s^k(1-s)^{m-k}.
+\]
+The row $k$ sums probabilities over all sets of $k$ edges passing their single-edge trial. Pair shocks still act on the original host. In particular every row is nondecreasing in $p$. Given $F(t)=\sum_i a_i t^i$ of degree at most $D$, we use
+\[
+ C_j=[x^j](1+x)^D F(1/(1+x))=\sum_i a_i\binom{D-i}{j}.
+\]
+Positive $x$ parametrizes the entire open interval, and the number of variations in nonzero $C_j$ bounds the number of roots there, counted with multiplicity.
+
+For equal per-pair rates take $F=H_{A,k}(t)-H_{B,k}(t)$, $D=v$. All coefficients are nonnegative and some positive in each of the $2,5,9,14,20$ rows at orders $4,5,6,7,8$, respectively. This gives strict superiority of $A$ for all $s>0$. For equal total rates take $p_A=t^v$, $p_B=t^u$ and
+\begin{equation}\label{eq:scaled}
+ F=H_{A,k}(t^v)-H_{B,k}(t^u),\qquad D=uv.
+\end{equation}
+At orders four and five the same sign test passes, with the sole zero row $n=4,k=4$. At $n=4$ every pair shock disconnects either host and their no-shock probabilities agree.
+
+\sub{An interior witness at orders six to eight.}
+At $p_A=1/2$ put $b=(1+2/(3v))/2$. Then $b^v<2^{-u}$ by direct integer comparison, so $b<p_B$. In \emph{every} nonzero row $H_{B,k}(b)/H_{A,k}(1/2)-1$ exceeds $0.0140$, $0.1051$, $0.2078$ at orders six, seven, eight, respectively. These strict rational lower bounds are obtained by multiplying by the positive denominators. They carry over to every $s>0$ by the displayed nonnegative mixture.
+
+\sub{A short certificate for a long tail.}
+For \eqref{eq:scaled}, $D$ reaches $1{,}090{,}980$ at order 14. To certify the tail let $e$ be the least index with $a_e\ne0$. At each step update each binomial term by the ratio $(D-i-j)/(j+1)$, dropping exhausted terms. We may stop as soon as
+\[
+ a_e\binom{D-e}{j}>\sum_{i>e}|a_i|\binom{D-i}{j}.
+\]
+Indeed each ratio $\binom{D-i}{j}/\binom{D-e}{j}$ is nonincreasing in $j$ up to $D-e$. The remaining coefficients are positive up to that index and zero thereafter. At order 14 with $s=1$ it suffices to test through $j=2590$.
+
+\newpage
+\section{Counting crossings without a probability grid}\label{sec:roots}
+In each row discard zero coefficients. Record the index of the first negative coefficient and the first subsequent positive coefficient. For the orders and protocols below, every row begins and ends positive and has just these two sign changes. The table gives their indices or the range over the edge counts $k$. A dash denotes strict dominance of $A$ for the common-$p$ protocol.
+\begin{center}
+\small
+\begin{tabular}{@{}rlrrrc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Equal rate per pair} & \multicolumn{2}{c}{Equal total rate}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+$n$ & Edge survival & First & Second & First & Second\\
+\midrule
+6 & All $s$ & -- & -- & 7--8 & 28\\
+7 & All $s$ & -- & -- & 10--11 & 77\\
+8 & All $s$ & -- & -- & 13--15 & 157\\
+9 & All $s$ & 63 & 92 & 16--20 & 279\\
+10 & All $s$ & 78 & 155 & 20--26 & 452\\
+11 & All $s$ & 97 & 238 & 25--32 & 685\\
+12 & $s=1$ & 119 & 346 & 39 & 989\\
+13 & $s=1$ & 144 & 481 & 46 & 1374\\
+14 & $s=1$ & 172 & 648 & 54 & 1849\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Why summing the rows preserves two variations.}
+Write $[a,b]$ for a first-transition range. Each row has $C_{a-1}>0$ and $C_b<0$, and the second transition is common. For $a\le j<b-1$ set $X_k=C_{j,k}$ and $Y_k=C_{j+1,k}$. Check that
+\[
+ \max\bigl(\{0\}\cup\{Y_k/X_k:X_k>0\}\bigr)
+ < \min\{Y_k/X_k:X_k<0\}.
+\]
+When $X_k=0$ also check $Y_k<0$. Thus there is a common $\lambda_j>0$ with $Y_k<\lambda_j X_k$ for every row. For instance $C_{14,k}<1000C_{13,k}$ at order eight. All tests use integers or exact fractions in \texttt{mixed.py}. The linear inequalities persist under summation with the nonnegative weights of \S\ref{sec:finite}. Once the sum is nonpositive it must become negative at the next undecided index. Hence the mixture has just two variations.
+
+Positive first and last nonzero coefficients give $A$ both endpoints locally, including at orders six to eight under equal total rates. The midpoint witness then forces two crossings. Descartes' rule counts multiplicity, and the substitutions have nonzero derivatives inside. Thus both crossings are simple and there are no others. This proves Theorem~\ref{th:two} and completes Theorem~\ref{th:main}.\hfill$\qedsymbol$
+\sub{Exact brackets for Figure 1.}
+The entries below are $j$ such that the indicated crossing lies strictly between $j/10^6$ and $(j+1)/10^6$ in $p_A$ units.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & Pair, 9 & Total, 6 & Total, 7 & Total, 8 & Total, 9\\
+\midrule
+First & 368431 & 220653 & 175003 & 158424 & 144561\\
+Second & 541178 & 747849 & 848811 & 889276 & 911243\\
+\bottomrule
+\end{tabular}
+\end{center}
+For equal total rates we bracket $p_B$ between consecutive multiples of $2^{-50}$ by comparing their $v$th powers to $p_A^u$. Monotonicity of $R_B$ gives strict signs at both ends of each stated interval. For common $p$ use the integer polynomials directly.
+
+\newpage
+\section{Comparisons at high reliability}\label{sec:targets}
+The reversal at $1/2$ resolves existence, but a design target may lie far from this comparison. We use $s=1$ and the two hosts with $q=2$. For a target $r$ write $a,b$ for the unique solutions of $R_A(a)=r$ and $R_B(b)=r$. Each reliability is strictly increasing by monotone coupling and nonconstancy of its polynomial. The table gives the extra disconnection probability of $B$ at common pair survival $a$, in parts per million. A positive entry favors $A$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$10^6[r-R_B(a)]$} & $10^6(b-a)$\\
+\cmidrule(lr){2-4}\cmidrule(l){5-5}
+$n$ & $r=0.90$ & $r=0.99$ & $r=0.999$ & $r=0.999$\\
+\midrule
+9 & 3058.4 & 748.9 & 156.1 & 573.2\\
+10 & 2088.2 & 499.5 & 101.9 & 364.0\\
+11 & 1481.5 & 347.2 & 69.9 & 239.2\\
+12 & 1084.7 & 249.4 & 49.5 & 161.2\\
+13 & 815.4 & 184.1 & 36.1 & 111.5\\
+14 & 626.8 & 139.1 & 27.0 & 78.9\\
+\bottomrule
+\end{tabular}
+\end{center}
+In all 18 comparisons $a<b$ and $a^u<b^v$. Thus $A$ also tolerates the larger total pair rate at the same target, since $-u\log a>-v\log b$. At nine vertices with target $0.999$, the two disconnection probabilities at $a$ are $0.001$ and approximately $0.00115611$. The gap at that target is small in absolute units and about $15.6\%$ of the smaller failure probability.
+
+For each inverse we bisect on a dyadic grid with spacing $2^{-52}$ using exact rational signs. We evaluate $R_B$ at both endpoints of the interval for $a$ and compare powers at the adverse ends of the two intervals. The underlying saved polynomials at orders 9 through 14 are checked algebraically. This numerical application depends on those data. The classification and both reversal thresholds are independent of the saved polynomials above order nine. Only the finite root counts and target comparisons use higher orders.
+
+\sub{Scope.}
+The shocks are simultaneous deletions on a fixed simple host. Failed edges remain exposed to the original list of clocks. We have no inference here about cascading failures, heterogeneous hazard rates, multigraphs or two-terminal reliability. Work on reliability optimization surveys the dependence on the failure model \cite{survey}, and related dependent-failure formulations can change the preferred topology \cite{barrera}. The equal-total-rate calculation illustrates that even the allocation of a common risk budget can change the ordering.
+
+\sub{Larger orders in the finite check.}
+For completeness these are the remaining crossing brackets, in the same millionth units as Figure 1 and \S\ref{sec:roots}, at $s=1$.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Protocol & $n=10$ & 11 & 12 & 13 & 14\\
+\midrule
+Per pair, first & 315891 & 279204 & 249981 & 226233 & 206586\\
+Per pair, second & 635033 & 689268 & 727330 & 756229 & 779197\\
+Total, first & 133127 & 123734 & 115836 & 109057 & 103147\\
+Total, second & 925098 & 934714 & 941847 & 947397 & 951867\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\appendix
+\section{How to check the computations}\label{sec:appendix}
+All comparisons in the proofs use integer or rational arithmetic. The scripts below form one reproducibility package. Run with assertions enabled. The accompanying guide gives build commands, inputs and expected outputs.
+
+\sub{Constructive checks.}
+\texttt{witnesses.py} checks the six five-shock events, the remaining dense budgets, the fatal counts and the small comparison trees. \texttt{small.py} checks the six-vertex cases and small two-gap hosts by polynomial inversion. \texttt{tree\_bounds.py} contracts prescribed forests in a Prüfer sum. The deletion-state and rooted-forest implementations in \texttt{paper/audit.py} use neither the stored polynomials nor the earlier counting code.
+
+\sub{Generating two-variable polynomials.}
+For orders through eight, \texttt{paper/subsets.cpp} implements \eqref{eq:subset} directly. An additional check in \texttt{paper/mixed.py} expands the component of a distinguished vertex. For independent formal edge probabilities $y_e$, let $K(S)$ be the connectivity polynomial on $S$ containing that vertex $o$. Then $K(\{o\})=1$ and
+\[
+ K(S)=1-\sum_{o\in U\subsetneq S} K(U)
+            \prod_{e\in E(U,S\setminus U)}(1-y_e).
+\]
+The events specify the exact component of $o$. Each edge occurs at most once in a monomial. Replace the monomial indexed by $F$ by its joint survival probability in \eqref{eq:subset}. This linear substitution stays valid under dependence. All 12,997 entries including zeros agree across the two computations at orders four through eight.
+
+For larger hosts use vertex partitions $\pi$, crossing edges $C_\pi$ and $\mu(\pi)=(-1)^{|\pi|-1}(|\pi|-1)!$. The indicator of connectivity is the sum of $\mu(\pi)$ over partitions with no surviving crossing edge, by partition inversion. Expanding this last event gives
+\[
+ R_G(p,s)=\sum_\pi\mu(\pi)\sum_{F\subseteq C_\pi}(-1)^{|F|}
+                 p^{N(E)-N(E\setminus F)}s^{|F|}.
+\]
+With $B'=E\setminus F$ the program stores index $N(B')+(N(E)+1)|B'|$. This is injective in the two powers. Vertex elimination counts the increase in adjacent pairs and the number of edges added. A signed digit of width $b$ is safe when $2^{b-1}>2^m\sum_\pi|\mu(\pi)|$. For a subproblem with $r$ vertices left, at most $2^{\binom r2}$ choices remain, so intermediate digits can be narrower. The script \texttt{paper/rebuild.py} checks both the joint table and its specialization at $s=1$.
+
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{3}\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{rom} P. Romero. Uniform reliability under dependent failures. \emph{Preprint}, 2026. \href{https://arxiv.org/abs/2612.20479v1}{arXiv:2612.20479v1}.
+\bibitem{survey} P. Romero. Uniformly optimally reliable graphs: A survey. \emph{Networks} \textbf{80} (2022), 466--481. \href{https://doi.org/10.1002/net.22085}{doi:10.1002/net.22085}.
+\bibitem{barrera} J. Barrera, H. Cancela and E. Moreno. Topological optimization of reliable networks under dependent failures. \emph{Operations Research Letters} \textbf{43} (2015), 132--136. \href{https://doi.org/10.1016/j.orl.2014.12.014}{doi:10.1016/j.orl.2014.12.014}.
+\end{thebibliography}
+\endgroup
+\end{document}
