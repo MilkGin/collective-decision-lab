@@ -236,7 +236,7 @@ K_B-K_A=0.268347968863560367049638\ldots,
    \[
    P(1)=P'(1)=0,\qquad \sum_{d\ge1}d|c_d|\le 2m(F_B)+2m(F_A)=4m.
    \]
-   因此 \(2m\ge \sum d|c_d|\)（对 \(m\le13\) 只需考察预算 \(\le52\)）。
+   因此 \(4m\ge \sum d|c_d|\)（对 \(m\le13\) 只需考察预算 \(\le52\)）。
 2. `minimality_search.cpp` 穷举所有 \(D\le52\)、\(c_D\ne0\)、\(\sum d|c_d|\le52\)、\(\sum d c_d=0\) 的整数向量，并由 \(P(1)=0\) 唯一确定 \(c_0=-\sum_{d\ge1}c_d\)。总数
    \[
    1{,}428{,}634.
@@ -422,19 +422,25 @@ f_n(a)\ge \frac{11}{n}-\frac{10^{40}}{n^2}>0,
 在本目录（`ideas/13/experiments/MilkGin/unbounded-reversals/double-root-splitting/`）运行：
 
 ```bash
-python3 -B certify.py            # 14 边图、P14、a2/z2、K_F 区间、n=160 精确符号、收敛表；约 4.4 s
-python3 -B verify_minimality.py  # 编译并运行 C++ 穷举 + SymPy 精确核验；约 10 s
-python3 -B bounds_certificate.py # 区间 jet：delta/delta''/g'' 的区间范围；约 22 s
+python3 -B certify.py            # 14 边图、P14、a2/z2、K_F 区间、n=160 精确符号、收敛表
+python3 -B verify_minimality.py  # 编译并运行 C++ 穷举 + SymPy 精确核验（需 g++）
+python3 -B bounds_certificate.py # 区间 jet：delta/delta''/g'' 的区间范围
 ```
 
-对应日志：`certify.log`、`verify_minimality.log`、`bounds_certificate.log`。
+耗时随机器与实现变化；本机（Windows / Python 3.12，`OMP_NUM_THREADS≤4`，单进程）实测：`certify.py` 约 12 s，`bounds_certificate.py` 约 61 s，穷举移植约 55 s 加 SymPy 核验约 18 s。脚本输出实录见 `INDEPENDENT_CHECK.md` 与 `tmp_port/`（`certify_out.txt`、`bounds_out.txt`、`minimality_out.txt`）。
+
+**无 g++ 环境的替代路径。** 本机无 C++ 编译器时，可用同目录 `minimality_search.py`（纯 Python 移植 `minimality_search.cpp` 的枚举与过滤，SymPy 精确核验）复核第 3 节最小性：同计数 1,428,634 个向量、36,410 条幸存记录、18,056 个本原多项式，唯一命中 \(P_{13}\) 且两侧度序列均非图形；逐条数值对照见 `INDEPENDENT_CHECK.md`。
 
 文件：
 
 - `interval_engine.py`：外向舍入区间算术（\(z,a\)、\(K_F\)、有限 \(n\) 精确比值）；
 - `certify.py`：第 2 节全部断言与数值；
 - `minimality_search.cpp`、`verify_minimality.py`：第 3 节全局最小性；
+- `minimality_search.py`：无编译器环境下的 Python 穷举移植与 SymPy 核验；
 - `bounds_certificate.py`：第 4 节定量常数所需的区间 jet 认证；
+- `INDEPENDENT_CHECK.md`：本机独立复核记录（复算命令、逐条对照、未闭合项）；
 - `REPORT.md`：本稿。
 
-**限制与未完成。** 显式 \(n_0=10^{45}\) 是粗界，未优化；引理 4.1 的常数 \(C_{\rm L}=10^{32}\) 用初等放大得到，未做 Lean 形式化；\(K_F\) 的区间证书与有限 \(n=160\) 证书是数值严格证书，但未经过第三方独立复算。
+**限制与未完成。** 显式 \(n_0=10^{45}\) 是粗界，未优化；引理 4.1 的常数 \(C_{\rm L}=10^{32}\)、命题 4.2 的 \(M_0=10^{40}\)、\(M_2=10^{45}\) 均为解析初等放大粗界，脚本未做数值认证（区间 jet 只认证 \(z,z',z'',\delta,\delta',\delta'',L,g,g',g''\)）；§4.1 中其余解析区间（\(\zeta\)、\(b_j\)、\(x_*\)、邻域外截断等）未逐项复核；未做 Lean 形式化；\(K_F\) 的区间证书与有限 \(n=160\) 证书是数值严格证书，但未经过第三方独立复算。
+
+注：本分支不含 \(\sum_{v\ne o} f_v \ge mF+b(dm-2e)\) 不等式；该式出自他人论文 `experiments/raederhans/optimal-wiring/OptimalWiring.tex`。

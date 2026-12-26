@@ -1,0 +1,9 @@
+loaded 36410 records from C:\Users\Administrator\Doubao\chats\2026-12-25\new-chat-1\repo-sync\cdl-pr12\ideas\13\experiments\MilkGin\unbounded-reversals\double-root-splitting\finalists.txt
+distinct primitive survivors: 18056
+exact candidates with a multiple real root > 1: 1
+  hit: [1, 0, -1, -2, 1, 0, 2, 0, 0, -2, 1]
+unique hit = P13 = (x - 1)**2*(x**2 + 1)*(x**3 - x - 1)**2
+P13 positive-degree side: [10, 6, 6, 4] n = 4 max = 10 graphical: False
+P13 negative-degree side: [9, 9, 3, 3, 2] n = 5 max = 9 graphical: False
+14-edge witness sides graphical: [4, 4, 4, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1] | [5, 3, 3, 3, 3, 3, 3, 3, 2]
+elapsed 17.81s
