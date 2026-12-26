@@ -1,5 +1,5 @@
 import os as _os
-_ROOT = _os.path.dirname(_os.path.abspath(__file__))  # experiment root of this file
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # experiment root of this file
 # -*- coding: utf-8 -*-
 """Cutting-plane LP for the sequential 2-audit minimax value (float, to locate optimum)."""
 import numpy as np, itertools

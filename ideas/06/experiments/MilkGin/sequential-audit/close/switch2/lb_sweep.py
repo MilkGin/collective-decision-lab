@@ -1,5 +1,5 @@
 import os as _os
-_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # experiment root of this file
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # experiment root of this file
 # -*- coding: utf-8 -*-
 """Fine sweep of exact lower bounds over orbit mixtures (h,t,t), h=kappa-1.
 Reports Ls/c, Lq/c, Ls-Lq per (kappa, t). Fraction exact.

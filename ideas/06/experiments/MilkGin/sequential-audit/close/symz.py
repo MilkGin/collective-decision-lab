@@ -1,5 +1,5 @@
 import os as _os
-_ROOT = _os.path.dirname(_os.path.abspath(__file__))  # experiment root of this file
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # experiment root of this file
 # -*- coding: utf-8 -*-
 """Symmetrize LP z over S3 permutations, decode, and evaluate sup."""
 import numpy as np, itertools, sys

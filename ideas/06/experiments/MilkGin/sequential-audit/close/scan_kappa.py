@@ -1,5 +1,5 @@
 import os as _os
-_ROOT = _os.path.dirname(_os.path.abspath(__file__))  # experiment root of this file
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # experiment root of this file
 # -*- coding: utf-8 -*-
 """Scan F_s(kappa), F_q(kappa) (d-units, c=0.2) over kappa via cutting-plane LP (float)."""
 import numpy as np, sys, time, json

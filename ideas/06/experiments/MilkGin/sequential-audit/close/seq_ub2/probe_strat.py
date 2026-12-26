@@ -1,5 +1,5 @@
 import os as _os
-_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # experiment root of this file
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # experiment root of this file
 # -*- coding: utf-8 -*-
 """Optimize symmetric 2-param strategy: leaf A mA*MAJ+(1-mA)/2(J_j+J_l);
 leaf B nB*MAJ+(1-nB)*J_third (v=0). Report float sup over D and over cube."""

@@ -1,5 +1,5 @@
 import os as _os
-_ROOT = _os.path.dirname(_os.path.abspath(__file__))  # experiment root of this file
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # experiment root of this file
 # -*- coding: utf-8 -*-
 """Scan symmetric dual worlds (3 permutations of (h,l,l) + flat q) for float lower bound."""
 import numpy as np, sys

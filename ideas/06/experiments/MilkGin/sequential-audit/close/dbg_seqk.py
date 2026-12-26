@@ -1,5 +1,5 @@
 import os as _os
-_ROOT = _os.path.dirname(_os.path.abspath(__file__))  # experiment root of this file
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # experiment root of this file
 import sys, numpy as np
 sys.path.insert(0, _os.path.join(_ROOT, "close"))
 import scan_kappa as sk, cutplane_seq as cp

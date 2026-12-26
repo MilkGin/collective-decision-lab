@@ -1,5 +1,5 @@
 import os as _os
-_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # experiment root of this file
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # experiment root of this file
 # -*- coding: utf-8 -*-
 """Diagnostics: solve static/seq cutting-plane LP at given kappa, extract dual
 worlds/weights, compute exact Fraction lower bounds (static enumeration, seq

@@ -1,5 +1,5 @@
 import os as _os
-_ROOT = _os.path.dirname(_os.path.abspath(__file__))  # experiment root of this file
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # experiment root of this file
 import numpy as np
 z = np.load(_os.path.join(_ROOT, "seq", "cutplane_z.npy"))
 N1, N2 = 3, 18

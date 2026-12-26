@@ -1,5 +1,5 @@
 import os as _os
-_ROOT = _os.path.dirname(_os.path.abspath(__file__))  # experiment root of this file
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # experiment root of this file
 # -*- coding: utf-8 -*-
 """Continue cutting-plane LP for sequential minimax value; converge gap, save dual support."""
 import numpy as np, sys, time, json

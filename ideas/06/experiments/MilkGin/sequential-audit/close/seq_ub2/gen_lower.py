@@ -1,5 +1,5 @@
 import os as _os
-_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # experiment root of this file
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # experiment root of this file
 # -*- coding: utf-8 -*-
 """Generate refined finite-world lower certificate (denom 10^7), verify exact value."""
 import numpy as np, sys, os, json

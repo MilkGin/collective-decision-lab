@@ -1,5 +1,5 @@
 import os as _os
-_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # experiment root of this file
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))  # experiment root of this file
 # -*- coding: utf-8 -*-
 """Seq upper bound: choose (m,n) in symmetric seq family by float grid sup,
 then Bernstein B&B exact certificate over [0,1]^3 (valid looser bound over D(kappa)).

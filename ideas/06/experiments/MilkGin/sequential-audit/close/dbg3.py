@@ -1,5 +1,5 @@
 import os as _os
-_ROOT = _os.path.dirname(_os.path.abspath(__file__))  # experiment root of this file
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))  # experiment root of this file
 import sys, numpy as np
 from scipy.optimize import linprog
 sys.path.insert(0, _os.path.join(_ROOT, "close"))

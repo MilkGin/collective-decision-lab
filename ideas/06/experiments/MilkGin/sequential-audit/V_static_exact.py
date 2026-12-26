@@ -1,5 +1,5 @@
 import os as _os
-_ROOT = _os.path.abspath(__file__)  # experiment root of this file
+_ROOT = _os.path.dirname(_os.path.abspath(__file__))  # experiment root of this file
 # -*- coding: utf-8 -*-
 """High-precision V_static via Decimal Newton on the bivariate polynomial system."""
 from decimal import Decimal, getcontext
