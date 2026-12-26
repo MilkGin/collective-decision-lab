@@ -97,7 +97,7 @@ def second(m):
     for k, p in enumerate(one):
         num += overlap(a * p + b * at(two, k), c * at(two, n - u - k))
     lower = F(num, scale * S) - oracle
-    # Rational upper proxies for the two limiting rules in Sec. 6.
+    # Rational upper proxies for the two rules on the second plateau.
     x, y = F(585786438, 10**9), F(646446610, 10**9)
     assert F(1, 2) < x < y < 1 and 2 * (1 - x)**2 <= x**2
     assert (1 - y)**2 <= F(1, 8)

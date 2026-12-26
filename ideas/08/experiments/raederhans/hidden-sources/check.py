@@ -10,8 +10,10 @@ from math import comb
 from pathlib import Path
 
 
-def baseline():
-    with (Path(__file__).resolve().parents[5] / "screening/08.csv").open() as f:
+def baseline(path=None):
+    if path is None:
+        path = Path(__file__).resolve().parents[5] / "screening/08.csv"
+    with path.open(encoding="utf-8", newline="") as f:
         rows = list(DictReader(f))
     assert len(rows) == 12
     for row in rows:
@@ -222,7 +224,10 @@ def bands():
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions.")
-    baseline()
+    from argparse import ArgumentParser
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--baseline", type=Path, help="Path to the supplied 12-row 08.csv")
+    baseline(parser.parse_args().baseline)
     for source_count in (3, 5):
         for flip_denominator in (0, 8):
             game(source_count, flip_denominator)
