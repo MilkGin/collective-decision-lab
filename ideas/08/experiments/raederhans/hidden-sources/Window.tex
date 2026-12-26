@@ -1,0 +1,548 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,graphicx}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=16pt,headsep=16pt,footskip=25pt]{geometry}
+\usepackage[colorlinks]{hyperref}
+\definecolor{ink}{HTML}{172F48}
+\definecolor{teal}{HTML}{006C69}
+\definecolor{muted}{HTML}{45637B}
+\definecolor{rust}{HTML}{A14222}
+\hypersetup{pdftitle={The second transition in anonymous prediction},pdfauthor={},pdfcreator={},pdfproducer={},linkcolor=teal,urlcolor=teal,citecolor=teal}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 0.6pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\makeatletter
+\def\ps@study{%
+ \def\@oddhead{\footnotesize\sffamily\color{muted}PROBABILITY\quad / \quad DECISION THEORY\hfil\color{teal}RESEARCH DRAFT\quad 26 DEC 2026}%
+ \def\@oddfoot{\footnotesize\sffamily\color{muted}The second transition in anonymous prediction\hfil\color{teal}\textbf{\thepage}}%
+ \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{study}
+\newcommand{\sect}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newtheoremstyle{study}{6pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{teal}}{.}{.45em}{}
+\theoremstyle{study}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rs}{R^{\rm list}}
+\newcommand{\lo}{\lambda_1}
+\newcommand{\ltwo}{\lambda_2}
+\newcommand{\norm}{\mathcal N}
+\newcommand{\ee}{\epsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\newsect}[1]{\clearpage\sect{#1}}
+\newcommand{\g}{\gamma}
+\newcommand{\loss}{\mathcal B}
+\newcommand{\er}{\overline{\mathbb R}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\al}{\alpha}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\bg}{\bar g}
+\newcommand{\pa}{\par\smallskip}
+\newcommand{\cont}[1]{\clearpage{\sffamily\bfseries\large\color{teal}#1\par}\smallskip}
+\begin{document}
+\color{ink}
+
+{\sffamily\bfseries\fontsize{25}{29}\selectfont
+The second transition in\\anonymous prediction\par}
+\vspace{3pt}
+{\sffamily\large\color{teal}A two-scale limit and the value of revealing group sizes\par}
+\medskip
+
+\tagline{Question}
+There are $m$ independent binary judgments. Each is correct with probability $q\in(1/2,1)$ conditional on a fair binary state. An unknown partition, fixed before any draws, repeats each judgment at least once among $n$ reports. Each copy flips independently with probability $\ee\in[0,1/2)$. How much does a list of group sizes help when the observer still cannot identify who copied whom?
+
+\tagline{Result}
+We determine the entire critical window at $n=(4q-1)m$ by two variational formulas. Each uses finite sums of Bernoulli variables and one Gaussian. The list strictly improves minimax squared loss throughout the finite window, even far into the region where its advantage is exponentially small. The hidden-list curve approaches its upper plateau quadratically. The revealed-list curve reaches its lower plateau at a finite distance.
+
+\sub{How to read the window}
+Write $r=1-q$, $d=2q-1$, $a=1-2\ee$, $\sigma^2=\ee(1-\ee)$, $\lambda=4q-1$ and $v=a^2qr+\lambda\sigma^2$. The standardized distance is
+\[
+ h_m=\frac{a(\lambda m-n)}{2\sqrt{mv}}.
+\]
+Moving right on this plot \emph{reduces} the number of reports at fixed $m$. The vertical axis gives the limiting worst excess in one-coordinate Brier loss over an observer who knows the partition. Here $q=0.70$. The scale already accounts for reporting noise.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(420,138)
+\footnotesize\sffamily
+\color{muted}
+\put(3,112){0.103}
+\put(3,66){0.090}
+\put(3,12){0.075}
+\linethickness{0.35pt}
+\put(40,15){\line(0,1){105}}
+\put(40,69.75){\color{muted!25}\line(1,0){338}}
+\put(40,1){\makebox(0,0){0}}
+\put(96,1){\makebox(0,0){0.5}}
+\put(152,1){\makebox(0,0){1}}
+\put(208,1){\makebox(0,0){1.5}}
+\put(264,1){\makebox(0,0){2}}
+\put(320,1){\makebox(0,0){2.5}}
+\put(376,1){\makebox(0,0){3}}
+\put(397,1){$h$}
+\linethickness{1.2pt}\color{rust}
+\put(40,15){\line(1,0){338}}
+\put(52,22){\textbf{List revealed}}
+\color{teal}
+\put(117,107){\textbf{List hidden}}
+\put(40,116.99){\circle*{3.5}}
+\qbezier(40,116.99)(47,116.29)(54,115.59)
+\put(54,115.59){\circle*{3.5}}
+\qbezier(54,115.59)(61,113.54)(68,111.49)
+\put(68,111.49){\circle*{3.5}}
+\qbezier(68,111.49)(75,108.29)(82,105.10)
+\put(82,105.10){\circle*{3.5}}
+\qbezier(82,105.10)(89,101.07)(96,97.04)
+\put(96,97.04){\circle*{3.5}}
+\qbezier(96,97.04)(103,92.51)(110,87.98)
+\put(110,87.98){\circle*{3.5}}
+\qbezier(110,87.98)(117,83.28)(124,78.58)
+\put(124,78.58){\circle*{3.5}}
+\qbezier(124,78.58)(131,73.96)(138,69.34)
+\put(138,69.34){\circle*{3.5}}
+\qbezier(138,69.34)(145,65.00)(152,60.65)
+\put(152,60.65){\circle*{3.5}}
+\qbezier(152,60.65)(166,53.20)(180,45.74)
+\put(180,45.74){\circle*{3.5}}
+\qbezier(180,45.74)(194,40.13)(208,34.53)
+\put(208,34.53){\circle*{3.5}}
+\qbezier(208,34.53)(222,30.63)(236,26.74)
+\put(236,26.74){\circle*{3.5}}
+\qbezier(236,26.74)(250,24.21)(264,21.68)
+\put(264,21.68){\circle*{3.5}}
+\qbezier(264,21.68)(278,20.14)(292,18.60)
+\put(292,18.60){\circle*{3.5}}
+\qbezier(292,18.60)(306,17.72)(320,16.83)
+\put(320,16.83){\circle*{3.5}}
+\qbezier(320,16.83)(334,16.36)(348,15.88)
+\put(348,15.88){\circle*{3.5}}
+\qbezier(348,15.88)(362,15.64)(376,15.40)
+\put(376,15.40){\circle*{3.5}}
+\end{picture}
+\end{center}
+{\small\color{muted}Dots show the exact endpoint and midpoints of 16 verified intervals. The connecting segments guide the eye. The intervals have width at most $0.0000043$ here. The horizontal line is exact.}
+
+\sub{Scope}
+This supplement completes the window left open in Section 6 of \emph{Counting sources without knowing who copied whom} (hereafter HS). It gives an exact optimization problem independent of $m$, two-sided numerical certificates and endpoint laws. Whether just one and two large groups determine every intermediate value remains open. The full formulas make no such restriction.
+
+\newsect{An experiment with two coordinates}
+Let $E=n-m$ and $\g=a/\sqrt v$. A template specifies finitely many large groups with positive shares $p_i$ of $E$, $\delta=1-\sum_{i=1}^k p_i\ge0$, corrections $z_i\in\mathbb R$ and a finite list $u_j\ge0$. Empty lists are allowed. Impose just one restriction on corrections:
+\[
+ \delta=0\quad\Longrightarrow\quad \sum_i z_i+\sum_j u_j\le0. \tag{1}
+\]
+Here $\delta$ is the share spread across groups individually negligible on the scale of $m$. Corrections are in units of $\sqrt m/\g$ extra reports. A strict inequality in (1) leaves a nonnegative remainder that can be spread across pairs.
+
+Let $G(x)$ interpolate $j^2$ linearly between consecutive integers $j\ge1$, and put
+\[
+ V_\delta=\frac{a^2qr\,G(1+2d\delta)+\lambda\sigma^2}{v}\ge1 .
+\]
+Draw independent $B_i,C_j\sim{\rm Bernoulli}(q)$ and $Z\sim\norm(0,1)$. Form
+\[
+ S=q\delta+\sum_i p_i B_i,\qquad
+ Y=\sum_i z_i(B_i-q)+\sum_j u_j(C_j-q)+\sqrt{V_\delta}\,Z .
+\]
+Only the following pair is observed:
+\begin{equation}\label{obs}
+ (\al,y)=
+ \begin{cases}(S,Y)&\text{in state 1},\\
+ (1/2-S,-h-Y)&\text{in state 0} .
+ \end{cases}
+\end{equation}
+For any Borel distribution $\pi$ on templates, mix first, independently of the state. Let $P_1,P_0$ be the two observation laws. With $\xi=P_1+P_0$ and $p_s=\dd P_s/\dd\xi$, write
+\[
+ \loss_h(\pi)=\tfrac12\int p_1p_0\,\dd\xi,\qquad
+ \HH(h)=\sup_{\pi}\loss_h(\pi),\qquad
+ \LL(h)=\sup_{\tau}\loss_h(\delta_\tau). \tag{2}
+\]
+Here $\delta_\tau$ is a point mass at one template. For ordinary densities the integrand with respect to the reference measure is half their product divided by their sum. The formula follows by predicting the posterior.
+
+\begin{theorem}\label{main}
+If $h_m\to h\in\mathbb R$ with fixed $q,\ee$, the limiting minimax excess risks are $\HH(h)$ with the list hidden and $\LL(h)$ with it revealed. In the first supremum finite mixtures of uniform line segments in $p$ suffice, with the corrections fixed along each segment. Points count as segments. In the second one may take the larger of $r/4$ and the supremum for $\delta=0$.
+\end{theorem}
+In particular equality of labels in \eqref{obs} matters. Two different interior labels cannot simply be collapsed into one indecisive observation. A proof for an arbitrary adversarial prior is needed even if numerical lower bounds use very few lists.
+
+\newsect{From a template to actual reports}
+\sub{The finite decision problem}
+Averaging over permutations leaves a function of the count $K$ of positive reports. Conversely uniform random placement of any multiset of sizes makes the data conditionally uniform given $K$. This applies separately for each disclosed list. By the finite minimax theorem (or separating the convex upper set of attainable risk vectors), hidden-list raw risk is the largest count Bayes risk over priors on size lists. With disclosure it is the largest single-list count Bayes risk. One may symmetrize by state reflection. The oracle picks one copy per group and uses majority, with error exponentially small uniformly in the partition since $\ee+aq>1/2$. Subtracting its optimal loss costs $o(1)$ throughout.
+
+\sub{Integer realization}
+Write $e_i$ for group size minus one. Round $E p_i+z_i\sqrt m/\g$ and $u_j\sqrt m/\g$ to extras. For $\delta=0$ absorb a bounded overrun in a positive large group. Spread remaining extras over separate pairs. For $\delta>0$ divide remaining reports among the remaining sources as evenly as possible. Reserve $\lfloor m^{1/3}\rfloor$ singletons first, adjusting the other sizes. The remaining groups have bounded sizes and limiting sum of squared sizes divided by $m$ equal to $G(1+2d\delta)$. The construction works eventually for every fixed template, with an arbitrary legal fallback before then.
+
+Set $c_m(s)=\ee n+a(qm+Es)$. Under state one, conditional on the finitely many displayed bits, the count has mean
+\[
+ c_m(S)+\sqrt{mv}\left[\sum z_i(B_i-q)+\sum u_j(C_j-q)\right]+O(1).
+\]
+This follows by centering each nonordinary group at $q$ and keeping its extra copies. The omitted first copies change the mean by a bounded amount. The variance divided by $mv$ tends to $V_\delta$. Bounded ordinary groups satisfy the triangular array CLT. The centered flip noise of the large groups is asymptotically Gaussian or negligible. Reflection uses the exact identity
+\[
+ n-c_m(s)=c_m(1/2-s)-h_m\sqrt{mv}.
+\]
+
+\sub{Why a count carries no extra lattice bit}
+A positive fraction of ordinary groups have the same bounded size $j$ along a further subsequence. For $\ee>0$ the report total per such group has span one, so the lattice local CLT provides smoothing. For $\ee=0$ the sum is $j$ times a binomial. Its local CLT on $j\mathbb Z$ becomes a unit-lattice local CLT after convolution with the reserved singletons. Their centered fluctuation is $o_P(\sqrt m)$ and their residues modulo $j$ tend to uniform by the finite Fourier formula. These statements include $j=1$. Convolving with the independent remainder yields the full normal approximation in cell $L^1$ by tightness and uniform local convergence, as in HS, Section 3.
+
+\cont{One common observation channel}
+For either state the single channel
+\[
+  (\al,y)\longmapsto {\rm round}\big(c_m(\al)+\sqrt{mv}\,y\big)
+\]
+with clipping to $[0,n]$ now gives the true count law up to $o(1)$ in total variation (TV). Replacing $h_m$ by $h$ costs $o(1)$. The channel is independent of the template, so integration by bounded convergence works for an arbitrary fixed $\pi$. The count Bayes risk is therefore at least the template Bayes risk minus $o(1)$, since processing the template observation cannot decrease its optimal loss. This proves both lower bounds in Theorem~\ref{main}. For a single fixed template the finitely many distinct labels can also be decoded with vanishing error, although the lower bound alone does not need this fact.
+
+\sect{What an arbitrary sequence can reveal}\label{upper}
+For an upper bound take any subsequence of finite worst priors. Sort the fractions $p_i^{(m)}=e_i/E$ decreasingly and pad with zeros. Extract a weak limit in the compact space of decreasing subprobability sequences with the product topology. Use the Skorokhod representation to couple them with the limiting vector $p$ so that convergence holds coordinatewise almost surely. Draw the independent correctness bits afterwards. Then
+\[
+ X_m=\frac{K-\ee n-aqm}{aE}\ \longrightarrow\
+ X=\begin{cases} S &(\theta=1),\\1/2-S &(\theta=0)\end{cases}
+ \quad\text{in probability},\qquad
+ S=q+\sum_i p_i(B_i-q).
+\]
+Indeed the variance of a centered tail after $J$ terms is at most $qr/(J+1)$. The first-copy noise and the centered flips are $O_P(\sqrt m)$ before division by $aE$.
+
+Let $D$ be the countable atom set of the unconditional law of $X$. It is invariant under reflection $x\mapsto 1/2-x$. With infinitely many positive coordinates, $S$ has no atoms conditionally on $p$. Given all but the first $J$ bits, equal sums form an antichain. Its probability is bounded by the largest $\Bin(J,q)$ mass, by counting visits along a uniformly random maximal chain. This tends to zero.
+
+\sub{The observation used for the upper bound}
+Off $D$ keep only $X$. At each $s\in D$ also keep the weak limit of
+\[
+ (K-c_m(s))/\sqrt{mv}\quad\text{on }\er=[-\infty,+\infty]
+\]
+conditional on the corresponding macro label. The two infinities retain the side of escape. Denote this experiment by $\mathcal A$. Precise extraction is given next. Its Bayes risk bounds the limsup from above, despite the extra detail at atoms.
+
+\cont{Extraction and implementation at the atoms}
+\sub{Extract the conditional laws before optimizing}
+On the event that $p$ has exactly $k<\infty$ positive entries, retain, for each $b\in\{0,1\}^k$, the conditional law $Q_{m,b}$ of
+\[
+ (K-c_m(S_b))/\sqrt{mv},\qquad S_b=q+\sum_{i\le k}p_i(b_i-q),
+\]
+in state one given both lists and these $k$ bits. Use the limiting vector as the reference in $S_b$. It need not equal the finite list. The laws belong to the compact space of probability measures on $\er$. Extract joint convergence with the two vectors and the tags $k,\ind_{\{\delta=0\}}$ in distribution. Use the disjoint union over $k$, including the infinite case without these kernels. The tags have a fixed marginal and hence are tight. Both vector coordinates have the same limit almost surely in the limiting coupling.
+
+To avoid any issue with exact label membership, include also, for each $b$, a discrete tag with the value $S_b$ if in $D$ and a separate symbol otherwise. These tags too have a fixed joint marginal with the reference vector. Represent this joint convergence almost surely on a new probability space. All identities involving the reference vector and tags hold in the limit by the unchanged marginal. In particular for each sample with finite $k$ the reference vectors have eventually exactly $k$ positive entries and the same zero-dust status. The conditional limits $Q_b$ give the added coordinate of $\mathcal A$ on the marked labels. In state zero apply the map $y\mapsto-h-y$, interchanging the infinities. Drawing fresh independent bits conditional on the coupled lists preserves the marginal experiment at each size and gives the same macro convergence in probability.
+
+\sub{Why this gives the correct direction of inequality}
+Approximate the Bayes rule of $\mathcal A$ to arbitrary accuracy by a continuous function of $X$ off the atoms and continuous functions on $\er$ at finitely many selected atoms. This uses density of continuous functions in $L^2$ of finite Borel measures and deletion of arbitrarily small remaining atomic mass. Use the first function at $X_m$ except inside shrinking, disjoint neighborhoods of those selected atoms. Inside use the corresponding continuous function at the displayed standardized count.
+
+Choose the radii going to zero slowly enough that on each selected atom its neighborhood is entered with probability tending to one, using $X_m-X\to0$ in probability. The probability of a wrong switch tends to zero by continuity of measure at a point. Conditional weak convergence gives convergence of the risks of the selected functions, including at infinity. This proves
+\[
+ \limsup_m \text{Bayes risk of the counts}\ \le\ \text{Bayes risk of }\mathcal A. \tag{3}
+\]
+For a disclosed list take deterministic worst lists throughout, so the limiting vector and conditional laws can be taken deterministic. The rest of the proof explains why (3) loses no value in the worst case.
+
+\newsect{Which conditional limits are possible?}\label{kernels}
+Fix a finite $k$ in the preceding extraction. We describe a temporary extension of (1). Use a finite vector $c$ of nonnegative coefficients on additional independent bits, and signed coefficients $w$ on the $k$ large groups. Let
+\[
+ D_b=w\cdot(b-q)+c\cdot(C-q).
+\]
+Here and below a scalar subtracted from a vector acts in every coordinate. Apply these rules.
+\begin{itemize}
+\item If $D_b\ne0$ return its signed infinity. If $D_b=0$ return the finite coordinate of a template with corrections $z,u$ on the same bits. Fresh bits have leading coefficient zero. Allow $u_j$ of either sign where $c_j>0$, and require $u_j\ge0$ where $c_j=0$.
+\item When $\delta=0$, require $\sum w+\sum c\le0$. If equality holds require (1) as well. If $\delta>0$ there are no sum conditions.
+\end{itemize}
+
+\begin{lemma}\label{tangent}
+For fixed $p$, the finite family $(Q_b)_b$ can be approximated simultaneously in TV on $\er$ by these extended templates.
+\end{lemma}
+\emph{Proof.} All arguments in this section concern deterministic converging sequences in the almost sure representation. Write $p_i^*$ for the current reference shares and set
+\[
+ z_{mi}=\g(e_i-Ep_i^*)/\sqrt m\quad (i\le k),\qquad
+ t_{mj}=\g(1+e_{k+j})/\sqrt m .
+\]
+The coordinate in state one equals
+\[
+ z_m\cdot(b-q)+\sum_j t_{mj}(C_j-q)+F_m+O(k/\sqrt m), \tag{4}
+\]
+where $F_m$ is the centered flip error divided by $\sqrt{mv}$. Given all bits its characteristic function converges uniformly at each fixed frequency to that of $\norm(0,\lambda\sigma^2/v)$, by expansion of the independent bounded factors. This gives asymptotic independence, including for zero noise.
+
+\sub{When all finite intervals lose their mass}
+Pass to a subsequence along which each ordered $t_{mj}$ converges in $[0,\infty]$. If arbitrarily many diverge, the antichain argument applies to any fixed length interval using arbitrarily many coefficients larger than its length. Otherwise remove the finitely many divergent terms. If the remaining sum of squares tends to infinity, its maximum coefficient is bounded, so the standardized remainder obeys the CLT. Again the maximum mass of a fixed length interval tends to zero. In both arguments independent shifts cannot increase concentration, and the tight flip error can be allowed for by enlarging the interval.
+
+\cont{Tight remainders and the integer variance bound}
+In these escape cases freeze a sufficiently late row, using $w=z_m$ and $c_j=\g e_{k+j}/\sqrt m$. This replaces (4) by its leading sign after deleting a uniformly tight term (the centered first copies and flips). The probability of a sign error or a zero tends to zero, simultaneously for the finite set of $b$. If $\delta=0$ the sum of these leading coefficients is exactly zero. Take zero finite corrections. This proves the claim in these cases.
+
+\sub{The remaining case}
+Remove the first $l$ divergent terms. Along a subsequence the remaining sum of squares tends to a finite $M$ and the successive coefficients have limits $t_j$. Their centered sum plus $F_m$ converges to
+\[
+ \sum_{j\ge1}t_j(C_j-q)+\norm(0,W),\qquad
+ W=qr\Big(M-\sum_{j\ge1}t_j^2\Big)+\lambda\sigma^2/v . \tag{5}
+\]
+Here $j$ restarts after the removed terms. The series converges in $L^2$. To check the formula, first retain $J$ terms, then expand the log characteristic function of the rest to second order. At fixed frequency the remainder is bounded by a constant times the largest remaining coefficient times the tail sum of squares, tending to zero as $J\to\infty$ after the row limit.
+
+Each removed nonlarge group has $o(m)$ reports. Deleting any fixed number of the next groups also leaves ordinary sizes with sum divided by $m$ tending to $1+2d\delta$. The least sum of squares with given integer sum is obtained by adjacent sizes, by pairwise balancing. Apply this after the first $J$ terms, then let $J$ grow. Thus $W\ge V_\delta$.
+
+\sub{Realizing finite means and the signs of escape}
+On the $k+l$ distinguished bits let $v_m$ consist of $z_m$ and the first $l$ divergent coefficients, now using extras in place of full sizes (an $o(1)$ change). The finitely many forms $L_b(v_m)=v_m\cdot(b-q)$, here indexing all $k+l$ bits, can be taken convergent on $\er$. Include the form $R(v)=-\sum v$ if $\delta=0$. It is nonnegative on the rows, exactly the scaled sum of the remaining extras.
+
+Let $A$ collect the forms with finite limits, and let $J_A$ be any linear right inverse on their image. Then $v^0=J_A\lim A v_m$ gives every prescribed finite value, including $R$ when finite. For sufficiently large fixed $m$, $v_m-J_A A v_m$ vanishes on those forms and has all the required strict signs on the others. Use this vector for the leading coefficients. Its last $l$ entries are positive, since they diverged before bounded corrections. Use $v^0$ for the finite coefficients.
+
+\cont{Completing the approximation}
+Approximate (5) by finitely many of its Bernoulli terms and a single normal of variance $V_\delta$. To supply variance $W-V_\delta$ use many fresh equal positive coefficients of size $\sqrt{(W-V_\delta)/(Nqr)}$ on $N$ centered bits. This converges by the CLT. Weak convergence before adding the common positive-variance Gaussian gives TV convergence afterwards by convergence of densities and Scheff\'e's lemma.
+
+There is one sum constraint to check. If $\delta=0$ and $R(v_m)\to\infty$, the leading sum is strictly negative and absorbs any fixed finite corrections. If $R(v_m)\to R_*<\infty$, the extra coefficients after the $l$ terms have bounded sum. Their limits obey $\sum t_j\le R_*$, so every finite truncation fits (1). The sum of squares beyond $J$ of those extras is at most their maximum beyond $J$ times their total. Thus there is no additional Gaussian variance in the extras, and their cross term with the first copies is $o(1)$. In this case $W=V_0=1$. This proves Lemma~\ref{tangent}.\hfill$\square$
+
+\sub{Choosing approximations for a random prior}
+All the simultaneous approximations can be chosen measurably. For fixed finite dimensions the zero patterns and strict signs above give finitely many linear strata, including the sum restrictions. Choose countable dense sets in each nonempty stratum. On each one the map to the vector of laws on $\er$ is continuous in TV for fixed $p$, since the atoms at infinity keep their signs and the other components are Gaussian translates. Use the first candidate with error below the requested tolerance. The TV comparisons are Borel, as a countable generating algebra suffices on the line with its two endpoints. Only the sign of $\delta$ enters the constraints and $V_\delta$ is continuous.
+
+\sect{Eliminating the extra information}\label{lifting}
+A difficulty in (3) is that observing two unequal diverging shifts can reveal more than their signs. A second difficulty is that an exact real-valued label can carry information even if it has no atoms. We deal with both by randomizing the \emph{prior} before the bits are drawn.
+
+Write $L_R$ for a positive random variable with $\log L_R$ uniform on $[\log R,2\log R]$, $R>1$. For any fixed $d_0\ne0$, $d_0 L_R$ is within $|\log |d_0||/\log R$ in TV of $\operatorname{sign}(d_0)L_R$ (or the trivial bound one). Adding an independent tight shift costs $o(1)$ as $R\to\infty$. Indeed the density on $[R,R^2]$ is proportional to $1/x$, with total variation as a function $O(1/(R\log R))$. The same facts hold with a random fair sign. For small perturbations use $1/L_R$ and the same logarithmic comparison of scales.
+
+\cont{Simulating the experiment at atoms and away from them}
+\sub{Protecting the atoms}
+For finite $k$ freeze all labels $S_b\in D$. In the space of the $p_i$ this means directions $v'$ satisfying
+\[
+ v'\cdot(b-q)=0\quad(S_b\in D),\qquad \sum v'_i=0\quad(\delta=0).
+\]
+Almost surely there is one direction with nonzero slope for every remaining label. Indeed a forced additional label would have its coefficient vector in the span of the displayed rows. It would be a fixed affine combination of countably many possible frozen values for one of countably many systems, hence in a countable set. The probability of an unmarked observation falling in that set is zero. Every finite bit pattern has positive conditional probability. Avoid the remaining finite union of proper hyperplanes in the null space. Choose one direction for each pattern of constraints, using zero if nothing moves.
+
+Apply Lemma~\ref{tangent} at the marked labels. Replace all extended corrections by ordinary ones
+\[
+ (z,u)+L_R(w,c).
+\]
+They obey (1) and nonnegativity for all sufficiently large $R$ for each fixed template. On an invalid draw use a legal fallback, whose probability tends to zero. At a finite outcome the correction is unchanged. At an infinity the law is asymptotically the corresponding signed $L_R$, in TV, including the bounded translation $-h$ under reflection. Thus a common channel from $\mathcal A$ at the atoms suffices, leaving finite coordinates alone and replacing infinities by these signed draws.
+
+\sub{The diffuse part}
+In addition perturb $p$ by $v'$ times an independent fair sign times $1/L_M$ and $z$ by $v'$ times another independent fair sign times $L_N$. For a fixed template the first perturbation is legal for large $M$, preserves marked labels and changes the Gaussian variance continuously. The second preserves the sum restriction whenever it applies and leaves all marked outcomes unchanged. On each unmarked outcome both slopes are nonzero. Hence its joint law is close in TV to the channel that adds a common symmetric $1/L_M$ to $X$ and supplies a fresh independent symmetric $L_N$ for the second coordinate. First fix the preceding approximations, take $M$ large, then $N$ large. For joint TV first condition on the template, bits and small perturbation. The independent large perturbation makes the fine coordinate close to the stated fresh draw. Then compare the label laws alone and integrate the errors by bounded convergence. Small variance changes cost $o(1)$ in TV by Gaussian continuity.
+
+The channel is chosen according to membership of the \emph{original} label in $D$, which is observed in $\mathcal A$. It does not use the generating template, the bits or the state. In the constructed prior the directions are chosen before any bits, with the entire finite table of potential labels fixed.
+
+\cont{Infinite lists and a finite description of the search}
+\sub{Infinitely many positive limiting shares}
+Here no labels are marked almost surely. Choose $J\ge2$ and on the first $J$ coordinates use a fixed zero-sum direction with nonzero slope on every nonconstant bit pattern. The excluded probability is $q^J+r^J$. Truncate at $K\ge J$ and put the omitted mass into $\delta$, with initial corrections zero. Apply the same two perturbations. The smallest nonzero slope depends only on $J$. For fixed $J$, the probability that the small perturbation violates positivity goes to zero as $M\to\infty$, since the first $J$ shares are positive. Choose $K$ after $M$. The omitted centered tail tends to zero in $L^2$, and translation is TV-continuous for the fixed smoothing density. Thus the perturbed truncated label simulates the same channel from $X$. The second coordinate has bounded Gaussian variance, so the large symmetric shift again suffices. Take $J$ large before these choices.
+
+This proves that ordinary template priors can approximate the state laws of a common processing of $\mathcal A$ to any TV tolerance. Bounded loss changes by at most the joint TV distance. By (3) the hidden-list limsup is at most $\HH(h)$. The random scales here are part of a hidden prior. They are not available for a single disclosed list.
+
+\sub{Why finite mixtures of segments suffice}
+Start now with any ordinary template prior and its own atom set $D$. The finite-$k$ argument above, without the escape corrections, again gives the common processing at arbitrarily small risk cost. The resulting perturbed prior can be simplified as follows.
+
+Stratify by dimensions, zero-dust status, frozen bit patterns and their exact marked values. These are countably many strata. Keep a finite selection of total probability arbitrarily close to one. Restrict further to bounded parameters with positive shares bounded away from zero and, when positive, dust bounded away from zero. This costs arbitrarily little probability \emph{before} taking $M,N$ sufficiently large. Choose a common direction per stratum as above. Fix legal perturbation ranges.
+
+For fixed perturbation densities the two output laws on each stratum vary continuously in TV with the base parameters. For a frozen label its position is fixed and the Gaussian parameters vary continuously. Each other label has an ordinary translated density, with a fixed nonzero slope. Conditional on its displacement the second coordinate is Gaussian with continuously varying mean and variance, averaged over an independent shift. Translation continuity and dominated convergence prove the claim. Consequently finite mixtures approximate the two laws in TV (partition the separable image into small balls and truncate). Discretize the large correction perturbation using Gaussian continuity, and approximate the small label perturbation density in $L^1$ by step functions. The result is a finite mixture of uniform segments with fixed corrections. This proves the segment reduction in Theorem~\ref{main}.
+
+\newsect{The disclosed-list formula}
+If a deterministic limiting list has $\delta>0$ or infinitely many positive shares, $S=0$ has probability zero. At the two endpoints of $[0,1/2]$ classify by the possible state, and report $1/2$ in its interior. The risk in the limiting observation is at most $\PP(S<1/2)/4\le r/4$. Indeed the erroneous large groups then have weight above $1/2-r\delta\ge(1-\delta)/2$. These error sets intersect. For infinitely many groups take the increasing union of finite partial-sum events.
+
+\sub{Intersection bound used throughout}
+A family of pairwise intersecting nonempty subsets has probability at most $r$ under independent inclusion with probability $r<1/2$. On a ground set of size $k$ the selected fraction at size $j\le k/2$ is at most $j/k$ by Erd\H{o}s--Ko--Rado. Pair layers $j,k-j$ by complementation. Their fractions sum to at most one, and the lower layer carries more probability. A star, containing a fixed element, attains every paired bound. See HS, Section 5, or the \href{https://yuvalfilmus.cs.technion.ac.il/Manuscripts/pEKR.pdf}{circle proof of Filmus}.
+
+\sub{Finite positive shares summing to one}
+Here every possible label is fixed. There is a direct argument that avoids merging escape rates. In the actual list all groups outside the first $k$ have $o(m)$ extras in total. Form an ordinary template using the limiting $p$, current $z_{mi}$ as in (4) and $u_j=\g e_{k+j}/\sqrt m$ for every other repeated group. Their correction sum is zero. These are finite templates even if the parameters diverge.
+
+Condition on every repeated group's bit. There remain $m-o(m)$ independent singleton reports. The count noise from the repeated copies is a sum of two binomials with probabilities $\ee$ and $1-\ee$ and total size $n-m+o(m)$. Its centered CLT is uniform in the split, by bounded summands or the degenerate zero-noise case. Singleton smoothing gives an $L^1$ Gaussian approximation, of normalized variance one. Removing the centered first copies of the repeated groups from the conditional mean costs $o(1)$ on average, by their $o(m)$ total variance and continuity under Gaussian translation.
+
+The two states give a fixed finite union of distinct label positions. Nearest-center decoding on this union recovers the label with vanishing error. Add independent uniform jitter of one count cell to the residual. The resulting experiment is within $o(1)$ in TV of the current template by the conditional local limit, so its Bayes risk bounds the count risk from above up to $o(1)$. Finally $r/4$ is attained in (2) with one share $1-1/(4q)$, dust $1/(4q)$, and correction chosen so the wrong group's label $1/4$ has mean $-h/2$ in either state. This proves Theorem~\ref{main}.\hfill$\square$
+
+\newsect{The shape of the two curves}
+Write $\kappa=6-4\sqrt2$, $U=\HH/r$ and $q_0=(7+\sqrt{17})/16$. Suppress dependence on $q,\ee$. Let $\Phi$ and $\phi$ denote the standard normal distribution function and density.
+\begin{theorem}\label{shape}
+Both curves in (2) are continuous and nonincreasing in $h$. For $h\le0$,
+\[
+  \HH(h)=r\kappa,\qquad \LL(h)=\max\{r/4,\,2qr^2/(1+q)\}.
+\]
+For every finite $h>0$,
+\[
+ \frac r4\le \LL(h)<\HH(h)<r\kappa,\qquad
+ \tfrac16\Phi(-h)\le U(h)-\tfrac14\le\tfrac34\Phi(-h).
+\]
+As $h\downarrow0$,
+\[
+ U(h)=\kappa-\frac{\kappa^2}{\sqrt2}h^2+O(h^4).
+\]
+The revealed-list curve equals $r/4$ on the whole line if $q\ge q_0$. For $1/2<q<q_0$ it reaches $r/4$ at a strictly positive, finite $h$ and stays there.
+\end{theorem}
+
+\sub{A shift that works for every template}
+Changing $h$ only translates state zero Gaussians of variance at least one. TV thus gives the common Lipschitz bound $|\Delta h|/(2\sqrt{2\pi})$ for the two raw risks. To see monotonicity take $h_2>h_1$ and $t=(h_2-h_1)/(2q-1/2)$. Replace $z_i$ by $z_i-tp_i$. This is always legal. It increases $Y$ by $t(q-S)$. At $h_1$ the resulting observation is exactly the old observation at $h_2$ with $t(q-\al)$ added to its second coordinate, under either state. This map is invertible even for mixed priors. The endpoint values for $h\le0$ follow from HS, Theorems 5 and 6. We give independent controls for the positive side below.
+
+\sub{Two useful count profiles}
+Use a function $f:\mathbb R\to[0,1]$ at label $1/2$, predicting $f(y+h)$. At label zero predict $1-f(-y)$. Write
+\[
+ A(s)=\E f(s+Z)^2,\qquad B(s)=\E(1-f(s+Z))^2.
+\]
+At labels strictly between the endpoints use $1/2$, and outside classify by the only possible state. This is a single state-symmetric rule for the entire template family.
+
+\cont{A universal upper bound and a family of lower bounds}
+\begin{lemma}\label{sandwich}
+Suppose $L\ge1/4$, $B$ is nonincreasing on $[h,\infty)$, and
+\[
+ A(-s)\le L,\qquad B(h+s)+B(h-s)\le L \qquad(s\ge0). \tag{6}
+\]
+Then $U(h)\le L$. Conversely, for any finite nonnegative measure $\nu$ on $[0,\infty)$ of mass $\beta\le1/2$,
+\[
+ U(h)\ge\int_{\mathbb R}\frac{P(x)Q(x)}{P(x)+Q(x)}\,\dd x,\qquad
+ P=(1-\beta)\phi,\quad Q(x)=\int[\phi(x-h-t)+\phi(x-h+t)]\,\dd\nu(t). \tag{7}
+\]
+\end{lemma}
+\emph{Upper bound.} Work in state one. If $\delta>0$, $S\le1/2$ forces erroneous large-group weight $> (1-\delta)/2$, of probability at most $r$. At label $1/2$, (6) gives $B(s)\le L$ everywhere. The additional Gaussian variance is an independent shift. Label zero cannot occur.
+
+If $\delta=0$, write $T=-\sum z_i-\sum u_j\ge0$. At label zero the mean of $Y$ is $qT+\sum u_j C_j\ge0$, so (6) applies. At label $1/2$ pair each set of correct large groups with its complement. Couple their extra bits with probabilities $r,r,2q-1$ on $(1,0),(0,1),(1,1)$ independently by index. The two conditional means of $Y$ sum to at least $(2q-1)T\ge0$. Hence the two arguments of $B$ sum to at least $2h$. Decrease the larger argument towards $h$, and if necessary decrease the other towards $h$, until the sum equals $2h$, staying on the decreasing side for every change. Their total cost is at most $L$. The pair contributes at most $L$ times its larger pattern probability.
+
+Strictly over-half error sets together with one heavier-probability member of each half-weight pair intersect. Two disjoint half-weight sets would have to be complements. Thus the whole risk is at most $rL$.
+
+\emph{Lower bound.} Use the one-share template $p_1=1,z_1=0$ with probability $1-\beta/q$. With remaining measure $\dd\nu(t)/q$ use two equal shares and corrections $(t,-t)$. There are no other corrections. At the two mirrored endpoints, after dividing by $r$, the coefficients of $A(0)$ and the paired $B$ terms are $1-\beta$ and $\dd\nu(t)$. Minimizing this integrated quadratic pointwise gives (7).\hfill$\square$
+
+\sub{Why the old two-list bound is strictly loose for every $h>0$}
+Restrict the adversary to the single share and the perfectly balanced pair ($t=0$). A maximizing prior gives positive weight to the pair, since the single share alone has zero risk. At the right endpoint the unique Bayes forecast is then a logistic function of $x$ with positive slope in log odds, because the two means are $0$ and $h$. Both densities have full support. As $t\to\infty$, the normalized risk of this forecast on the unequal pair is
+\[
+ rA(0)+q\{B(h+t)+B(h-t)\}\ \longrightarrow\ rA(0)+q>\kappa .
+\]
+Choose one sufficiently large finite $t$. If adding that list did not increase the minimax value, an optimal symmetric rule for the three lists would be Bayes for the restricted prior and hence agree almost everywhere at the endpoints, a contradiction. The three-list minimum exists by weak compactness of $[0,1]$-valued rules in $L^2$ of the combined laws and lower semicontinuity. The separate platform bound is also strictly loose by the next calculation.
+
+\cont{The two tails behave differently}
+\sub{Unequal large groups preserve a strict loss}
+Take $\nu=\frac12\delta_h$ in (7). With $\phi_{2h}(x)=\phi(x-2h)$ the integral is
+\[
+ \frac14+\frac14\int\frac{\phi\,\phi_{2h}}{2\phi+\phi_{2h}}
+ \ \ge\ \frac14+\frac1{12}\int\min(\phi,\phi_{2h})
+ =\frac14+\frac16\Phi(-h).
+\]
+One of the two shifted components now coincides with its opponent, whatever the fixed distance $h$. The equal split alone misses this effect. In (6) take $f(x)=1/2$ below $h$ and $1$ above. Then $A(0)=1/4+3\Phi(-h)/4$ is maximal on the required half-line and each paired sum equals $1/4$. This proves the two tail bounds.
+
+\sub{Quadratic departure from the upper plateau}
+Let $u=\sqrt2/(1+\sqrt2)$, $s=1-u$ and $\kappa=u^2=2s^2$. For (7) take $\nu=s\delta_0$. Put $g=2s/u=\sqrt2$ and $J=\exp(hZ-h^2/2)$. The lower bound is
+\[
+ u\,\E\frac{gJ}{1+gJ}
+ =\kappa-\frac{u g^2}{(1+g)^3}h^2+O(h^4)
+ =\kappa-\frac{\kappa^2}{\sqrt2}h^2+O(h^4).
+\]
+Indeed the log-ratio logistic function has bounded derivatives through order four, and the expectation is even in $h$.
+
+For the reverse inequality let $K_0=2us^2$ and take the increasing forecast
+\[
+ f(x)=1-\sqrt{L/2-\operatorname{clip}\big(K_0 h(x-h),-L/2,L/2\big)} .
+\]
+Here clipping projects onto the stated interval. The paired sum of $B$ equals $L$ identically by reflection. For $L=\kappa+\ell h^2$ with bounded $\ell$, expansion of the square root gives
+\[
+ A(0)=\kappa+\left(-\frac{u}{2s}\ell-u^2s\right)h^2+O(h^4).
+\]
+To justify the remainder expand on $|K_0 h(Z-h)|\le L/4$ through degree three. Lost Gaussian tails are exponentially small in $1/h^2$, and odd orders cancel. The same expansion with an additional $Ch^4$ in $L$ changes $A(0)-L$ by $-(1+u/(2s))Ch^4+o(h^4)$ for each fixed $C$. Thus $\ell=-u^2s/(1+u/(2s))=-\kappa^2/\sqrt2$ and sufficiently large $C$ suffice in (6). Monotonicity now gives $U(h)<\kappa$ for every $h>0$.
+
+\newsect{A strict value for the list at every finite distance}
+By Theorem~\ref{main} it suffices to examine single templates with $\delta=0$. Put
+\[
+ A_*=r^k,\qquad P_*=\PP(0<S<1/2),\qquad T_*=\PP(S=1/2).
+\]
+Let $T_+$ sum the larger pattern probability in each complementary half-weight pair. The intersection bound gives
+\[
+ A_*+P_*+T_+\le r,\qquad T_+\ge T_*/2 .
+\]
+With no tie the risk is at most $r/4$. Otherwise the risk is bounded by
+\[
+ \frac{P_*}{4}+\frac{A_*T_*}{A_*+T_*}
+ \le \frac r4+A_*\left[\frac{t}{1+t}-\frac14-\frac t8\right],
+ \qquad t=T_*/A_*\ge2(q/r)^{k/2}. \tag{8}
+\]
+The first inequality uses just the label. The lower bound on $t$ follows from one complementary pair by the arithmetic-geometric mean inequality. The bracket is nonpositive when $t\ge(5+\sqrt{17})/2$. Consequently only
+\[
+ 2\le k\le K_q=\max\left(2,\left\lceil
+ \frac{2\log((5+\sqrt{17})/4)}{\log(q/r)}\right\rceil\right)
+\]
+can contribute above $r/4$. This bound concerns large groups, not the number of fine corrections.
+
+\sub{Why a single template cannot attain the hidden-list value}
+Fix a tied template and let $p$ now denote its posterior for state one. At label $1/2$ set $x=y+h$. In state zero, conditional on this label, $x$ has law $F$ equal to a mixture of $\norm(-z,1)$ with $z\ge0$ by (1). Let $\mu=\E_F p$. By reflection the two endpoints together contribute exactly $A_*\mu$ to its Bayes risk (integrate the posterior against state zero at the right endpoint). The remainder contributes at most $P_*/4$.
+
+Construct a competing prior of single large groups with precisely this $F$ at the same endpoint. For each draw of $z$ use $p_1=1$, $z_1=-z/q$ and no $u$ terms. Its state-zero endpoint probability is $r$. Take a common symmetric rule $f$ with risk at most $rU$ against both the original template and this competitor. It exists by convex separation for the two adversary choices and the same weak compactness argument as above, since every mixture is allowed in (2). Then $\E_F f^2\le U$.
+
+\cont{A uniform strict gap and finite return to the plateau}
+Write $D_*$ for the single-template Bayes risk and $\eta=rU-D_*\ge0$. By the squared-loss posterior identity, the endpoints alone force
+\[
+ \eta\ge A_*\E_F(f-p)^2\ge A_*(\mu-\sqrt U)_+^2 .
+\]
+Also $T_+\ge A_*$, so
+\[
+ A_*\mu\ge rU-\eta-P_*/4\ge 2A_*U-\eta.
+\]
+It follows that $\eta/A_*+\sqrt{\eta/A_*}\ge2U-\sqrt U>0$. Since $A_*\ge r^{K_q}$ in (8), the gap is uniform. The baseline is also strictly below $rU$. This proves $\LL(h)<\HH(h)$ including $h=0$ and hence all $h\le0$.
+
+\sub{An explicit sufficient distance}
+For $h>0$ the contribution of both endpoints can be integrated at label zero alone, without the factor $1/2$ by reflection. The state-one component means are nonnegative. Retain observations $y\ge-L$ for $0<L<h/2$, and there retain only state-zero components whose unreflected conditional mean $\nu$ of $Y$ satisfies $\nu\le-h+2L$. The discarded risk is at most $(A_*+T_*)\Phi(-L)$, using that the harmonic integrand is 1-Lipschitz in either mass. On the deleted left region bound it by the state-one density. On the retained right region deleted state-zero means are below $-2L$.
+
+In a complementary pair the coupling of Lemma~\ref{sandwich} gives $\nu+\nu'\ge0$, so at most one component survives per draw. The retained state-zero mass is at most $T_+$. Bounding the remaining harmonic integral by its value on total masses and letting $L\uparrow h/2$ gives
+\[
+ D_*\le P_*/4+\frac{A_*T_+}{A_*+T_+}+(A_*+T_*)\Phi(-h/2).
+\]
+Before the tail term the deficit from $r/4$ is at least $(T_+-A_*)^2/[4(T_++A_*)]$. A half-weight pair has a more probable member of mass at least $r^k(q/r)^{k/2}\ge A_*q/r$. Thus a uniform lower bound for that deficit is
+\[
+ \Delta_q=\frac{r^{K_q}}4\,\frac{(q/r-1)^2}{1+q/r}>0.
+\]
+It suffices that $h\ge2\sqrt{2\log(1/\Delta_q)}$. This is a sufficient cutoff, not an estimate of the first contact. Monotonicity, continuity and the exact value at zero prove the remaining assertions of Theorem~\ref{shape}.\hfill$\square$
+
+\newsect{Numerical bounds with checkable witnesses}
+All entries enclose limiting risks. The middle columns apply to \emph{every} fixed $q,\ee$ after normalization. They do not assume exact universality of the normalized function. The last two use $q=0.70$. In that example the disclosed-list value is $0.075$ at every row.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{$\HH(h)/r$}&\multicolumn{2}{c}{$\HH(h)$ at $q=0.70$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$h$&Lower&Upper&Lower&Upper\\
+\midrule
+0.125 & 0.3418546 & 0.3418632 & 0.1025563 & 0.1025590 \\
+0.250 & 0.3381100 & 0.3381196 & 0.1014330 & 0.1014359 \\
+0.375 & 0.3322790 & 0.3322894 & 0.0996837 & 0.0996869 \\
+0.500 & 0.3249147 & 0.3249260 & 0.0974744 & 0.0974778 \\
+0.625 & 0.3166445 & 0.3166567 & 0.0949933 & 0.0949971 \\
+0.750 & 0.3080550 & 0.3080680 & 0.0924165 & 0.0924204 \\
+0.875 & 0.2996217 & 0.2996354 & 0.0898865 & 0.0898906 \\
+1.000 & 0.2916860 & 0.2917000 & 0.0875058 & 0.0875100 \\
+1.250 & 0.2780658 & 0.2780798 & 0.0834197 & 0.0834240 \\
+1.500 & 0.2678281 & 0.2678413 & 0.0803484 & 0.0803524 \\
+1.750 & 0.2607139 & 0.2607260 & 0.0782141 & 0.0782178 \\
+2.000 & 0.2560954 & 0.2561063 & 0.0768286 & 0.0768319 \\
+2.250 & 0.2532819 & 0.2532917 & 0.0759845 & 0.0759876 \\
+2.500 & 0.2516709 & 0.2516799 & 0.0755012 & 0.0755040 \\
+2.750 & 0.2508036 & 0.2508120 & 0.0752410 & 0.0752436 \\
+3.000 & 0.2503646 & 0.2503726 & 0.0751094 & 0.0751118 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{What the witness file contains}
+Each row of \texttt{window.csv} provides the pairs $(t,\nu_t)$ in (7) in thousandths and billionths, then 260 integer forecasts in millionths on consecutive cells of width $0.05$ from $h-6.5$ to $h+6.5$. Outside this interval use $1/2$ on the left and $1$ on the right. Constrained numerical optimization was used only to find candidates. The bounds are checked afresh by \texttt{python -I -B window.py} in this directory using integer and rational arithmetic.
+
+\sub{Checking the shape constraint}
+The right half of the forecast is nondecreasing and $f(h+x)\ge f(h-x)$ for $x\ge0$ up to null sets. Thus $f(s+x)\ge f(s-x)$ for $s\ge h$ and $x\ge0$, by reflection and the right-hand order. The derivative of $B$ integrates the difference of the two squared residuals against $x\phi(x)$ for $x>0$, and is nonpositive. This checks the hypothesis of (6) without imposing monotonicity on the left half.
+
+The plotted intervals refer to these parameter values only. For intermediate arguments monotonicity provides bracketing, and (2) specifies the exact value. No sampling error or statistical confidence level is involved.
+
+\sub{Querying another point}
+For example, \verb|python -I -B window.py --h 0.837 --q 0.70| searches for new witnesses using NumPy and SciPy and checks them with the same integer verifier. Non-grid inputs use adjacent thousandths and monotonicity. At $h\ge4$ a normal tail bound suffices. For $q<q_0$ the disclosed interval uses single-list lower bounds and may be wider than the hidden interval.
+
+\cont{Controlling integration, interpolation and rounding}
+\sub{Upper witnesses}
+For each row the checker tests (6) at spacing $0.005$ on $[0,16]$. For larger shifts either tail is safely beyond the transition cells. In particular $A(-s)\le1/4+\Phi(-6)$ and the paired sum is at most $1/4+2\Phi(-6)$, so a slack of $10^{-7}$ suffices. Since $\int\phi''=0$, a Gaussian convolution of a $[0,1]$ function has second derivative bounded by $\|\phi''\|_1/2\le1$. Linear interpolation adds at most $2(0.005)^2/8$ for the paired sum.
+
+Each convolution is integrated on $[-10,10]$ in standard normal noise, with the cells aligned to a midpoint grid of width $\Delta=0.001$. The omitted probability for two convolutions is below $10^{-20}$ by the Gaussian tail bound. On each cell the cost is constant. Midpoint quadrature has absolute error bounded by $\Delta^2/8$ times the integral of the absolute second derivative, by the integral Taylor remainder. Here $\|\phi''\|_1\le2$, so two terms cost at most $\Delta^2/2$. Cumulative sums merely telescope the same positive quadrature.
+
+\sub{Lower witnesses}
+Integrate the nonnegative harmonic expression $H=PQ/(P+Q)$ on $[-10,10]$ with the same step. Setting a density term to zero beyond ten standard deviations decreases the midpoint sum. For the true smooth integrand,
+\[
+ |H''|\le |P''|+|Q''|+2(P'^2/P+Q'^2/Q).
+\]
+Indeed the second derivative contribution of the harmonic map has magnitude $2(QP'-PQ')^2/(P+Q)^3$. Cauchy--Schwarz gives $\int P'^2/P\le\int P$ for a mixture of unit normals and likewise for $Q$. Hence $\int |H''|\le4(1+\beta)\le6$. The checker subtracts $6\Delta^2/8$ and rounds the harmonic products downward.
+
+\sub{Density arithmetic}
+The script brackets $1/\sqrt{2\pi}$ by Machin's identity and the alternating arctangent series, checking the adjacent integers at scale $10^{36}$. For $0\le t\le50$ it uses
+\[
+ (1-t/N)^N\le e^{-t}\le(1+t/N)^{-N},\qquad N=2^{64},
+\]
+with directed integer rounding after each square. Subsequent midpoint sums use outward-rounded densities in units of $10^{-15}$. The final decimals are rounded outwards again.
+
+\sub{What remains outside this result}
+The proof covers fixed $q,\ee$, prior assignment of repetitions and a single question. It leaves the smallest extremal family in (2), the sharp contact distance for $q<q_0$ and the phase diagram at larger fixed ratios unresolved. The original assumptions, earlier regimes and comparisons to related work are in \texttt{HiddenSources.pdf}.
+
+\end{document}
