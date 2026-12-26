@@ -8,6 +8,8 @@ $$
 
 所有 $s\ge2$ 都有构造。已精确确定 $2\le s\le104$ 的每个取值，并给出任意 $s$ 的有限半正定充要判据。尚无逐级闭式公式。结论为本地证明稿，未经过外部同行评议。
 
+[英文论文](paper/minimum-degree.pdf) · [LaTeX 源码](paper/minimum-degree.tex) · [复算附录](paper/SUPPLEMENT.md) · [反驳性审稿](review/REPORT.md) · [谱构造先例](review/PRIORITY.md)
+
 [一般定理与证明](PROOF.md) · [有限判定与证书原理](FINITE.md) · [优先权检索](SOURCES.md) · [研究计划](PLAN.md)
 
 ## 一般定理如何使用

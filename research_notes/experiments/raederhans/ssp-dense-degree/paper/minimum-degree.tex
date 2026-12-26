@@ -1,0 +1,944 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.70in,headheight=14pt,
+  headsep=15pt,footskip=26pt,centering]{geometry}
+\definecolor{link}{RGB}{0,82,105}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+  pdfauthor={},pdfcreator={},pdfproducer={},
+  pdftitle={The minimum degree of dense output for optimal explicit second-order SSP Runge-Kutta methods}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\urlstyle{same}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\iu}{\mathrm{i}}
+\newcommand{\dref}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.4pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\itshape Minimum degree of dense output for optimal second-order SSP methods}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The minimum degree of dense output for optimal\\[4pt]
+explicit second-order SSP Runge--Kutta methods\par}
+\vspace{8pt}
+\end{center}
+
+\begin{abstract}
+We determine the leading asymptotics of the minimum polynomial degree
+$D(s)$ required for second-order dense output of the optimal explicit
+$s$-stage second-order strong stability preserving (SSP) Runge--Kutta
+method. The extension uses the existing stage derivatives and retains
+the full SSP coefficient $s-1$ throughout the step. We prove that
+$D(s)/\sqrt{s-1}\to\pi$. For the upper bound, we assign a probability
+law to the spectrum of a finite path and round its support to the stage
+grid. A two-shift resolvent estimate controls the reciprocal moment
+that enforces the SSP constraint. For the lower bound, we localize
+Fej\'er's first-coefficient inequality and use an exact variance identity.
+We also prove monotonicity in $s$, give a finite semidefinite
+characterization and certify all values through $s=104$ by exact
+rational arithmetic.
+\end{abstract}
+
+\smallskip
+\noindent\textbf{Keywords.} Dense output, strong stability preservation,
+Runge--Kutta methods, positive polynomials, discrete sine transform.
+
+\section{Introduction}
+
+A time integrator may need to report the solution between two accepted
+time levels. Reusing the stage derivatives avoids additional evaluations
+of the right-hand side. When a forward Euler step preserves a convex
+stability property, one would like the intermediate values to inherit
+the same step-size allowance as the completed Runge--Kutta step.
+The resulting sign constraints can rule out low-degree continuous
+extensions even for a method of order two.
+
+We consider the optimal explicit second-order family
+$\mathrm{SSPRK}(s,2)$ \cite{Ketcheson}, with $s\ge2$, and put $n=s-1$.
+Its coefficients and abscissae are
+\[
+ a_{ij}=n^{-1}\mathbf{1}_{\{j<i\}},\qquad
+ \xi_i=(i-1)/n,\qquad b_i^{\rm end}=1/(n+1).
+\]
+For $u'=f(t,u)$ let $F_i$ denote the derivative evaluated at stage $i$
+of a step starting at $(t_0,u_0)$ with step size $h$. We seek real
+polynomials $b_i$ such that
+\[
+ \bar u(x)=u_0+h\sum_{i=1}^{n+1}b_i(x)F_i,\qquad 0\le x\le1,
+\]
+has local error $O(h^3)$ uniformly in $x$ for smooth solutions starting
+at $u(t_0)=u_0$, agrees with the step at $x=1$,
+and preserves the forward Euler step-size allowance $h\le n h_{\rm FE}$
+uniformly in $x$. Here $h$ is the full step and $h_{\rm FE}$ is the
+admissible forward Euler step. Each weight is one polynomial on $[0,1]$.
+Define
+\[
+ D(s)=\min_b\ \max_{1\le i\le s}\deg b_i .
+\]
+The degree of the weights can grow while the accuracy order remains two.
+
+Ketcheson, L\'oczi, Jangabylova and Kusmanov
+\cite[Theorem 6 and Remark 1]{Dense} determined precisely when
+quadratic weights suffice. They found a unique solution for
+$s=2,3,4$ and ruled out quadratics for $s\ge5$. They also reported
+that an initial search for weights of higher degree had been
+unsuccessful. We address existence and ask how the least possible
+degree depends on the number of stages.
+
+\begin{theorem}\label{thm:main}
+For every integer $n\ge1$ the minimum $D(n+1)$ exists, is nondecreasing
+in $n$, and satisfies
+\begin{equation}\label{eq:bounds}
+ \frac{\pi}{2\arctan(n^{-1/2})}-1
+ \ \le\ D(n+1)\ \le\
+ \min\left\{n+1,\left\lceil\frac{\pi}{\arctan(n^{-1/2})}\right\rceil-1\right\}.
+\end{equation}
+There is an absolute constant $C$ such that, for all sufficiently large $n$,
+\begin{equation}\label{eq:asymp}
+ \pi\sqrt n-Cn^{1/6}(\log n)^{2/3}
+ \ \le\ D(n+1)\ \le\ \pi\sqrt n+O(n^{-1/2}).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:limit}
+ \lim_{s\to\infty}\frac{D(s)}{\sqrt{s-1}}=\pi .
+\end{equation}
+\end{theorem}
+
+The two sides of \eqref{eq:limit} use different probability laws.
+In the construction, the main difficulty is to keep an inverse moment
+below a specified threshold after transferring mass to the integer grid.
+In the obstruction, all feasible weights produce a law with a prescribed
+variance. A local estimate on the circle then forces the constant $\pi$.
+The finite problem is sensitive to lower-order terms. For instance,
+$D(100)=24$, whereas $\pi\sqrt{99}$ is approximately $31.26$.
+Section~\ref{sec:finite} proves this value as part of a table of exact
+thresholds. The finite results do not enter the asymptotic proof.
+
+Several ingredients have earlier uses outside dense output. Probability
+laws also encode Runge--Kutta order conditions in the phase-type approach
+of Yu, Zhu and Weng \cite{Yu}, who study optimal SSP coefficients for
+implicit methods. Positive polynomial operators that preserve affine
+functions have long been used for approximation on an interval
+\cite{Gavrea,Kopotun}. The sine weights in Section~\ref{sec:upper}
+are special cases of classical tapered periodograms. The additional
+requirement here is a one-sided reciprocal moment bound at every point
+of the step, with the law supported on the original grid. We prove
+this bound for the rounded spectral law and derive a converse valid
+for every admissible extension.
+
+\section{Two probability laws}\label{sec:laws}
+
+We use the algebraic SSP conditions of \cite[eqs.~(10)--(12)]{Dense}.
+The matrix $I+nA$ is the lower triangular matrix of ones, so its inverse
+has diagonal entries $1$, first subdiagonal entries $-1$, and all other
+entries zero. The two order conditions and the SSP inequalities therefore
+reduce to
+\begin{align}
+ \sum_{i=1}^{n+1} b_i(x)&=x,\qquad
+ \sum_{i=1}^{n+1}(i-1)b_i(x)=nx^2/2,\label{eq:order}\\
+ 0&\le b_{n+1}(x)\le\cdots\le b_1(x)\le1/n.\label{eq:ssp}
+\end{align}
+Indeed the components of $b(x)^T(I+nA)^{-1}$ are the successive
+differences, with $b_{n+2}=0$, and they sum to $b_1(x)$.
+The internal stages are forward Euler substeps of length $h/n$.
+The second stage has initial-value coefficient $1-r/n$ in the
+canonical SSP representation at radius $r$, so a larger radius is
+excluded.
+Write $\mu=nx$ throughout.
+
+\newpage
+\begin{lemma}\label{lem:laws}
+For $d\ge2$, the following conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\item[(i)] There are weights of degree at most $d$ satisfying
+\eqref{eq:order}--\eqref{eq:ssp}.
+\item[(ii)] There is a law $p_j(x)=\Prob(Y=j)$ on $\{0,\ldots,n+1\}$
+with polynomial probabilities of degree at most $d$ such that
+\begin{equation}\label{eq:py}
+ \E Y=\mu,\qquad \E[Y(Y-1)]=\mu^2.
+\end{equation}
+In particular, $\Var Y=\mu$.
+\item[(iii)] There is a law $q_j(x)=\Prob(Z=j)$ on $\{0,\ldots,n\}$
+with polynomial probabilities of degree at most $d-1$ such that
+\begin{equation}\label{eq:qz}
+ \E Z=\mu,\qquad \mu\,\E\frac1{1+Z}\le1.
+\end{equation}
+\end{enumerate}
+In each case the constraints hold for every $x\in[0,1]$.
+The weights in (i) automatically agree with both endpoints of the step.
+\end{lemma}
+
+\begin{proof}
+Put $p_0=1-nb_1$ and $p_j=n(b_j-b_{j+1})$ for $1\le j\le n+1$.
+These are nonnegative and sum to one. Summation by parts gives
+\eqref{eq:py}, and the inverse is $b_i=n^{-1}\sum_{j=i}^{n+1}p_j$.
+At $x=1$ we have $\E[Y(n+1-Y)]=0$, so the law is supported on
+$\{0,n+1\}$, with mass $n/(n+1)$ at $n+1$. At $x=0$ all the weights
+vanish by \eqref{eq:order}--\eqref{eq:ssp}.
+
+For $x>0$ use the shifted size-biased law
+\[
+ q_j=\frac{(j+1)p_{j+1}}{\mu}
+     =\frac{(j+1)(b_{j+1}-b_{j+2})}{x},\qquad 0\le j\le n .
+\]
+The zero at the origin makes each quotient a polynomial. Continuity
+gives a law there as well. Its mean is $\mu$ and
+$\mu\,\E[(1+Z)^{-1}]=1-p_0$. Conversely, given (iii), set
+\begin{equation}\label{eq:recover}
+ b_i(x)=x\sum_{j=i-1}^{n}\frac{q_j(x)}{j+1}.
+\end{equation}
+The mass and first moment of $q$ give \eqref{eq:order}. Its positivity
+and the reciprocal bound give \eqref{eq:ssp}.
+\end{proof}
+
+In the first representation $p_j$ is the coefficient of
+$u_0+(h/n)\sum_{i=1}^j F_i$ in a convex combination, with an empty sum
+for $j=0$. These states are successive forward Euler substeps, including
+one from the last stage. This gives a second interpretation of the SSP
+constraint. The auxiliary random variables specify deterministic weights.
+An implementation need not draw any samples.
+
+\begin{proposition}\label{prop:mono}
+$D(n+1)\le n+1$ and $D(m+1)\le D(n+1)$ for $1\le m\le n$.
+\end{proposition}
+\begin{proof}
+For $B\sim{\rm Binomial}(n+1,x)$ put $b_i=\Prob(B\ge i)/(n+1)$.
+The first two factorial moments of $B$ give both order conditions.
+The tails are ordered and $b_1\le1/(n+1)$.
+
+To reduce $n$ to $m$, mark $Z$ of $n$ positions and draw $m$ positions
+uniformly without replacement. Let $L$ be the number of marked draws.
+Its probabilities are fixed linear combinations of the $q_j$ and its
+mean is $mx$. Conditional on $Z=z$, Vandermonde's identity gives
+\begin{align*}
+ \E\left[\frac1{1+L}\,\middle|\,Z=z\right]
+ &=\frac{\binom{n+1}{m+1}-\binom{n-z}{m+1}}
+ {(z+1)\binom{n}{m}}
+ \le\frac{n}{m(z+1)} .
+\end{align*}
+Here $\binom zh/(h+1)=\binom{z+1}{h+1}/(z+1)$ and
+$(n+1)/(m+1)\le n/m$. Taking expectations proves \eqref{eq:qz}
+at the smaller size with no increase in degree.
+\end{proof}
+
+\section{A construction on the stage grid}\label{sec:upper}
+
+\subsection{A finite sine transform}
+Fix $N\ge4$ such that
+\begin{equation}\label{eq:length}
+ n\tan^2(\pi/N)\le1 .
+\end{equation}
+Set $\alpha=\pi/N$, $c=\cos\alpha$, $a=n/(4c)$ and
+$x=\sin^2(t/2)$ for $0\le t\le\pi$.
+Let $J$ be the adjacency matrix of the path on $N-1$ vertices
+and $H=a(2cI-J)$. Its orthonormal eigenvectors and eigenvalues are
+\begin{equation}\label{eq:eigen}
+ v_j(k)=\sqrt{2/N}\sin(jk\alpha),\qquad
+ w_j=\frac{n(c-\cos(j\alpha))}{2c},\qquad 1\le j,k<N .
+\end{equation}
+In particular $w_1=0$ and $w_{N-1}=n$.
+Our inner products are conjugate linear in the first variable.
+Define $\phi_k=v_1(k)e^{\iu kt}$ and let $W$ have the spectral law
+\begin{equation}\label{eq:law}
+ \Prob(W=w_j)=r_j(x)=\abs{\ip{v_j}{\phi}}^2
+ =\left|\frac2N\sum_{k=1}^{N-1}\sin(jk\alpha)\sin(k\alpha)e^{\iu kt}\right|^2.
+\end{equation}
+Orthonormality gives $\sum r_j=1$. Expanding the square pairs
+conjugate terms into cosines of frequencies at most $N-2$.
+Thus $r_j$ is a polynomial of degree at most $N-2$ in
+$\cos t=1-2x$, hence also in $x$. Since $Jv_1=2cv_1$ and the phase
+difference across each edge is $t$,
+\[
+ \ip{\phi}{J\phi}=2c\cos t,\qquad
+ \E W=\ip{\phi}{H\phi}=nx=\mu .
+\]
+
+\paragraph{Relation to earlier constructions.}
+The spectral weights themselves admit several classical descriptions.
+In the notation of the tapered periodogram of Riedel and Sidorenko
+\cite[eq.~(4) and Lemma~3.4 in the preprint]{Riedel},
+use $N-1$ observations equal to $v_1$, taper $v_j$ and frequency
+$-t/(2\pi)$. The resulting ordinate is exactly $r_j(x)$.
+The amplitude in \eqref{eq:law} is also a phase multiplication followed
+by an orthonormal discrete sine transform, as used in sine spectral
+methods \cite[eqs.~(2.13)--(2.14)]{Bao}.
+The same initial sine vector occurs in optimal phase estimation
+\cite[eq.~(10)]{Berry} and in the first-coefficient extremal problem
+for positive polynomial kernels \cite[Sec.~2]{Kirschner}.
+
+There is a useful quadrature interpretation. Let $U_\ell$ be the
+Chebyshev polynomials of the second kind, orthonormal for
+$(2/\pi)\sqrt{1-y^2}\,\dd y$, and put
+\[
+ K_t(y)=\left|\sum_{k=1}^{N-1}\phi_k U_{k-1}(y)\right|^2 .
+\]
+This is the polynomial factor in a cosine spectral density of the type
+in \cite[Table~2 and eqs.~(40), (68)--(72)]{Appl}.
+Gauss quadrature for this measure has nodes $y_j=\cos(j\alpha)$
+and weights $\omega_j=(2/N)\sin^2(j\alpha)$ \cite[eq.~(3.5.24)]{DLMF}.
+Since $\sin(j\alpha)U_{k-1}(y_j)=\sin(jk\alpha)$, we have
+$\omega_j K_t(y_j)=r_j(x)$. The quadrature is exact through degree
+$2N-3$, which covers both $K_t$ and $yK_t$.
+The affine map $w=n(c-y)/(2c)$ then gives the exact mean above.
+Bounding a reciprocal after transfer to the integer grid requires a
+further estimate.
+
+\subsection{A two-dimensional resolvent bound}
+
+\begin{lemma}\label{lem:resolvent}
+Under \eqref{eq:length}, for every $\tau>1/4$,
+\begin{equation}\label{eq:res}
+ \E\frac1{W+\tau}
+ =\ip{\phi}{(H+\tau I)^{-1}\phi}
+ \le \frac{\mu+\tau}{(\mu+\tau)^2-\mu}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $h\in\mathbb C^{N-1}$ set $h_0=h_N=0$ and
+$(Dh)_k=h_{k+1}-h_k$ for $0\le k<N$. Then
+\begin{equation}\label{eq:nu}
+ H=aD^*D-\nu I,\qquad
+ \nu=2a(1-c)=n\tan^2\alpha\frac{c}{2(1+c)}\le\frac14 .
+\end{equation}
+Introduce the companion vector $\psi_k=\sqrt{2/N}\cos(k\alpha)e^{\iu kt}$
+and the coefficients $A_0=\ip{\phi}{h}$, $B_0=\ip{\psi}{h}$.
+The vectors $\phi,\psi$ are orthogonal with squared norms $1,1-2/N$,
+respectively. Hence $\abs{A_0}^2+\abs{B_0}^2\le\norm h^2$.
+
+On the $N$ edges use the vectors
+\[
+ F_k=\sqrt{2/N}\sin((k+\tfrac12)\alpha)e^{\iu(k+1/2)t},\quad
+ G_k=\sqrt{2/N}\cos((k+\tfrac12)\alpha)e^{\iu(k+1/2)t},
+ \quad 0\le k<N .
+\]
+They are orthonormal because
+$\sum_{k=0}^{N-1} e^{2\iu(k+1/2)\alpha}=0$.
+With $u=2\sin(t/2)\cos(\alpha/2)$ and $v=2\cos(t/2)\sin(\alpha/2)$,
+the differences $(D^*F)_k=F_{k-1}-F_k$ and their cosine counterparts give
+\[
+ D^*F=-\iu u\phi-v\psi,\qquad D^*G=v\phi-\iu u\psi .
+\]
+Projecting $Dh$ onto $F$ and $G$ yields
+\begin{align*}
+ \norm{Dh}^2
+ &\ge \abs{\iu uA_0-vB_0}^2+\abs{vA_0+\iu uB_0}^2\\
+ &\ge (u^2+v^2)(\abs{A_0}^2+\abs{B_0}^2)-4uv\abs{A_0B_0}.
+\end{align*}
+The coefficients satisfy
+\[
+ a(u^2+v^2)=\mu+\nu,\qquad
+ (2auv)^2=n^2\tan^2\alpha\,x(1-x)\le\mu .
+\]
+Using $\tau-\nu\ge0$ in \eqref{eq:nu} and completing a square in
+$\abs{B_0}$, we obtain
+\begin{align*}
+ \ip{h}{(H+\tau I)h}
+ &\ge(\mu+\tau)(\abs{A_0}^2+\abs{B_0}^2)
+           -2\sqrt{\mu}\abs{A_0B_0}\\
+ &\ge\left(\mu+\tau-\frac{\mu}{\mu+\tau}\right)\abs{A_0}^2 .
+\end{align*}
+This coefficient is positive since
+$\mu+\tau-\sqrt{\mu}=(\sqrt{\mu}-1/2)^2+\tau-1/4>0$.
+For $h=(H+\tau I)^{-1}\phi$ the left side equals $A_0>0$.
+Division by $A_0$ proves \eqref{eq:res}.
+\end{proof}
+
+\subsection{Transfer to the integer grid}
+
+Given $W=w=k+u$ with $k=\lfloor w\rfloor$ and $0\le u<1$, assign
+probabilities $1-u$ and $u$ to $k$ and $k+1$, respectively.
+At an integer all mass stays there. This is the standard unbiased
+rounding rule \cite{Croci}. Equivalently, we apply the spectral law
+to the piecewise linear interpolant on the uniform grid, a composition
+used with other positive operators in \cite[proof of Theorem~5]{Gavrea}.
+Writing $(v)_+=\max\{v,0\}$, we obtain
+\begin{equation}\label{eq:hats}
+ q_\ell(x)=\sum_{j=1}^{N-1}(1-\abs{w_j-\ell})_+ r_j(x),
+ \qquad 0\le\ell\le n .
+\end{equation}
+All coefficients multiplying the $r_j$ are independent of $x$.
+The law $q$ retains the mean $\mu$ and has degree at most $N-2$.
+
+The reciprocal function is strictly convex, so rounding can increase
+its expectation. For example, at $w=1/2$ the reciprocal changes from
+$2/3$ to $3/4$. The following two shifts allow us to account for
+this increase without changing the path length.
+
+\begin{lemma}\label{lem:round}
+The law in \eqref{eq:hats} satisfies $\mu\,\E[(1+Z)^{-1}]<1$.
+\end{lemma}
+\begin{proof}
+Let $\tau_\pm=1\pm1/\sqrt3$. For $w=k+u$ as above,
+\begin{align}
+ \E\left[\frac1{1+Z}\,\middle|\,W=w\right]
+ &=\frac{k+2-u}{(k+1)(k+2)}
+ \ \le\ \frac{w+1}{(w+1)^2-1/3} \notag\\
+ &=\frac12\left(\frac1{w+\tau_-}+\frac1{w+\tau_+}\right).\label{eq:shifts}
+\end{align}
+After clearing positive denominators the inequality reads
+$k[1-3u(1-u)]+3u^3-4u+2\ge0$. The first term is nonnegative,
+and the cubic has minimum $2/9$ at $u=2/3$ on $[0,1]$.
+Both shifts exceed $1/4$, so $D_\pm=(\mu+\tau_\pm)^2-\mu$ are positive.
+Taking expectations and applying Lemma~\ref{lem:resolvent} twice gives
+\begin{align*}
+ 1-\mu\,\E\frac1{1+Z}
+ &\ge 1-\frac{\mu}{2}\left(\frac{\mu+\tau_-}{D_-}
+                         +\frac{\mu+\tau_+}{D_+}\right)
+ =\frac{2(3\mu^2-3\mu+2)}{9D_-D_+}>0 .
+\end{align*}
+\end{proof}
+
+Choose $N=\lceil\pi/\arctan(n^{-1/2})\rceil$. This integer is at
+least four and satisfies \eqref{eq:length}. Equations
+\eqref{eq:law}, \eqref{eq:hats} and \eqref{eq:recover} give weights
+of degree at most $N-1$. Together with Proposition~\ref{prop:mono}
+this proves the upper bound in \eqref{eq:bounds}. Since $N-1$ is
+strictly less than $\pi/\arctan(n^{-1/2})$, expansion at zero proves
+the upper estimate in \eqref{eq:asymp}.
+
+\begin{remark}
+Unbiasedness alone cannot replace \eqref{eq:length} in this argument.
+For $n=5$, $N=4$ and $x=1/2$, the masses at $0,5/2,5$ in
+\eqref{eq:law} are $1/4,1/2,1/4$. After rounding, $\E Z=5/2$ but
+$1-\mu\,\E[(1+Z)^{-1}]=-3/32$. This example makes no claim of
+necessity for the sufficient condition \eqref{eq:length}.
+\end{remark}
+
+\section{Lower bounds}\label{sec:lower}
+
+\subsection{A finite bound from the unused mass}
+
+Suppose that feasible weights have degree at most $d$. We have
+$d\ge2$ by \eqref{eq:order}. Jensen's inequality in Lemma~\ref{lem:laws}
+gives
+\[
+ 0\le p_0=1-\mu\,\E[(1+Z)^{-1}]\le(1+nx)^{-1}.
+\]
+Thus $g(x)=(1+nx)p_0(x)$ has degree at most $M=d+1$ and satisfies
+\begin{equation}\label{eq:hermite}
+ 0\le g\le1\ \text{on }[0,1],\qquad
+ g(0)=1,\qquad g'(0)=0,\qquad g(-1/n)=0 .
+\end{equation}
+The derivative follows from $q_0(0)=1$. The final equality refers
+to the polynomial extension.
+
+Let $\gamma=\cos(\pi/M)$, let $T_M(\cos t)=\cos(Mt)$, and set
+\[
+ C(x)=\tfrac12\big[1+(-1)^{M-1}T_M((1+\gamma)x-\gamma)\big].
+\]
+We have $C(0)=1$ and $C'(0)=0$, so $(g-C)/x^2$ is a polynomial $h$
+of degree at most $M-2$. At the increasing positive nodes
+\[
+ x_j=\frac{\gamma-\cos((j+1)\pi/M)}{1+\gamma},
+ \qquad j=1,\ldots,M-1 ,
+\]
+the values $C(x_j)$ alternate between $0$ and $1$ starting with $0$.
+Since $0\le g(x_j)\le1$, we have $h(x_j)\ge0$ for odd $j$ and
+$h(x_j)\le0$ for even $j$, allowing equality in either case. For $x<0$ the $j$th Lagrange
+basis polynomial at these nodes has sign $(-1)^{j-1}$. The interpolation
+formula gives $h(x)\ge0$ there. On
+$(-(1-\gamma)/(1+\gamma),0)$ the argument of $T_M$ is $-\cos u$
+with $0<u<\pi/M$, so $C(x)=(1-\cos(Mu))/2>0$.
+The zero in \eqref{eq:hermite} therefore implies
+\[
+ n\le\frac{1+\gamma}{1-\gamma}=\cot^2\frac{\pi}{2M}.
+\]
+This proves the first inequality in \eqref{eq:bounds}. It also ensures
+that $d\to\infty$ as $n\to\infty$.
+
+\subsection{A local variance inequality}
+
+To obtain the sharp constant we use the entire law of $Y$.
+In this section all circle integrals use the probability measure
+$\dd t/(2\pi)$ on $[-\pi,\pi]$. We recall the first-coefficient
+inequality of Fej\'er \cite{Fejer,Kirschner} in a convenient form.
+
+\begin{lemma}\label{lem:fejer}
+For any nonnegative trigonometric polynomial $P$ of degree at most $m$
+and any $\zeta$ of modulus one,
+\begin{equation}\label{eq:fejer}
+ \int\abs{e^{\iu t}-\zeta}^2P(t)
+ \ge \lambda_m\int P(t),\qquad
+ \lambda_m=4\sin^2\frac{\pi}{2(m+2)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the Fej\'er--Riesz factorization write
+$P(t)=|\sum_{\ell=0}^m a_\ell e^{\iu\ell t}|^2$.
+For completeness, if $P\ne0$ has actual degree $r$, multiply its
+Laurent polynomial by $z^r$. The roots off the unit circle occur in
+reciprocal conjugate pairs and the roots on the circle have even
+multiplicity by nonnegativity. Taking one root from each pair and half
+of each circle multiplicity gives the factor up to a positive
+normalization. The case $P=0$ is immediate.
+After rotation take $\zeta=1$. By Parseval's identity the quotient
+in \eqref{eq:fejer} is the Rayleigh quotient of the squared first
+difference of $(a_0,\ldots,a_m)$ with zero boundary values.
+The tridiagonal matrix has diagonal $2$ and off-diagonals $-1$.
+Its sine eigenvectors give the smallest eigenvalue
+$2-2\cos(\pi/(m+2))$, as claimed.
+\end{proof}
+
+Throughout this section put $x=x(t)=(1-\cos t)/2$ and $z=e^{\iu t}$.
+For $0\le j\le n+1$ define
+\[
+ y_j=\min(j/n,1),\qquad t_j=\arccos(1-2y_j)\in[0,\pi],
+ \qquad z_j=e^{\iu t_j}.
+\]
+The probabilities $p_j(x(t))$ are nonnegative trigonometric
+polynomials of degree at most $d$ on the full circle.
+
+\begin{proposition}\label{prop:localized}
+For any nonnegative trigonometric polynomial $R$ of degree at most $k$,
+with $J_0=(0,\pi/2)$, one has
+\begin{equation}\label{eq:local}
+ \frac1n\int R x
+ \ \ge\ \lambda_{d+k+1}
+ \int_{J_0} R\left(x(1-x)-\frac{3}{4n}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $V=y_Y$. Clipping to the unit interval can only decrease the
+distance to $x$, so $\E(x-V)^2\le\Var(Y/n)=x/n$. The factorization
+$4\abs{x-y_j}=\abs{z-z_j}\abs{z-\overline z_j}$ separates the two
+preimages of $y_j$ on the circle. Apply Lemma~\ref{lem:fejer} with
+$\zeta=z_j$ to $R\abs{z-\overline z_j}^2p_j(x(t))$, which has degree
+at most $d+k+1$. Summing in $j$ gives
+\begin{equation}\label{eq:arc}
+ \frac{16}n\int R x
+ \ \ge\ 16\int R\,\E(x-V)^2
+ \ \ge\ \lambda_{d+k+1}\int R\,\E\abs{z-\overline z_Y}^2 .
+\end{equation}
+We estimate the last integrand only on $J_0$. For $0<t<\pi/2$
+we have $0<x<1/2$, and the half-angle identity gives
+\[
+ \abs{z-z_j}^2=
+ \frac{4(x-y_j)^2}
+ {(\sqrt{x(1-y_j)}+\sqrt{y_j(1-x)})^2}
+ \le\frac{4(x-y_j)^2}{x}.
+\]
+Indeed the denominator is at least $x+(1-2x)y_j\ge x$.
+The expected squared distance on this side is at most $4/n$.
+Furthermore, $x-\E V=p_{n+1}(x)/n$ and
+\[
+ \abs{z-z_j}^2+\abs{z-\overline z_j}^2
+     =4-4\cos t\,(1-2y_j).
+\]
+Taking expectations and subtracting the first distance yields
+\[
+ \E\abs{z-\overline z_Y}^2
+ \ge 4\sin^2 t-8\cos t\,p_{n+1}(x)/n-4/n
+ \ge 16x(1-x)-12/n .
+\]
+On the rest of the circle retain only nonnegativity.
+Substitution in \eqref{eq:arc} proves \eqref{eq:local}.
+\end{proof}
+
+\subsection{The leading constant}
+
+Take $d=D(n+1)$. Fix $t_0\in J_0$ and set
+$R(t)=((1+\cos(t-t_0))/2)^k$. For fixed $k$,
+$d^2\lambda_{d+k+1}\to\pi^2$ as $n\to\infty$, whence
+\begin{equation}\label{eq:liminf}
+ \liminf_{n\to\infty}\frac{d^2}{n}\ge
+ \pi^2\,\frac{\int_{J_0} R x(1-x)}{\int R x}.
+\end{equation}
+As $k\to\infty$, the normalized windows concentrate at $t_0$.
+For each fixed neighborhood the mass outside is exponentially small
+relative to the mass on a smaller neighborhood of $t_0$.
+Since $x(t_0)>0$, the ratio in \eqref{eq:liminf} tends to $1-x(t_0)$.
+We now let $t_0\downarrow0$ to obtain the lower limit $\pi^2$.
+The order of these limits matters. Centering the symmetric window at
+zero from the start would lose half of its weighted mass on restriction
+to $J_0$. The construction in Section~\ref{sec:upper} now gives
+\eqref{eq:limit}.
+
+\subsection{An explicit remainder estimate}
+
+We make the preceding argument quantitative. For sufficiently large $n$
+choose
+\[
+ m=\left\lceil(\sqrt n/\log n)^{1/3}\right\rceil,\qquad
+ p=\lceil4\log n\rceil,\qquad t_0=4\pi/m,
+\]
+and use the window
+\[
+ R(t)=\left|\frac1m\sum_{\ell=0}^{m-1}e^{\iu\ell(t-t_0)}\right|^{2p},
+ \qquad k=p(m-1).
+\]
+Let $I$ be the arc of circular distance at most $2\pi/m$ from $t_0$.
+Then $I\subset J_0$ for large $n$, and $x$ is bounded above and below
+on $I$ by positive constants times $m^{-2}$.
+Outside $I$, summing the geometric series and using
+$\abs{\sin(v/2)}\ge\abs v/\pi$ for $\abs v\le\pi$ gives
+$R\le4^{-p}$. On $\abs{t-t_0}\le1/(mp)$ the real part of the average
+is at least $1-1/(2p^2)$, so $R$ is bounded below by an absolute
+positive constant. For $A_R=\int R x$ it follows that
+\begin{equation}\label{eq:tail}
+ A_R\ge \frac{c_0}{m^3p},\quad
+ \frac{\int_{I^c}R}{A_R}=O(4^{-p}m^3p),\quad
+ \frac{\int_I R}{A_R}=O(m^2)
+\end{equation}
+for some $c_0>0$. To include the possibly negative correction outside $I$,
+observe that
+\begin{align*}
+ A_R-\int_{J_0}R\left(x(1-x)-\frac{3}{4n}\right)
+ \le\int_I Rx^2+\frac3{4n}\int_I R+
+                  \left(1+\frac3{4n}\right)\int_{I^c} R .
+\end{align*}
+Dividing by $A_R$ in \eqref{eq:local} and using \eqref{eq:tail} yields
+\[
+ \frac1n\ge\lambda_{d+k+1}
+ \big[1-O(m^{-2}+m^2/n+4^{-p}m^3p)\big].
+\]
+The finite bounds \eqref{eq:bounds} give $d\asymp\sqrt n$.
+Thus
+$\lambda_{d+k+1}=\pi^2(d+k+3)^{-2}(1+O(n^{-1}))$.
+Taking square roots and using
+$k+\sqrt n/m^2=O(n^{1/6}(\log n)^{2/3})$ gives the lower estimate
+in \eqref{eq:asymp}. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Exact degree thresholds}\label{sec:finite}
+
+For $d\ge2$ let $n_d$ be the largest $n$ for which $D(n+1)\le d$.
+Theorem~\ref{thm:main} implies that this number is finite and that the
+feasible sizes are exactly $1,\ldots,n_d$.
+
+\begin{theorem}\label{thm:table}
+The minimum degrees for $2\le s\le104$ are those in
+Table~\ref{tab:thresholds}. In particular, $D(s)\ge25$ for $s\ge105$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact degree thresholds. In each block $n_d+1$ is the last
+stage count attainable by weights of degree at most $d$. The final column of each
+block gives all stage counts for which $d$ is minimal.}\label{tab:thresholds}
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrr@{\hspace{1.9em}}rrr@{\hspace{1.9em}}rrr@{}}
+\toprule
+$d$ & $n_d$ & $s$ & $d$ & $n_d$ & $s$ & $d$ & $n_d$ & $s$\\
+\midrule
+ 2 &  3 & 2--4   & 10 & 25 & 23--26 & 18 & 64 & 61--65\\
+ 3 &  4 & 5      & 11 & 29 & 27--30 & 19 & 71 & 66--72\\
+ 4 &  6 & 6--7   & 12 & 33 & 31--34 & 20 & 77 & 73--78\\
+ 5 &  9 & 8--10  & 13 & 38 & 35--39 & 21 & 83 & 79--84\\
+ 6 & 11 & 11--12 & 14 & 43 & 40--44 & 22 & 90 & 85--91\\
+ 7 & 14 & 13--15 & 15 & 48 & 45--49 & 23 & 96 & 92--97\\
+ 8 & 18 & 16--19 & 16 & 53 & 50--54 & 24 &103 & 98--104\\
+ 9 & 21 & 20--22 & 17 & 59 & 55--60 &    &    & \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{The first two thresholds}
+
+For $d=2$ the $q_j$ are affine and their endpoint laws force
+$q_0=1-x$, $q_n=x$, with no other mass. Hence
+\[
+ p_0=1-nx+\frac{n^2x^2}{n+1},\qquad
+ \min_{[0,1]}p_0=\frac{3-n}{4}.
+\]
+This recovers $n_2=3$ from \cite[Theorem~6]{Dense}.
+For $n=4$, take $q_0=(1-x)^2$, $q_2=2x(1-x)$, $q_4=x^2$.
+Equation~\eqref{eq:recover} gives a five-stage extension
+\begin{equation}\label{eq:five}
+ b_1=x-\tfrac43x^2+\tfrac8{15}x^3,\quad
+ b_2=b_3=\tfrac23x^2-\tfrac7{15}x^3,\quad b_4=b_5=x^3/5.
+\end{equation}
+For $u=2x-1$ one has
+$60(1/4-b_1)=(1-u)^2+u^2(7-4u)\ge0$.
+
+Conversely, for $d\le3$ both $q_0/(1-x)$ and $q_n/x$ are
+nonnegative affine functions after continuous extension.
+Their endpoint values give $q_0\ge(1-x)^2$ and $q_n\ge x^2$.
+At $x=1/2$ remove mass $1/4$ from each extreme. The remaining
+mass is $1/2$ with conditional mean $n/2$. Jensen's inequality gives
+\[
+ \frac n2\,\E\frac1{1+Z}
+ \ge\frac n8+\frac n{8(n+1)}+\frac n{2(n+2)}.
+\]
+At $n=5$ the right side is $365/336>1$ and it increases with $n$.
+Thus $n_3=4$.
+
+\subsection{An exact decision problem for an arbitrary size}
+
+For $a\ge0$ put $e_a=(1,x,\ldots,x^a)^T$.
+Lemma~\ref{lem:laws} yields a finite semidefinite test for $D(n+1)\le d$.
+For each $j=0,\ldots,n+1$ introduce real symmetric positive semidefinite
+matrices $U_j,V_j$ with sizes determined by
+\begin{equation}\label{eq:gram}
+ p_j=
+ \begin{cases}
+  e_a^T U_j e_a+x(1-x)e_{a-1}^TV_j e_{a-1}, & d=2a,\\
+  x e_a^T U_j e_a+(1-x)e_a^TV_j e_a, & d=2a+1 .
+ \end{cases}
+\end{equation}
+Require the polynomial identities
+\[
+ \sum_{j=0}^{n+1}p_j=1,\qquad
+ \sum_{j=0}^{n+1}j p_j=nx,\qquad
+ \sum_{j=0}^{n+1}j(j-1)p_j=n^2x^2
+\]
+coefficient by coefficient. This gives $3(d+1)$ scalar linear equalities.
+
+For clarity, the completeness of the Markov--Luk\'acs representation
+\eqref{eq:gram} follows from the same factorization used in
+Lemma~\ref{lem:fejer}. Write $p((1-\cos t)/2)=|F(e^{\iu t})|^2$
+and decompose $e^{-\iu dt/2}F(e^{\iu t})$ into its even and odd parts.
+Averaging the squared moduli at $t$ and $-t$ cancels the cross term.
+For $d=2a$ the even part is a polynomial of degree at most $a$ in
+$\cos t$, and the odd part is $\sin t$ times a polynomial of degree
+at most $a-1$. For $d=2a+1$ the parts have factors $\cos(t/2)$
+and $\sin(t/2)$, respectively, with remaining degrees at most $a$
+in $\cos t$. Splitting the real and imaginary parts proves
+\eqref{eq:gram}. Its converse is immediate.
+Using principal minors for semidefiniteness and quantifier elimination
+over the reals gives a terminating decision procedure in principle.
+The certificates below avoid the need to decide exact feasibility
+from a numerical semidefinite solver.
+
+\subsection{A smaller set of coordinates}\label{sub:coord}
+
+For $n\ge2$ and $d\ge3$ the interior probabilities vanish at both
+endpoints. Write
+\[
+ q_j=x(1-x)c_j\quad(1\le j<n),\qquad q_0=(1-x)A,\qquad q_n=xB ,
+\]
+where $\deg c_j\le d-3$. The equations for total mass and mean determine $A,B$. Substitution
+in \eqref{eq:qz} gives the exact feasibility conditions
+$c_1,\ldots,c_{n-1},A,B,P\ge0$ on $[0,1]$, where
+\begin{align}
+ A&=1-x\sum_{j=1}^{n-1}\frac{n-j}{n}c_j,\qquad
+ B=1-(1-x)\sum_{j=1}^{n-1}\frac{j}{n}c_j,\label{eq:ab}\\
+ P&=1-nx+\frac{n^2x^2}{n+1}
+ +nx^2(1-x)\sum_{j=1}^{n-1}\frac{j(n-j)}{(n+1)(j+1)}c_j.
+ \label{eq:slack}
+\end{align}
+In particular $P=p_0$. The canceled endpoint factors do not change
+the conditions, by continuity. Expand
+$c_j=\sum_{k=0}^{d-3}a_{jk}T_k(2x-1)$. Each test at a fixed $x$ is
+now affine in the unknowns $a_{jk}$.
+
+\subsection{Proof of the remaining entries of Table~\ref{tab:thresholds}}
+
+For each $3\le d\le24$ the supplementary data contain two rational
+certificates. The first gives a feasible law for $n=n_d$, and the
+second certifies $D(n_d+2)>d$ by excluding all admissible $q_j$
+of degree at most $d-1$ at $n=n_d+1$ in \eqref{eq:qz}. The pair for $d=3$ also serves as a check against
+the analytic argument. We describe both verification procedures.
+
+\paragraph{Feasibility.}
+A common positive denominator and $(n-1)(d-2)$ integer numerators
+specify the coefficients $a_{jk}$. After expanding
+\eqref{eq:ab}--\eqref{eq:slack}, convert each polynomial
+$\sum_{\ell=0}^d f_\ell x^\ell$ to degree-$d$ Bernstein coefficients
+\[
+ \beta_i=\sum_{\ell=0}^i f_\ell
+       \binom{i}{\ell}\big/\binom{d}{\ell},\qquad 0\le i\le d .
+\]
+If all coefficients are nonnegative, the polynomial is nonnegative.
+Otherwise subdivide at the midpoint by the de Casteljau algorithm and
+use the same test on each half. Only successful leaves are accepted.
+All submitted polynomials pass with at most 16 bisections along any
+one branch. A failure to certify a polynomial in this way would be
+inconclusive.
+
+\paragraph{Infeasibility.}
+A certificate gives a finite list of rational evaluation points and
+positive integer multipliers for the inequalities in
+Section~\ref{sub:coord}. Adding the weighted tests produces a necessary
+inequality
+\begin{equation}\label{eq:dual}
+ 0\le C+\sum_{j=1}^{n-1}\sum_{k=0}^{d-3}R_{jk}a_{jk}.
+\end{equation}
+For a feasible solution, $A\ge0$ when $x\ge j/n$ and $B\ge0$ when
+$x\le j/n$ imply, using all $c_\ell\ge0$,
+\[
+ 0\le c_j(x)\le M_j=\frac{n^2}{j(n-j)} .
+\]
+Cosine orthogonality gives $\abs{a_{jk}}\le2M_j$, also valid for $k=0$.
+Hence a strict rational test for impossibility is
+\begin{equation}\label{eq:dtest}
+ C+E<0,\qquad E=\sum_{j,k}2M_j\abs{R_{jk}} .
+\end{equation}
+The multiplier combination need not annihilate every coefficient
+exactly. The residual in \eqref{eq:dual} is bounded even for irrational
+feasible coefficients. The smallest observed $\lfloor-C/E\rfloor$
+is $2$ at $d=18$, $n=65$. All 22 strict tests pass.
+
+\paragraph{Independent arithmetic check.}
+A second implementation expands the shifted Chebyshev polynomials
+using the real part of $(\sqrt{x}+\iu\sqrt{1-x})^{2k}$. It reconstructs
+the $b_i$, verifies \eqref{eq:order} and the endpoint equalities,
+and removes endpoint factors from $b_i-b_{i+1}$ and $1-nb_1$.
+Sturm chains exclude roots in the open interval for every remaining
+polynomial, whose endpoint values are positive. This verifies
+$1{,}039$ interval constraints over the 22 feasible records.
+For the dual check, Parseval's identity instead gives
+\[
+ \left|\sum_k R_{jk}a_{jk}\right|
+ \le M_j\left(R_{j0}^2+2\sum_{k>0}R_{jk}^2\right)^{1/2}.
+\]
+Rounding each bound upwards after clearing common denominators still
+gives a strictly negative sum in \eqref{eq:dual} for every record.
+
+These computations prove the two sides of each threshold.
+Proposition~\ref{prop:mono} then gives $D(s)=d$ exactly when
+$n_{d-1}+2\le s\le n_d+1$ for $3\le d\le24$, completing the proof of
+Theorem~\ref{thm:table}.
+
+\section{Discussion}
+
+The leading constant $\pi$ comes from the lowest Dirichlet mode of a
+finite path in two different roles. The construction uses its entries
+to distribute mass. The obstruction uses its eigenvalue to bound the
+concentration of every feasible family. Both arguments require pointwise
+conditions in the step variable. In particular, a small global
+approximation error would not guarantee the reciprocal bound on the grid.
+
+Equivalently, the maximum stage count at fixed degree satisfies
+\[
+ \lim_{d\to\infty}\frac{n_d+1}{d^2}=\frac1{\pi^2}.
+\]
+Indeed $D(n_d+1)\le d<D(n_d+2)$ and $n_d\to\infty$ by the binomial
+construction, so \eqref{eq:limit} applies on both sides.
+
+The construction addresses polynomial degree. Its direct implementation
+forms the sine coefficients, distributes the masses between adjacent
+indices, and evaluates the tail sums in \eqref{eq:recover}. A single complex
+discrete sine transform followed by these two linear passes suffices for
+a given $x$. The construction does not change the number of evaluations
+of $f$. It leaves open the cost and roundoff behavior of implementations
+that exploit additional structure of the stages.
+
+The exact size of the deviation from $\pi\sqrt n$ remains open.
+The finite table shows that rounding the leading term cannot recover
+all thresholds. An improved estimate of the remainder would require
+sharper control of the endpoint regime or a more efficient construction
+at finite $n$.
+
+\paragraph{Supplementary material.}
+The file \texttt{certificates.json} contains the complete certificate
+data. The two standalone checks are \texttt{verify.py} and
+\texttt{review/crosscheck.py}. They require only the Python standard
+library. The supplement documents the data layout, the optional
+floating-point search, and commands for reproducing the table.
+The search routine is not part of the proof.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Appl}
+T.~Appl and D.~H. Schiller,
+Cosine and sine operators related to orthogonal polynomial sets on the
+interval $[-1,1]$,
+\emph{J. Phys. A} \textbf{38} (2005), 6485--6504.
+\dref{10.1088/0305-4470/38/29/005}.
+
+\bibitem{Bao}
+W.~Bao and D.~Jaksch,
+An explicit unconditionally stable numerical method for solving
+damped nonlinear Schr\"odinger equations with a focusing nonlinearity,
+\emph{SIAM J. Numer. Anal.} \textbf{41} (2003), 1406--1426.
+\dref{10.1137/S0036142902413391}.
+
+\bibitem{Berry}
+D.~W. Berry and H.~M. Wiseman,
+Optimal states and almost optimal adaptive measurements for quantum
+interferometry, \emph{Phys. Rev. Lett.} \textbf{85} (2000), 5098--5101.
+\dref{10.1103/PhysRevLett.85.5098}.
+
+\bibitem{Croci}
+M.~Croci, M.~Fasi, N.~J. Higham, T.~Mary and M.~Mikaitis,
+Stochastic rounding: implementation, error analysis and applications,
+\emph{R. Soc. Open Sci.} \textbf{9} (2022), 211631.
+\dref{10.1098/rsos.211631}.
+
+\bibitem{Fejer}
+L.~Fej\'er,
+\"Uber trigonometrische Polynome,
+\emph{J. Reine Angew. Math.} \textbf{146} (1916), 53--82.
+\dref{10.1515/crll.1916.146.53}.
+
+\bibitem{Gavrea}
+I.~Gavrea, H.~H. Gonska and D.~P. Kacs\'o,
+Positive linear operators with equidistant nodes,
+\emph{Comput. Math. Appl.} \textbf{32} (1996), no.~8, 23--32.
+\dref{10.1016/0898-1221(96)00163-0}.
+
+\bibitem{Ketcheson}
+D.~I. Ketcheson,
+Highly efficient strong stability-preserving Runge--Kutta methods
+with low-storage implementations,
+\emph{SIAM J. Sci. Comput.} \textbf{30} (2008), 2113--2136.
+\dref{10.1137/07070485X}.
+
+\bibitem{Dense}
+D.~I. Ketcheson, L.~L\'oczi, A.~Jangabylova and A.~Kusmanov,
+Dense output for strong stability preserving Runge--Kutta methods,
+\emph{J. Sci. Comput.} \textbf{71} (2017), 944--958.
+\dref{10.1007/s10915-016-0331-5}.
+\href{https://www.davidketcheson.info/papers/2017_dense/}{Author's errata}.
+
+\bibitem{Kirschner}
+F.~Kirschner and E.~de Klerk,
+Construction of multivariate polynomial approximation kernels via
+semidefinite programming,
+\emph{SIAM J. Optim.} \textbf{33} (2023), 513--537.
+\dref{10.1137/22M1494476}.
+
+\bibitem{Kopotun}
+K.~A. Kopotun, D.~Leviatan, A.~Prymak and I.~A. Shevchuk,
+Yet another look at positive linear operators, $q$-monotonicity and
+applications, \emph{J. Approx. Theory} \textbf{210} (2016), 1--22.
+\dref{10.1016/j.jat.2016.06.001}.
+
+\bibitem{DLMF}
+F.~W.~J. Olver et al., eds.,
+\emph{NIST Digital Library of Mathematical Functions},
+\S 3.5, Quadrature, Gauss--Chebyshev formula of the second kind.
+\url{https://dlmf.nist.gov/3.5.E24}.
+
+\bibitem{Riedel}
+K.~S. Riedel and A.~Sidorenko,
+Minimum bias multiple taper spectral estimation,
+\emph{IEEE Trans. Signal Process.} \textbf{43} (1995), 188--195.
+\dref{10.1109/78.365298}. Archived manuscript, \arx{1803.04078v2}.
+
+\bibitem{Yu}
+H.~Yu, Q.~Zhu and Z.~Weng,
+Phase-type representations for strong stability preserving Runge--Kutta
+methods, preprint (2026). \arx{2610.37425}.
+
+\end{thebibliography}
+\endgroup
+\end{document}
