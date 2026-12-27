@@ -1,0 +1,91 @@
+{
+  "B_max": 36,
+  "kmax": 9,
+  "phase1": {
+    "bands": [
+      {
+        "B": 12,
+        "k": 3,
+        "total": 82,
+        "descartes": 38,
+        "stage1": 0,
+        "stage2": 0,
+        "elapsed": 0.2,
+        "completed": true
+      },
+      {
+        "B": 16,
+        "k": 4,
+        "total": 290,
+        "descartes": 194,
+        "stage1": 0,
+        "stage2": 0,
+        "elapsed": 0.3,
+        "completed": true
+      },
+      {
+        "B": 20,
+        "k": 5,
+        "total": 948,
+        "descartes": 778,
+        "stage1": 0,
+        "stage2": 0,
+        "elapsed": 1.4,
+        "completed": true
+      },
+      {
+        "B": 24,
+        "k": 6,
+        "total": 2868,
+        "descartes": 2562,
+        "stage1": 0,
+        "stage2": 0,
+        "elapsed": 5.2,
+        "completed": true
+      },
+      {
+        "B": 28,
+        "k": 7,
+        "total": 7824,
+        "descartes": 7396,
+        "stage1": 0,
+        "stage2": 0,
+        "elapsed": 16.5,
+        "completed": true
+      },
+      {
+        "B": 32,
+        "k": 8,
+        "total": 20782,
+        "descartes": 20112,
+        "stage1": 0,
+        "stage2": 0,
+        "elapsed": 48.8,
+        "completed": true
+      },
+      {
+        "B": 36,
+        "k": 9,
+        "total": 52156,
+        "descartes": 51240,
+        "stage1": 0,
+        "stage2": 0,
+        "elapsed": 131.2,
+        "completed": true
+      }
+    ],
+    "completed_k": 9
+  },
+  "phase2": {
+    "families": 0,
+    "elapsed": 1.3,
+    "caseA_evaluated": 0,
+    "caseB_evaluated": 679
+  },
+  "phase3": {
+    "trials": 17200,
+    "stopped": false,
+    "hits": 0
+  },
+  "hits": []
+}

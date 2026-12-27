@@ -1,0 +1,77 @@
+========================================================================
+A. 47-edge pair: exact endpoint signs and mu
+========================================================================
+  r1=(5-sqrt5)/2
+    P(69/50) = 75449/312500000  sign +1
+    P(139/100) = -10618101/10000000000  sign -1
+    mu = min|P| = 75449/312500000  ~= 2.414368e-04
+    a-window: [0.312678, 0.307570], z in [0.73840,0.75139]
+  r2=(5+sqrt5)/2
+    P(361/100) = -3182544999/10000000000  sign -1
+    P(181/50) = 24729001/312500000  sign +1
+    mu = min|P| = 24729001/312500000  ~= 7.913280e-02
+    a-window: [0.050841, 0.050593], z in [3.26098,3.27163]
+  r3=L=1 (mult 3)
+    bracket a_-=17/20=0.85, a_+=49/50=0.98 (a_s=0.929315)
+    L(a_-)~1.012571 (>1), L(a_+)~0.993848 (<1)
+    P(a_-)>0, P(a_+)<0; mu_3 = 231572074978772285888723194898485569410095984104351/976562500000000000000000000000000000000000000000000000000  ~= 2.371298e-07
+    z bracket width at endpoints: 7.52e-34, 7.52e-34
+
+  union a-window: [0.050593, 0.980000]  (a_s = 0.929315; third bracket straddles a_s)
+  z in [0.13999,3.27163]  zeta in [0.12280,0.76590]  J in [1.18000,33.74079]
+
+========================================================================
+B. Remainder constant C for eq.(4)
+========================================================================
+  structural: |W_A|=44, |W_B|=39, d_max=5, m=47
+  zeta_hi_amp = 1.000000
+  g0_lo = 0.500000
+  q = 1.010000
+  Dzeta = 2.000000
+  A0 = 3.098635
+  A5 = 16352486634.955654
+  N_term = 8.500000e+01
+  C_mom = 1.521586e-01
+  C_tail = 1.000000e+02
+  C = 2.114946e+13
+
+========================================================================
+C. Explicit threshold n0 (47-edge pair)
+========================================================================
+  root r1=(5-sqrt5)/2: n0_j = ceil(2C/mu_j) = 175196617042072640
+  root r2=(5+sqrt5)/2: n0_j = ceil(2C/mu_j) = 534530673487673
+  root r3=L=1 (mult 3): n0_3 = ceil(2C/mu_3) = 178378718057043394560
+  mu_min = 231572074978772285888723194898485569410095984104351/976562500000000000000000000000000000000000000000000000000  ~= 2.371298e-07
+  C = 2.114946e+13
+  n0 = max_j n0_j = 178378718057043394560  (order 10^20.25)
+  condition at endpoints: |E_n| <= C/n < mu_min/2  for n >= 178378718057043394560
+
+========================================================================
+D. General theorem-4 construction (demo on P3)
+========================================================================
+  s=2: P(199/100)=-0.019897, P(201/100)=+0.020097, mu=1.989701e-02
+  s=3: P(299/100)=+0.039597, P(301/100)=-0.040397, mu=3.959704e-02
+  s=4: P(399/100)=-0.176129, P(401/100)=+0.183929, mu=1.761289e-01
+  union a-window: [0.042229,0.148501]
+  P3 realization: |W_A|=334, |W_B|=310, d_max=5, m=214
+  C_general = 1.060335e+17  (W_A=334, W_B=310)
+  n0(P3) = 10658236920643211264  (order 10^19.03)
+
+========================================================================
+E. Certification status
+========================================================================
+  STRICT : endpoint signs, exact mu_j, a-windows inside (0,a_s),
+           monotone L(a) (Prop.2).
+  CONDITIONAL: C's tail-truncation constant C_tail and the
+           saddle-translation / Taylor-remainder constants are
+           elementary coarse ceilings; the zeta/J envelopes come
+           from a 41-point grid scan, not a full interval jet.
+           n0 holds if the quantitative Laplace lemma on this
+           a-range holds with the printed C.
+  COVERED: the triple root L=1 has odd multiplicity 3, so it
+           changes sign like a simple root; first-order sign
+           preservation applies (third bracket above).
+  NOT COVERED: even-multiplicity (e.g. double) roots, where the
+           main term vanishes to order 2; those need the second-
+           order K_F analysis, see double-root-splitting/REPORT.md.
+ALL CHECKS PASSED
