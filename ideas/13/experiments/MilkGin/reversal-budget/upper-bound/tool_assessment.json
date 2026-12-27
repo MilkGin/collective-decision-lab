@@ -1,0 +1,249 @@
+{
+ "i": [
+  {
+   "m": 1,
+   "min_l1": 2,
+   "two_to_m": 2,
+   "holds": true,
+   "poly": [
+    0,
+    0,
+    0,
+    -1,
+    1
+   ]
+  },
+  {
+   "m": 2,
+   "min_l1": 4,
+   "two_to_m": 4,
+   "holds": true,
+   "poly": [
+    0,
+    1,
+    -2,
+    0,
+    1
+   ]
+  },
+  {
+   "m": 3,
+   "min_l1": 8,
+   "two_to_m": 8,
+   "holds": true,
+   "poly": [
+    -1,
+    3,
+    0,
+    -3,
+    1
+   ]
+  }
+ ],
+ "ii": [
+  {
+   "name": "natural m=1",
+   "deg": 3,
+   "l1": 12,
+   "l2": 6.782329983125268,
+   "M_le_l2": true,
+   "note": "M(f)=|a_d|∏max(1,|α_i|) ≤ ‖f‖_2 ≤ ‖f‖_1（Mahler 不等式）"
+  },
+  {
+   "name": "natural m=2",
+   "deg": 4,
+   "l1": 48,
+   "l2": 25.768197453450252,
+   "M_le_l2": true,
+   "note": "M(f)=|a_d|∏max(1,|α_i|) ≤ ‖f‖_2 ≤ ‖f‖_1（Mahler 不等式）"
+  },
+  {
+   "name": "natural m=3",
+   "deg": 5,
+   "l1": 240,
+   "l2": 124.1933975700802,
+   "M_le_l2": true,
+   "note": "M(f)=|a_d|∏max(1,|α_i|) ≤ ‖f‖_2 ≤ ‖f‖_1（Mahler 不等式）"
+  },
+  {
+   "name": "natural m=4",
+   "deg": 6,
+   "l1": 1440,
+   "l2": 724.5646969042862,
+   "M_le_l2": true,
+   "note": "M(f)=|a_d|∏max(1,|α_i|) ≤ ‖f‖_2 ≤ ‖f‖_1（Mahler 不等式）"
+  },
+  {
+   "name": "k=4 witness [2,-5,4,-1]",
+   "deg": 3,
+   "l1": 12,
+   "l2": 6.782329983125268,
+   "M_le_l2": true,
+   "note": "M(f)=|a_d|∏max(1,|α_i|) ≤ ‖f‖_2 ≤ ‖f‖_1（Mahler 不等式）"
+  },
+  {
+   "name": "k=12 witness [-4,9,-4,-2,-1,3,-1]",
+   "deg": 6,
+   "l1": 24,
+   "l2": 11.313708498984761,
+   "M_le_l2": true,
+   "note": "M(f)=|a_d|∏max(1,|α_i|) ≤ ‖f‖_2 ≤ ‖f‖_1（Mahler 不等式）"
+  },
+  {
+   "name": "heuristic m=3 [9,-13,0,0,3,2,1,-1,0,0,-4,4,-1]",
+   "deg": 12,
+   "l1": 38,
+   "l2": 17.26267650163207,
+   "M_le_l2": true,
+   "note": "M(f)=|a_d|∏max(1,|α_i|) ≤ ‖f‖_2 ≤ ‖f‖_1（Mahler 不等式）"
+  }
+ ],
+ "iv": [
+  {
+   "name": "natural m=1",
+   "cost_P": 16,
+   "height_S": "1",
+   "height_Q": 1.0,
+   "nzb_Q": 2,
+   "b": [
+    -1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "natural m=2",
+   "cost_P": 76,
+   "height_S": "3",
+   "height_Q": 3.0,
+   "nzb_Q": 3,
+   "b": [
+    2.0,
+    -3.0,
+    1.0
+   ]
+  },
+  {
+   "name": "natural m=3",
+   "cost_P": 428,
+   "height_S": "11",
+   "height_Q": 11.0,
+   "nzb_Q": 4,
+   "b": [
+    -6.0,
+    11.0,
+    -6.0,
+    1.0
+   ]
+  },
+  {
+   "name": "natural m=4",
+   "cost_P": 2808,
+   "height_S": "50",
+   "height_Q": 50.0,
+   "nzb_Q": 5,
+   "b": [
+    24.0,
+    -50.0,
+    35.0,
+    -10.0,
+    1.0
+   ]
+  },
+  {
+   "name": "k=4 witness [2,-5,4,-1]",
+   "cost_P": 16,
+   "height_S": "1",
+   "height_Q": 1.0,
+   "nzb_Q": 2,
+   "b": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "name": "k=12 witness [-4,9,-4,-2,-1,3,-1]",
+   "cost_P": 48,
+   "height_S": "4",
+   "height_Q": 4.0,
+   "nzb_Q": 5,
+   "b": [
+    -1.0,
+    4.0,
+    -1.0,
+    -3.0,
+    -1.0
+   ]
+  },
+  {
+   "name": "heuristic m=3 [9,-13,0,0,3,2,1,-1,0,0,-4,4,-1]",
+   "cost_P": 144,
+   "height_S": "78",
+   "height_Q": 78.0,
+   "nzb_Q": 11,
+   "b": [
+    6.0,
+    -23.0,
+    -22.0,
+    35.0,
+    78.0,
+    47.0,
+    -15.0,
+    -40.0,
+    -26.0,
+    -8.0,
+    -1.0
+   ]
+  }
+ ],
+ "v": [
+  {
+   "name": "natural m=1",
+   "m_sw1": 1,
+   "V_S": 1,
+   "nzb_S": 2,
+   "V_bounds_m": true
+  },
+  {
+   "name": "natural m=2",
+   "m_sw1": 2,
+   "V_S": 2,
+   "nzb_S": 3,
+   "V_bounds_m": true
+  },
+  {
+   "name": "natural m=3",
+   "m_sw1": 3,
+   "V_S": 3,
+   "nzb_S": 4,
+   "V_bounds_m": true
+  },
+  {
+   "name": "natural m=4",
+   "m_sw1": 4,
+   "V_S": 4,
+   "nzb_S": 5,
+   "V_bounds_m": true
+  },
+  {
+   "name": "k=4 witness [2,-5,4,-1]",
+   "m_sw1": 1,
+   "V_S": 1,
+   "nzb_S": 2,
+   "V_bounds_m": true
+  },
+  {
+   "name": "k=12 witness [-4,9,-4,-2,-1,3,-1]",
+   "m_sw1": 2,
+   "V_S": 2,
+   "nzb_S": 5,
+   "V_bounds_m": true
+  },
+  {
+   "name": "heuristic m=3 [9,-13,0,0,3,2,1,-1,0,0,-4,4,-1]",
+   "m_sw1": 3,
+   "V_S": 3,
+   "nzb_S": 11,
+   "V_bounds_m": true
+  }
+ ]
+}
