@@ -16,9 +16,14 @@ _ROOT = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__fi
   C. 盒上 Hessian 区间矩阵负定（Sylvester 主子式下端点 > 0）⟹ 梯度映射严格单调
      ⟹ 单射 ⟹ 盒内至多一个驻点；与 B 合并即盒内恰一个驻点；
   D. 驻点包围盒内 E 的 Bernstein 上界；其余区域 Bernstein 系数上界（D 域与整立方体）。
+  E. 全局根隔离（运行时，纯 Fraction 区间 B&B，搜索盒 [0,1]^3）：逐 chamber 对
+     ∇P=0 做区间分支定界；排除准则为梯度区间不含 0 或 Gauss-Seidel 区间 Newton
+     N(X)∩X=∅；幸存盒经 Krawczyk 存在性 + 盒内 −H 正定唯一性认证。
 
-分析阶段定位（不入运行时）：12^3 网格 hybr 扫描 + sympy 消元；chamber 0 梯度系统
-8 个代数根中仅 1 个落在 [0,1]^3；chamber 1/2/3 的在盒根为其 S3 置换副本。
+分析阶段定位（sympy 消元，仅作对照，不入证书链）：12^3 网格 hybr 扫描；chamber 0
+梯度系统 8 个代数根中仅 1 个落在 [0,1]^3；chamber 1/2/3 的在盒根为其 S3 置换副本；
+chamber 1/2/3 另有带负坐标的立方体外根（分析阶段代表点 0.37618, 0.83044, −0.09318），
+不在运行时搜索盒 [0,1]^3 内。
 
 复算：python stat_cert.py
 """
@@ -199,6 +204,87 @@ def hessian_nd(H_poly, X):
     return d1 > 0 and d2 > 0 and d3 > 0, d1, d2, d3
 
 
+# ---------------------------------------------------------------------------
+# E. 全局根隔离（运行时区间 B&B，搜索盒 [0,1]^3，纯 Fraction 区间）
+# ---------------------------------------------------------------------------
+def isolate_chamber(g_poly, H_poly, max_boxes=200000):
+    """在 [0,1]^3 上隔离 ∇P=0 的全部根。
+
+    排除准则（无根证书）：
+      1. 某分量梯度区间 poly_iv(g_t, X) 不含 0 ⟹ X 上无根；
+      2. Gauss-Seidel 区间 Newton N(X) 与 X 不相交 ⟹ X 上无根。
+    幸存盒认证：Krawczyk K(X)⊆X 且 ‖I−YJ(X)‖∞<1（存在性），盒内 −H 正定
+    （唯一性，梯度严格单调 ⟹ 单射 ⟹ 盒内至多一个零点）。
+    返回 (certs, stats)；bisect 超限时 certs=None。
+    """
+    stack = [[IV(F(0), F(1)) for _ in range(3)]]
+    certs = []
+    stats = {"grad_interval_pruned": 0, "newton_pruned": 0,
+             "bisected": 0, "open": 0}
+    while stack:
+        X = stack.pop()
+        # 排除 1：梯度区间不含 0
+        G = [poly_iv(g_poly[t], X) for t in range(3)]
+        if any(not (g.lo <= 0 <= g.hi) for g in G):
+            stats["grad_interval_pruned"] += 1
+            continue
+        # 排除 2：区间 Newton 收缩后与原盒不相交
+        try:
+            N, _, _, _ = gs_newton(X, g_poly, H_poly)
+            Xn = [X[t].inter(N[t]) for t in range(3)]
+            if any(Xn[t].lo > Xn[t].hi for t in range(3)):
+                stats["newton_pruned"] += 1
+                continue
+            if all(Xn[t].span() < X[t].span() for t in range(3)):
+                X = Xn
+        except ZeroDivisionError:
+            pass
+        # 认证：Krawczyk 存在性 + Hessian 负定唯一性
+        try:
+            K, xhat, _, rho, _ = krawczyk(X, g_poly, H_poly, refine=False)
+            contained = all(X[t].contains(K[t]) for t in range(3))
+            if contained and rho < 1:
+                nd, d1, d2, d3 = hessian_nd(H_poly, X)
+                if nd:
+                    certs.append({
+                        "box": [[str(x.lo), str(x.hi)] for x in X],
+                        "krawczyk_box": [[str(k.lo), str(k.hi)] for k in K],
+                        "krawczyk_contained": contained,
+                        "contraction_norm": str(rho),
+                        "grad_contains_zero": True,
+                        "hessian_nd": True,
+                        "minors": [str(d1), str(d2), str(d3)],
+                    })
+                    continue
+        except ZeroDivisionError:
+            pass
+        # 二分：沿最长边剖分
+        w = [X[i].span() for i in range(3)]
+        ax = max(range(3), key=lambda i: w[i])
+        mid = (X[ax].lo + X[ax].hi) / 2
+        if mid == X[ax].lo or mid == X[ax].hi:
+            stats["open"] += 1
+            continue
+        a = list(X); b = list(X)
+        a[ax] = IV(X[ax].lo, mid)
+        b[ax] = IV(mid, X[ax].hi)
+        stack.append(a); stack.append(b)
+        stats["bisected"] += 1
+        if stats["bisected"] > max_boxes:
+            return None, stats
+    return certs, stats
+
+
+def boxes_pairwise_disjoint(certs):
+    """认证包围盒两两不交（坐标轴方向区间不重叠）。"""
+    boxes = [[IV(F(lo), F(hi)) for lo, hi in c["box"]] for c in certs]
+    for i in range(len(boxes)):
+        for j in range(i+1, len(boxes)):
+            if all(boxes[i][t].overlaps(boxes[j][t]) for t in range(3)):
+                return False
+    return True
+
+
 TS = [ub.to_tensor(p) for p in POLYS]
 
 
@@ -302,6 +388,40 @@ def main():
     okC, cntC, remC = remainder_bnb(enc, F(826246, 10000000), cube=True)
     print(f"  整立方体: ok={okC} boxes={cntC} 剩余区域最坏 Bernstein 上界 = {remC} = {float(remC):.10f}")
 
+    # E. 全局根隔离：逐 chamber 在 [0,1]^3 上区间 B&B 隔离 ∇P=0 的全部根
+    print("\n### 全局根隔离（运行时区间 B&B，搜索盒 [0,1]^3）")
+    global_certs = []
+    chamber_reports = []
+    for a in range(4):
+        p = POLYS[a]
+        g_poly = grad(p)
+        H_poly = hessian_polys(p)
+        certs, st = isolate_chamber(g_poly, H_poly)
+        if certs is None:
+            raise AssertionError(f"chamber {a}: 全局根隔离盒数超限，未闭合")
+        print(f"  chamber {a}: 认证根 {len(certs)} 个, 排除统计 {st}")
+        for c in certs:
+            c["chamber"] = a
+        chamber_reports.append({"chamber": a, "roots": certs, "prune_stats": st})
+        global_certs.extend(certs)
+
+    n_cube = len(global_certs)
+    disjoint = boxes_pairwise_disjoint(global_certs)
+    n_open = sum(r["prune_stats"]["open"] for r in chamber_reports)
+    print(f"  立方体内认证根 {n_cube} 个；包围盒两两不交: {disjoint}；未闭合开盒 {n_open}")
+    assert n_cube == 4 and disjoint and n_open == 0, \
+        "全局根隔离未闭合：根个数 / 不交性 / 开盒不满足"
+
+    # 与既有紧包围盒交叉核对：紧盒与对应全局簇盒相交（chamber1/2 为 p1 的 S3 置换副本）
+    enc_iv = [[IV(F(lo), F(hi)) for lo, hi in e["box"]] for e in roots]
+    def _enc_overlaps(e_iv, box):
+        B = [IV(F(lo), F(hi)) for lo, hi in box]
+        return all(e_iv[t].overlaps(B[t]) for t in range(3))
+    cross = []
+    for ri, e in enumerate(roots):
+        hit = [c["chamber"] for c in global_certs if _enc_overlaps(enc_iv[ri], c["box"])]
+        cross.append({"tight_enclosure": e["label"], "overlapping_global_chambers": hit})
+
     sup_cert = max(F(r["E_bernstein_ub"]) for r in roots)
     sup_cert_D = max(sup_cert, remD)
     sup_cert_cube = max(sup_cert, remC)
@@ -313,11 +433,23 @@ def main():
     out = {
         "policy": {"m": str(M), "n": str(N)},
         "roots": roots,
-        "root_enumeration_analysis_stage": {
-            "in_cube_roots": 4,
-            "note": "12^3 网格 hybr 扫描 + sympy 消元：chamber0 一个三等分根；chamber1/2/3 "
-                    "为其 S3 置换副本；chamber2/3 另有一个立方体外根 (0.37618,0.83044,-0.09318)。"
-                    "运行时未重做全局根隔离。",
+        "global_root_isolation": {
+            "search_box": [[0, 0, 0], [1, 1, 1]],
+            "method": "逐 chamber 区间 B&B：某分量梯度区间不含 0，或 Gauss-Seidel 区间 "
+                      "Newton N(X)∩X=∅，则该子盒无根；幸存盒经 Krawczyk K(X)⊆X 且 "
+                      "‖I−YJ(X)‖∞<1 认证存在性，盒内 −H 正定（Sylvester 主子式下端点>0）"
+                      "认证唯一性。纯 Fraction 有理区间，最终判定无浮点参与。",
+            "in_cube_root_count": n_cube,
+            "pairwise_disjoint": disjoint,
+            "open_boxes": n_open,
+            "chambers": chamber_reports,
+            "tight_enclosure_cross_check": cross,
+            "outside_cube_roots": {
+                "analysis_stage_only": True,
+                "note": "分析阶段 sympy 消元：chamber1/2/3 各有带负坐标的立方体外根"
+                        "（代表点 (0.37618, 0.83044, −0.09318) 及其 S3 置换），坐标含"
+                        "负数 ⟹ 不在运行时搜索盒 [0,1]^3 内；运行时未对盒外重做隔离。",
+            },
         },
         "remainder": {
             "D": {"ok": okD, "n_boxes": cntD, "bernstein_ub": str(remD)},

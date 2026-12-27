@@ -31,6 +31,6 @@ DIR = C:\Users\Administrator\Doubao\chats\2026-12-25\new-chat-1\direction-06-seq
 - seq\lower_cand2.json：14 世界/权重/精确 value（分母 10^7 有理化）
 
 ## 未闭合项
-- 策略仅取 2 参对称族（leaf B 的 J_c2 权重 v=0）；3 参族未做有理化证书，sup 可能再低约 2e-8。
+- 本阶段策略仅取 2 参对称族（leaf B 的 J_c2 权重 v=0）；3 参族后续已在 `close/stat_cert3/` 做有理化证书（sup ≤ 0.0826226687）。
 - 未做驻点解析唯一性认证（区间 Newton/Krawczyk + Hessian 负定）；全局上界完全依赖 Bernstein B&B。
 - certify 的 depth 字段未累计（显示 0），仅盒子数有效。

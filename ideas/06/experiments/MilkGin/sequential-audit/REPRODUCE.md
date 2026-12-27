@@ -25,6 +25,7 @@ python 脚本路径   # Windows 下直接 python，无网络依赖
 | 2 | `python seq\certify_seq.py` | V_seq∈[0.08262261563, 0.08262339847]，U_cube；L 对偶世界 | 标准库 | ~13 s | `ALL PASS in 12.9s` | 读 `seq\cert_seq.json` |
 | 3 | `python close\minpoly\verify_all.py` | V_static 极小多项式 9 次：消元链重建、`m_V | T`、mod 7/19 不可约 | sympy 1.14 | ~2 s | 逐项 `True`，退出码 0 | 读 `close\minpoly\minpoly_V.json` |
 | 4 | `python close\stat_cert\stat_cert.py` | 顺序策略驻点盒：Krawczyk 存在 + Hessian 负定唯一 + 盒内上界 0.0826226916 | 标准库 | ~13 s | `written stat_cert.json` | 写 `close\stat_cert\stat_cert.json` |
+| 4b | `python close\stat_cert3\stat_cert3.py` | 3 参族驻点盒：Krawczyk 存在 + Hessian 负定唯一 + 盒内上界 0.0826226687 + 全局根隔离 4 根 | 标准库 | ~35 s | `written stat_cert3.json` | 写 `close\stat_cert3\stat_cert3.json` |
 | 5 | `python close\switch2\platform_cert.py` | 平台点 F_s=F_q=2κ−3（顺序侧 9 个有理格点 κ=3/2+q/80，q=0..8，t=1/3） | 标准库 | ~1 s | `platform_cert.json written` | 写 `close\switch2\platform_cert.json` |
 | 5b | `python close\switch2\platform_fine.py` | 更细格点扫描与相等轨迹（`platform_eq_locus.json`） | 标准库 | ~6 s | 逐点 `EQUAL k=…` + `locus:` | 写 `close\switch2\platform_eq_locus.json` |
 | 5c | `python close\static_dual\static_dual.py` | 静态对偶世界族（κ=2：3 排列世界+(q,q,q)，L≈0.0957432356）+ 定理 **V_static(κ)=c(2κ−3)，κ∈[3/2, 8/5]**（960 策略/83 间隙多项式非负） | 标准库 + sympy（核间隙多项式） | ~20 s | `[theorem] gaps nonneg=True …`，`dual_cert.json written` | 写 `close\static_dual\dual_cert.json` |
@@ -51,6 +52,7 @@ python 脚本路径   # Windows 下直接 python，无网络依赖
 - `seq\cert_seq.json`：`lower`（14 个有理世界 + 权重 + 287 位分子 value）、`upper`（D 域，1035 盒）、`upper_cube`（整立方体，913 盒）。
 - `close\minpoly\minpoly_V.json` / `minpoly_V.txt`：9 次极小多项式系数（低次→高次）。
 - `close\stat_cert\stat_cert.json`：驻点盒（半宽 1e-4、外向舍入 10^6）、Krawczyk 检验、Hessian 主子式、盒内 Bernstein 上界。
+- `close\stat_cert3\stat_cert3.json`：3 参族（mA=36883/10^6、nB=11963/20000、w=8037/20000，v=0）驻点盒、Krawczyk 检验、Hessian 主子式、盒内 Bernstein 上界、全局根隔离（4 根、不交、0 开盒）。
 - `close\switch2\platform_cert.json`：9 个平台格点的世界、权重、`Ls_acc=Lq_acc=2κ−3`，`rule=(0,0,0)`（MAJ）。
 - `close\switch2\gap_cert.json`：κ=1.65、1.70 的 L_s、B&B worst、盒数、margin；`platform_eq_locus.json`：更细格点相等轨迹。
 - `close\static_dual\dual_cert.json`：静态对偶世界/权重/值、最优响应、上界策略、κ 扫描、定理间隙核验（附 `close\static_dual\RESULT.md`）。
@@ -61,5 +63,5 @@ python 脚本路径   # Windows 下直接 python，无网络依赖
 
 - `close\switch2\gap_cert.py` 传分数入参会报 TypeError：用小数（`1.65`）。
 - 运行 `gap_cert.py` 会覆盖 `close\switch2\gap_cert.json`（原始报告格式），需再跑 `finalize_certs.py` 恢复汇总格式。
-- 重跑 `stat_cert.py` 会重写 `stat_cert.json`（内容确定性）。
+- 重跑 `stat_cert.py` / `stat_cert3.py` 会重写各自 `stat_cert.json` / `stat_cert3.json`（内容确定性）。
 - `probe_numerics.py` 的 sup 是网格/SLSQP 近似，可能**低估**，不是证书；结论以证书文件为准。
