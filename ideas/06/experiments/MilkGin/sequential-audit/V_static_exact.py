@@ -65,3 +65,4 @@ print("V =", str(V)[:100])
 print("V30:", str(V)[:32])
 # save as strings
 open(_os.path.join(_ROOT, "hp_values.txt"),"w").write(f"{u}\n{q}\n{V}\n")
+
