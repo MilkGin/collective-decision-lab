@@ -94,14 +94,14 @@ u = 1 − p,  f(u) = u(4 − u − 2u²),  g(q) = (1−q)²(1−2q)
 
 ```powershell
 $env:OMP_NUM_THREADS=4; $env:OPENBLAS_NUM_THREADS=4
-$py='C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe'
-& $py direction-06-sequential-audit\static\certify_static.py
+$py='python'
+& $py static\certify_static.py
 ```
 
 退出码 0 且末行 `ALL PASS: static certificate verified.` 即通过（Fraction Bernstein B&B，约数秒）。独立的 Bernstein 原型脚本（非证书复算路径）：
 
 ```powershell
-& $py direction-06-sequential-audit\bernstein_ub_static.py
+& $py bernstein_ub_static.py
 ```
 
 float 对照探测（非证书）：`../probe_optimal_static.py`、`../probe_lp2.py`。

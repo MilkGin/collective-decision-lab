@@ -46,7 +46,7 @@
 ## 复算命令
 
 ```powershell
-$py='C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe'
+$py='python'
 $env:OMP_NUM_THREADS=4
 & $py close\switch2\platform_cert.py      # 平台 9 格点精确证书
 & $py close\switch2\platform_fine.py      # 等式轨迹扫描

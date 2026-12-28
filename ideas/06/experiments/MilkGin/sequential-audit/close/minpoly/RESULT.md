@@ -22,7 +22,7 @@
 step5_hp.py → step1_resid_q.py → step3_strip.py → step8_factor_r1.py
 step9_resultant_V.py → step10_pick_V.py → step11_appendix_verify.py → verify_all.py
 ```
-解释器：`C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe`。
+解释器：`python`。
 
 ## 未闭合项
 - 无阻塞项。u*/q* 因子归属由高精密残差在候选因子间定位；其不可约性来自 sympy QQ `factor_list` 输出，未另做 mod-p 复核。

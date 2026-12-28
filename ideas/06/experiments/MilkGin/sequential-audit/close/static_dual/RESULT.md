@@ -34,7 +34,7 @@ Lq/c（顺序侧）在 1.55/1.60 同为 0.10/0.20；1.65、1.70 静态侧已低�
 ## 5. 复算命令
 ```powershell
 $env:OMP_NUM_THREADS=4
-& "C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe" static_dual.py
+& "python" static_dual.py
 ```
 
 ## 6. 已证 / 未证

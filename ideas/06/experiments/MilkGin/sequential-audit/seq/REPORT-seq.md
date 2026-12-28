@@ -63,10 +63,10 @@
 ## 7 复算命令
 
 ```powershell
-$py='C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe'
-& $py direction-06-sequential-audit\seq\certify_seq.py
+$py='python'
+& $py seq\certify_seq.py
 # 重新生成证书（含 Fraction Bernstein B&B，约 3s）：
-& $py direction-06-sequential-audit\seq\make_cert.py
+& $py seq\make_cert.py
 ```
 
 ## 8 文件清单（seq\）

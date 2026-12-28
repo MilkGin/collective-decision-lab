@@ -90,9 +90,9 @@
 ## 6 复算命令与文件
 
 ```powershell
-$py='C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe'
-& $py direction-06-sequential-audit\switch\verify_switch.py   # 定理1/2/3/4 数值核对，出 verify_switch.json
-& $py direction-06-sequential-audit\switch\scan_switch.py  # 全网格（粗扫+加密）
+$py='python'
+& $py switch\verify_switch.py   # 定理1/2/3/4 数值核对，出 verify_switch.json
+& $py switch\scan_switch.py  # 全网格（粗扫+加密）
 ```
 
 - `switch\THEORY-switch.md`（本文件）、`switch\verify_switch.py`、`switch\verify_switch.json`

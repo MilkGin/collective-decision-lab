@@ -65,3 +65,55 @@ python 脚本路径   # Windows 下直接 python，无网络依赖
 - 运行 `gap_cert.py` 会覆盖 `close\switch2\gap_cert.json`（原始报告格式），需再跑 `finalize_certs.py` 恢复汇总格式。
 - 重跑 `stat_cert.py` / `stat_cert3.py` 会重写各自 `stat_cert.json` / `stat_cert3.json`（内容确定性）。
 - `probe_numerics.py` 的 sup 是网格/SLSQP 近似，可能**低估**，不是证书；结论以证书文件为准。
+
+## 5 R5–R9 严格证书复算入口
+
+均在实验根目录运行（`$env:OMP_NUM_THREADS=4`；Windows 用 `python`）；每轮顶层有 `RESULT.md` 汇总，分方向目录各有 `RESULT.md`。下表为实测入口（exit 0 表示末行/PASS 行通过）：
+
+| 轮 | 命令 | 证明什么 | 依赖 | 实测耗时 | 期望 |
+|---|---|---|---|---|---|
+| R5 | `python close\round5\platform_end\check_platform_end.py` | 平台区间 [3/2,1+h*]、平台终点、静态 ψ 窗口 [1+h*,h_q] | 标准库+sympy | ≈14 s | 4 行 PASS |
+| R5 | `python close\round5\window_static_ext.py` | 静态 960 策略 E−ψ≥0 于 [LO,HI]⊇[h*,h_q] | 标准库 | ≈2 s | PASS |
+| R5 | `python close\round5\window_seq_ext.py` | 顺序 6912 策略 gap'≥0 于 [LO,HI] | 标准库 | 十几秒 | PASS |
+| R5 | `python close\round5\seq_gap\window_zero_gap.py` | 顺序侧窗口 + h_q 机制 | 标准库 | 秒级 | PASS |
+| R5 | `python close\round5\seq_gap\cert_gap2.py` | κ=1.64 gap>0 证书（历史） | 标准库 | ≈90 s | PASS |
+| R5 | `python close\round5\static_dual_general_k.py` | 4 个一般 κ 有理先验精确下界 | 标准库 | 秒级 | PASS |
+| R6 | `python close\round6\kstar_struct\mechanism.py` | h_q 机制（6 条 σ_adapt，G(h)） | sympy | 秒级 | PASS |
+| R6 | `python close\round6\static_window\check_static_window.py` | 静态 ψ 窗口先验证书 [h*,2/3] | 标准库 | 秒级 | PASS |
+| R7 | `python close\round7\kstar_struct\check_local_kstar.py` | κ*=1+h_q（ε0=1/100，gap_F≥(35/4374)Δ²，27 项） | 标准库 | ≈1–2 min | ALL PASS，exit 0 |
+| R7 | `python close\round7\static_window\check.py` | 静态窗口 1.70/1.75/1.80/2 点证书 | 标准库 | 分钟级 | PASS |
+| R7 | `python close\round7\static_window\indep_check_interval.py` | 1.70/1.75/1.80 独立区间复核 | 标准库 | ≈1 min | PASS |
+| R7 | `python close\round7\static_dual_analytic\check_r7.py` | 18 个有理 κ 对偶下界 + KKT 残差 | 标准库+sympy | 秒到分钟 | PASS |
+| R7 | `python close\round7\vseq_algebra\vseq_algebra.py` | V_seq KKT 6 元系统与数值解 | sympy+numpy | ≈34 s | exit 0 |
+| R8 | `python close\round8\static_window\check_r8b.py` | 6 设计证书 1.674/1.675/1.68 | 标准库 | 分钟级 | exit 0，3 STRICT |
+| R8 | `python close\round8\lead_check\indep_check_r8.py` | 1.674 独立复核（自写多项式 + Fraction B&B） | 标准库+numpy | ≈2 min | 叶子界一致 |
+| R8 | `python close\round8\static_dual_analytic\check_r8.py` | R8 对偶点盒 Krawczyk/E−L 采样 | 标准库 | 分钟级 | exit 0 |
+| R8 | `python close\round8\kstar_struct\check_r8_tight.py` | R8 c_proof=0.028492 | 标准库 | 分钟级 | ALL PASS |
+| R8 | `python close\round8\vseq_algebra\vseq_r8.py` | R8 V_seq 消元链（t/s 43 次候选） | sympy | ≈5 s | exit 0 |
+| R9 | `python close\round9\static_window\check_r9.py` | 静态窗口 1.669/1.670/1.672/1.674/1.675/1.68 六点 STRICT | 标准库 | 秒到分钟 | 6 PASS / 0 OPEN，exit 0 |
+| R9 | `python close\round9\static_window\validate_env.py` | 包络安全校验（随机盒网格对账，最薄余量 3.12e-3） | 标准库 | 秒级 | PASS |
+| R9 | `python close\round9\static_dual_analytic\check_r9.py` | 对偶连续段 [1.82,2.00] + 单点 1.72 + 切换点状态（`--recompute` 复算） | 标准库+numpy/scipy | 回放秒级；复算分钟级 | 5 PASS / 3 OPEN，exit 0 |
+| R9 | `python close\round9\kstar_struct\check_r9_tight.py` | c_proof=0.118510（ε0=1/100）、0.109881（ε0=1/50） | 标准库 | ≈10 s | ALL PASS，exit 0 |
+| R9 | `python close\round9\vseq_algebra\vseq_r9.py` | t*/s* 43 次不可约 + V 消元链状态 | sympy | ≈270 s | exit 0 |
+| R9 | `python close\round9\vseq_algebra\check_r9.py` | xA 48 次二元因子复核 | sympy | ≈27 s | exit 0 |
+| R9 | `python close\round9\lead_check\lead_cross_r9.py` | 细网格数值交叉定位（仅数值） | numpy/scipy | 分钟级 | 数值扫描 |
+| 数值 | `python close\round9\static_window\opt_weights.py` | LP 权重寻优 + 有理化（候选，不进证书） | numpy/scipy | 分钟级 | 输出候选 |
+| 数值 | `python close\round9\static_window\cross_kkt.py` | 交叉扫描 + 固定计划一元三次 | sympy | 秒级 | 写 cross_kkt.json |
+
+**R5–R9 落盘证书（复核者优先看）**：
+
+- `close\round5\platform_end\`：`platform_end.json`、`block{1,2,3}_*.json`、`RESULT.md`；`close\round5\window_static_ext.json`、`window_seq_ext.json`。
+- `close\round7\kstar_struct\check_local_kstar.json`（27 项）、`close\round7\static_dual_analytic\cert_points.json`。
+- `close\round8\static_window\r8gen.json`、`close\round8\static_dual_analytic\krawczyk_coverage.json`、`cert_e.json`、`switch.json`。
+- `close\round9\static_window\cert_r9.json`（6 点 STRICT，含 wd/wp/U/ψ/margin/分裂）、`opt_weights_r9.json`、`cross_kkt.json`。
+- `close\round9\static_dual_analytic\cert_interval.json`（[1.82,2.00] 连续段，`L0_min` 精确有理）、`switch_r9.json`。
+- `close\round9\kstar_struct\check_r9_tight.json`（D_U、L_M、L_uv、α*、c_proof、ε0=1/100 与 1/50 两套）。
+- `close\round9\vseq_algebra\vseq_r9.json`、`Pt_43_coeffs.txt`、`Ps_43_coeffs.txt`、`xA48_bivariate.txt`。
+- `close\round9\RESULT.md`（R9 总报告）、`close\round9\draft\PAPER_ADDENDUM_R9.md`（可并入正文的定理化草稿）。
+
+**R5–R9 已知小坑**：
+
+- R5–R9 目录下的 `.log`（`round5\static_game_162.log`、`round8\lead_check\kink_lp.log`、`round9\vseq_algebra\r9_run.log`）与 `round7\vseq_algebra\pool_best.npy`（2.4 MB 数值池缓存）是运行副产物，**未纳入提交**；不影响任何证书。
+- `vseq_r9.py` 全链约 270 s；中间结果落 json 后 `check_r9.py` 可单独复核 xA 48 因子（≈27 s）。
+- 严格证书链均无浮点（Fraction / 整数区间）；任何 `probe_*.py`、`opt_weights.py`、`kink_lp.py`、`lead_cross_r9.py` 仅数值探针，不进证书。
+- `round9\static_window\check_r9.py` 的一行 PASS/OPEN 输出中 `κ=1.67` 等价 1.670；`wd/wp` 是每支权重（3wd+3wp=1）。

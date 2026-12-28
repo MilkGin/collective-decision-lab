@@ -48,8 +48,8 @@
 ## 4 复算命令
 
 ```powershell
-$py='C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe'
-& $py direction-06-sequential-audit\probe_optimal_static.py   # 静态最优设计（float）
-& $py direction-06-sequential-audit\probe_lp2.py               # 三种动作集 × floor 的对比（float）
-& $py direction-06-sequential-audit\probe_variants.py          # floor 扫描（float）
+$py='python'
+& $py probe_optimal_static.py   # 静态最优设计（float）
+& $py probe_lp2.py               # 三种动作集 × floor 的对比（float）
+& $py probe_variants.py          # floor 扫描（float）
 ```

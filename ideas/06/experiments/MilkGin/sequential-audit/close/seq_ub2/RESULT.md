@@ -19,9 +19,9 @@
 
 ## 复算命令
 ```
-& C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe DIR\seq\certify_seq.py
+& python DIR\seq\certify_seq.py
 ```
-DIR = C:\Users\Administrator\Doubao\chats\2026-12-25\new-chat-1\direction-06-sequential-audit
+DIR = ideas\06\experiments\MilkGin\sequential-audit
 输出 ALL PASS（标准库+Fraction，无 scipy/sympy）。
 
 ## 改动文件

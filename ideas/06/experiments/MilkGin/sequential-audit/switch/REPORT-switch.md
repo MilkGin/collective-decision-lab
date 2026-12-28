@@ -67,22 +67,22 @@
 ## 7 复算命令
 
 ```powershell
-$py='C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe'
+$py='python'
 # 全网格扫描（粗扫 0.05 + 基准/边界点加密 0.025），产出 scan.csv / scan.json
-& $py direction-06-sequential-audit\switch\scan_switch.py
+& $py switch\scan_switch.py
 # 边界细扫 + 松散域比例检验
-& $py direction-06-sequential-audit\switch\probe_boundary.py
+& $py switch\probe_boundary.py
 # 基准对照（上层目录原始脚本）
-& $py direction-06-sequential-audit\probe_optimal_static.py
-& $py direction-06-sequential-audit\probe_lp2.py
+& $py probe_optimal_static.py
+& $py probe_lp2.py
 ```
 
 ## 8 交付文件（绝对路径）
 
-- `C:\Users\Administrator\Doubao\chats\2026-12-25\new-chat-1\direction-06-sequential-audit\switch\scan_switch.py` — 主扫描脚本
-- `C:\Users\Administrator\Doubao\chats\2026-12-25\new-chat-1\direction-06-sequential-audit\switch\probe_boundary.py` — 边界与比例验证脚本
-- `C:\Users\Administrator\Doubao\chats\2026-12-25\new-chat-1\direction-06-sequential-audit\switch\scan.csv` — 网格结果（列：a,c,V_static,V_seq,gap,step,W,note）
-- `C:\Users\Administrator\Doubao\chats\2026-12-25\new-chat-1\direction-06-sequential-audit\switch\scan.json` — 同上，含设计混合权重 `mu`
-- `C:\Users\Administrator\Doubao\chats\2026-12-25\new-chat-1\direction-06-sequential-audit\switch\REPORT-switch.md` — 本报告
+- `ideas\06\experiments\MilkGin\sequential-audit\switch\scan_switch.py` — 主扫描脚本
+- `ideas\06\experiments\MilkGin\sequential-audit\switch\probe_boundary.py` — 边界与比例验证脚本
+- `ideas\06\experiments\MilkGin\sequential-audit\switch\scan.csv` — 网格结果（列：a,c,V_static,V_seq,gap,step,W,note）
+- `ideas\06\experiments\MilkGin\sequential-audit\switch\scan.json` — 同上，含设计混合权重 `mu`
+- `ideas\06\experiments\MilkGin\sequential-audit\switch\REPORT-switch.md` — 本报告
 
-参考口径：`direction-06-sequential-audit\MODEL.md`；LP 结构复用 `probe_lp2.py`（`solve_seq`）、`probe_optimal_static.py`（`solve_static_optimal_design`）。喵
+参考口径：`MODEL.md`；LP 结构复用 `probe_lp2.py`（`solve_seq`）、`probe_optimal_static.py`（`solve_static_optimal_design`）。喵
